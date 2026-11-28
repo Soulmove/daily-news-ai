@@ -1,19 +1,19 @@
 {
   "schema_version": "4.3",
-  "generated_at": "2026-11-28T19:44:50+08:00",
-  "batch_id": "smart-20261128-194450",
+  "generated_at": "2026-11-29T04:02:38+08:00",
+  "batch_id": "smart-20261129-040238",
   "search_grounded": false,
   "archive_path": "data/ai_progress_archive.json",
   "archive_total": 201,
   "weekly_digest": {
-    "period_label": "近 7 日全球 AI 大事周报（截至 2026-11-28）",
-    "period_label_en": "Weekly Global AI Digest (as of 2026-11-28)",
-    "summary": "实时追踪 121 项国内外 AI 关键进展（海外 64 · 国内 49 · 开源 25 · 一手官方 30）。自动聚合官方博客、Hugging Face、GitHub Releases 与 7×24 突发快讯，重大发布秒级入榜。",
-    "summary_en": "Tracking 121 AI milestones (64 global, 49 China, 25 open-source, 30 first-hand official) from lab blogs, Hugging Face, GitHub Releases & 7×24 live wires.",
+    "period_label": "近 7 日全球 AI 大事周报（截至 2026-11-29）",
+    "period_label_en": "Weekly Global AI Digest (as of 2026-11-29)",
+    "summary": "实时追踪 121 项国内外 AI 关键进展（海外 64 · 国内 49 · 开源 25 · 一手官方 29）。自动聚合官方博客、Hugging Face、GitHub Releases 与 7×24 突发快讯，重大发布秒级入榜。",
+    "summary_en": "Tracking 121 AI milestones (64 global, 49 China, 25 open-source, 29 first-hand official) from lab blogs, Hugging Face, GitHub Releases & 7×24 live wires.",
     "highlights": [
       {
         "id": "ai_raw_github-releases_553de6590ec4",
-        "date": "2026-11-28T19:32:11+08:00",
+        "date": "2026-11-29T01:07:40+08:00",
         "company_id": "indie_opensource",
         "company_name": "独立实验室 & 开源黑马",
         "region": "全球开源",
@@ -40,6 +40,11 @@
           {
             "source_name": "GitHub Releases 官方版本",
             "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases 官方版本",
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12835",
             "is_first_hand": true
           },
           {
@@ -71,32 +76,27 @@
             "source_name": "GitHub Releases 官方版本",
             "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0",
             "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases 官方版本",
-            "url": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
-            "is_first_hand": true
           }
         ]
       },
       {
         "id": "ai_tool_tool_gh_ggml-org_llama.cpp",
-        "date": "2026-11-28T19:32:11+08:00",
+        "date": "2026-11-29T01:07:40+08:00",
         "company_id": "indie_opensource",
         "company_name": "独立实验室 & 开源黑马",
         "region": "全球开源",
         "category": "开源工具/仓库",
         "category_en": "Open-Source Repo",
-        "title": "开源工具更新：llama.cpp b12827",
-        "title_en": "Open-source release: llama.cpp b12827",
+        "title": "开源工具更新：llama.cpp b12835",
+        "title_en": "Open-source release: llama.cpp b12835",
         "what_it_does": "新增支持 Inkling 2、Domyn Edge 4B 等多种模型架构；将 DFlash 推测解码拆分为独立方法；弃用旧版 llama_batch API 并全面转向 llama_batch_ext。",
-        "what_it_does_en": "新增了针对多模态模型的原生支持能力；优化了长文本上下文推理时的显存占用与处理速度。",
+        "what_it_does_en": "支持将数据分配至单设备进行张量并行；移除了对 macOS 平台 Apple Silicon 及 Intel 架构的相关构建支持。",
         "who_cares": "",
         "limitations": "许可证：MIT",
         "limitations_en": "License: MIT",
         "source_id": "github-releases",
         "source_name": "GitHub Releases API",
-        "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12827",
+        "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12835",
         "is_first_hand": true,
         "source_tier": "first_party",
         "is_open_source": true,
@@ -105,6 +105,11 @@
         "milestone_dim_label_en": "API & Agent Eng",
         "is_recent_72h": true,
         "related_sources": [
+          {
+            "source_name": "GitHub Releases API",
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12835",
+            "is_first_hand": true
+          },
           {
             "source_name": "GitHub Releases API",
             "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12827",
@@ -139,45 +144,79 @@
             "source_name": "GitHub Releases API",
             "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12734",
             "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases API",
-            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12721",
-            "is_first_hand": true
           }
         ]
       },
       {
-        "id": "ai_ev_evt_acb36391a5a4",
-        "date": "2026-11-28T19:12:30+08:00",
-        "company_id": "google",
-        "company_name": "Google DeepMind",
+        "id": "ai_ev_evt_d596a8eeb710",
+        "date": "2026-11-29T01:46:47+08:00",
+        "company_id": "openai",
+        "company_name": "OpenAI",
         "region": "海外",
         "category": "模型与产品",
         "category_en": "Model & Product",
-        "title": "Google DeepMind 推出 \"Humanity's First Exam\"，测 AI 在重复运行下的可靠性",
-        "title_en": "Google Deepmind's \"Humanity's First Exam\" shows top AI models still fail simple everyday tasks under repeated runs",
-        "what_it_does": "谷歌 DeepMind 推出“人类首场考试”测试框架评估18个AI模型的可靠性，结果显示顶级模型虽能解决多数任务，但在特定提问和重复运行下仍会出错。",
-        "what_it_does_en": "",
+        "title": "OpenAI 的新反诉指控苹果“非法施压供应商”",
+        "title_en": "OpenAI's new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+        "what_it_does": "OpenAI于2026年11月29日正式对苹果公司发起反诉，指控其非法施压供应商。",
+        "what_it_does_en": "After Apple sued OpenAI this summer over allegations that the AI company had stolen trade secrets, OpenAI has fired back with a countersuit of its own.",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
-        "source_id": "rss-the-decoder",
-        "source_name": "The Decoder (AI前沿)",
-        "source_url": "https://the-decoder.com/google-deepminds-humanitys-first-exam-shows-top-ai-models-still-fail-simple-everyday-tasks-under-repeated-runs",
+        "source_id": "techcrunch-rss",
+        "source_name": "TechCrunch AI & Tech",
+        "source_url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors",
         "is_first_hand": false,
         "source_tier": "wire_media",
-        "event_id": "evt_acb36391a5a4",
+        "event_id": "evt_d596a8eeb710",
         "is_open_source": false,
         "related_sources": [
           {
-            "source_name": "The Decoder (AI前沿)",
-            "url": "https://the-decoder.com/google-deepminds-humanitys-first-exam-shows-top-ai-models-still-fail-simple-everyday-tasks-under-repeated-runs",
+            "source_name": "TechCrunch AI & Tech",
+            "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors",
+            "is_first_hand": false
+          }
+        ],
+        "milestone_dim": "flagship_release",
+        "milestone_dim_label": "旗舰模型发布",
+        "milestone_dim_label_en": "Flagship Model",
+        "is_recent_72h": true
+      },
+      {
+        "id": "ai_ev_evt_3aeb93acbaa2",
+        "date": "2026-11-29T01:46:47+08:00",
+        "company_id": "openai",
+        "company_name": "OpenAI",
+        "region": "海外",
+        "category": "模型与产品",
+        "category_en": "Model & Product",
+        "title": "OpenAI 反诉 Apple 非法施压供应商并窃取商业秘密",
+        "title_en": "OpenAI 反诉 Apple 非法施压供应商并窃取商业秘密",
+        "what_it_does": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’ 在 Apple 今年夏天起诉 OpenAI 窃取商业秘密后，OpenAI 提出反诉，指控…",
+        "what_it_does_en": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’ 在 Apple 今年夏天起诉 OpenAI 窃取商业秘密后，OpenAI 提出反诉，指控 Apple 在其筹备进入硬件市场时非法施压供应商拒绝与 OpenAI 合作，并用宽",
+        "who_cares": "",
+        "limitations": "",
+        "limitations_en": "",
+        "source_id": "aihot",
+        "source_name": "AIHOT 前沿",
+        "source_url": "https://aihot.news/items/lc99iu0jelcthatl8uzkh5uz6",
+        "is_first_hand": false,
+        "source_tier": "wire_media",
+        "event_id": "evt_3aeb93acbaa2",
+        "is_open_source": false,
+        "related_sources": [
+          {
+            "source_name": "AIHOT 前沿",
+            "url": "https://aihot.news/items/lc99iu0jelcthatl8uzkh5uz6",
+            "is_first_hand": false
+          },
+          {
+            "source_name": "华尔街见闻 A股快讯",
+            "url": "https://wallstreetcn.com/livenews/3207243",
             "is_first_hand": false
           },
           {
             "source_name": "AIHOT 前沿",
-            "url": "https://aihot.news/items/rv06hwpd8240cvp5g5ch7m9jt",
+            "url": "https://aihot.news/items/hqfz3prn9guxc4y3wgbievqsb",
             "is_first_hand": false
           }
         ],
@@ -187,174 +226,57 @@
         "is_recent_72h": true
       },
       {
-        "id": "ai_ev_evt_dec660745573",
-        "date": "2026-11-28T18:35:37+08:00",
-        "company_id": "google",
-        "company_name": "Google DeepMind",
+        "id": "ai_ev_evt_330f2e5cca90",
+        "date": "2026-11-28T23:46:13+08:00",
+        "company_id": "openai",
+        "company_name": "OpenAI",
         "region": "海外",
         "category": "模型与产品",
         "category_en": "Model & Product",
-        "title": "美国多个学区屏蔽谷歌 AI 功能，并考虑弃用谷歌产品",
-        "title_en": "美国多个学区屏蔽谷歌 AI 功能，并考虑弃用谷歌产品",
-        "what_it_does": "",
-        "what_it_does_en": "美联社报道显示美国多个学区正采取措施屏蔽谷歌人工智能功能，洛杉矶学校已在配发设备上静默禁用谷歌搜索的AI概览功能并考虑彻底弃用谷歌产品。",
-        "who_cares": "",
-        "limitations": "",
-        "limitations_en": "",
-        "source_id": "ithome-rss",
-        "source_name": "IT之家 实时快讯",
-        "source_url": "https://www.ithome.com/1/033/977.htm",
-        "is_first_hand": false,
-        "source_tier": "wire_media",
-        "event_id": "evt_dec660745573",
-        "is_open_source": false,
-        "related_sources": [
-          {
-            "source_name": "IT之家 实时快讯",
-            "url": "https://www.ithome.com/1/033/977.htm",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "AIHOT 前沿",
-            "url": "https://aihot.news/items/ge5p6jmmvso5dv2ts0i98hrxg",
-            "is_first_hand": false
-          }
-        ],
-        "milestone_dim": "flagship_release",
-        "milestone_dim_label": "旗舰模型发布",
-        "milestone_dim_label_en": "Flagship Model",
-        "is_recent_72h": true
-      },
-      {
-        "id": "ai_ev_evt_6691832a89ff",
-        "date": "2026-11-28T18:05:04+08:00",
-        "company_id": "indie_opensource",
-        "company_name": "独立实验室 & 开源黑马",
-        "region": "全球开源",
-        "category": "模型与产品",
-        "category_en": "Model & Product",
-        "title": "《黑神话：悟空》制作人冯骥发8000字长文：AI 可能已逐渐控制世界",
-        "title_en": "《黑神话：悟空》制作人冯骥发8000字长文：AI 可能已逐渐控制世界",
-        "what_it_does": "11月27日，《黑神话：悟空》制作人冯骥发布约8000字长文，探讨AI在生产端取代人类劳动后对财富与尊严分配带来的文娱行业撕裂与两极分化。",
-        "what_it_does_en": "11月27日，《黑神话：悟空》制作人冯骥发布约8000字长文，探讨AI在生产端取代人类劳动后对财富与尊严分配带来的文娱行业撕裂与两极分化。",
-        "who_cares": "",
-        "limitations": "",
-        "limitations_en": "",
-        "source_id": "ithome-rss",
-        "source_name": "IT之家 实时快讯",
-        "source_url": "https://www.ithome.com/1/033/945.htm",
-        "is_first_hand": false,
-        "source_tier": "wire_media",
-        "event_id": "evt_6691832a89ff",
-        "is_open_source": false,
-        "related_sources": [
-          {
-            "source_name": "IT之家 实时快讯",
-            "url": "https://www.ithome.com/1/033/945.htm",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "华尔街见闻 7×24 全球",
-            "url": "https://wallstreetcn.com/livenews/3207348",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "AIHOT 前沿",
-            "url": "https://aihot.news/items/cdq30o1osjopvdgm2fhzeqb9k",
-            "is_first_hand": false
-          }
-        ],
-        "milestone_dim": "flagship_release",
-        "milestone_dim_label": "旗舰模型发布",
-        "milestone_dim_label_en": "Flagship Model",
-        "is_recent_72h": true
-      },
-      {
-        "id": "ai_ev_evt_64c4725b9d43",
-        "date": "2026-11-28T15:21:00+08:00",
-        "company_id": "deepseek",
-        "company_name": "DeepSeek",
-        "region": "国内",
-        "category": "模型与产品",
-        "category_en": "Model & Product",
-        "title": "DeepSeek×昇腾950适配再提升：FlashMLA稀疏注意力算子Prefill达98.5%硬件峰值",
-        "title_en": "DeepSeek×昇腾950适配再提升：FlashMLA稀疏注意力算子Prefill达98.5%硬件峰值",
-        "what_it_does": "",
-        "what_it_does_en": "DeepSeek与昇腾950适配取得新进展，FlashMLA稀疏注意力算子Prefill阶段达98.5%硬件峰值。",
-        "who_cares": "",
-        "limitations": "",
-        "limitations_en": "",
-        "source_id": "rss-gnews-ai-models-zh",
-        "source_name": "Sohu",
-        "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcGg5TFBna256blVwTU0wVUpNQWJjYWxDUjJORjJvVk14OGQxRVFmSzh0aDA0d2NhNDNtZFFGUzF5Q0RlNmtyX1Q3MXRGcDhnSlh2RmpNYlBiQWdGZ2JHRFZWWGN2QndsV1c5Tm5DVDc5eFFEQUFxTnl6Vk9jeEFCTkpPUXVSUm9TWDRVUQ?oc=5",
-        "is_first_hand": false,
-        "source_tier": "wire_media",
-        "event_id": "evt_64c4725b9d43",
-        "is_open_source": false,
-        "related_sources": [
-          {
-            "source_name": "Sohu",
-            "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcGg5TFBna256blVwTU0wVUpNQWJjYWxDUjJORjJvVk14OGQxRVFmSzh0aDA0d2NhNDNtZFFGUzF5Q0RlNmtyX1Q3MXRGcDhnSlh2RmpNYlBiQWdGZ2JHRFZWWGN2QndsV1c5Tm5DVDc5eFFEQUFxTnl6Vk9jeEFCTkpPUXVSUm9TWDRVUQ?oc=5",
-            "is_first_hand": false
-          }
-        ],
-        "milestone_dim": "flagship_release",
-        "milestone_dim_label": "旗舰模型发布",
-        "milestone_dim_label_en": "Flagship Model",
-        "is_recent_72h": true
-      },
-      {
-        "id": "ai_ev_evt_372ea9fba770",
-        "date": "2026-11-28T15:18:48+08:00",
-        "company_id": "anthropic",
-        "company_name": "Anthropic",
-        "region": "海外",
-        "category": "模型与产品",
-        "category_en": "Model & Product",
-        "title": "“AI股神”高喊抄底：AI实验室2027年底年化收入或突破万亿美元，Anthropic被严重低估，机器人ChatGPT时刻明年到来！",
-        "title_en": "“AI股神”高喊抄底：AI实验室2027年底年化收入或突破万亿美元，Anthropic被严重低估，机器人ChatGPT时刻明年到来！",
-        "what_it_does": "Situational Awareness基金在致投资者信中预测AI实验室2027年底年化收入或突破万亿美元，并将Anthropic列为估值极度低估的核心持仓。",
-        "what_it_does_en": "Situational Awareness基金在致投资者信中预测AI实验室2027年底年化收入或突破万亿美元，并将Anthropic列为估值极度低估的核心持仓。",
-        "who_cares": "",
-        "limitations": "",
-        "limitations_en": "",
-        "source_id": "wallstreetcn-news",
-        "source_name": "华尔街见闻 · 资讯",
-        "source_url": "https://wallstreetcn.com/articles/3786904",
-        "is_first_hand": false,
-        "source_tier": "wire_media",
-        "event_id": "evt_372ea9fba770",
-        "is_open_source": false,
-        "related_sources": [
-          {
-            "source_name": "华尔街见闻 · 资讯",
-            "url": "https://wallstreetcn.com/articles/3786904",
-            "is_first_hand": false
-          }
-        ],
-        "milestone_dim": "flagship_release",
-        "milestone_dim_label": "旗舰模型发布",
-        "milestone_dim_label_en": "Flagship Model",
-        "is_recent_72h": true
-      },
-      {
-        "id": "ai_raw_rss-gnews-ai-models-en_78bb52a7ed92",
-        "date": "2026-11-28T12:15:29+08:00",
-        "company_id": "kimi",
-        "company_name": "月之暗面 (Kimi)",
-        "region": "国内",
-        "category": "最新动态",
-        "category_en": "Latest Release",
-        "title": "月之暗面（Moonshot）的 Kimi K4 如果失去海外算力支持，发布时间可能会推迟到 2027 年中期",
-        "title_en": "Moonshot's Kimi K4 could slip to mid-2027 if it loses overseas computing",
+        "title": "谁是米拉·穆拉蒂？前 OpenAI CTO 个人简介及净资产",
+        "title_en": "Who Is Mira Murati? Ex-OpenAI CTO Bio & Net Worth",
         "what_it_does": "",
         "what_it_does_en": "",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
         "source_id": "rss-gnews-ai-models-en",
-        "source_name": "Startup Fortune",
-        "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbDRpbGY0MkFqSkh0MmxmXzk2bGZYR0J0bGRJN0VlWkVaOGF6blZuN2U2dTlBbWVObkZ4TlhJeFUwOE5GWWhOUGJwSWM5TTN5VlZDWXdsWS1BcDhBXzhVd0p3ZnlNQkZjQ1MyQlJ1MXpjMHUxT3dKSVM0dzA0WGdrUTQ5OTRXYndtcGtHRFNDTzQ0NndNWGVBcE9LVWtqc05a?oc=5",
+        "source_name": "Fello AI",
+        "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAwTE5oR3Y0VlpBSExCWUhsRVRKU0RTWmpfaUJEWElQYVlMT09ZMUJMbTV3U05Dc09DUHRlS0U4Q1Q3Vlk5MzQ5QnN2a0lWNXBG?oc=5",
+        "is_first_hand": false,
+        "source_tier": "wire_media",
+        "event_id": "evt_330f2e5cca90",
+        "is_open_source": false,
+        "related_sources": [
+          {
+            "source_name": "Fello AI",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAwTE5oR3Y0VlpBSExCWUhsRVRKU0RTWmpfaUJEWElQYVlMT09ZMUJMbTV3U05Dc09DUHRlS0U4Q1Q3Vlk5MzQ5QnN2a0lWNXBG?oc=5",
+            "is_first_hand": false
+          }
+        ],
+        "milestone_dim": "flagship_release",
+        "milestone_dim_label": "旗舰模型发布",
+        "milestone_dim_label_en": "Flagship Model",
+        "is_recent_72h": true
+      },
+      {
+        "id": "ai_raw_rss-gnews-ai-models-en_be2cdb987b33",
+        "date": "2026-11-28T23:40:52+08:00",
+        "company_id": "indie_opensource",
+        "company_name": "独立实验室 & 开源黑马",
+        "region": "全球开源",
+        "category": "最新动态",
+        "category_en": "Latest Release",
+        "title": "开发者发布汇编AI工具包，宣称CPU解码速度最高提升35.6%",
+        "title_en": "Developer releases assembly AI toolkit, claiming up to 35.6% faster CPU decoding",
+        "what_it_does": "",
+        "what_it_does_en": "",
+        "who_cares": "",
+        "limitations": "",
+        "limitations_en": "",
+        "source_id": "rss-gnews-ai-models-en",
+        "source_name": "Superpower Daily",
+        "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYTM0UXN6X3Q2MVVCNTVDbUpsOFd1dUNRQ051TkZ1Q3ZwaGJSS0N2YldoSS1Hc0Q2M0x6aVFLTXN3aDdHUkVIcUdIUGlNVmpyZm1IWjYyUFZEdVdONk1iRmFBenl3c1c1aGdLZTc1RlhJVFlEX0FWMHlENjRDUnMwaUZjX2lXejVEd2R4dkdVZC0yUS1UOUhRdzZTdVJFcDhCU2JvTWxZakN2cUY1ek96N3pR?oc=5",
         "is_first_hand": false,
         "source_tier": "wire_media",
         "is_open_source": false,
@@ -364,11 +286,79 @@
         "is_recent_72h": true,
         "related_sources": [
           {
-            "source_name": "Startup Fortune",
-            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbDRpbGY0MkFqSkh0MmxmXzk2bGZYR0J0bGRJN0VlWkVaOGF6blZuN2U2dTlBbWVObkZ4TlhJeFUwOE5GWWhOUGJwSWM5TTN5VlZDWXdsWS1BcDhBXzhVd0p3ZnlNQkZjQ1MyQlJ1MXpjMHUxT3dKSVM0dzA0WGdrUTQ5OTRXYndtcGtHRFNDTzQ0NndNWGVBcE9LVWtqc05a?oc=5",
+            "source_name": "Superpower Daily",
+            "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYTM0UXN6X3Q2MVVCNTVDbUpsOFd1dUNRQ051TkZ1Q3ZwaGJSS0N2YldoSS1Hc0Q2M0x6aVFLTXN3aDdHUkVIcUdIUGlNVmpyZm1IWjYyUFZEdVdONk1iRmFBenl3c1c1aGdLZTc1RlhJVFlEX0FWMHlENjRDUnMwaUZjX2lXejVEd2R4dkdVZC0yUS1UOUhRdzZTdVJFcDhCU2JvTWxZakN2cUY1ek96N3pR?oc=5",
             "is_first_hand": false
           }
         ]
+      },
+      {
+        "id": "ai_ev_evt_a24550fa6457",
+        "date": "2026-11-28T22:39:57+08:00",
+        "company_id": "openai",
+        "company_name": "OpenAI",
+        "region": "海外",
+        "category": "模型与产品",
+        "category_en": "Model & Product",
+        "title": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
+        "title_en": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
+        "what_it_does": "",
+        "what_it_does_en": "OpenAI首席科学家在发布最强模型几天后发表长文呼吁放慢AI开发步伐。",
+        "who_cares": "",
+        "limitations": "",
+        "limitations_en": "",
+        "source_id": "rss-gnews-ai-models-zh",
+        "source_name": "财联社",
+        "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
+        "is_first_hand": false,
+        "source_tier": "wire_media",
+        "event_id": "evt_a24550fa6457",
+        "is_open_source": false,
+        "related_sources": [
+          {
+            "source_name": "财联社",
+            "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
+            "is_first_hand": false
+          }
+        ],
+        "milestone_dim": "flagship_release",
+        "milestone_dim_label": "旗舰模型发布",
+        "milestone_dim_label_en": "Flagship Model",
+        "is_recent_72h": true
+      },
+      {
+        "id": "ai_ev_evt_bb26e4b41a2c",
+        "date": "2026-11-28T21:42:00+08:00",
+        "company_id": "anthropic",
+        "company_name": "Anthropic",
+        "region": "海外",
+        "category": "模型与产品",
+        "category_en": "Model & Product",
+        "title": "在 Anthropic 对大部分证据进行脱敏处理后，英国议会要求提供未加掩盖的 METR 安全报告",
+        "title_en": "UK Parliament demands unredacted METR safety report after Anthropic redacts most of the evidence",
+        "what_it_does": "英国议会正在加大对 Anthropic 的施压力度。委员会主席利亚姆·伯恩要求在 12 月 4 日前提供关于 AI 加速的未脱敏 METR 安全报告。METR 曾批评 Anthropic 删减……",
+        "what_it_does_en": "The UK Parliament is turning up the pressure on Anthropic. Committee chair Liam Byrne is demanding the unredacted METR safety report on AI acceleration by December 4. METR criticized Anthropic for cutting…",
+        "who_cares": "",
+        "limitations": "",
+        "limitations_en": "",
+        "source_id": "rss-the-decoder",
+        "source_name": "The Decoder (AI前沿)",
+        "source_url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence",
+        "is_first_hand": false,
+        "source_tier": "wire_media",
+        "event_id": "evt_bb26e4b41a2c",
+        "is_open_source": false,
+        "related_sources": [
+          {
+            "source_name": "The Decoder (AI前沿)",
+            "url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence",
+            "is_first_hand": false
+          }
+        ],
+        "milestone_dim": "flagship_release",
+        "milestone_dim_label": "旗舰模型发布",
+        "milestone_dim_label_en": "Flagship Model",
+        "is_recent_72h": true
       }
     ]
   },
@@ -828,10 +818,44 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 28,
-      "latest_date": "2026-11-28T15:18:48+08:00",
-      "latest_headline": "“AI股神”高喊抄底：AI实验室2027年底年化收入或突破万亿美元，Anthropic被严重低估，机器人ChatGPT时刻明年到来！",
+      "archive_count": 27,
+      "latest_date": "2026-11-28T21:42:00+08:00",
+      "latest_headline": "在 Anthropic 对大部分证据进行脱敏处理后，英国议会要求提供未加掩盖的 METR 安全报告",
       "items": [
+        {
+          "id": "ai_ev_evt_bb26e4b41a2c",
+          "date": "2026-11-28T21:42:00+08:00",
+          "company_id": "anthropic",
+          "company_name": "Anthropic",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "在 Anthropic 对大部分证据进行脱敏处理后，英国议会要求提供未加掩盖的 METR 安全报告",
+          "title_en": "UK Parliament demands unredacted METR safety report after Anthropic redacts most of the evidence",
+          "what_it_does": "英国议会正在加大对 Anthropic 的施压力度。委员会主席利亚姆·伯恩要求在 12 月 4 日前提供关于 AI 加速的未脱敏 METR 安全报告。METR 曾批评 Anthropic 删减……",
+          "what_it_does_en": "The UK Parliament is turning up the pressure on Anthropic. Committee chair Liam Byrne is demanding the unredacted METR safety report on AI acceleration by December 4. METR criticized Anthropic for cutting…",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-the-decoder",
+          "source_name": "The Decoder (AI前沿)",
+          "source_url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_bb26e4b41a2c",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "The Decoder (AI前沿)",
+              "url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
         {
           "id": "ai_ev_evt_372ea9fba770",
           "date": "2026-11-28T15:18:48+08:00",
@@ -1126,45 +1150,6 @@
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
           "is_recent_72h": true
-        },
-        {
-          "id": "ai_ev_evt_0845a8b786b5",
-          "date": "2026-11-27T04:10:23+08:00",
-          "company_id": "anthropic",
-          "company_name": "Anthropic",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "随着中国AI开发者面临延误，OpenAI、谷歌和Anthropic获得喘息之机",
-          "title_en": "OpenAI, Google and Anthropic Gain Breathing Room as Chinese AI Developers Face Delays",
-          "what_it_does": "因合规与数据限制，中国AI公司智谱AI和月之暗面不得不推迟下一代旗舰模型的发布，并寻找新的训练数据源。",
-          "what_it_does_en": "Chinese AI companies Z.AI and Moonshot AI have to delay their next flagship models and are looking for new sources of training data.",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-the-decoder",
-          "source_name": "The Decoder (AI前沿)",
-          "source_url": "https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_0845a8b786b5",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "The Decoder (AI前沿)",
-              "url": "https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "Coinpaper",
-              "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcXQ1eVp0Y0xQTGZDWURXQndNR0tTS1VRdmFxMUpYOFp2OGdjUWh3M0xUcUpuZk9BVU92R2hrRElhaTlSWlhPRWZrVkpid3hkcnoxOHRlOElZRzhtOW9kRTBoUzRDdkNfUk5WQzRTLW9IYXhTTzQ3a2VQT2FoR0lEYldCdURlVE5Qd05SLUFkSnVySnBrbDVNZTItT1dpWVBlVUtXdVpqTi1LejBWR2E0MHkwTQ?oc=5",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
         }
       ]
     },
@@ -1263,45 +1248,35 @@
       ],
       "recent_count": 8,
       "archive_count": 37,
-      "latest_date": "2026-11-28T10:33:41+08:00",
-      "latest_headline": "OpenAI反诉苹果窃取机密",
+      "latest_date": "2026-11-29T01:46:47+08:00",
+      "latest_headline": "OpenAI 的新反诉指控苹果“非法施压供应商”",
       "items": [
         {
-          "id": "ai_ev_evt_d286a08f8b4b",
-          "date": "2026-11-28T10:33:41+08:00",
+          "id": "ai_ev_evt_d596a8eeb710",
+          "date": "2026-11-29T01:46:47+08:00",
           "company_id": "openai",
           "company_name": "OpenAI",
           "region": "海外",
           "category": "模型与产品",
           "category_en": "Model & Product",
-          "title": "OpenAI反诉苹果窃取机密",
-          "title_en": "OpenAI反诉苹果窃取机密",
-          "what_it_does": "OpenAI正式反诉苹果公司涉嫌窃取商业机密。",
-          "what_it_does_en": "OpenAI正式反诉苹果公司涉嫌窃取商业机密。",
+          "title": "OpenAI 的新反诉指控苹果“非法施压供应商”",
+          "title_en": "OpenAI's new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+          "what_it_does": "OpenAI于2026年11月29日正式对苹果公司发起反诉，指控其非法施压供应商。",
+          "what_it_does_en": "After Apple sued OpenAI this summer over allegations that the AI company had stolen trade secrets, OpenAI has fired back with a countersuit of its own.",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
-          "source_id": "sputniknewscn",
-          "source_name": "卫星通讯",
-          "source_url": "https://sputniknews.cn/20261128/1074387990.html",
+          "source_id": "techcrunch-rss",
+          "source_name": "TechCrunch AI & Tech",
+          "source_url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors",
           "is_first_hand": false,
           "source_tier": "wire_media",
-          "event_id": "evt_d286a08f8b4b",
+          "event_id": "evt_d596a8eeb710",
           "is_open_source": false,
           "related_sources": [
             {
-              "source_name": "卫星通讯社",
-              "url": "https://sputniknews.cn/20261128/1074387990.html",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "靠谱新闻",
-              "url": "https://kaopu.news/story/2026-11-27/openai-countersues-apple-trade-secrets-d8256f",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "Reuters",
-              "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa0FibW0xZFFBUlJ2MGJkd0NEcWZtRzkzUkdWcFl1VnlRN2dRMkpjWHpKVXlIekttSno1b1RMeWxJN2dtU0ZlS085Y1ZqTkpfM2Jaci13RUdMNFVPOWtqRldaazVrX25mMExUSkU0SmJRcHJsdnZxMWJXU05MNXFzc211YzlXNzMwRTVUM1k1MW5RQTdHbnRpU1p6Y2hQMFE0UnVBSk45eHg?oc=5",
+              "source_name": "TechCrunch AI & Tech",
+              "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors",
               "is_first_hand": false
             }
           ],
@@ -1311,61 +1286,33 @@
           "is_recent_72h": true
         },
         {
-          "id": "ai_raw_rss-gnews-ai-models-zh_dbfbfaf7722b",
-          "date": "2026-11-28T05:56:36+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
-          "title_en": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "财联社",
-          "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "财联社",
-              "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_ev_evt_8d7fb7aadc3a",
-          "date": "2026-11-28T03:38:37+08:00",
+          "id": "ai_ev_evt_3aeb93acbaa2",
+          "date": "2026-11-29T01:46:47+08:00",
           "company_id": "openai",
           "company_name": "OpenAI",
           "region": "海外",
           "category": "模型与产品",
           "category_en": "Model & Product",
-          "title": "OpenAI 反诉 Apple 窃取商业机密并胁迫共同供应商",
-          "title_en": "OpenAI 反诉 Apple 窃取商业机密并胁迫共同供应商",
-          "what_it_does": "OpenAI于周五在美国加州联邦法院反诉苹果公司，指控其窃取商业秘密并阻挠其接触硬件供应商，此前苹果曾起诉OpenAI涉嫌挖角。",
-          "what_it_does_en": "OpenAI于周五在美国加州联邦法院反诉苹果公司，指控其窃取商业秘密并阻挠其接触硬件供应商，此前苹果曾起诉OpenAI涉嫌挖角。",
+          "title": "OpenAI 反诉 Apple 非法施压供应商并窃取商业秘密",
+          "title_en": "OpenAI 反诉 Apple 非法施压供应商并窃取商业秘密",
+          "what_it_does": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’ 在 Apple 今年夏天起诉 OpenAI 窃取商业秘密后，OpenAI 提出反诉，指控…",
+          "what_it_does_en": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’ 在 Apple 今年夏天起诉 OpenAI 窃取商业秘密后，OpenAI 提出反诉，指控 Apple 在其筹备进入硬件市场时非法施压供应商拒绝与 OpenAI 合作，并用宽",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
-          "source_id": "wscn-a-stock-channel",
-          "source_name": "华尔街见闻 A股快讯",
-          "source_url": "https://wallstreetcn.com/livenews/3207243",
+          "source_id": "aihot",
+          "source_name": "AIHOT 前沿",
+          "source_url": "https://aihot.news/items/lc99iu0jelcthatl8uzkh5uz6",
           "is_first_hand": false,
           "source_tier": "wire_media",
-          "event_id": "evt_8d7fb7aadc3a",
+          "event_id": "evt_3aeb93acbaa2",
           "is_open_source": false,
           "related_sources": [
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/lc99iu0jelcthatl8uzkh5uz6",
+              "is_first_hand": false
+            },
             {
               "source_name": "华尔街见闻 A股快讯",
               "url": "https://wallstreetcn.com/livenews/3207243",
@@ -1383,28 +1330,116 @@
           "is_recent_72h": true
         },
         {
-          "id": "ai_ev_evt_6ad7fc7e3765",
-          "date": "2026-11-28T03:38:37+08:00",
+          "id": "ai_ev_evt_330f2e5cca90",
+          "date": "2026-11-28T23:46:13+08:00",
           "company_id": "openai",
           "company_name": "OpenAI",
           "region": "海外",
           "category": "模型与产品",
           "category_en": "Model & Product",
-          "title": "OpenAI 就商业机密被盗及涉嫌胁迫共享供应商反诉苹果",
-          "title_en": "OpenAI countersues Apple over trade secret theft and alleged coercion of shared suppliers",
-          "what_it_does": "OpenAI 正在加州法院起诉苹果，指控其盗窃商业机密并胁迫共享供应商。此前，苹果在今年夏天对 OpenAI 提起了诉讼",
-          "what_it_does_en": "OpenAI is suing Apple in a California court, accusing it of trade secret theft and of coercing shared suppliers. The countersuit follows Apple's own lawsuit from the summer.",
+          "title": "谁是米拉·穆拉蒂？前 OpenAI CTO 个人简介及净资产",
+          "title_en": "Who Is Mira Murati? Ex-OpenAI CTO Bio & Net Worth",
+          "what_it_does": "",
+          "what_it_does_en": "",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
-          "source_id": "rss-the-decoder",
-          "source_name": "The Decoder (AI前沿)",
-          "source_url": "https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "Fello AI",
+          "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAwTE5oR3Y0VlpBSExCWUhsRVRKU0RTWmpfaUJEWElQYVlMT09ZMUJMbTV3U05Dc09DUHRlS0U4Q1Q3Vlk5MzQ5QnN2a0lWNXBG?oc=5",
           "is_first_hand": false,
           "source_tier": "wire_media",
-          "event_id": "evt_6ad7fc7e3765",
+          "event_id": "evt_330f2e5cca90",
           "is_open_source": false,
           "related_sources": [
+            {
+              "source_name": "Fello AI",
+              "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAwTE5oR3Y0VlpBSExCWUhsRVRKU0RTWmpfaUJEWElQYVlMT09ZMUJMbTV3U05Dc09DUHRlS0U4Q1Q3Vlk5MzQ5QnN2a0lWNXBG?oc=5",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_a24550fa6457",
+          "date": "2026-11-28T22:39:57+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
+          "title_en": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
+          "what_it_does": "",
+          "what_it_does_en": "OpenAI首席科学家在发布最强模型几天后发表长文呼吁放慢AI开发步伐。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-zh",
+          "source_name": "财联社",
+          "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_a24550fa6457",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "财联社",
+              "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_8005f2afa116",
+          "date": "2026-11-28T19:35:34+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "OpenAI 就涉嫌窃取商业机密反诉苹果",
+          "title_en": "OpenAI counter-sues Apple over alleged theft of trade secrets",
+          "what_it_does": "OpenAI 正在加州法院起诉苹果，指控其盗窃商业机密并胁迫共享供应商。此前，苹果在今年夏天对 OpenAI 提起了诉讼",
+          "what_it_does_en": "The ChatGPT-maker alleges that tech giant Apple stole trade secrets through a former employee.",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "bbc-world-rss",
+          "source_name": "BBC News World",
+          "source_url": "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_8005f2afa116",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "BBC News World",
+              "url": "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "卫星通讯",
+              "url": "https://sputniknews.cn/20261128/1074387990.html",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "靠谱新闻",
+              "url": "https://kaopu.news/story/2026-11-27/openai-countersues-apple-trade-secrets-d8256f",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa0FibW0xZFFBUlJ2MGJkd0NEcWZtRzkzUkdWcFl1VnlRN2dRMkpjWHpKVXlIekttSno1b1RMeWxJN2dtU0ZlS085Y1ZqTkpfM2Jaci13RUdMNFVPOWtqRldaazVrX25mMExUSkU0SmJRcHJsdnZxMWJXU05MNXFzc211YzlXNzMwRTVUM1k1MW5RQTdHbnRpU1p6Y2hQMFE0UnVBSk45eHg?oc=5",
+              "is_first_hand": false
+            },
             {
               "source_name": "The Decoder (AI前沿)",
               "url": "https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers",
@@ -1414,6 +1449,40 @@
           "milestone_dim": "commercial_governance",
           "milestone_dim_label": "商业化与安全治理",
           "milestone_dim_label_en": "Governance & Commercial",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_dc2471058c2d",
+          "date": "2026-11-28T06:44:24+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "OpenAI 称苹果施压供应商排挤其设备",
+          "title_en": "OpenAI Says Apple Pressured Suppliers to Shun Its Devices",
+          "what_it_does": "OpenAI于2026年11月28日指控苹果公司向供应商施压以排挤其设备。",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-reuters-bloomberg",
+          "source_name": "Bloomberg.com",
+          "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPV0xaWXJoMk5iSnR5QTZlS2ZUeWNxZlVmQU9NZEs4TnpYVWRGYWdoeW1yWVdlNlUxRDZ2QmZtbVJncGxJUW5HcjBrbzFISUJKYkxGVzJmN2NvWW9QeWtmNkVOTHBpNkZBYXRwdjBOUjRyeDBHMWplZmQ4YUx0cjNMcE9naVV4bzZuSlVBZTB4WHg0RUlsZkRxLVdobWpUUFlUbmNVYkxMX3ZPQlQw?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_dc2471058c2d",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "Bloomberg.com",
+              "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPV0xaWXJoMk5iSnR5QTZlS2ZUeWNxZlVmQU9NZEs4TnpYVWRGYWdoeW1yWVdlNlUxRDZ2QmZtbVJncGxJUW5HcjBrbzFISUJKYkxGVzJmN2NvWW9QeWtmNkVOTHBpNkZBYXRwdjBOUjRyeDBHMWplZmQ4YUx0cjNMcE9naVV4bzZuSlVBZTB4WHg0RUlsZkRxLVdobWpUUFlUbmNVYkxMX3ZPQlQw?oc=5",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
           "is_recent_72h": true
         },
         {
@@ -1497,73 +1566,6 @@
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
           "is_recent_72h": true
-        },
-        {
-          "id": "ai_ev_evt_d8e0ed379a37",
-          "date": "2026-11-28T00:05:23+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "OpenAI正在构建“Athena”数据平台，以减少AI智能体的猜测性",
-          "title_en": "OpenAI is building \"Athena\" data platform to cut down on AI agent guesswork",
-          "what_it_does": "ChatGPT Work中的OpenAI数据智能体仍不够精准。代号为“Athena”的公司正着手构建一个语义层，为智能体提供业务指标的标准化定义",
-          "what_it_does_en": "OpenAI's data agent in ChatGPT Work still isn't accurate enough. Under the codename \"Athena,\" the company is building a semantic layer that gives agents standardized definitions for business metrics.",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-the-decoder",
-          "source_name": "The Decoder (AI前沿)",
-          "source_url": "https://the-decoder.com/openai-is-building-athena-data-platform-to-cut-down-on-ai-agent-guesswork",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_d8e0ed379a37",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "The Decoder (AI前沿)",
-              "url": "https://the-decoder.com/openai-is-building-athena-data-platform-to-cut-down-on-ai-agent-guesswork",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "api_agent_eng",
-          "milestone_dim_label": "API 与 Agent 工程",
-          "milestone_dim_label_en": "API & Agent Eng",
-          "is_recent_72h": true
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_02a44dd46606",
-          "date": "2026-11-27T23:09:35+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
-          "title_en": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "36Kr",
-          "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "36Kr",
-              "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5",
-              "is_first_hand": false
-            }
-          ]
         }
       ]
     },
@@ -2210,6 +2212,11 @@
               "is_first_hand": false
             },
             {
+              "source_name": "电子工程专辑EE Times China",
+              "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5IOV9JbHRtYlM2ZlNoYld5WW1fRkZ1ZzJLM0JiZC1KSFFSSXB1VEZrRzdybWdIdUFCd1ZTbmhna0lmWjVRMTdjcEN0cXlrSmRqclkw?oc=5",
+              "is_first_hand": false
+            },
+            {
               "source_name": "动点科技",
               "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQVU9GS3hQSDJHMXFMbHlRQUxrcVFGdmhPMTlnc0Ezb1l5aEc1SGpQRmxsSEJTaXFjbERyVms1Um80WmdxT21vQVBidWVwMzhBbHcwQUlLM0Q0M3NTekVTR3N1eXRKeGF6bjBnOWl4Z1lsUGJEZnlyVWpUeUUtM0E0ZDJmaDhjNkVxSUxmbg?oc=5",
               "is_first_hand": false
@@ -2217,11 +2224,6 @@
             {
               "source_name": "第一财经",
               "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE54UGY0ekh1dXc5c1B5MmlPMW9xVzdycmhrQ2NyV3l3U2RjbEtaVHU1MlhHQ19HRGN1QWtMU05TZGdvUDlZSUl5UEp6S3BJNWpXR0o0OQ?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "电子工程专辑EE Times China",
-              "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5IOV9JbHRtYlM2ZlNoYld5WW1fRkZ1ZzJLM0JiZC1KSFFSSXB1VEZrRzdybWdIdUFCd1ZTbmhna0lmWjVRMTdjcEN0cXlrSmRqclkw?oc=5",
               "is_first_hand": false
             },
             {
@@ -2592,38 +2594,42 @@
       "latest_headline": "DeepSeek×昇腾950适配再提升：FlashMLA稀疏注意力算子Prefill达98.5%硬件峰值",
       "items": [
         {
-          "id": "ai_ev_evt_64c4725b9d43",
+          "id": "ai_raw_rss-gnews-ai-models-zh_ccff9a150f76",
           "date": "2026-11-28T15:21:00+08:00",
           "company_id": "deepseek",
           "company_name": "DeepSeek",
           "region": "国内",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
+          "category": "最新动态",
+          "category_en": "Latest Release",
           "title": "DeepSeek×昇腾950适配再提升：FlashMLA稀疏注意力算子Prefill达98.5%硬件峰值",
           "title_en": "DeepSeek×昇腾950适配再提升：FlashMLA稀疏注意力算子Prefill达98.5%硬件峰值",
           "what_it_does": "",
-          "what_it_does_en": "DeepSeek与昇腾950适配取得新进展，FlashMLA稀疏注意力算子Prefill阶段达98.5%硬件峰值。",
+          "what_it_does_en": "",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
           "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "Sohu",
-          "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcGg5TFBna256blVwTU0wVUpNQWJjYWxDUjJORjJvVk14OGQxRVFmSzh0aDA0d2NhNDNtZFFGUzF5Q0RlNmtyX1Q3MXRGcDhnSlh2RmpNYlBiQWdGZ2JHRFZWWGN2QndsV1c5Tm5DVDc5eFFEQUFxTnl6Vk9jeEFCTkpPUXVSUm9TWDRVUQ?oc=5",
+          "source_name": "caiwennews.com",
+          "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5mSzFvSldSTXZydExvYmNJUUZGZ0FPV3Nwb2drX1VCcWVERFJjbWg5THlSTW85djRZZ3czb3lsNThIY1c5MXJNdXNPa3hIUUtNTm1lWkI4YXlVVFZf?oc=5",
           "is_first_hand": false,
           "source_tier": "wire_media",
-          "event_id": "evt_64c4725b9d43",
           "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
           "related_sources": [
+            {
+              "source_name": "caiwennews.com",
+              "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5mSzFvSldSTXZydExvYmNJUUZGZ0FPV3Nwb2drX1VCcWVERFJjbWg5THlSTW85djRZZ3czb3lsNThIY1c5MXJNdXNPa3hIUUtNTm1lWkI4YXlVVFZf?oc=5",
+              "is_first_hand": false
+            },
             {
               "source_name": "Sohu",
               "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcGg5TFBna256blVwTU0wVUpNQWJjYWxDUjJORjJvVk14OGQxRVFmSzh0aDA0d2NhNDNtZFFGUzF5Q0RlNmtyX1Q3MXRGcDhnSlh2RmpNYlBiQWdGZ2JHRFZWWGN2QndsV1c5Tm5DVDc5eFFEQUFxTnl6Vk9jeEFCTkpPUXVSUm9TWDRVUQ?oc=5",
               "is_first_hand": false
             }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
+          ]
         },
         {
           "id": "ai_raw_rss-gnews-ai-models-en_cfef89a81072",
@@ -3186,7 +3192,7 @@
           "milestone_dim": "api_agent_eng",
           "milestone_dim_label": "API 与 Agent 工程",
           "milestone_dim_label_en": "API & Agent Eng",
-          "is_recent_72h": true,
+          "is_recent_72h": false,
           "related_sources": [
             {
               "source_name": "IT之家 实时快讯",
@@ -4134,7 +4140,7 @@
           "milestone_dim": "flagship_release",
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
+          "is_recent_72h": false,
           "related_sources": [
             {
               "source_name": "汽车之家",
@@ -6051,13 +6057,13 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 40,
-      "latest_date": "2026-11-28T19:32:11+08:00",
+      "archive_count": 41,
+      "latest_date": "2026-11-29T01:07:40+08:00",
       "latest_headline": "[GitHub Release] Ollama 发布 v0.40.19",
       "items": [
         {
           "id": "ai_raw_github-releases_553de6590ec4",
-          "date": "2026-11-28T19:32:11+08:00",
+          "date": "2026-11-29T01:07:40+08:00",
           "company_id": "indie_opensource",
           "company_name": "独立实验室 & 开源黑马",
           "region": "全球开源",
@@ -6084,6 +6090,11 @@
             {
               "source_name": "GitHub Releases 官方版本",
               "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12835",
               "is_first_hand": true
             },
             {
@@ -6115,32 +6126,27 @@
               "source_name": "GitHub Releases 官方版本",
               "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0",
               "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
-              "is_first_hand": true
             }
           ]
         },
         {
           "id": "ai_tool_tool_gh_ggml-org_llama.cpp",
-          "date": "2026-11-28T19:32:11+08:00",
+          "date": "2026-11-29T01:07:40+08:00",
           "company_id": "indie_opensource",
           "company_name": "独立实验室 & 开源黑马",
           "region": "全球开源",
           "category": "开源工具/仓库",
           "category_en": "Open-Source Repo",
-          "title": "开源工具更新：llama.cpp b12827",
-          "title_en": "Open-source release: llama.cpp b12827",
+          "title": "开源工具更新：llama.cpp b12835",
+          "title_en": "Open-source release: llama.cpp b12835",
           "what_it_does": "新增支持 Inkling 2、Domyn Edge 4B 等多种模型架构；将 DFlash 推测解码拆分为独立方法；弃用旧版 llama_batch API 并全面转向 llama_batch_ext。",
-          "what_it_does_en": "新增了针对多模态模型的原生支持能力；优化了长文本上下文推理时的显存占用与处理速度。",
+          "what_it_does_en": "支持将数据分配至单设备进行张量并行；移除了对 macOS 平台 Apple Silicon 及 Intel 架构的相关构建支持。",
           "who_cares": "",
           "limitations": "许可证：MIT",
           "limitations_en": "License: MIT",
           "source_id": "github-releases",
           "source_name": "GitHub Releases API",
-          "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12827",
+          "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12835",
           "is_first_hand": true,
           "source_tier": "first_party",
           "is_open_source": true,
@@ -6149,6 +6155,11 @@
           "milestone_dim_label_en": "API & Agent Eng",
           "is_recent_72h": true,
           "related_sources": [
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12835",
+              "is_first_hand": true
+            },
             {
               "source_name": "GitHub Releases API",
               "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12827",
@@ -6183,13 +6194,90 @@
               "source_name": "GitHub Releases API",
               "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12734",
               "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12721",
-              "is_first_hand": true
             }
           ]
+        },
+        {
+          "id": "ai_raw_rss-gnews-ai-models-en_be2cdb987b33",
+          "date": "2026-11-28T23:40:52+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "开发者发布汇编AI工具包，宣称CPU解码速度最高提升35.6%",
+          "title_en": "Developer releases assembly AI toolkit, claiming up to 35.6% faster CPU decoding",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "Superpower Daily",
+          "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYTM0UXN6X3Q2MVVCNTVDbUpsOFd1dUNRQ051TkZ1Q3ZwaGJSS0N2YldoSS1Hc0Q2M0x6aVFLTXN3aDdHUkVIcUdIUGlNVmpyZm1IWjYyUFZEdVdONk1iRmFBenl3c1c1aGdLZTc1RlhJVFlEX0FWMHlENjRDUnMwaUZjX2lXejVEd2R4dkdVZC0yUS1UOUhRdzZTdVJFcDhCU2JvTWxZakN2cUY1ek96N3pR?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "Superpower Daily",
+              "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYTM0UXN6X3Q2MVVCNTVDbUpsOFd1dUNRQ051TkZ1Q3ZwaGJSS0N2YldoSS1Hc0Q2M0x6aVFLTXN3aDdHUkVIcUdIUGlNVmpyZm1IWjYyUFZEdVdONk1iRmFBenl3c1c1aGdLZTc1RlhJVFlEX0FWMHlENjRDUnMwaUZjX2lXejVEd2R4dkdVZC0yUS1UOUhRdzZTdVJFcDhCU2JvTWxZakN2cUY1ek96N3pR?oc=5",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_ev_evt_f41776fb59ce",
+          "date": "2026-11-28T19:32:55+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "《黑神话：悟空》制作人冯骥：AI 正让智力首次脱离肉身，从劳动要素变为资本要素",
+          "title_en": "《黑神话：悟空》制作人冯骥：AI 正让智力首次脱离肉身，从劳动要素变为资本要素",
+          "what_it_does": "游戏科学创始人冯骥于2026年11月27日发文称AI正让智力脱离肉身并转变为资本要素。",
+          "what_it_does_en": "游戏科学创始人冯骥于2026年11月27日发文称AI正让智力脱离肉身并转变为资本要素。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "wscn-a-stock-channel",
+          "source_name": "华尔街见闻 A股快讯",
+          "source_url": "https://wallstreetcn.com/livenews/3207348",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_f41776fb59ce",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "华尔街见闻 A股快讯",
+              "url": "https://wallstreetcn.com/livenews/3207348",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "IT之家",
+              "url": "https://www.ithome.com/1/033/986.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/qspwyee8lbc13lfh1jx4dkmx8",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/cdq30o1osjopvdgm2fhzeqb9k",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
         },
         {
           "id": "ai_ev_evt_6691832a89ff",
@@ -6234,6 +6322,39 @@
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
           "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_rss-gnews-ai-models-zh_0015964d2417",
+          "date": "2026-11-28T15:33:33+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "我国地球大模型引擎SUICE V0.1版，今日发布！|语言模型|卫星|空间技术|太空|遥感_手机新浪网 - 新浪财经_金融信息服务商",
+          "title_en": "我国地球大模型引擎SUICE V0.1版，今日发布！|语言模型|卫星|空间技术|太空|遥感_手机新浪网 - 新浪财经_金融信息服务商",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-zh",
+          "source_name": "新浪财经_金融信息服务商",
+          "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9YdlVtQ2NmeHFGazdxX1gweHpoRG1BRHBtOVY3RzRUdHl4ekg1bEdUQVhHN1B6b0hnR0NGc3RPVVYzWk1tNGZ0U2hsb2FBN09xT3hwS3hlUzBTV0RkUlhOdl9ZSVctU1BPQVFSS0ItU3c2RnFmTEhqWA?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "新浪财经_金融信息服务商",
+              "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9YdlVtQ2NmeHFGazdxX1gweHpoRG1BRHBtOVY3RzRUdHl4ekg1bEdUQVhHN1B6b0hnR0NGc3RPVVYzWk1tNGZ0U2hsb2FBN09xT3hwS3hlUzBTV0RkUlhOdl9ZSVctU1BPQVFSS0ItU3c2RnFmTEhqWA?oc=5",
+              "is_first_hand": false
+            }
+          ]
         },
         {
           "id": "ai_raw_rss-gnews-ai-models-zh_78bf69e2d25d",
@@ -6288,7 +6409,7 @@
           "event_id": null,
           "is_open_source": false,
           "is_first_hand": false,
-          "source_tier": "realtime_wire",
+          "source_tier": "wire_media",
           "milestone_dim": "flagship_release",
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
@@ -6298,135 +6419,94 @@
               "url": "https://www.ithome.com/1/033/822.htm",
               "is_first_hand": false
             }
-          ]
-        },
-        {
-          "id": "ai_raw_arxiv-api_6e9a05be9ba7",
-          "date": "2026-11-27T23:37:47+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "官方一手",
-          "category_en": "First-Hand Official",
-          "title": "用代码解决视觉问题：编码智能体比视频模型更具视觉推理能力",
-          "title_en": "[arXiv v1] Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
-          "what_it_does": "在 GTA 6 创下 37.9 亿美元的主机首发销售纪录仅几天后，已有 40 多个项目通过逆向工程致力于将泄露的主机版移植到 PC",
-          "what_it_does_en": "【作者论文主张（待独立复现）· v1】Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model prod",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "arxiv-api",
-          "source_name": "arXiv 论文预印本",
-          "source_url": "https://arxiv.org/abs/2611.34813v1",
-          "is_first_hand": true,
-          "source_tier": "first_party",
-          "is_open_source": false,
-          "milestone_dim": "research_breakthrough",
-          "milestone_dim_label": "算法与科研突破",
-          "milestone_dim_label_en": "Research & Math",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "arXiv 论文预印本",
-              "url": "https://arxiv.org/abs/2611.34813v1",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "The Decoder",
-              "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTEcyV0FUdmNHclVidGdNNGhyUFdUbVR0aWtadFJoc1hjOE1uaW9TM3VZenBvanFtVDhtbGRrMUJkREVMSmVVVU8wZzZvd19mU1p2S3JLb2tUb2k4XzNBOXYyVDA2ZjExQUxqTG5wRlZlQkRxWFdBdE5GTzZ0MVczUE1uaW1OVEUxZy1WVjZjZXE4UldqeXBVcDdTeVJJeTJFV0o3Vw?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "The Decoder (AI前沿)",
-              "url": "https://the-decoder.com/rockstars-ai-dilemma-can-gta-6s-staggered-release-model-survive-coding-agents",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_ev_evt_fe07c2d8e1cb",
-          "date": "2026-11-27T22:11:50+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "韩国教育部新规防 AI 作弊，学校抢购金属探测器致供不应求",
-          "title_en": "韩国教育部新规防 AI 作弊，学校抢购金属探测器致供不应求",
-          "what_it_does": "韩国教育部发布新规要求学生接受金属探测器检查以防AI作弊，导致便携式金属探测器厂商咨询量增加约100倍。",
-          "what_it_does_en": "韩国教育部发布新规要求学生接受金属探测器检查以防AI作弊，导致便携式金属探测器厂商咨询量增加约100倍。",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "ithome-rss",
-          "source_name": "IT之家 实时快讯",
-          "source_url": "https://www.ithome.com/1/033/763.htm",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_fe07c2d8e1cb",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "IT之家 实时快讯",
-              "url": "https://www.ithome.com/1/033/763.htm",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "AIHOT 前沿",
-              "url": "https://aihot.news/items/zwpwyimscog9vnzb0avydy1bf",
-              "is_first_hand": false
-            }
           ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
           "is_recent_72h": true
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_90df87dd6351",
-          "date": "2026-11-27T21:26:40+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "新华社消息丨我国发布地球大模型引擎SUICE V0.1版",
-          "title_en": "新华社消息丨我国发布地球大模型引擎SUICE V0.1版",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "新华网",
-          "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9zWW5MNktGZWNmQjlPYVd3ZlNheS1ockdINkwwaUJUNzVmSV9hVzlvSXNwbEU3VWdRa1NoM3AxekZSaW9WRjViTjdRQjctMlg3SHF3dlpJbEw4NHdLSlFqOHg0MnowZGlBN0pRN1VURnYzLWlnOXBj?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "新华网",
-              "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9zWW5MNktGZWNmQjlPYVd3ZlNheS1ockdINkwwaUJUNzVmSV9hVzlvSXNwbEU3VWdRa1NoM3AxekZSaW9WRjViTjdRQjctMlg3SHF3dlpJbEw4NHdLSlFqOHg0MnowZGlBN0pRN1VURnYzLWlnOXBj?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "京",
-              "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94T0tnanNsS1VmX3Y1SEtXU3p5VmpaYXhlbGdhMDdvN3BWMUt0UnRPZ2pBNHRTZ21yMzRqak1lLTdHX254cVlCRzhYdWhPX0h5OWZ4T0pFeFBBSmI1SXc?oc=5",
-              "is_first_hand": false
-            }
-          ]
         }
       ]
     }
   ],
   "timeline": [
     {
+      "id": "ai_ev_evt_d596a8eeb710",
+      "date": "2026-11-29T01:46:47+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "OpenAI 的新反诉指控苹果“非法施压供应商”",
+      "title_en": "OpenAI's new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+      "what_it_does": "OpenAI于2026年11月29日正式对苹果公司发起反诉，指控其非法施压供应商。",
+      "what_it_does_en": "After Apple sued OpenAI this summer over allegations that the AI company had stolen trade secrets, OpenAI has fired back with a countersuit of its own.",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "techcrunch-rss",
+      "source_name": "TechCrunch AI & Tech",
+      "source_url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_d596a8eeb710",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "TechCrunch AI & Tech",
+          "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_3aeb93acbaa2",
+      "date": "2026-11-29T01:46:47+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "OpenAI 反诉 Apple 非法施压供应商并窃取商业秘密",
+      "title_en": "OpenAI 反诉 Apple 非法施压供应商并窃取商业秘密",
+      "what_it_does": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’ 在 Apple 今年夏天起诉 OpenAI 窃取商业秘密后，OpenAI 提出反诉，指控…",
+      "what_it_does_en": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’ 在 Apple 今年夏天起诉 OpenAI 窃取商业秘密后，OpenAI 提出反诉，指控 Apple 在其筹备进入硬件市场时非法施压供应商拒绝与 OpenAI 合作，并用宽",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "aihot",
+      "source_name": "AIHOT 前沿",
+      "source_url": "https://aihot.news/items/lc99iu0jelcthatl8uzkh5uz6",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_3aeb93acbaa2",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/lc99iu0jelcthatl8uzkh5uz6",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "华尔街见闻 A股快讯",
+          "url": "https://wallstreetcn.com/livenews/3207243",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/hqfz3prn9guxc4y3wgbievqsb",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
       "id": "ai_raw_github-releases_553de6590ec4",
-      "date": "2026-11-28T19:32:11+08:00",
+      "date": "2026-11-29T01:07:40+08:00",
       "company_id": "indie_opensource",
       "company_name": "独立实验室 & 开源黑马",
       "region": "全球开源",
@@ -6453,6 +6533,11 @@
         {
           "source_name": "GitHub Releases 官方版本",
           "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12835",
           "is_first_hand": true
         },
         {
@@ -6484,32 +6569,27 @@
           "source_name": "GitHub Releases 官方版本",
           "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0",
           "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
-          "is_first_hand": true
         }
       ]
     },
     {
       "id": "ai_tool_tool_gh_ggml-org_llama.cpp",
-      "date": "2026-11-28T19:32:11+08:00",
+      "date": "2026-11-29T01:07:40+08:00",
       "company_id": "indie_opensource",
       "company_name": "独立实验室 & 开源黑马",
       "region": "全球开源",
       "category": "开源工具/仓库",
       "category_en": "Open-Source Repo",
-      "title": "开源工具更新：llama.cpp b12827",
-      "title_en": "Open-source release: llama.cpp b12827",
+      "title": "开源工具更新：llama.cpp b12835",
+      "title_en": "Open-source release: llama.cpp b12835",
       "what_it_does": "新增支持 Inkling 2、Domyn Edge 4B 等多种模型架构；将 DFlash 推测解码拆分为独立方法；弃用旧版 llama_batch API 并全面转向 llama_batch_ext。",
-      "what_it_does_en": "新增了针对多模态模型的原生支持能力；优化了长文本上下文推理时的显存占用与处理速度。",
+      "what_it_does_en": "支持将数据分配至单设备进行张量并行；移除了对 macOS 平台 Apple Silicon 及 Intel 架构的相关构建支持。",
       "who_cares": "",
       "limitations": "许可证：MIT",
       "limitations_en": "License: MIT",
       "source_id": "github-releases",
       "source_name": "GitHub Releases API",
-      "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12827",
+      "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12835",
       "is_first_hand": true,
       "source_tier": "first_party",
       "is_open_source": true,
@@ -6518,6 +6598,11 @@
       "milestone_dim_label_en": "API & Agent Eng",
       "is_recent_72h": true,
       "related_sources": [
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12835",
+          "is_first_hand": true
+        },
         {
           "source_name": "GitHub Releases API",
           "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12827",
@@ -6552,13 +6637,246 @@
           "source_name": "GitHub Releases API",
           "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12734",
           "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12721",
-          "is_first_hand": true
         }
       ]
+    },
+    {
+      "id": "ai_ev_evt_330f2e5cca90",
+      "date": "2026-11-28T23:46:13+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "谁是米拉·穆拉蒂？前 OpenAI CTO 个人简介及净资产",
+      "title_en": "Who Is Mira Murati? Ex-OpenAI CTO Bio & Net Worth",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-en",
+      "source_name": "Fello AI",
+      "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAwTE5oR3Y0VlpBSExCWUhsRVRKU0RTWmpfaUJEWElQYVlMT09ZMUJMbTV3U05Dc09DUHRlS0U4Q1Q3Vlk5MzQ5QnN2a0lWNXBG?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_330f2e5cca90",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "Fello AI",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAwTE5oR3Y0VlpBSExCWUhsRVRKU0RTWmpfaUJEWElQYVlMT09ZMUJMbTV3U05Dc09DUHRlS0U4Q1Q3Vlk5MzQ5QnN2a0lWNXBG?oc=5",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_raw_rss-gnews-ai-models-en_be2cdb987b33",
+      "date": "2026-11-28T23:40:52+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "开发者发布汇编AI工具包，宣称CPU解码速度最高提升35.6%",
+      "title_en": "Developer releases assembly AI toolkit, claiming up to 35.6% faster CPU decoding",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-en",
+      "source_name": "Superpower Daily",
+      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYTM0UXN6X3Q2MVVCNTVDbUpsOFd1dUNRQ051TkZ1Q3ZwaGJSS0N2YldoSS1Hc0Q2M0x6aVFLTXN3aDdHUkVIcUdIUGlNVmpyZm1IWjYyUFZEdVdONk1iRmFBenl3c1c1aGdLZTc1RlhJVFlEX0FWMHlENjRDUnMwaUZjX2lXejVEd2R4dkdVZC0yUS1UOUhRdzZTdVJFcDhCU2JvTWxZakN2cUY1ek96N3pR?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "Superpower Daily",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYTM0UXN6X3Q2MVVCNTVDbUpsOFd1dUNRQ051TkZ1Q3ZwaGJSS0N2YldoSS1Hc0Q2M0x6aVFLTXN3aDdHUkVIcUdIUGlNVmpyZm1IWjYyUFZEdVdONk1iRmFBenl3c1c1aGdLZTc1RlhJVFlEX0FWMHlENjRDUnMwaUZjX2lXejVEd2R4dkdVZC0yUS1UOUhRdzZTdVJFcDhCU2JvTWxZakN2cUY1ek96N3pR?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_ev_evt_a24550fa6457",
+      "date": "2026-11-28T22:39:57+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
+      "title_en": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
+      "what_it_does": "",
+      "what_it_does_en": "OpenAI首席科学家在发布最强模型几天后发表长文呼吁放慢AI开发步伐。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-zh",
+      "source_name": "财联社",
+      "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_a24550fa6457",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "财联社",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_bb26e4b41a2c",
+      "date": "2026-11-28T21:42:00+08:00",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "在 Anthropic 对大部分证据进行脱敏处理后，英国议会要求提供未加掩盖的 METR 安全报告",
+      "title_en": "UK Parliament demands unredacted METR safety report after Anthropic redacts most of the evidence",
+      "what_it_does": "英国议会正在加大对 Anthropic 的施压力度。委员会主席利亚姆·伯恩要求在 12 月 4 日前提供关于 AI 加速的未脱敏 METR 安全报告。METR 曾批评 Anthropic 删减……",
+      "what_it_does_en": "The UK Parliament is turning up the pressure on Anthropic. Committee chair Liam Byrne is demanding the unredacted METR safety report on AI acceleration by December 4. METR criticized Anthropic for cutting…",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-the-decoder",
+      "source_name": "The Decoder (AI前沿)",
+      "source_url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_bb26e4b41a2c",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "The Decoder (AI前沿)",
+          "url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_8005f2afa116",
+      "date": "2026-11-28T19:35:34+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "OpenAI 就涉嫌窃取商业机密反诉苹果",
+      "title_en": "OpenAI counter-sues Apple over alleged theft of trade secrets",
+      "what_it_does": "OpenAI 正在加州法院起诉苹果，指控其盗窃商业机密并胁迫共享供应商。此前，苹果在今年夏天对 OpenAI 提起了诉讼",
+      "what_it_does_en": "The ChatGPT-maker alleges that tech giant Apple stole trade secrets through a former employee.",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "bbc-world-rss",
+      "source_name": "BBC News World",
+      "source_url": "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_8005f2afa116",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "BBC News World",
+          "url": "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "卫星通讯",
+          "url": "https://sputniknews.cn/20261128/1074387990.html",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "靠谱新闻",
+          "url": "https://kaopu.news/story/2026-11-27/openai-countersues-apple-trade-secrets-d8256f",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa0FibW0xZFFBUlJ2MGJkd0NEcWZtRzkzUkdWcFl1VnlRN2dRMkpjWHpKVXlIekttSno1b1RMeWxJN2dtU0ZlS085Y1ZqTkpfM2Jaci13RUdMNFVPOWtqRldaazVrX25mMExUSkU0SmJRcHJsdnZxMWJXU05MNXFzc211YzlXNzMwRTVUM1k1MW5RQTdHbnRpU1p6Y2hQMFE0UnVBSk45eHg?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "The Decoder (AI前沿)",
+          "url": "https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "commercial_governance",
+      "milestone_dim_label": "商业化与安全治理",
+      "milestone_dim_label_en": "Governance & Commercial",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_f41776fb59ce",
+      "date": "2026-11-28T19:32:55+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "《黑神话：悟空》制作人冯骥：AI 正让智力首次脱离肉身，从劳动要素变为资本要素",
+      "title_en": "《黑神话：悟空》制作人冯骥：AI 正让智力首次脱离肉身，从劳动要素变为资本要素",
+      "what_it_does": "游戏科学创始人冯骥于2026年11月27日发文称AI正让智力脱离肉身并转变为资本要素。",
+      "what_it_does_en": "游戏科学创始人冯骥于2026年11月27日发文称AI正让智力脱离肉身并转变为资本要素。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "wscn-a-stock-channel",
+      "source_name": "华尔街见闻 A股快讯",
+      "source_url": "https://wallstreetcn.com/livenews/3207348",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_f41776fb59ce",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "华尔街见闻 A股快讯",
+          "url": "https://wallstreetcn.com/livenews/3207348",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "IT之家",
+          "url": "https://www.ithome.com/1/033/986.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/qspwyee8lbc13lfh1jx4dkmx8",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/cdq30o1osjopvdgm2fhzeqb9k",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
     },
     {
       "id": "ai_ev_evt_acb36391a5a4",
@@ -6683,38 +7001,75 @@
       "is_recent_72h": true
     },
     {
-      "id": "ai_ev_evt_64c4725b9d43",
-      "date": "2026-11-28T15:21:00+08:00",
-      "company_id": "deepseek",
-      "company_name": "DeepSeek",
-      "region": "国内",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "DeepSeek×昇腾950适配再提升：FlashMLA稀疏注意力算子Prefill达98.5%硬件峰值",
-      "title_en": "DeepSeek×昇腾950适配再提升：FlashMLA稀疏注意力算子Prefill达98.5%硬件峰值",
+      "id": "ai_raw_rss-gnews-ai-models-zh_0015964d2417",
+      "date": "2026-11-28T15:33:33+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "我国地球大模型引擎SUICE V0.1版，今日发布！|语言模型|卫星|空间技术|太空|遥感_手机新浪网 - 新浪财经_金融信息服务商",
+      "title_en": "我国地球大模型引擎SUICE V0.1版，今日发布！|语言模型|卫星|空间技术|太空|遥感_手机新浪网 - 新浪财经_金融信息服务商",
       "what_it_does": "",
-      "what_it_does_en": "DeepSeek与昇腾950适配取得新进展，FlashMLA稀疏注意力算子Prefill阶段达98.5%硬件峰值。",
+      "what_it_does_en": "",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
       "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "Sohu",
-      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcGg5TFBna256blVwTU0wVUpNQWJjYWxDUjJORjJvVk14OGQxRVFmSzh0aDA0d2NhNDNtZFFGUzF5Q0RlNmtyX1Q3MXRGcDhnSlh2RmpNYlBiQWdGZ2JHRFZWWGN2QndsV1c5Tm5DVDc5eFFEQUFxTnl6Vk9jeEFCTkpPUXVSUm9TWDRVUQ?oc=5",
+      "source_name": "新浪财经_金融信息服务商",
+      "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9YdlVtQ2NmeHFGazdxX1gweHpoRG1BRHBtOVY3RzRUdHl4ekg1bEdUQVhHN1B6b0hnR0NGc3RPVVYzWk1tNGZ0U2hsb2FBN09xT3hwS3hlUzBTV0RkUlhOdl9ZSVctU1BPQVFSS0ItU3c2RnFmTEhqWA?oc=5",
       "is_first_hand": false,
       "source_tier": "wire_media",
-      "event_id": "evt_64c4725b9d43",
       "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
       "related_sources": [
+        {
+          "source_name": "新浪财经_金融信息服务商",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9YdlVtQ2NmeHFGazdxX1gweHpoRG1BRHBtOVY3RzRUdHl4ekg1bEdUQVhHN1B6b0hnR0NGc3RPVVYzWk1tNGZ0U2hsb2FBN09xT3hwS3hlUzBTV0RkUlhOdl9ZSVctU1BPQVFSS0ItU3c2RnFmTEhqWA?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_rss-gnews-ai-models-zh_ccff9a150f76",
+      "date": "2026-11-28T15:21:00+08:00",
+      "company_id": "deepseek",
+      "company_name": "DeepSeek",
+      "region": "国内",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "DeepSeek×昇腾950适配再提升：FlashMLA稀疏注意力算子Prefill达98.5%硬件峰值",
+      "title_en": "DeepSeek×昇腾950适配再提升：FlashMLA稀疏注意力算子Prefill达98.5%硬件峰值",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-zh",
+      "source_name": "caiwennews.com",
+      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5mSzFvSldSTXZydExvYmNJUUZGZ0FPV3Nwb2drX1VCcWVERFJjbWg5THlSTW85djRZZ3czb3lsNThIY1c5MXJNdXNPa3hIUUtNTm1lWkI4YXlVVFZf?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "caiwennews.com",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5mSzFvSldSTXZydExvYmNJUUZGZ0FPV3Nwb2drX1VCcWVERFJjbWg5THlSTW85djRZZ3czb3lsNThIY1c5MXJNdXNPa3hIUUtNTm1lWkI4YXlVVFZf?oc=5",
+          "is_first_hand": false
+        },
         {
           "source_name": "Sohu",
           "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcGg5TFBna256blVwTU0wVUpNQWJjYWxDUjJORjJvVk14OGQxRVFmSzh0aDA0d2NhNDNtZFFGUzF5Q0RlNmtyX1Q3MXRGcDhnSlh2RmpNYlBiQWdGZ2JHRFZWWGN2QndsV1c5Tm5DVDc5eFFEQUFxTnl6Vk9jeEFCTkpPUXVSUm9TWDRVUQ?oc=5",
           "is_first_hand": false
         }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
+      ]
     },
     {
       "id": "ai_ev_evt_372ea9fba770",
@@ -6836,7 +7191,7 @@
       "event_id": null,
       "is_open_source": false,
       "is_first_hand": false,
-      "source_tier": "realtime_wire",
+      "source_tier": "wire_media",
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
@@ -6846,50 +7201,7 @@
           "url": "https://www.ithome.com/1/033/822.htm",
           "is_first_hand": false
         }
-      ]
-    },
-    {
-      "id": "ai_ev_evt_d286a08f8b4b",
-      "date": "2026-11-28T10:33:41+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "OpenAI反诉苹果窃取机密",
-      "title_en": "OpenAI反诉苹果窃取机密",
-      "what_it_does": "OpenAI正式反诉苹果公司涉嫌窃取商业机密。",
-      "what_it_does_en": "OpenAI正式反诉苹果公司涉嫌窃取商业机密。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "sputniknewscn",
-      "source_name": "卫星通讯",
-      "source_url": "https://sputniknews.cn/20261128/1074387990.html",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_d286a08f8b4b",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "卫星通讯社",
-          "url": "https://sputniknews.cn/20261128/1074387990.html",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "靠谱新闻",
-          "url": "https://kaopu.news/story/2026-11-27/openai-countersues-apple-trade-secrets-d8256f",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa0FibW0xZFFBUlJ2MGJkd0NEcWZtRzkzUkdWcFl1VnlRN2dRMkpjWHpKVXlIekttSno1b1RMeWxJN2dtU0ZlS085Y1ZqTkpfM2Jaci13RUdMNFVPOWtqRldaazVrX25mMExUSkU0SmJRcHJsdnZxMWJXU05MNXFzc211YzlXNzMwRTVUM1k1MW5RQTdHbnRpU1p6Y2hQMFE0UnVBSk45eHg?oc=5",
-          "is_first_hand": false
-        }
       ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
       "is_recent_72h": true
     },
     {
@@ -7076,37 +7388,38 @@
       "is_recent_72h": true
     },
     {
-      "id": "ai_raw_rss-gnews-ai-models-zh_dbfbfaf7722b",
-      "date": "2026-11-28T05:56:36+08:00",
+      "id": "ai_ev_evt_dc2471058c2d",
+      "date": "2026-11-28T06:44:24+08:00",
       "company_id": "openai",
       "company_name": "OpenAI",
       "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
-      "title_en": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
-      "what_it_does": "",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "OpenAI 称苹果施压供应商排挤其设备",
+      "title_en": "OpenAI Says Apple Pressured Suppliers to Shun Its Devices",
+      "what_it_does": "OpenAI于2026年11月28日指控苹果公司向供应商施压以排挤其设备。",
       "what_it_does_en": "",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "财联社",
-      "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
+      "source_id": "rss-gnews-reuters-bloomberg",
+      "source_name": "Bloomberg.com",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPV0xaWXJoMk5iSnR5QTZlS2ZUeWNxZlVmQU9NZEs4TnpYVWRGYWdoeW1yWVdlNlUxRDZ2QmZtbVJncGxJUW5HcjBrbzFISUJKYkxGVzJmN2NvWW9QeWtmNkVOTHBpNkZBYXRwdjBOUjRyeDBHMWplZmQ4YUx0cjNMcE9naVV4bzZuSlVBZTB4WHg0RUlsZkRxLVdobWpUUFlUbmNVYkxMX3ZPQlQw?oc=5",
       "is_first_hand": false,
       "source_tier": "wire_media",
+      "event_id": "evt_dc2471058c2d",
       "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPV0xaWXJoMk5iSnR5QTZlS2ZUeWNxZlVmQU9NZEs4TnpYVWRGYWdoeW1yWVdlNlUxRDZ2QmZtbVJncGxJUW5HcjBrbzFISUJKYkxGVzJmN2NvWW9QeWtmNkVOTHBpNkZBYXRwdjBOUjRyeDBHMWplZmQ4YUx0cjNMcE9naVV4bzZuSlVBZTB4WHg0RUlsZkRxLVdobWpUUFlUbmNVYkxMX3ZPQlQw?oc=5",
+          "is_first_hand": false
+        }
+      ],
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "财联社",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
-          "is_first_hand": false
-        }
-      ]
+      "is_recent_72h": true
     },
     {
       "id": "ai_raw_rss-gnews-ai-models-en_de5a50ca7366",
@@ -7140,79 +7453,6 @@
           "is_first_hand": false
         }
       ]
-    },
-    {
-      "id": "ai_ev_evt_8d7fb7aadc3a",
-      "date": "2026-11-28T03:38:37+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "OpenAI 反诉 Apple 窃取商业机密并胁迫共同供应商",
-      "title_en": "OpenAI 反诉 Apple 窃取商业机密并胁迫共同供应商",
-      "what_it_does": "OpenAI于周五在美国加州联邦法院反诉苹果公司，指控其窃取商业秘密并阻挠其接触硬件供应商，此前苹果曾起诉OpenAI涉嫌挖角。",
-      "what_it_does_en": "OpenAI于周五在美国加州联邦法院反诉苹果公司，指控其窃取商业秘密并阻挠其接触硬件供应商，此前苹果曾起诉OpenAI涉嫌挖角。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "wscn-a-stock-channel",
-      "source_name": "华尔街见闻 A股快讯",
-      "source_url": "https://wallstreetcn.com/livenews/3207243",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_8d7fb7aadc3a",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "华尔街见闻 A股快讯",
-          "url": "https://wallstreetcn.com/livenews/3207243",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "AIHOT 前沿",
-          "url": "https://aihot.news/items/hqfz3prn9guxc4y3wgbievqsb",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
-    },
-    {
-      "id": "ai_ev_evt_6ad7fc7e3765",
-      "date": "2026-11-28T03:38:37+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "OpenAI 就商业机密被盗及涉嫌胁迫共享供应商反诉苹果",
-      "title_en": "OpenAI countersues Apple over trade secret theft and alleged coercion of shared suppliers",
-      "what_it_does": "OpenAI 正在加州法院起诉苹果，指控其盗窃商业机密并胁迫共享供应商。此前，苹果在今年夏天对 OpenAI 提起了诉讼",
-      "what_it_does_en": "OpenAI is suing Apple in a California court, accusing it of trade secret theft and of coercing shared suppliers. The countersuit follows Apple's own lawsuit from the summer.",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-the-decoder",
-      "source_name": "The Decoder (AI前沿)",
-      "source_url": "https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_6ad7fc7e3765",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "The Decoder (AI前沿)",
-          "url": "https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "commercial_governance",
-      "milestone_dim_label": "商业化与安全治理",
-      "milestone_dim_label_en": "Governance & Commercial",
-      "is_recent_72h": true
     },
     {
       "id": "ai_raw_rss-gnews-ai-models-en_b3517f881912",
@@ -7341,40 +7581,6 @@
       "is_recent_72h": true
     },
     {
-      "id": "ai_ev_evt_d8e0ed379a37",
-      "date": "2026-11-28T00:05:23+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "OpenAI正在构建“Athena”数据平台，以减少AI智能体的猜测性",
-      "title_en": "OpenAI is building \"Athena\" data platform to cut down on AI agent guesswork",
-      "what_it_does": "ChatGPT Work中的OpenAI数据智能体仍不够精准。代号为“Athena”的公司正着手构建一个语义层，为智能体提供业务指标的标准化定义",
-      "what_it_does_en": "OpenAI's data agent in ChatGPT Work still isn't accurate enough. Under the codename \"Athena,\" the company is building a semantic layer that gives agents standardized definitions for business metrics.",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-the-decoder",
-      "source_name": "The Decoder (AI前沿)",
-      "source_url": "https://the-decoder.com/openai-is-building-athena-data-platform-to-cut-down-on-ai-agent-guesswork",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_d8e0ed379a37",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "The Decoder (AI前沿)",
-          "url": "https://the-decoder.com/openai-is-building-athena-data-platform-to-cut-down-on-ai-agent-guesswork",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "api_agent_eng",
-      "milestone_dim_label": "API 与 Agent 工程",
-      "milestone_dim_label_en": "API & Agent Eng",
-      "is_recent_72h": true
-    },
-    {
       "id": "ai_raw_rss-gnews-ai-models-en_925407804342",
       "date": "2026-11-28T00:00:00+08:00",
       "company_id": "anthropic",
@@ -7476,121 +7682,6 @@
       ]
     },
     {
-      "id": "ai_raw_arxiv-api_6e9a05be9ba7",
-      "date": "2026-11-27T23:37:47+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "官方一手",
-      "category_en": "First-Hand Official",
-      "title": "用代码解决视觉问题：编码智能体比视频模型更具视觉推理能力",
-      "title_en": "[arXiv v1] Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
-      "what_it_does": "在 GTA 6 创下 37.9 亿美元的主机首发销售纪录仅几天后，已有 40 多个项目通过逆向工程致力于将泄露的主机版移植到 PC",
-      "what_it_does_en": "【作者论文主张（待独立复现）· v1】Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model prod",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "arxiv-api",
-      "source_name": "arXiv 论文预印本",
-      "source_url": "https://arxiv.org/abs/2611.34813v1",
-      "is_first_hand": true,
-      "source_tier": "first_party",
-      "is_open_source": false,
-      "milestone_dim": "research_breakthrough",
-      "milestone_dim_label": "算法与科研突破",
-      "milestone_dim_label_en": "Research & Math",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "arXiv 论文预印本",
-          "url": "https://arxiv.org/abs/2611.34813v1",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "The Decoder",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTEcyV0FUdmNHclVidGdNNGhyUFdUbVR0aWtadFJoc1hjOE1uaW9TM3VZenBvanFtVDhtbGRrMUJkREVMSmVVVU8wZzZvd19mU1p2S3JLb2tUb2k4XzNBOXYyVDA2ZjExQUxqTG5wRlZlQkRxWFdBdE5GTzZ0MVczUE1uaW1OVEUxZy1WVjZjZXE4UldqeXBVcDdTeVJJeTJFV0o3Vw?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "The Decoder (AI前沿)",
-          "url": "https://the-decoder.com/rockstars-ai-dilemma-can-gta-6s-staggered-release-model-survive-coding-agents",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_rss-gnews-ai-models-zh_02a44dd46606",
-      "date": "2026-11-27T23:09:35+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
-      "title_en": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "36Kr",
-      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "36Kr",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_ev_evt_fe07c2d8e1cb",
-      "date": "2026-11-27T22:11:50+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "韩国教育部新规防 AI 作弊，学校抢购金属探测器致供不应求",
-      "title_en": "韩国教育部新规防 AI 作弊，学校抢购金属探测器致供不应求",
-      "what_it_does": "韩国教育部发布新规要求学生接受金属探测器检查以防AI作弊，导致便携式金属探测器厂商咨询量增加约100倍。",
-      "what_it_does_en": "韩国教育部发布新规要求学生接受金属探测器检查以防AI作弊，导致便携式金属探测器厂商咨询量增加约100倍。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "ithome-rss",
-      "source_name": "IT之家 实时快讯",
-      "source_url": "https://www.ithome.com/1/033/763.htm",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_fe07c2d8e1cb",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "IT之家 实时快讯",
-          "url": "https://www.ithome.com/1/033/763.htm",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "AIHOT 前沿",
-          "url": "https://aihot.news/items/zwpwyimscog9vnzb0avydy1bf",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
-    },
-    {
       "id": "ai_raw_rss-gnews-ai-models-zh_549a9bf40089",
       "date": "2026-11-27T21:37:00+08:00",
       "company_id": "tencent_hunyuan",
@@ -7627,6 +7718,11 @@
           "is_first_hand": false
         },
         {
+          "source_name": "电子工程专辑EE Times China",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5IOV9JbHRtYlM2ZlNoYld5WW1fRkZ1ZzJLM0JiZC1KSFFSSXB1VEZrRzdybWdIdUFCd1ZTbmhna0lmWjVRMTdjcEN0cXlrSmRqclkw?oc=5",
+          "is_first_hand": false
+        },
+        {
           "source_name": "动点科技",
           "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQVU9GS3hQSDJHMXFMbHlRQUxrcVFGdmhPMTlnc0Ezb1l5aEc1SGpQRmxsSEJTaXFjbERyVms1Um80WmdxT21vQVBidWVwMzhBbHcwQUlLM0Q0M3NTekVTR3N1eXRKeGF6bjBnOWl4Z1lsUGJEZnlyVWpUeUUtM0E0ZDJmaDhjNkVxSUxmbg?oc=5",
           "is_first_hand": false
@@ -7634,11 +7730,6 @@
         {
           "source_name": "第一财经",
           "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE54UGY0ekh1dXc5c1B5MmlPMW9xVzdycmhrQ2NyV3l3U2RjbEtaVHU1MlhHQ19HRGN1QWtMU05TZGdvUDlZSUl5UEp6S3BJNWpXR0o0OQ?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "电子工程专辑EE Times China",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5IOV9JbHRtYlM2ZlNoYld5WW1fRkZ1ZzJLM0JiZC1KSFFSSXB1VEZrRzdybWdIdUFCd1ZTbmhna0lmWjVRMTdjcEN0cXlrSmRqclkw?oc=5",
           "is_first_hand": false
         },
         {
@@ -7654,44 +7745,6 @@
         {
           "source_name": "智东西",
           "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1CR3JDVFhtMkpmSWdsS1NhUkM1UEtjNVFEaGJFb2VidE9QM0xoOWJCS0RpT1Vybzdrd0xKNDdDVXMxOENEUW1Qemt1NA?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_rss-gnews-ai-models-zh_90df87dd6351",
-      "date": "2026-11-27T21:26:40+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "新华社消息丨我国发布地球大模型引擎SUICE V0.1版",
-      "title_en": "新华社消息丨我国发布地球大模型引擎SUICE V0.1版",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "新华网",
-      "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9zWW5MNktGZWNmQjlPYVd3ZlNheS1ockdINkwwaUJUNzVmSV9hVzlvSXNwbEU3VWdRa1NoM3AxekZSaW9WRjViTjdRQjctMlg3SHF3dlpJbEw4NHdLSlFqOHg0MnowZGlBN0pRN1VURnYzLWlnOXBj?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "新华网",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9zWW5MNktGZWNmQjlPYVd3ZlNheS1ockdINkwwaUJUNzVmSV9hVzlvSXNwbEU3VWdRa1NoM3AxekZSaW9WRjViTjdRQjctMlg3SHF3dlpJbEw4NHdLSlFqOHg0MnowZGlBN0pRN1VURnYzLWlnOXBj?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "京",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94T0tnanNsS1VmX3Y1SEtXU3p5VmpaYXhlbGdhMDdvN3BWMUt0UnRPZ2pBNHRTZ21yMzRqak1lLTdHX254cVlCRzhYdWhPX0h5OWZ4T0pFeFBBSmI1SXc?oc=5",
           "is_first_hand": false
         }
       ]
@@ -8179,45 +8232,6 @@
       ]
     },
     {
-      "id": "ai_ev_evt_0845a8b786b5",
-      "date": "2026-11-27T04:10:23+08:00",
-      "company_id": "anthropic",
-      "company_name": "Anthropic",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "随着中国AI开发者面临延误，OpenAI、谷歌和Anthropic获得喘息之机",
-      "title_en": "OpenAI, Google and Anthropic Gain Breathing Room as Chinese AI Developers Face Delays",
-      "what_it_does": "因合规与数据限制，中国AI公司智谱AI和月之暗面不得不推迟下一代旗舰模型的发布，并寻找新的训练数据源。",
-      "what_it_does_en": "Chinese AI companies Z.AI and Moonshot AI have to delay their next flagship models and are looking for new sources of training data.",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-the-decoder",
-      "source_name": "The Decoder (AI前沿)",
-      "source_url": "https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_0845a8b786b5",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "The Decoder (AI前沿)",
-          "url": "https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "Coinpaper",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcXQ1eVp0Y0xQTGZDWURXQndNR0tTS1VRdmFxMUpYOFp2OGdjUWh3M0xUcUpuZk9BVU92R2hrRElhaTlSWlhPRWZrVkpid3hkcnoxOHRlOElZRzhtOW9kRTBoUzRDdkNfUk5WQzRTLW9IYXhTTzQ3a2VQT2FoR0lEYldCdURlVE5Qd05SLUFkSnVySnBrbDVNZTItT1dpWVBlVUtXdVpqTi1LejBWR2E0MHkwTQ?oc=5",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
-    },
-    {
       "id": "ai_raw_rss-gnews-ai-models-zh_6bf1aeafe46e",
       "date": "2026-11-27T00:01:29+08:00",
       "company_id": "deepseek",
@@ -8682,7 +8696,7 @@
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
+      "is_recent_72h": false,
       "related_sources": [
         {
           "source_name": "汽车之家",
@@ -8715,7 +8729,7 @@
       "milestone_dim": "api_agent_eng",
       "milestone_dim_label": "API 与 Agent 工程",
       "milestone_dim_label_en": "API & Agent Eng",
-      "is_recent_72h": true,
+      "is_recent_72h": false,
       "related_sources": [
         {
           "source_name": "IT之家 实时快讯",
@@ -11036,5 +11050,5 @@
       "weaknesses": "核心旗舰文本底座尚未全面开放原始权重"
     }
   ],
-  "live_updated_at": "2026-11-28T19:44:50+08:00"
+  "live_updated_at": "2026-11-29T04:02:38+08:00"
 }

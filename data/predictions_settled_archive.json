@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-28T19:44:50+08:00",
+  "updated_at": "2026-11-29T04:02:38+08:00",
   "settled": {
     "pred_seed_nvda_sec_502": {
       "prediction_id": "pred_seed_nvda_sec_502",
@@ -399,6 +399,58 @@
         "evidence_title": "随着中国AI开发者面临延误，OpenAI、谷歌和Anthropic获得喘息之机",
         "note": "根据2026年11月27日人工智能前沿媒体报道，因合规与数据限制，智谱AI不得不推迟下一代旗舰模型的发布，未能在11月底前正式发布。",
         "brier_score": 0.4624
+      }
+    },
+    "pred_live_cop31_fossil_roadmap": {
+      "prediction_id": "pred_live_cop31_fossil_roadmap",
+      "mode": "live",
+      "status": "settled",
+      "category": "global_space",
+      "title": "联合国 COP31 气候大会加时谈判最终文本是否会保留“摆脱化石燃料路线图”？",
+      "title_en": "Will the final UN COP31 text retain a formal 'transition away from fossil fuels' roadmap?",
+      "target_entity_id": "ent_macro_global",
+      "target_entity": "联合国气候变化大会 (COP31)",
+      "question": "安塔利亚 COP31 大会最终闭幕公报中，是否写明推动“逐步摆脱化石燃料”的路线图条款？",
+      "question_en": "Will the closing COP31 Antalya agreement include formal fossil fuel phase-out/transition roadmap language?",
+      "created_at": "2026-11-24T12:11:51+08:00",
+      "due_at": "2026-11-28T20:00:00+08:00",
+      "win_rule": "UNFCCC 发布的 COP31 最终大会决议文本正式保留或强化“摆脱/转型替代化石燃料”路线图字样",
+      "lose_rule": "受产油国集体抵制，最终文本彻底删除具体化石燃料退出/过渡时间表",
+      "indeterminate_rule": "谈判彻底破裂未形成任何最终共同文本",
+      "supporting_evidence": [
+        "欧盟及多国气候联盟在加时磋商中坚持将摆脱化石燃料设为最后底线条款"
+      ],
+      "opposing_evidence": [
+        "产油大国反对写入强制时间表，多边一致同意规则极易迫使文本妥协淡化"
+      ],
+      "core_assumption": "以 UNFCCC 官网公布的 COP31 正式终稿决议文本为准",
+      "invalidation_trigger": "大会无果而终",
+      "probability_pct": 47,
+      "probability_note": "基于公开官方日程与权威信源建立的客观验证观察题，事件实锤或到期后自动核验开奖",
+      "current_judgment": "截至观察窗口期满尚待官方最终顺延通告，按规则暂结为延期未决。",
+      "versions": [
+        {
+          "version": 1,
+          "updated_at": "2026-11-24T12:11:51+08:00",
+          "judgment": "COP31 已进入加时磋商关键时刻，欧盟与产油阵营围绕化石燃料措辞博弈进入最后冲刺",
+          "probability_pct": 47,
+          "reason": "COP31 气候大会安塔利亚加时终稿表决在即"
+        },
+        {
+          "version": 2,
+          "updated_at": "2026-11-29T04:02:38+08:00",
+          "judgment": "截至观察窗口期满尚待官方最终顺延通告，按规则暂结为延期未决。",
+          "probability_pct": 47,
+          "reason": "事件实锤达成开奖条件，自动结算完成"
+        }
+      ],
+      "settlement": {
+        "outcome": "indeterminate",
+        "settled_at": "2026-11-29T04:02:38+08:00",
+        "evidence_url": "https://unfccc.int/",
+        "evidence_title": "联合国 COP31 气候大会加时谈判最终文本是否会保留“摆脱化石燃料路线图”？",
+        "note": "截至观察窗口期满尚待官方最终顺延通告，按规则暂结为延期未决。",
+        "brier_score": null
       }
     }
   }
