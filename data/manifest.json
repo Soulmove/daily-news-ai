@@ -1,6 +1,6 @@
 {
   "schema_version": "4.1",
-  "site_published_at": "2026-11-29T18:26:02+08:00",
+  "site_published_at": "2026-11-30T02:13:30+08:00",
   "smart": {
     "latest_batch_id": "smart-20261129-182403",
     "latest_path": "archives/smart/2026-11-29/18-24/",
@@ -81,89 +81,89 @@
     }
   },
   "raw": {
-    "latest_batch_id": "raw-20261129-182347",
-    "latest_path": "archives/raw/2026-11-29/18-23/",
-    "meta_path": "archives/raw/2026-11-29/18-23/meta.json",
-    "connectors_path": "archives/raw/2026-11-29/18-23/connectors.json",
-    "fetched_at": "2026-11-29T18:23:47+08:00",
-    "published_at": "2026-11-29T18:24:01+08:00",
+    "latest_batch_id": "raw-20261130-021251",
+    "latest_path": "archives/raw/2026-11-30/02-12/",
+    "meta_path": "archives/raw/2026-11-30/02-12/meta.json",
+    "connectors_path": "archives/raw/2026-11-30/02-12/connectors.json",
+    "fetched_at": "2026-11-30T02:12:51+08:00",
+    "published_at": "2026-11-30T02:13:30+08:00",
     "target_cadence_minutes": 15,
-    "schedule_source": "ai_compensation_schedule",
+    "schedule_source": "schedule",
     "status": "partial",
     "summary": {
       "configured_sources": 84,
-      "ok_sources": 78,
-      "empty_sources": 4,
+      "ok_sources": 77,
+      "empty_sources": 5,
       "error_sources": 2,
       "stale_sources": 0,
       "retired_sources": 5,
-      "total_raw_items": 1515,
-      "first_party_items": 27,
+      "total_raw_items": 1507,
+      "first_party_items": 28,
       "healthy_connectors": 7,
       "total_connectors": 7,
       "deep_fetched_enriched": 23,
-      "deduped_events": 1222
+      "deduped_events": 1221
     },
     "categories": {
       "finance": {
         "file": "data_finance.json",
-        "path": "archives/raw/2026-11-29/18-23/data_finance.json",
+        "path": "archives/raw/2026-11-30/02-12/data_finance.json",
         "status": "partial",
         "source_count": 20,
         "ok_sources": 19,
         "error_sources": 1,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 388
+        "item_count": 386
       },
       "global": {
         "file": "data_global.json",
-        "path": "archives/raw/2026-11-29/18-23/data_global.json",
+        "path": "archives/raw/2026-11-30/02-12/data_global.json",
         "status": "partial",
         "source_count": 15,
         "ok_sources": 14,
         "error_sources": 1,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 285
+        "item_count": 275
       },
       "tech": {
         "file": "data_tech.json",
-        "path": "archives/raw/2026-11-29/18-23/data_tech.json",
+        "path": "archives/raw/2026-11-30/02-12/data_tech.json",
         "status": "partial",
         "source_count": 34,
-        "ok_sources": 30,
+        "ok_sources": 29,
         "error_sources": 0,
-        "empty_sources": 4,
+        "empty_sources": 5,
         "stale_sources": 0,
-        "item_count": 511
+        "item_count": 508
       },
       "general": {
         "file": "data_general.json",
-        "path": "archives/raw/2026-11-29/18-23/data_general.json",
+        "path": "archives/raw/2026-11-30/02-12/data_general.json",
         "status": "ok",
         "source_count": 15,
         "ok_sources": 15,
         "error_sources": 0,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 331
+        "item_count": 338
       }
     }
   },
   "scheduler": {
-    "provider": "cloud_engine",
+    "provider": "cloud_runner",
     "raw_cron": "*/15 * * * *",
     "smart_cron": "15 */1 * * *",
-    "note": "云端全天候错峰智能采编与多源交叉核验。"
+    "note": "高频错峰调度（原始抓取每 15 分钟 / 深度研报每小时）；服务端静默增量同步。"
   },
   "connectors": {
     "latest_path": "data/connectors_latest.json",
-    "fetched_at": "2026-11-29T18:23:47+08:00",
+    "fetched_at": "2026-11-30T02:12:51+08:00",
     "summary": {
       "total_connectors": 7,
       "healthy_connectors": 7,
-      "total_first_party_items": 575,
+      "total_first_party_items": 561,
       "tech_tools_count": 30,
       "calendar_events_count": 5
     }
@@ -204,21 +204,27 @@
     "radar_count": 47
   },
   "degraded": true,
-  "alerts": [],
+  "alerts": [
+    {
+      "code": "raw_crawl_degraded",
+      "severity": "warning",
+      "message": "原始抓取状态：partial（错误源 2 个）"
+    }
+  ],
   "gemini_quota": {
     "total_configured_keys": 12,
-    "healthy_keys": 10,
-    "cooled_down_keys": 2,
+    "healthy_keys": 12,
+    "cooled_down_keys": 0,
     "exhausted_keys": 0,
-    "daily_calls_total": 45,
-    "daily_tokens_total": 40956,
+    "daily_calls_total": 72,
+    "daily_tokens_total": 58937,
     "date_utc": "2026-11-29",
-    "updated_at": "2026-11-29T10:26:02Z",
+    "updated_at": "2026-11-29T18:13:18Z",
     "keys": [
       {
         "slot": "KEY_TECH",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 5,
         "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
@@ -229,51 +235,51 @@
       {
         "slot": "KEY_GLOBAL",
         "status": "healthy",
-        "daily_calls": 4,
+        "daily_calls": 6,
         "daily_tokens": 158,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": null,
-        "last_error": null,
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-29T10:26:02Z"
       },
       {
         "slot": "KEY_FINANCE",
-        "status": "cooldown",
-        "daily_calls": 4,
-        "daily_tokens": 0,
+        "status": "healthy",
+        "daily_calls": 6,
+        "daily_tokens": 281,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": "TRANSIENT_ERROR",
-        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
-        "last_success_at": "2026-11-28T11:48:39Z"
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-11-29T10:27:00Z"
       },
       {
         "slot": "KEY_GENERAL",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 6,
+        "daily_tokens": 5981,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-11-29T10:27:19Z"
+      },
+      {
+        "slot": "KEY_1",
+        "status": "healthy",
+        "daily_calls": 6,
         "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": "RATE_LIMIT_429",
         "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
-        "last_success_at": "2026-11-28T11:46:56Z"
-      },
-      {
-        "slot": "KEY_1",
-        "status": "cooldown",
-        "daily_calls": 4,
-        "daily_tokens": 0,
-        "cooldown_until": null,
-        "exhausted_until": null,
-        "last_error_code": "TRANSIENT_ERROR",
-        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'The request timed out. Please try again.', 'status': 'DEADLIN",
         "last_success_at": "2026-11-28T20:02:43Z"
       },
       {
         "slot": "KEY_2",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 5,
         "daily_tokens": 270,
         "cooldown_until": null,
         "exhausted_until": null,
@@ -284,96 +290,96 @@
       {
         "slot": "KEY_3",
         "status": "healthy",
-        "daily_calls": 5,
+        "daily_calls": 6,
         "daily_tokens": 15801,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": null,
-        "last_error": null,
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-29T10:26:00Z"
       },
       {
         "slot": "KEY_4",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 5,
         "daily_tokens": 829,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": null,
-        "last_error": null,
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-29T10:24:10Z"
       },
       {
         "slot": "KEY_5",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 5,
         "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": "TRANSIENT_ERROR",
-        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-28T20:04:08Z"
       },
       {
         "slot": "KEY_6",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 5,
         "daily_tokens": 7886,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": null,
-        "last_error": null,
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-29T01:19:27Z"
       },
       {
         "slot": "KEY_7",
         "status": "healthy",
-        "daily_calls": 4,
-        "daily_tokens": 0,
-        "cooldown_until": null,
-        "exhausted_until": null,
-        "last_error_code": "TRANSIENT_ERROR",
-        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
-        "last_success_at": "2026-11-28T20:05:29Z"
-      },
-      {
-        "slot": "KEY_8",
-        "status": "healthy",
-        "daily_calls": 3,
-        "daily_tokens": 7388,
+        "daily_calls": 6,
+        "daily_tokens": 178,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
+        "last_success_at": "2026-11-29T10:27:34Z"
+      },
+      {
+        "slot": "KEY_8",
+        "status": "healthy",
+        "daily_calls": 5,
+        "daily_tokens": 7388,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-29T01:19:38Z"
       },
       {
         "slot": "GOOGLE_API_KEY",
         "status": "unconfigured",
-        "daily_calls": 3,
-        "daily_tokens": 8624,
+        "daily_calls": 6,
+        "daily_tokens": 20165,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-11-29T01:19:39Z"
+        "last_success_at": "2026-11-29T10:27:33Z"
       }
     ]
   },
   "quota": {
     "total_configured_keys": 12,
-    "healthy_keys": 10,
-    "cooled_down_keys": 2,
+    "healthy_keys": 12,
+    "cooled_down_keys": 0,
     "exhausted_keys": 0,
-    "daily_calls_total": 45,
-    "daily_tokens_total": 40956,
+    "daily_calls_total": 72,
+    "daily_tokens_total": 58937,
     "date_utc": "2026-11-29",
-    "updated_at": "2026-11-29T10:26:02Z",
+    "updated_at": "2026-11-29T18:13:18Z",
     "keys": [
       {
         "slot": "KEY_TECH",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 5,
         "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
@@ -384,51 +390,51 @@
       {
         "slot": "KEY_GLOBAL",
         "status": "healthy",
-        "daily_calls": 4,
+        "daily_calls": 6,
         "daily_tokens": 158,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": null,
-        "last_error": null,
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-29T10:26:02Z"
       },
       {
         "slot": "KEY_FINANCE",
-        "status": "cooldown",
-        "daily_calls": 4,
-        "daily_tokens": 0,
+        "status": "healthy",
+        "daily_calls": 6,
+        "daily_tokens": 281,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": "TRANSIENT_ERROR",
-        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
-        "last_success_at": "2026-11-28T11:48:39Z"
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-11-29T10:27:00Z"
       },
       {
         "slot": "KEY_GENERAL",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 6,
+        "daily_tokens": 5981,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-11-29T10:27:19Z"
+      },
+      {
+        "slot": "KEY_1",
+        "status": "healthy",
+        "daily_calls": 6,
         "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": "RATE_LIMIT_429",
         "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
-        "last_success_at": "2026-11-28T11:46:56Z"
-      },
-      {
-        "slot": "KEY_1",
-        "status": "cooldown",
-        "daily_calls": 4,
-        "daily_tokens": 0,
-        "cooldown_until": null,
-        "exhausted_until": null,
-        "last_error_code": "TRANSIENT_ERROR",
-        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'The request timed out. Please try again.', 'status': 'DEADLIN",
         "last_success_at": "2026-11-28T20:02:43Z"
       },
       {
         "slot": "KEY_2",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 5,
         "daily_tokens": 270,
         "cooldown_until": null,
         "exhausted_until": null,
@@ -439,79 +445,79 @@
       {
         "slot": "KEY_3",
         "status": "healthy",
-        "daily_calls": 5,
+        "daily_calls": 6,
         "daily_tokens": 15801,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": null,
-        "last_error": null,
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-29T10:26:00Z"
       },
       {
         "slot": "KEY_4",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 5,
         "daily_tokens": 829,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": null,
-        "last_error": null,
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-29T10:24:10Z"
       },
       {
         "slot": "KEY_5",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 5,
         "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": "TRANSIENT_ERROR",
-        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-28T20:04:08Z"
       },
       {
         "slot": "KEY_6",
         "status": "healthy",
-        "daily_calls": 3,
+        "daily_calls": 5,
         "daily_tokens": 7886,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": null,
-        "last_error": null,
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-29T01:19:27Z"
       },
       {
         "slot": "KEY_7",
         "status": "healthy",
-        "daily_calls": 4,
-        "daily_tokens": 0,
-        "cooldown_until": null,
-        "exhausted_until": null,
-        "last_error_code": "TRANSIENT_ERROR",
-        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
-        "last_success_at": "2026-11-28T20:05:29Z"
-      },
-      {
-        "slot": "KEY_8",
-        "status": "healthy",
-        "daily_calls": 3,
-        "daily_tokens": 7388,
+        "daily_calls": 6,
+        "daily_tokens": 178,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
+        "last_success_at": "2026-11-29T10:27:34Z"
+      },
+      {
+        "slot": "KEY_8",
+        "status": "healthy",
+        "daily_calls": 5,
+        "daily_tokens": 7388,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "RATE_LIMIT_429",
+        "last_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and ",
         "last_success_at": "2026-11-29T01:19:38Z"
       },
       {
         "slot": "GOOGLE_API_KEY",
         "status": "unconfigured",
-        "daily_calls": 3,
-        "daily_tokens": 8624,
+        "daily_calls": 6,
+        "daily_tokens": 20165,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-11-29T01:19:39Z"
+        "last_success_at": "2026-11-29T10:27:33Z"
       }
     ]
   }
