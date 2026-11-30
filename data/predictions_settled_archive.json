@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-30T09:25:44+08:00",
+  "updated_at": "2026-11-30T19:35:32+08:00",
   "settled": {
     "pred_seed_nvda_sec_502": {
       "prediction_id": "pred_seed_nvda_sec_502",
@@ -504,6 +504,146 @@
         "evidence_title": "权威解读：国常会明确稳市“子弹不限量”，中国资产再迎价值重估",
         "note": "根据11月30日官方新闻报道，因保证金比例调整及平准基金政策提振，沪深京交易放量突破2万亿元，已超过1.8万亿元的开奖门槛。",
         "brier_score": 0.1296
+      }
+    },
+    "pred_seed_qwen_release_ga": {
+      "prediction_id": "pred_seed_qwen_release_ga",
+      "mode": "live",
+      "status": "settled",
+      "category": "tech_ai",
+      "title": "阿里 Qwen 4 旗舰模型能否在 12 月 16 日前正式开源或开放 API？",
+      "title_en": "Will Alibaba Qwen 4 flagship launch open weights or public API before Dec 16?",
+      "target_entity_id": "ent_qwen_alibaba",
+      "target_entity": "阿里巴巴 / 通义千问 (Qwen)",
+      "question": "截至 12 月 16 日，Hugging Face Qwen 官方页面或阿里云百炼是否正式上线 Qwen 4 模型？",
+      "question_en": "By Dec 16, 2026, will Hugging Face Qwen or Alibaba Cloud launch official Qwen 4 weights or API?",
+      "created_at": "2026-11-19T05:31:12+08:00",
+      "due_at": "2026-12-16T20:00:00+08:00",
+      "win_rule": "Hugging Face Qwen 官方库上架 Qwen 4 权重，或阿里云百炼正式开放 Qwen 4 API",
+      "lose_rule": "12 月 16 日前官方未开源权重也未开放正式 API，或宣布推迟发布",
+      "indeterminate_rule": "仅发布预告博文但未公开任何可调用权重、API 或定价说明",
+      "supporting_evidence": [
+        "多家科技报道关注阿里 Qwen 4 旗舰进展",
+        "Hugging Face Qwen 组织持续保持高频率更新"
+      ],
+      "opposing_evidence": [
+        "当前 Hugging Face Qwen 官方主页尚未见 Qwen 4 正式权重页上线"
+      ],
+      "core_assumption": "阿里通义千问重大版本均同步落地 Hugging Face 与阿里云百炼官方渠道",
+      "invalidation_trigger": "阿里官方辟谣或宣布延后至明年发布",
+      "probability_pct": 62,
+      "probability_note": "基于 Hugging Face 仓库与阿里云百炼正式上线文档客观核验",
+      "current_judgment": "阿里云百炼已正式上线并开放 Qwen4-Max API，满足开奖条件，开奖日期为2026年11月30日",
+      "versions": [
+        {
+          "version": 1,
+          "updated_at": "2026-11-19T05:31:12+08:00",
+          "judgment": "待官方权重页与云服务计费文档确认",
+          "probability_pct": 55,
+          "reason": "基于科技新闻报道与官方模型库公开动态比对建立"
+        },
+        {
+          "version": 2,
+          "updated_at": "2026-11-22T16:26:00+08:00",
+          "judgment": "官方 Hugging Face / 社区持续迭代，正盯防 Qwen 新版模型卡或百炼 API GA 文档上架",
+          "probability_pct": 57,
+          "reason": "本批监测到 Qwen 生态最新动态或 Hugging Face 活跃提交"
+        },
+        {
+          "version": 3,
+          "updated_at": "2026-11-24T12:11:51+08:00",
+          "judgment": "官方 Hugging Face Qwen 主页持续迭代，正盯防 Qwen 4 模型权重或百炼正式 API 上线",
+          "probability_pct": 58,
+          "reason": "监测到通义千问生态近期活跃提交"
+        },
+        {
+          "version": 4,
+          "updated_at": "2026-11-26T23:16:39+08:00",
+          "judgment": "官方 Hugging Face Qwen 主页持续迭代，正盯防 Qwen 4 模型权重或百炼正式 API 上线",
+          "probability_pct": 62,
+          "reason": "监测到通义千问生态近期活跃提交"
+        },
+        {
+          "version": 5,
+          "updated_at": "2026-11-27T08:36:18+08:00",
+          "judgment": "官方 Hugging Face Qwen 主页持续迭代，正盯防 Qwen 4 模型权重或百炼正式 API 上线",
+          "probability_pct": 58,
+          "reason": "监测到通义千问生态近期活跃提交"
+        },
+        {
+          "version": 6,
+          "updated_at": "2026-11-30T03:14:56+08:00",
+          "judgment": "官方 Hugging Face Qwen 主页持续迭代，正盯防 Qwen 4 模型权重或百炼正式 API 上线",
+          "probability_pct": 62,
+          "reason": "监测到通义千问生态近期活跃提交"
+        },
+        {
+          "version": 7,
+          "updated_at": "2026-11-30T19:35:32+08:00",
+          "judgment": "阿里云百炼已正式上线并开放 Qwen4-Max API，满足开奖条件，开奖日期为2026年11月30日",
+          "probability_pct": 100,
+          "reason": "事件实锤达成开奖条件，自动结算完成"
+        }
+      ],
+      "settlement": {
+        "outcome": "correct",
+        "settled_at": "2026-11-30T19:35:32+08:00",
+        "evidence_url": "https://www.ithome.com/1/034/656.htm",
+        "evidence_title": "阿里千问 Qwen4-Max API 输出速度提升至 100+ tokens/s，价格不变",
+        "note": "阿里云百炼已正式上线并开放 Qwen4-Max API，满足开奖条件，开奖日期为2026年11月30日",
+        "brier_score": 0.1444
+      }
+    },
+    "pred_live_cn_pmi_nov_2026": {
+      "prediction_id": "pred_live_cn_pmi_nov_2026",
+      "mode": "live",
+      "status": "settled",
+      "category": "macro",
+      "title": "11 月 30 日中国官方 11 月制造业 PMI 能否站上 50.0 荣枯线？",
+      "title_en": "Will China's official November Manufacturing PMI reach or exceed 50.0 on Nov 30?",
+      "target_entity_id": "ent_macro_cn",
+      "target_entity": "中国宏观经济 / 统计局 PMI",
+      "question": "11 月 30 日上午国家统计局公布的 11 月份官方制造业 PMI 数值是否 >= 50.0？",
+      "question_en": "On Nov 30, 2026, will NBS report November Manufacturing PMI >= 50.0?",
+      "created_at": "2026-11-24T12:11:51+08:00",
+      "due_at": "2026-11-30T11:00:00+08:00",
+      "win_rule": "中国国家统计局官方公布 11 月制造业采购经理指数 (PMI) >= 50.0%",
+      "lose_rule": "官方公布 11 月制造业 PMI 低于 50.0%（位于收缩区间）",
+      "indeterminate_rule": "统计局延期发布数据",
+      "supporting_evidence": [
+        "国内逆回购与增量稳增长政策持续托底工业生产与出口赶工订单"
+      ],
+      "opposing_evidence": [
+        "海外需求波动及部分传统行业去库存仍对新订单分项形成制约"
+      ],
+      "core_assumption": "直接依据中国国家统计局 11 月 30 日 09:30 官网公布数据结算",
+      "invalidation_trigger": "无",
+      "probability_pct": 54,
+      "probability_note": "基于公开官方日程与权威信源建立的客观验证观察题，事件实锤或到期后自动核验开奖",
+      "current_judgment": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
+      "versions": [
+        {
+          "version": 1,
+          "updated_at": "2026-11-24T12:11:51+08:00",
+          "judgment": "11 月 30 日早间官方 PMI 将检验四季度工业景气度成色，预计在 50 荣枯线附近拉锯",
+          "probability_pct": 54,
+          "reason": "11 月 30 日国家统计局制造业 PMI 月度重要催化"
+        },
+        {
+          "version": 2,
+          "updated_at": "2026-11-30T19:35:32+08:00",
+          "judgment": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
+          "probability_pct": 0,
+          "reason": "事件实锤达成开奖条件，自动结算完成"
+        }
+      ],
+      "settlement": {
+        "outcome": "incorrect",
+        "settled_at": "2026-11-30T19:35:32+08:00",
+        "evidence_url": "https://wallstreetcn.com/",
+        "evidence_title": "11 月 30 日中国官方 11 月制造业 PMI 能否站上 50.0 荣枯线？",
+        "note": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
+        "brier_score": 0.2916
       }
     }
   }
