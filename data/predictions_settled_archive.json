@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-30T19:35:32+08:00",
+  "updated_at": "2026-12-01T10:03:07+08:00",
   "settled": {
     "pred_seed_nvda_sec_502": {
       "prediction_id": "pred_seed_nvda_sec_502",
@@ -531,7 +531,7 @@
       ],
       "core_assumption": "阿里通义千问重大版本均同步落地 Hugging Face 与阿里云百炼官方渠道",
       "invalidation_trigger": "阿里官方辟谣或宣布延后至明年发布",
-      "probability_pct": 62,
+      "probability_pct": 58,
       "probability_note": "基于 Hugging Face 仓库与阿里云百炼正式上线文档客观核验",
       "current_judgment": "阿里云百炼已正式上线并开放 Qwen4-Max API，满足开奖条件，开奖日期为2026年11月30日",
       "versions": [
@@ -644,6 +644,58 @@
         "evidence_title": "11 月 30 日中国官方 11 月制造业 PMI 能否站上 50.0 荣枯线？",
         "note": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
         "brier_score": 0.2916
+      }
+    },
+    "pred_live_korea_stab_fund": {
+      "prediction_id": "pred_live_korea_stab_fund",
+      "mode": "live",
+      "status": "settled",
+      "category": "market",
+      "title": "韩国政府本周内是否会正式动用股市平准基金入场护盘？",
+      "title_en": "Will South Korea formally deploy its stock stabilization fund this week?",
+      "target_entity_id": "ent_memory_chips",
+      "target_entity": "韩国 KOSPI 与存储芯片板块",
+      "question": "截至 11 月 30 日，韩国财政部或金融委员会是否正式公告动用平准基金实际买入股票？",
+      "question_en": "By Nov 30, will South Korea's MOEF/FSC announce actual equity stabilization fund buying?",
+      "created_at": "2026-11-24T12:11:51+08:00",
+      "due_at": "2026-11-30T20:00:00+08:00",
+      "win_rule": "韩国监管当局公告股市平准基金已拨款入场并开始实质买入护盘",
+      "lose_rule": "仅停留在“审查准备/口头表态”层面，未实际动用平准基金资金买盘",
+      "indeterminate_rule": "韩国股市连续休市或监管推迟评估会议",
+      "supporting_evidence": [
+        "韩国政府公开表态将审查启动股市平准基金以应对近期韩股大幅剧震"
+      ],
+      "opposing_evidence": [
+        "历史上韩国金融当局常优先采取口头维稳与杠杆管控，真金白银入场门槛较高"
+      ],
+      "core_assumption": "以韩国企划财政部、FSC 官方声明或路透/韩联社实锤报道为准",
+      "invalidation_trigger": "KOSPI 指数连续反弹令监管撤销平准预案",
+      "probability_pct": 42,
+      "probability_note": "基于公开官方日程与权威信源建立的客观验证观察题，事件实锤或到期后自动核验开奖",
+      "current_judgment": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
+      "versions": [
+        {
+          "version": 1,
+          "updated_at": "2026-11-24T12:11:51+08:00",
+          "judgment": "韩国官方已释放启动平准基金的风声，但本周是否真金白银入场买盘仍取决于 KOSPI 守位情况",
+          "probability_pct": 42,
+          "reason": "韩国监管高层针对市场波动释放平准基金审查信号"
+        },
+        {
+          "version": 2,
+          "updated_at": "2026-12-01T10:03:07+08:00",
+          "judgment": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
+          "probability_pct": 0,
+          "reason": "事件实锤达成开奖条件，自动结算完成"
+        }
+      ],
+      "settlement": {
+        "outcome": "incorrect",
+        "settled_at": "2026-12-01T10:03:07+08:00",
+        "evidence_url": "https://wallstreetcn.com/",
+        "evidence_title": "韩国政府本周内是否会正式动用股市平准基金入场护盘？",
+        "note": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
+        "brier_score": 0.1764
       }
     }
   }
