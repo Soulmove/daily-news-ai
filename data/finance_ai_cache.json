@@ -1,6 +1,6 @@
 {
-  "ts": 1796377431.994443,
-  "updated_at": "2026-12-04T17:41:13+08:00",
+  "ts": 1796411399.593809,
+  "updated_at": "2026-12-05T03:04:32+08:00",
   "items": {
     "evt_1d6f2dd3302b": {
       "one_liner": "美联储重启加息周期，全球流动性收紧，压制高估值成长股，利好美元资产。",
@@ -3553,6 +3553,1634 @@
         }
       ],
       "_ts": 1796377431.994443
+    },
+    "brk_wscn-us-stock-channel_ea5d28086f0f": {
+      "one_liner": "财政部扭转操作预期强化，压低长端利率，利好高估值成长股与长久期资产。",
+      "expectation_gap": "市场此前担忧财政赤字推高长债收益率，若扭转操作落地，将修正期限溢价预期，利好科技成长。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "长端利率下行直接提升成长股估值模型分母端吸引力。",
+          "stocks": [
+            {
+              "name": "iShares 20+ Year T",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "直接受益于长债收益率下行带来的价格上涨。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "融资成本下降改善高杠杆科技企业现金流预期。",
+          "stocks": [
+            {
+              "name": "Invesco QQQ Trust",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "科技权重股对利率敏感度高，估值修复空间大。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "低利率预期削弱美元利差优势，利好非美资产。",
+          "stocks": [
+            {
+              "name": "Invesco DB US Doll",
+              "code": "UUP",
+              "market": "美股",
+              "exposure_logic": "利率下行预期压制美元指数，利空美元多头。",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2011-09-21",
+          "event_title": "美联储扭转操作(Operation Twist)",
+          "t1_reaction": "市场初期因担忧经济衰退下跌。",
+          "t5_reaction": "长债收益率显著下行，成长股企稳回升。",
+          "lesson": "扭转操作对长端利率压制效果显著，利好久期资产。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "< 4.0%",
+          "action_implication": "加仓纳指及长久期科技成长股。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "核心PCE通胀",
+          "threshold": "> 3.5%",
+          "action_implication": "通胀反弹将抵消扭转操作效果，减仓避险。"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "白宫国家经济委员会主任哈塞特美联储加息似乎并不存在上行压": {
+      "one_liner": "财政部扭转操作预期强化，压低长端利率，利好高估值成长股与长久期资产。",
+      "expectation_gap": "市场此前担忧财政赤字推高长债收益率，若扭转操作落地，将修正期限溢价预期，利好科技成长。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "长端利率下行直接提升成长股估值模型分母端吸引力。",
+          "stocks": [
+            {
+              "name": "iShares 20+ Year T",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "直接受益于长债收益率下行带来的价格上涨。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "融资成本下降改善高杠杆科技企业现金流预期。",
+          "stocks": [
+            {
+              "name": "Invesco QQQ Trust",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "科技权重股对利率敏感度高，估值修复空间大。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "低利率预期削弱美元利差优势，利好非美资产。",
+          "stocks": [
+            {
+              "name": "Invesco DB US Doll",
+              "code": "UUP",
+              "market": "美股",
+              "exposure_logic": "利率下行预期压制美元指数，利空美元多头。",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2011-09-21",
+          "event_title": "美联储扭转操作(Operation Twist)",
+          "t1_reaction": "市场初期因担忧经济衰退下跌。",
+          "t5_reaction": "长债收益率显著下行，成长股企稳回升。",
+          "lesson": "扭转操作对长端利率压制效果显著，利好久期资产。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "< 4.0%",
+          "action_implication": "加仓纳指及长久期科技成长股。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "核心PCE通胀",
+          "threshold": "> 3.5%",
+          "action_implication": "通胀反弹将抵消扭转操作效果，减仓避险。"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "evt_6bb0ad94493f": {
+      "one_liner": "加密资产流动性收紧，AI算力挤占加密挖矿资本，短期避险情绪升温。",
+      "expectation_gap": "市场此前预期加密货币作为数字黄金对冲通胀，现面临AI技术替代性风险与流动性抽离的双重压力。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "加密货币价格下跌直接冲击矿机及交易所板块。",
+          "stocks": [
+            {
+              "name": "Coinbase Global",
+              "code": "COIN",
+              "market": "美股",
+              "exposure_logic": "交易量与币价正相关，受市场情绪直接拖累。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "算力资源向AI大模型倾斜，挤压加密挖矿算力需求。",
+          "stocks": [
+            {
+              "name": "Marathon Digital H",
+              "code": "MARA",
+              "market": "美股",
+              "exposure_logic": "挖矿成本上升与币价下跌形成双杀。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "资金从高波动加密资产流向传统避险资产。",
+          "stocks": [
+            {
+              "name": "SPDR Gold Shares",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "避险资金回流黄金，对冲加密资产波动。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-05-12",
+          "event_title": "LUNA崩盘引发加密市场连锁反应",
+          "t1_reaction": "全线暴跌，流动性枯竭。",
+          "t5_reaction": "市场进入长期震荡筑底期。",
+          "lesson": "加密资产脆弱性极高，需警惕杠杆连锁清算。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "比特币价格",
+          "threshold": "> 55000美元",
+          "action_implication": "趋势反转，可适度回补仓位。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "比特币价格",
+          "threshold": "< 45000美元",
+          "action_implication": "触发止损，清空加密相关敞口。"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "比特币跌破5万美元为2024年8月初以来首次日内跌54a": {
+      "one_liner": "加密资产流动性收紧，AI算力挤占加密挖矿资本，短期避险情绪升温。",
+      "expectation_gap": "市场此前预期加密货币作为数字黄金对冲通胀，现面临AI技术替代性风险与流动性抽离的双重压力。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "加密货币价格下跌直接冲击矿机及交易所板块。",
+          "stocks": [
+            {
+              "name": "Coinbase Global",
+              "code": "COIN",
+              "market": "美股",
+              "exposure_logic": "交易量与币价正相关，受市场情绪直接拖累。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "算力资源向AI大模型倾斜，挤压加密挖矿算力需求。",
+          "stocks": [
+            {
+              "name": "Marathon Digital H",
+              "code": "MARA",
+              "market": "美股",
+              "exposure_logic": "挖矿成本上升与币价下跌形成双杀。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "资金从高波动加密资产流向传统避险资产。",
+          "stocks": [
+            {
+              "name": "SPDR Gold Shares",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "避险资金回流黄金，对冲加密资产波动。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-05-12",
+          "event_title": "LUNA崩盘引发加密市场连锁反应",
+          "t1_reaction": "全线暴跌，流动性枯竭。",
+          "t5_reaction": "市场进入长期震荡筑底期。",
+          "lesson": "加密资产脆弱性极高，需警惕杠杆连锁清算。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "比特币价格",
+          "threshold": "> 55000美元",
+          "action_implication": "趋势反转，可适度回补仓位。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "比特币价格",
+          "threshold": "< 45000美元",
+          "action_implication": "触发止损，清空加密相关敞口。"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "evt_9bb231b0c65e": {
+      "one_liner": "密码安全担忧引发避险切换，资金从加密资产转向网安与量子计算防御。",
+      "expectation_gap": "市场对量子计算破解加密算法的担忧从理论转向实操定价，导致加密资产折价与网安板块溢价。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "加密资产因安全担忧遭抛售，网安板块获避险资金流入。",
+          "stocks": [
+            {
+              "name": "CrowdStrike Holdin",
+              "code": "CRWD",
+              "market": "美股",
+              "exposure_logic": "网安需求刚性，受益于安全焦虑提升。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "量子计算防御技术成为企业IT支出新增长点。",
+          "stocks": [
+            {
+              "name": "IonQ",
+              "code": "IONQ",
+              "market": "美股",
+              "exposure_logic": "量子计算龙头，受益于后量子密码学研发需求。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险情绪推升黄金作为终极价值存储地位。",
+          "stocks": [
+            {
+              "name": "紫金矿业",
+              "code": "601899.SH",
+              "market": "A股",
+              "exposure_logic": "黄金价格上涨直接增厚矿企利润。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-07-19",
+          "event_title": "全球IT系统大规模故障",
+          "t1_reaction": "网安板块短期脉冲上涨。",
+          "t5_reaction": "企业加大网安预算，相关公司估值中枢上移。",
+          "lesson": "安全焦虑是科技板块长期的估值溢价来源。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "网安ETF(CIBR)相对大盘超额收益",
+          "threshold": "> 2%",
+          "action_implication": "加仓网安板块龙头。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "网安板块波动率",
+          "threshold": "> 30%",
+          "action_implication": "波动过大，减仓规避获利回吐。"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "密码安全惊魂比特币一度暴跌14网安量子计算与黄金大涨科技": {
+      "one_liner": "密码安全担忧引发避险切换，资金从加密资产转向网安与量子计算防御。",
+      "expectation_gap": "市场对量子计算破解加密算法的担忧从理论转向实操定价，导致加密资产折价与网安板块溢价。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "加密资产因安全担忧遭抛售，网安板块获避险资金流入。",
+          "stocks": [
+            {
+              "name": "CrowdStrike Holdin",
+              "code": "CRWD",
+              "market": "美股",
+              "exposure_logic": "网安需求刚性，受益于安全焦虑提升。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "量子计算防御技术成为企业IT支出新增长点。",
+          "stocks": [
+            {
+              "name": "IonQ",
+              "code": "IONQ",
+              "market": "美股",
+              "exposure_logic": "量子计算龙头，受益于后量子密码学研发需求。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险情绪推升黄金作为终极价值存储地位。",
+          "stocks": [
+            {
+              "name": "紫金矿业",
+              "code": "601899.SH",
+              "market": "A股",
+              "exposure_logic": "黄金价格上涨直接增厚矿企利润。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-07-19",
+          "event_title": "全球IT系统大规模故障",
+          "t1_reaction": "网安板块短期脉冲上涨。",
+          "t5_reaction": "企业加大网安预算，相关公司估值中枢上移。",
+          "lesson": "安全焦虑是科技板块长期的估值溢价来源。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "网安ETF(CIBR)相对大盘超额收益",
+          "threshold": "> 2%",
+          "action_implication": "加仓网安板块龙头。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "网安板块波动率",
+          "threshold": "> 30%",
+          "action_implication": "波动过大，减仓规避获利回吐。"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "evt_4c258615f4bf": {
+      "one_liner": "地缘政治与监管压力常态化，英伟达面临长期听证风险，压制估值扩张。",
+      "expectation_gap": "市场此前认为AI监管是短期噪音，但听证会排期至2027年显示监管将成为英伟达长期经营的结构性约束。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "监管不确定性压制英伟达估值溢价。",
+          "stocks": [
+            {
+              "name": "NVIDIA",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "核心业务受出口管制与反垄断听证双重压力。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "供应链担忧扩散，下游云厂商资本开支节奏可能放缓。",
+          "stocks": [
+            {
+              "name": "Microsoft",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "作为英伟达最大客户，受供应链监管风险波及。",
+              "direction": "mixed"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "资金流向监管风险较低的软件与服务板块。",
+          "stocks": [
+            {
+              "name": "Oracle",
+              "code": "ORCL",
+              "market": "美股",
+              "exposure_logic": "相对硬件，软件服务受地缘监管影响较小。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2020-07-29",
+          "event_title": "美国科技巨头反垄断听证会",
+          "t1_reaction": "股价短期承压。",
+          "t5_reaction": "市场消化监管预期，回归基本面驱动。",
+          "lesson": "监管听证会通常是长期利空，短期波动后回归业绩。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "英伟达季度营收增速",
+          "threshold": "> 50%",
+          "action_implication": "业绩增长足以覆盖监管折价，维持持有。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "英伟达市盈率(PE)",
+          "threshold": "< 30倍",
+          "action_implication": "估值逻辑崩塌，清仓离场。"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "美国众议院meeks2027年还将要求英伟达ceo黄仁勋": {
+      "one_liner": "地缘政治与监管压力常态化，英伟达面临长期听证风险，压制估值扩张。",
+      "expectation_gap": "市场此前认为AI监管是短期噪音，但听证会排期至2027年显示监管将成为英伟达长期经营的结构性约束。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "监管不确定性压制英伟达估值溢价。",
+          "stocks": [
+            {
+              "name": "NVIDIA",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "核心业务受出口管制与反垄断听证双重压力。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "供应链担忧扩散，下游云厂商资本开支节奏可能放缓。",
+          "stocks": [
+            {
+              "name": "Microsoft",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "作为英伟达最大客户，受供应链监管风险波及。",
+              "direction": "mixed"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "资金流向监管风险较低的软件与服务板块。",
+          "stocks": [
+            {
+              "name": "Oracle",
+              "code": "ORCL",
+              "market": "美股",
+              "exposure_logic": "相对硬件，软件服务受地缘监管影响较小。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2020-07-29",
+          "event_title": "美国科技巨头反垄断听证会",
+          "t1_reaction": "股价短期承压。",
+          "t5_reaction": "市场消化监管预期，回归基本面驱动。",
+          "lesson": "监管听证会通常是长期利空，短期波动后回归业绩。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "英伟达季度营收增速",
+          "threshold": "> 50%",
+          "action_implication": "业绩增长足以覆盖监管折价，维持持有。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "英伟达市盈率(PE)",
+          "threshold": "< 30倍",
+          "action_implication": "估值逻辑崩塌，清仓离场。"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "evt_9c630fec847b": {
+      "one_liner": "中东地缘外交协调，伊朗制裁预期边际缓和，利好油价下行与区域稳定。",
+      "expectation_gap": "市场此前计价中东冲突升级风险，若美伊沟通渠道建立，将显著降低地缘溢价，利空原油。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "地缘溢价消退，原油价格承压。",
+          "stocks": [
+            {
+              "name": "United States Oil",
+              "code": "USO",
+              "market": "美股",
+              "exposure_logic": "直接跟踪油价，受地缘缓和利空影响。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "航空与物流板块成本压力减轻，利润率改善。",
+          "stocks": [
+            {
+              "name": "中国国航",
+              "code": "00753.HK",
+              "market": "港股",
+              "exposure_logic": "燃油成本占比较高，油价下跌直接增厚利润。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险资产需求下降，资金流向风险资产。",
+          "stocks": [
+            {
+              "name": "iShares MSCI Emerg",
+              "code": "EEM",
+              "market": "美股",
+              "exposure_logic": "地缘稳定利好新兴市场风险偏好修复。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2015-07-14",
+          "event_title": "伊核协议达成",
+          "t1_reaction": "油价大幅跳水。",
+          "t5_reaction": "能源板块持续低迷，航空板块走强。",
+          "lesson": "地缘外交突破对大宗商品价格具有决定性影响。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "布伦特原油价格",
+          "threshold": "< 70美元/桶",
+          "action_implication": "加仓航空及物流板块。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "中东地缘冲突指数",
+          "threshold": "> 80",
+          "action_implication": "外交失败，立即回补能源多头。"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "报道万斯会见卡塔尔阿联酋官员协调对伊朗外交沟通": {
+      "one_liner": "中东地缘外交协调，伊朗制裁预期边际缓和，利好油价下行与区域稳定。",
+      "expectation_gap": "市场此前计价中东冲突升级风险，若美伊沟通渠道建立，将显著降低地缘溢价，利空原油。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "地缘溢价消退，原油价格承压。",
+          "stocks": [
+            {
+              "name": "United States Oil",
+              "code": "USO",
+              "market": "美股",
+              "exposure_logic": "直接跟踪油价，受地缘缓和利空影响。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "航空与物流板块成本压力减轻，利润率改善。",
+          "stocks": [
+            {
+              "name": "中国国航",
+              "code": "00753.HK",
+              "market": "港股",
+              "exposure_logic": "燃油成本占比较高，油价下跌直接增厚利润。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险资产需求下降，资金流向风险资产。",
+          "stocks": [
+            {
+              "name": "iShares MSCI Emerg",
+              "code": "EEM",
+              "market": "美股",
+              "exposure_logic": "地缘稳定利好新兴市场风险偏好修复。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2015-07-14",
+          "event_title": "伊核协议达成",
+          "t1_reaction": "油价大幅跳水。",
+          "t5_reaction": "能源板块持续低迷，航空板块走强。",
+          "lesson": "地缘外交突破对大宗商品价格具有决定性影响。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "布伦特原油价格",
+          "threshold": "< 70美元/桶",
+          "action_implication": "加仓航空及物流板块。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "中东地缘冲突指数",
+          "threshold": "> 80",
+          "action_implication": "外交失败，立即回补能源多头。"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "evt_e55535f2706c": {
+      "one_liner": "AI算力投资回报率质疑与监管合规担忧共振，直接引发美股半导体板块杀估值与流动性踩踏。",
+      "expectation_gap": "市场此前过度押注AI资本开支无上限扩张，当前对硬件变现周期拉长预期不足，高估值泡沫面临挤压。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "AI算力龙头硬件需求预期降温，直接拖累业绩增长兑现度。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "AI芯片出货与毛利率预期受压",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "上游代工与AI基础设施供应商面临订单环比增速放缓风险。",
+          "stocks": [
+            {
+              "name": "台积电",
+              "code": "TSM",
+              "market": "美股",
+              "exposure_logic": "高端先进工艺订单景气度动摇",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "科技成长股抱团瓦解，资金流向防御性板块与黄金。",
+          "stocks": [
+            {
+              "name": "SPDR黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "避险资金流出高估值科技转向硬资产",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-03-08",
+          "event_title": "AI硬件高位回调与算力泡沫担忧",
+          "t1_reaction": "半导体板块全线重挫，纳指单日跌超1.5%",
+          "t5_reaction": "经历震荡消化后由财报超预期带动企稳回升",
+          "lesson": "高估值阶段对算力资本开支边际变化极度敏感"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "费城半导体指数回稳",
+          "threshold": "收复5日均线且成交量放大",
+          "action_implication": "逢低左侧回补龙头硬件标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "NVDA跌破200日均线支撑",
+          "threshold": "放量跌破关键技术位",
+          "action_implication": "清仓高贝塔AI科技股进行防守"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "受人工智能相关担忧持续影响英伟达股价大跌美股全线下挫": {
+      "one_liner": "AI算力投资回报率质疑与监管合规担忧共振，直接引发美股半导体板块杀估值与流动性踩踏。",
+      "expectation_gap": "市场此前过度押注AI资本开支无上限扩张，当前对硬件变现周期拉长预期不足，高估值泡沫面临挤压。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "AI算力龙头硬件需求预期降温，直接拖累业绩增长兑现度。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "AI芯片出货与毛利率预期受压",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "上游代工与AI基础设施供应商面临订单环比增速放缓风险。",
+          "stocks": [
+            {
+              "name": "台积电",
+              "code": "TSM",
+              "market": "美股",
+              "exposure_logic": "高端先进工艺订单景气度动摇",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "科技成长股抱团瓦解，资金流向防御性板块与黄金。",
+          "stocks": [
+            {
+              "name": "SPDR黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "避险资金流出高估值科技转向硬资产",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-03-08",
+          "event_title": "AI硬件高位回调与算力泡沫担忧",
+          "t1_reaction": "半导体板块全线重挫，纳指单日跌超1.5%",
+          "t5_reaction": "经历震荡消化后由财报超预期带动企稳回升",
+          "lesson": "高估值阶段对算力资本开支边际变化极度敏感"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "费城半导体指数回稳",
+          "threshold": "收复5日均线且成交量放大",
+          "action_implication": "逢低左侧回补龙头硬件标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "NVDA跌破200日均线支撑",
+          "threshold": "放量跌破关键技术位",
+          "action_implication": "清仓高贝塔AI科技股进行防守"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "evt_d526a00bffc6": {
+      "one_liner": "高层政治表态缓和监管打击预期，边际对冲英伟达近期面临的反垄断与地缘审查压力。",
+      "expectation_gap": "市场此前担忧极端产业政策制裁，官方背书暂时延缓了供应链重组带来的冲击。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "政治风险溢价阶段性回落，核心半导体资产估值修复。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "政策不确定性溢价下降",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "全球GPU供应链上下游企业情绪得到短暂支撑。",
+          "stocks": [
+            {
+              "name": "阿斯麦",
+              "code": "ASML",
+              "market": "美股",
+              "exposure_logic": "设备出货政策环境边际缓和",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "科技板块系统性政策风险降温，风险偏好边际回暖。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "科技权重股整体估值压力减轻",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-12-15",
+          "event_title": "美国高层对半导体产业政策调整表态",
+          "t1_reaction": "相关科技股集体高开高走",
+          "t5_reaction": "受后续具体行政细则落地影响出现分化",
+          "lesson": "政治口头支持对短线情绪提振明显但需防范实际法案落地"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "半导体板块相对大盘超额收益",
+          "threshold": "连续3个交易日跑赢标普500",
+          "action_implication": "增配硬件龙头反弹敞口"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "国会参议院出台实质性限制法案",
+          "threshold": "通过委员会审议",
+          "action_implication": "迅速剥离政策敏感型资产"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "特朗普对黄仁勋的态度是否在反复横跳": {
+      "one_liner": "高层政治表态缓和监管打击预期，边际对冲英伟达近期面临的反垄断与地缘审查压力。",
+      "expectation_gap": "市场此前担忧极端产业政策制裁，官方背书暂时延缓了供应链重组带来的冲击。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "政治风险溢价阶段性回落，核心半导体资产估值修复。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "政策不确定性溢价下降",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "全球GPU供应链上下游企业情绪得到短暂支撑。",
+          "stocks": [
+            {
+              "name": "阿斯麦",
+              "code": "ASML",
+              "market": "美股",
+              "exposure_logic": "设备出货政策环境边际缓和",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "科技板块系统性政策风险降温，风险偏好边际回暖。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "科技权重股整体估值压力减轻",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-12-15",
+          "event_title": "美国高层对半导体产业政策调整表态",
+          "t1_reaction": "相关科技股集体高开高走",
+          "t5_reaction": "受后续具体行政细则落地影响出现分化",
+          "lesson": "政治口头支持对短线情绪提振明显但需防范实际法案落地"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "半导体板块相对大盘超额收益",
+          "threshold": "连续3个交易日跑赢标普500",
+          "action_implication": "增配硬件龙头反弹敞口"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "国会参议院出台实质性限制法案",
+          "threshold": "通过委员会审议",
+          "action_implication": "迅速剥离政策敏感型资产"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "evt_20a9d0657534": {
+      "one_liner": "超预期非农就业引发宏观流动性焦虑与AI板块盈利兑现恐慌共振，美股科技股遭遇多杀多。",
+      "expectation_gap": "市场低估了强劲非农对降息预期压制与高估值科技股脆弱性的双重叠加效应。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "高估值高贝塔科技巨头与算力新星遭遇集中抛售。",
+          "stocks": [
+            {
+              "name": "特斯拉",
+              "code": "TSLA",
+              "market": "美股",
+              "exposure_logic": "高估值成长股遭流动性无差别杀跌",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "初创算力云服务商及AI基础设施板块融资流动性收紧。",
+          "stocks": [
+            {
+              "name": "AMD",
+              "code": "AMD",
+              "market": "美股",
+              "exposure_logic": "芯片同业估值体系跟随英伟达同步下移",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "美债收益率上行压制权益资产估值，国债现避险配置需求。",
+          "stocks": [
+            {
+              "name": "20年以上美国国债ETF",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "宏观数据落地后利率见顶预期带来买盘",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-04-05",
+          "event_title": "超预期非农就业引发美股大跌",
+          "t1_reaction": "纳指大幅低开低走，科技股集体重挫",
+          "t5_reaction": "市场消化宏观数据后进入震荡筑底阶段",
+          "lesson": "宏观流动性收紧预期对高估值AI资产构成直接压制"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美国10年期国债收益率回落",
+          "threshold": "跌破4.25%关口",
+          "action_implication": "分批吸纳超跌的高成长科技标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "纳斯达克100指数跌破200日均线",
+          "threshold": "有效跌破且无量反弹",
+          "action_implication": "全面降低权益仓位至防御水平"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "纳斯达克100指数跌幅扩大至225标普跌11半导体指数跌": {
+      "one_liner": "超预期非农就业引发宏观流动性焦虑与AI板块盈利兑现恐慌共振，美股科技股遭遇多杀多。",
+      "expectation_gap": "市场低估了强劲非农对降息预期压制与高估值科技股脆弱性的双重叠加效应。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "高估值高贝塔科技巨头与算力新星遭遇集中抛售。",
+          "stocks": [
+            {
+              "name": "特斯拉",
+              "code": "TSLA",
+              "market": "美股",
+              "exposure_logic": "高估值成长股遭流动性无差别杀跌",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "初创算力云服务商及AI基础设施板块融资流动性收紧。",
+          "stocks": [
+            {
+              "name": "AMD",
+              "code": "AMD",
+              "market": "美股",
+              "exposure_logic": "芯片同业估值体系跟随英伟达同步下移",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "美债收益率上行压制权益资产估值，国债现避险配置需求。",
+          "stocks": [
+            {
+              "name": "20年以上美国国债ETF",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "宏观数据落地后利率见顶预期带来买盘",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-04-05",
+          "event_title": "超预期非农就业引发美股大跌",
+          "t1_reaction": "纳指大幅低开低走，科技股集体重挫",
+          "t5_reaction": "市场消化宏观数据后进入震荡筑底阶段",
+          "lesson": "宏观流动性收紧预期对高估值AI资产构成直接压制"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美国10年期国债收益率回落",
+          "threshold": "跌破4.25%关口",
+          "action_implication": "分批吸纳超跌的高成长科技标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "纳斯达克100指数跌破200日均线",
+          "threshold": "有效跌破且无量反弹",
+          "action_implication": "全面降低权益仓位至防御水平"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "evt_f656af6796c9": {
+      "one_liner": "头部大模型商业化变现遭遇瓶颈且新品迭代不及预期，直接证伪生成式AI短期爆发式创收逻辑。",
+      "expectation_gap": "市场此前预期大模型厂商将持续保持高速营收翻倍，商业化落地速度低于估值透支速度。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "未上市行业龙头商业化受阻，一级市场估值泡沫面临挤压。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "作为OpenAI核心股东与云伙伴面临投资回报率质疑",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "AI应用层软件公司因基础模型性价比瓶颈导致付费意愿减弱。",
+          "stocks": [
+            {
+              "name": "Palantir",
+              "code": "PLTR",
+              "market": "美股",
+              "exposure_logic": "企业级AI部署落地进度受大模型瓶颈拖累",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "风险资本从纯AI软件概念撤出，转向传统高分红价值股。",
+          "stocks": [
+            {
+              "name": "标普高股息ETF",
+              "code": "NOBL",
+              "market": "美股",
+              "exposure_logic": "资金追逐具备真实自由现金流的传统行业",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-08-10",
+          "event_title": "大模型新版本性能引发市场对其边际效益递减的讨论",
+          "t1_reaction": "AI应用板块盘中普跌",
+          "t5_reaction": "资金转向基础设施相对稳健的云巨头",
+          "lesson": "大模型迭代速度一旦放缓，应用层变现预期将迅速降温"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "SaaS板块企业年化经常性收入增速回升",
+          "threshold": "环比增速超25%",
+          "action_implication": "配置AI应用层商业化领先企业"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "大模型厂商营收缺口扩大至30%以上",
+          "threshold": "官方财报或主流媒体确凿披露",
+          "action_implication": "彻底剥离纯AI软件初创类概念敞口"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "报道称在潜在ipo之前openai的营收未达预期缺口近2": {
+      "one_liner": "头部大模型商业化变现遭遇瓶颈且新品迭代不及预期，直接证伪生成式AI短期爆发式创收逻辑。",
+      "expectation_gap": "市场此前预期大模型厂商将持续保持高速营收翻倍，商业化落地速度低于估值透支速度。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "未上市行业龙头商业化受阻，一级市场估值泡沫面临挤压。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "作为OpenAI核心股东与云伙伴面临投资回报率质疑",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "AI应用层软件公司因基础模型性价比瓶颈导致付费意愿减弱。",
+          "stocks": [
+            {
+              "name": "Palantir",
+              "code": "PLTR",
+              "market": "美股",
+              "exposure_logic": "企业级AI部署落地进度受大模型瓶颈拖累",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "风险资本从纯AI软件概念撤出，转向传统高分红价值股。",
+          "stocks": [
+            {
+              "name": "标普高股息ETF",
+              "code": "NOBL",
+              "market": "美股",
+              "exposure_logic": "资金追逐具备真实自由现金流的传统行业",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-08-10",
+          "event_title": "大模型新版本性能引发市场对其边际效益递减的讨论",
+          "t1_reaction": "AI应用板块盘中普跌",
+          "t5_reaction": "资金转向基础设施相对稳健的云巨头",
+          "lesson": "大模型迭代速度一旦放缓，应用层变现预期将迅速降温"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "SaaS板块企业年化经常性收入增速回升",
+          "threshold": "环比增速超25%",
+          "action_implication": "配置AI应用层商业化领先企业"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "大模型厂商营收缺口扩大至30%以上",
+          "threshold": "官方财报或主流媒体确凿披露",
+          "action_implication": "彻底剥离纯AI软件初创类概念敞口"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "evt_45371ab34bf4": {
+      "one_liner": "特斯拉FSD在国内加速落地并实质性收费，标志着高阶智驾从期货走向现货并开启商业化变现。",
+      "expectation_gap": "市场此前预期外资智驾入华审批漫长且面临合规阻碍，当前落地速度显著超预期。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "特斯拉中国智驾软件服务迎来直接现金流贡献。",
+          "stocks": [
+            {
+              "name": "特斯拉",
+              "code": "TSLA",
+              "market": "美股",
+              "exposure_logic": "软件服务毛利率与高阶智驾落地兑现",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "国内智驾产业链硬件及整车竞争加剧，倒逼本土车企加速智驾迭代。",
+          "stocks": [
+            {
+              "name": "比亚迪股份",
+              "code": "01211.HK",
+              "market": "港股",
+              "exposure_logic": "面临外资高阶智驾在华商业化竞争压力",
+              "direction": "mixed"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "智能汽车板块景气度推升，带动A股/港股智能驾驶主题投资热度。",
+          "stocks": [
+            {
+              "name": "德赛西威",
+              "code": "002920.SZ",
+              "market": "A股",
+              "exposure_logic": "国内智能座舱与智驾域控制器受益行业渗透率提升",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-11-17",
+          "event_title": "国内准入政策放宽推动智驾板块大涨",
+          "t1_reaction": "智驾指数单日涨幅超3%",
+          "t5_reaction": "龙头个股因销量兑现分化，优质供应链持续走强",
+          "lesson": "特斯拉FSD实质性推进将彻底激活国内智驾产业链估值"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "特斯拉国内FSD首批选装率超出预期",
+          "threshold": "选装渗透率突破15%",
+          "action_implication": "超配智能驾驶域控制器与传感器核心标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "智驾套件开通审批周期显著延长",
+          "threshold": "交付后开通等待期超2个月",
+          "action_implication": "减持智驾概念中估值过高的纯概念股"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "这回中国车主真收到了特斯拉fsdv14首批涉及十款车型": {
+      "one_liner": "特斯拉FSD在国内加速落地并实质性收费，标志着高阶智驾从期货走向现货并开启商业化变现。",
+      "expectation_gap": "市场此前预期外资智驾入华审批漫长且面临合规阻碍，当前落地速度显著超预期。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "特斯拉中国智驾软件服务迎来直接现金流贡献。",
+          "stocks": [
+            {
+              "name": "特斯拉",
+              "code": "TSLA",
+              "market": "美股",
+              "exposure_logic": "软件服务毛利率与高阶智驾落地兑现",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "国内智驾产业链硬件及整车竞争加剧，倒逼本土车企加速智驾迭代。",
+          "stocks": [
+            {
+              "name": "比亚迪股份",
+              "code": "01211.HK",
+              "market": "港股",
+              "exposure_logic": "面临外资高阶智驾在华商业化竞争压力",
+              "direction": "mixed"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "智能汽车板块景气度推升，带动A股/港股智能驾驶主题投资热度。",
+          "stocks": [
+            {
+              "name": "德赛西威",
+              "code": "002920.SZ",
+              "market": "A股",
+              "exposure_logic": "国内智能座舱与智驾域控制器受益行业渗透率提升",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-11-17",
+          "event_title": "国内准入政策放宽推动智驾板块大涨",
+          "t1_reaction": "智驾指数单日涨幅超3%",
+          "t5_reaction": "龙头个股因销量兑现分化，优质供应链持续走强",
+          "lesson": "特斯拉FSD实质性推进将彻底激活国内智驾产业链估值"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "特斯拉国内FSD首批选装率超出预期",
+          "threshold": "选装渗透率突破15%",
+          "action_implication": "超配智能驾驶域控制器与传感器核心标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "智驾套件开通审批周期显著延长",
+          "threshold": "交付后开通等待期超2个月",
+          "action_implication": "减持智驾概念中估值过高的纯概念股"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "evt_d7600a981946": {
+      "one_liner": "阿里开源模型登顶Hugging Face生态验证开源路线生命力，但凸显开源与闭源商业化时间差。",
+      "expectation_gap": "市场此前担忧开源生态全面落后，当前证明开源模型在特定场景具备与闭源厂商正面对抗能力。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "国内大厂开源技术路线获全球开发者社区高度认可。",
+          "stocks": [
+            {
+              "name": "阿里巴巴-W",
+              "code": "09988.HK",
+              "market": "港股",
+              "exposure_logic": "Qwen大模型生态影响力提升利好云业务拓展",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "开源大模型普及大幅降低下游企业AI部署成本，加速行业应用落地。",
+          "stocks": [
+            {
+              "name": "科大讯飞",
+              "code": "002230.SZ",
+              "market": "A股",
+              "exposure_logic": "基于优秀开源底座加速垂直行业AI商业化变现",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "算力降本预期推升算力租赁及下游应用端性价比估值逻辑。",
+          "stocks": [
+            {
+              "name": "恒生科技指数ETF",
+              "code": "03033.HK",
+              "market": "港股",
+              "exposure_logic": "受益于中国AI资产在全球开源社区地位重估",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-05-10",
+          "event_title": "国内大模型开源发布引发开发者社区热潮",
+          "t1_reaction": "相关港股互联网科技股震荡偏强",
+          "t5_reaction": "随海外算力风向波动，应用端估值中枢逐步抬升",
+          "lesson": "开源社区热度能够有效转化为云厂商的企业客户粘性"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "Hugging Face下载量与API调用量激增",
+          "threshold": "周环比增速超50%",
+          "action_implication": "积极配置国内云服务与大模型开源受益标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "闭源竞争对手发布跨代产品拉大性能差距",
+          "threshold": "基准测试落后时间扩大至6个月以上",
+          "action_implication": "收缩AI基础设施及开源产业链投资敞口"
+        }
+      ],
+      "_ts": 1796411399.593809
+    },
+    "阿里qwen3827b成为huggingface点赞最多": {
+      "one_liner": "阿里开源模型登顶Hugging Face生态验证开源路线生命力，但凸显开源与闭源商业化时间差。",
+      "expectation_gap": "市场此前担忧开源生态全面落后，当前证明开源模型在特定场景具备与闭源厂商正面对抗能力。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "国内大厂开源技术路线获全球开发者社区高度认可。",
+          "stocks": [
+            {
+              "name": "阿里巴巴-W",
+              "code": "09988.HK",
+              "market": "港股",
+              "exposure_logic": "Qwen大模型生态影响力提升利好云业务拓展",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "开源大模型普及大幅降低下游企业AI部署成本，加速行业应用落地。",
+          "stocks": [
+            {
+              "name": "科大讯飞",
+              "code": "002230.SZ",
+              "market": "A股",
+              "exposure_logic": "基于优秀开源底座加速垂直行业AI商业化变现",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "算力降本预期推升算力租赁及下游应用端性价比估值逻辑。",
+          "stocks": [
+            {
+              "name": "恒生科技指数ETF",
+              "code": "03033.HK",
+              "market": "港股",
+              "exposure_logic": "受益于中国AI资产在全球开源社区地位重估",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-05-10",
+          "event_title": "国内大模型开源发布引发开发者社区热潮",
+          "t1_reaction": "相关港股互联网科技股震荡偏强",
+          "t5_reaction": "随海外算力风向波动，应用端估值中枢逐步抬升",
+          "lesson": "开源社区热度能够有效转化为云厂商的企业客户粘性"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "Hugging Face下载量与API调用量激增",
+          "threshold": "周环比增速超50%",
+          "action_implication": "积极配置国内云服务与大模型开源受益标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "闭源竞争对手发布跨代产品拉大性能差距",
+          "threshold": "基准测试落后时间扩大至6个月以上",
+          "action_implication": "收缩AI基础设施及开源产业链投资敞口"
+        }
+      ],
+      "_ts": 1796411399.593809
     }
   }
 }
