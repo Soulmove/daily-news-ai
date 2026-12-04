@@ -1,7 +1,7 @@
 {
   "schema_version": "4.1",
-  "generated_at": "2026-12-04T02:10:45+08:00",
-  "batch_id": "smart-20261204-021045",
+  "generated_at": "2026-12-04T17:41:13+08:00",
+  "batch_id": "smart-20261204-174113",
   "note": "基于公开官方日程与权威信源建立的客观验证观察题，事件实锤或到期后自动核验开奖。",
   "predictions": [
     {
@@ -203,9 +203,9 @@
       ],
       "core_assumption": "直接以美联储官网 12 月 10 日 03:00 FOMC 正式决议数字结算",
       "invalidation_trigger": "11 月 25 日核心 PCE 与 12 月非农就业超预期回落",
-      "probability_pct": 44,
+      "probability_pct": 62,
       "probability_note": "锚定北京时间 2026 年 12 月 10 日 03:00 美联储议息声明官方利率数字自动开奖",
-      "current_judgment": "美联储官员对通胀与利率路径尚存分歧；重点跟踪 11 月 25 日美国 PCE 与 12 月非农数据对 12 月 10 日决议的最终指引",
+      "current_judgment": "最新动态：印度通胀突破6%阈值！央行一次性加息50个基点超预期；聚焦 11 月 25 日 PCE 与 12 月非农对北京时间 12 月 10 日 03:00 FOMC 决议的定价指引",
       "current_judgment_en": "Fed officials highlight sticky inflation; PCE & NFP will decide whether Dec 10 brings another hike.",
       "versions": [
         {
@@ -259,10 +259,10 @@
         },
         {
           "version": 8,
-          "updated_at": "2026-12-03T00:07:21+08:00",
-          "judgment": "最新动态：欧洲央行首席经济学家连恩：若无意外变化 在下次会议上加息将是明智之举；聚焦 11 月 25 日 PCE 与 12 月非农对北京时间 12 月 10 日 03:00 FOMC 决议的定价指引",
+          "updated_at": "2026-12-04T17:41:13+08:00",
+          "judgment": "最新动态：印度通胀突破6%阈值！央行一次性加息50个基点超预期；聚焦 11 月 25 日 PCE 与 12 月非农对北京时间 12 月 10 日 03:00 FOMC 决议的定价指引",
           "probability_pct": 62,
-          "reason": "参考最新美联储报道：欧洲央行首席经济学家连恩：若无意外变化…"
+          "reason": "参考最新美联储报道：印度通胀突破6%阈值！央行一次性加息50个基点超预期"
         }
       ],
       "settlement": null
@@ -815,7 +815,7 @@
     {
       "prediction_id": "pred_live_us_nfp_nov_2026",
       "mode": "live",
-      "status": "open",
+      "status": "settled",
       "category": "macro",
       "title": "12 月 4 日美国 11 月非农新增就业人数能否突破 15 万人？",
       "title_en": "Will US November Nonfarm Payrolls exceed 150K on Dec 4?",
@@ -838,7 +838,7 @@
       "invalidation_trigger": "美国政府预算停摆推迟统计",
       "probability_pct": 52,
       "probability_note": "基于公开官方日程与权威信源建立的客观验证观察题，事件实锤或到期后自动核验开奖",
-      "current_judgment": "作为 12 月 10 日美联储议息前最重磅的就业成绩单，15 万关口将直接决定是否继续加息",
+      "current_judgment": "美国劳工统计局公布的11月非农数据未达15万人门槛，预测落空。",
       "versions": [
         {
           "version": 1,
@@ -846,9 +846,23 @@
           "judgment": "作为 12 月 10 日美联储议息前最重磅的就业成绩单，15 万关口将直接决定是否继续加息",
           "probability_pct": 52,
           "reason": "12 月 4 日美国非农报告决定 12 月 FOMC 走向"
+        },
+        {
+          "version": 2,
+          "updated_at": "2026-12-04T17:41:13+08:00",
+          "judgment": "美国劳工统计局公布的11月非农数据未达15万人门槛，预测落空。",
+          "probability_pct": 0,
+          "reason": "事件实锤达成开奖条件，自动结算完成"
         }
       ],
-      "settlement": null
+      "settlement": {
+        "outcome": "incorrect",
+        "settled_at": "2026-12-04T17:41:13+08:00",
+        "evidence_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBqV1JYSVg5cGZ1M1cxVkdfd0hWSFZYcW8yeF9waWxUajMtZ3YtcXlQMXpnTmxjMHRoai1QSDluYjViZ0k4Z3ZOMHkzamFkbUE?oc=5",
+        "evidence_title": "非农或难撼动美联储鹰派立场，加息50个基点的选项尚未排除？-市场参考",
+        "note": "美国劳工统计局公布的11月非农数据未达15万人门槛，预测落空。",
+        "brier_score": 0.2704
+      }
     },
     {
       "prediction_id": "pred_live_cewc_fiscal_2027",

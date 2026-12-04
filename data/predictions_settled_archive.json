@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-04T02:10:45+08:00",
+  "updated_at": "2026-12-04T17:41:13+08:00",
   "settled": {
     "pred_seed_nvda_sec_502": {
       "prediction_id": "pred_seed_nvda_sec_502",
@@ -696,6 +696,58 @@
         "evidence_title": "韩国政府本周内是否会正式动用股市平准基金入场护盘？",
         "note": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
         "brier_score": 0.1764
+      }
+    },
+    "pred_live_us_nfp_nov_2026": {
+      "prediction_id": "pred_live_us_nfp_nov_2026",
+      "mode": "live",
+      "status": "settled",
+      "category": "macro",
+      "title": "12 月 4 日美国 11 月非农新增就业人数能否突破 15 万人？",
+      "title_en": "Will US November Nonfarm Payrolls exceed 150K on Dec 4?",
+      "target_entity_id": "ent_macro_fomc",
+      "target_entity": "美国劳工部非农就业 (BLS)",
+      "question": "12 月 4 日晚公布的 11 月美国非农季调后就业增量是否大于或等于 15 万人？",
+      "question_en": "On Dec 4, 2026, will US November Nonfarm Payrolls print >= 150,000?",
+      "created_at": "2026-11-24T12:11:51+08:00",
+      "due_at": "2026-12-04T22:30:00+08:00",
+      "win_rule": "美国劳工统计局 (BLS) 公布 11 月非农新增就业 >= 15.0 万人",
+      "lose_rule": "官方公布 11 月非农新增就业低于 15.0 万人",
+      "indeterminate_rule": "BLS 因不可抗力推迟发布就业报告",
+      "supporting_evidence": [
+        "年底消费季临时用工与服务业岗位仍提供一定用工韧性"
+      ],
+      "opposing_evidence": [
+        "大科技公司及部分制造业裁员消息增多，高利率正逐步向就业市场降温传导"
+      ],
+      "core_assumption": "直接按 12 月 4 日 BLS 初值公告数字结算",
+      "invalidation_trigger": "美国政府预算停摆推迟统计",
+      "probability_pct": 52,
+      "probability_note": "基于公开官方日程与权威信源建立的客观验证观察题，事件实锤或到期后自动核验开奖",
+      "current_judgment": "美国劳工统计局公布的11月非农数据未达15万人门槛，预测落空。",
+      "versions": [
+        {
+          "version": 1,
+          "updated_at": "2026-11-24T12:11:51+08:00",
+          "judgment": "作为 12 月 10 日美联储议息前最重磅的就业成绩单，15 万关口将直接决定是否继续加息",
+          "probability_pct": 52,
+          "reason": "12 月 4 日美国非农报告决定 12 月 FOMC 走向"
+        },
+        {
+          "version": 2,
+          "updated_at": "2026-12-04T17:41:13+08:00",
+          "judgment": "美国劳工统计局公布的11月非农数据未达15万人门槛，预测落空。",
+          "probability_pct": 0,
+          "reason": "事件实锤达成开奖条件，自动结算完成"
+        }
+      ],
+      "settlement": {
+        "outcome": "incorrect",
+        "settled_at": "2026-12-04T17:41:13+08:00",
+        "evidence_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBqV1JYSVg5cGZ1M1cxVkdfd0hWSFZYcW8yeF9waWxUajMtZ3YtcXlQMXpnTmxjMHRoai1QSDluYjViZ0k4Z3ZOMHkzamFkbUE?oc=5",
+        "evidence_title": "非农或难撼动美联储鹰派立场，加息50个基点的选项尚未排除？-市场参考",
+        "note": "美国劳工统计局公布的11月非农数据未达15万人门槛，预测落空。",
+        "brier_score": 0.2704
       }
     }
   }
