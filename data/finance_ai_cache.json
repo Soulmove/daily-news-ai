@@ -1,6 +1,6 @@
 {
-  "ts": 1796435537.7231853,
-  "updated_at": "2026-12-05T09:48:22+08:00",
+  "ts": 1796467580.4636326,
+  "updated_at": "2026-12-05T18:42:46+08:00",
   "items": {
     "evt_1ae8461aecbd": {
       "one_liner": "地缘溢价推升避险资产，极远期降息押注压制美元实际利率，利好黄金与防守型资产。",
@@ -5117,6 +5117,746 @@
         }
       ],
       "_ts": 1796435537.7231853
+    },
+    "evt_293f7770c928": {
+      "one_liner": "霍尔木兹海峡通航受阻叠加卡塔尔北方气田扩建延期，推升全球液化天然气供给收缩预期。",
+      "expectation_gap": "市场此前预期中东地缘扰动可控，卡塔尔不可抗力常态化将重估冬季欧洲与亚洲LNG现货溢价。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "卡塔尔能源扩建受阻直接打击中东LNG远期增量，利好非中东天然气开采商。",
+          "stocks": [
+            {
+              "name": "切尼尔能源",
+              "code": "LNG",
+              "market": "美股",
+              "exposure_logic": "美国最大LNG出口商，直接受益于欧洲亚洲LNG现货价格上涨及替代需求",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "天然气价格飙升传导至国内海气进口商及煤炭替代板块。",
+          "stocks": [
+            {
+              "name": "中国海洋石油",
+              "code": "00883.HK",
+              "market": "港股",
+              "exposure_logic": "拥有长协及进口LNG气源，气价上涨增厚板块盈利弹性",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "能源成本上升引发输入性通胀隐忧，压制全球制造业估值。",
+          "stocks": [
+            {
+              "name": "标普能源ETF",
+              "code": "XLE",
+              "market": "美股",
+              "exposure_logic": "受益于化石能源板块整体景气度回升",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-03-01",
+          "event_title": "俄乌冲突爆发引发欧洲天然气危机",
+          "t1_reaction": "欧洲TTF天然气期货单日暴涨超30%",
+          "t5_reaction": "高位宽幅震荡，替代能源板块持续受资金追捧",
+          "lesson": "地缘导致的供给中断预期在短期内难以证伪，价格弹性远超常规周期品"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "欧洲TTF天然气期货价格",
+          "threshold": "突破 50 欧元/兆瓦时",
+          "action_implication": "加仓海外上游能源及国内煤炭化工替代龙头"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "霍尔木兹海峡通航恢复正常声明",
+          "threshold": "海峡航运保险费率回落 20%",
+          "action_implication": "立即止盈LNG贸易多头仓位，防范情绪退潮风险"
+        }
+      ],
+      "_ts": 1796467580.4636326
+    },
+    "财联社12月5日电卡塔尔能源事务国务大臣表示卡塔尔能源的": {
+      "one_liner": "霍尔木兹海峡通航受阻叠加卡塔尔北方气田扩建延期，推升全球液化天然气供给收缩预期。",
+      "expectation_gap": "市场此前预期中东地缘扰动可控，卡塔尔不可抗力常态化将重估冬季欧洲与亚洲LNG现货溢价。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "卡塔尔能源扩建受阻直接打击中东LNG远期增量，利好非中东天然气开采商。",
+          "stocks": [
+            {
+              "name": "切尼尔能源",
+              "code": "LNG",
+              "market": "美股",
+              "exposure_logic": "美国最大LNG出口商，直接受益于欧洲亚洲LNG现货价格上涨及替代需求",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "天然气价格飙升传导至国内海气进口商及煤炭替代板块。",
+          "stocks": [
+            {
+              "name": "中国海洋石油",
+              "code": "00883.HK",
+              "market": "港股",
+              "exposure_logic": "拥有长协及进口LNG气源，气价上涨增厚板块盈利弹性",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "能源成本上升引发输入性通胀隐忧，压制全球制造业估值。",
+          "stocks": [
+            {
+              "name": "标普能源ETF",
+              "code": "XLE",
+              "market": "美股",
+              "exposure_logic": "受益于化石能源板块整体景气度回升",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-03-01",
+          "event_title": "俄乌冲突爆发引发欧洲天然气危机",
+          "t1_reaction": "欧洲TTF天然气期货单日暴涨超30%",
+          "t5_reaction": "高位宽幅震荡，替代能源板块持续受资金追捧",
+          "lesson": "地缘导致的供给中断预期在短期内难以证伪，价格弹性远超常规周期品"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "欧洲TTF天然气期货价格",
+          "threshold": "突破 50 欧元/兆瓦时",
+          "action_implication": "加仓海外上游能源及国内煤炭化工替代龙头"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "霍尔木兹海峡通航恢复正常声明",
+          "threshold": "海峡航运保险费率回落 20%",
+          "action_implication": "立即止盈LNG贸易多头仓位，防范情绪退潮风险"
+        }
+      ],
+      "_ts": 1796467580.4636326
+    },
+    "evt_b183a3f53e23": {
+      "one_liner": "美国非农负增长未动摇下周加息定价，市场定价从过度激进转向重新审视滞胀风险。",
+      "expectation_gap": "市场此前博弈经济硬着陆引发降息预期，非农疲软但通胀黏性迫使利率维持更高更久。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "短期流动性紧缩预期反复，压制无盈利高估值成长股。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "高估值科技股对实际利率变化极为敏感",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "美债收益率曲线波动传导至全球汇率与跨国资本流动。",
+          "stocks": [
+            {
+              "name": "美元指数",
+              "code": "UUP",
+              "market": "美股",
+              "exposure_logic": "加息预期未熄灭支撑美元维持强势",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "滞胀预期推升避险与抗通胀资产配置价值。",
+          "stocks": [
+            {
+              "name": "黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "对冲就业数据混乱与通胀粘性的宏观不确定性",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-09-15",
+          "event_title": "美国就业与通胀数据背离期",
+          "t1_reaction": "美债收益率全线走高，美股成长股承压回调",
+          "t5_reaction": "市场进入震荡消化期，等待美联储官方表态指引",
+          "lesson": "数据失真阶段，美联储官员鹰派表态对预期的杀伤力大于单月数据本身"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美国10年期国债收益率",
+          "threshold": "跌破 4.10%",
+          "action_implication": "增加久期配置，回补纳斯达克科技股敞口"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "核心PCE年化读数",
+          "threshold": "反弹超 3.2%",
+          "action_implication": "严格控制仓位，规避高杠杆权益资产"
+        }
+      ],
+      "_ts": 1796467580.4636326
+    },
+    "非农负增长未改下周加息预判市场不再预期50基点加息新美联": {
+      "one_liner": "美国非农负增长未动摇下周加息定价，市场定价从过度激进转向重新审视滞胀风险。",
+      "expectation_gap": "市场此前博弈经济硬着陆引发降息预期，非农疲软但通胀黏性迫使利率维持更高更久。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "短期流动性紧缩预期反复，压制无盈利高估值成长股。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "高估值科技股对实际利率变化极为敏感",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "美债收益率曲线波动传导至全球汇率与跨国资本流动。",
+          "stocks": [
+            {
+              "name": "美元指数",
+              "code": "UUP",
+              "market": "美股",
+              "exposure_logic": "加息预期未熄灭支撑美元维持强势",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "滞胀预期推升避险与抗通胀资产配置价值。",
+          "stocks": [
+            {
+              "name": "黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "对冲就业数据混乱与通胀粘性的宏观不确定性",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-09-15",
+          "event_title": "美国就业与通胀数据背离期",
+          "t1_reaction": "美债收益率全线走高，美股成长股承压回调",
+          "t5_reaction": "市场进入震荡消化期，等待美联储官方表态指引",
+          "lesson": "数据失真阶段，美联储官员鹰派表态对预期的杀伤力大于单月数据本身"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美国10年期国债收益率",
+          "threshold": "跌破 4.10%",
+          "action_implication": "增加久期配置，回补纳斯达克科技股敞口"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "核心PCE年化读数",
+          "threshold": "反弹超 3.2%",
+          "action_implication": "严格控制仓位，规避高杠杆权益资产"
+        }
+      ],
+      "_ts": 1796467580.4636326
+    },
+    "evt_02f74a00b4e8": {
+      "one_liner": "英伟达赴台芯片出货量受美合规审查标记，供应链地缘合规监管进一步穿透至亚太枢纽。",
+      "expectation_gap": "市场此前计价单纯的出口管制落地，对供应链出货流向的穿透式审查及官员听证压力预期不足。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "审查趋严直接影响高端AI芯片出货节奏与台系代工厂物流调度。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "合规成本上升及供应链透明度要求增加短期摩擦",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "中国台湾地区半导体封装与测试环节面临更严格的终端追踪审查。",
+          "stocks": [
+            {
+              "name": "台积电",
+              "code": "TSM",
+              "market": "美股",
+              "exposure_logic": "全球先进制程代工枢纽，需应对更复杂的合规标记与审计程序",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "半导体供应链地缘风险溢价上升，国产替代预期再度升温。",
+          "stocks": [
+            {
+              "name": "中芯国际",
+              "code": "688981.SH",
+              "market": "A股",
+              "exposure_logic": "本土晶圆制造受益于全球半导体供应链重塑与自主可控逻辑",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-10-17",
+          "event_title": "美国商务部更新半导体出口管制规则",
+          "t1_reaction": "英伟达股价单日下跌超 4%，相关产业链集体调整",
+          "t5_reaction": "龙头通过调整产品规格（如特供版）逐步修复估值",
+          "lesson": "合规审查常态化是板块估值中枢下移的长期压制因素，不宜盲目左侧抄底"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "英伟达季度财报毛利率",
+          "threshold": "维持在 73% 以上无显著下滑",
+          "action_implication": "证明合规成本未侵蚀核心盈利，逢低配置龙头"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "涉台出货禁令范围进一步扩大",
+          "threshold": "出货延误周期超 60 天",
+          "action_implication": "减仓亚太半导体代工及设备板块，回避地缘风险"
+        }
+      ],
+      "_ts": 1796467580.4636326
+    },
+    "英伟达在美合规审查中标记赴台芯片出货量": {
+      "one_liner": "英伟达赴台芯片出货量受美合规审查标记，供应链地缘合规监管进一步穿透至亚太枢纽。",
+      "expectation_gap": "市场此前计价单纯的出口管制落地，对供应链出货流向的穿透式审查及官员听证压力预期不足。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "审查趋严直接影响高端AI芯片出货节奏与台系代工厂物流调度。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "合规成本上升及供应链透明度要求增加短期摩擦",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "中国台湾地区半导体封装与测试环节面临更严格的终端追踪审查。",
+          "stocks": [
+            {
+              "name": "台积电",
+              "code": "TSM",
+              "market": "美股",
+              "exposure_logic": "全球先进制程代工枢纽，需应对更复杂的合规标记与审计程序",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "半导体供应链地缘风险溢价上升，国产替代预期再度升温。",
+          "stocks": [
+            {
+              "name": "中芯国际",
+              "code": "688981.SH",
+              "market": "A股",
+              "exposure_logic": "本土晶圆制造受益于全球半导体供应链重塑与自主可控逻辑",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-10-17",
+          "event_title": "美国商务部更新半导体出口管制规则",
+          "t1_reaction": "英伟达股价单日下跌超 4%，相关产业链集体调整",
+          "t5_reaction": "龙头通过调整产品规格（如特供版）逐步修复估值",
+          "lesson": "合规审查常态化是板块估值中枢下移的长期压制因素，不宜盲目左侧抄底"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "英伟达季度财报毛利率",
+          "threshold": "维持在 73% 以上无显著下滑",
+          "action_implication": "证明合规成本未侵蚀核心盈利，逢低配置龙头"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "涉台出货禁令范围进一步扩大",
+          "threshold": "出货延误周期超 60 天",
+          "action_implication": "减仓亚太半导体代工及设备板块，回避地缘风险"
+        }
+      ],
+      "_ts": 1796467580.4636326
+    },
+    "evt_7c6133cbe8a4": {
+      "one_liner": "英国王室牵头发布邓弗里斯庄园AI原则，确立AI治理伦理框架并加剧全球科技监管合规赛跑。",
+      "expectation_gap": "市场此前认为AI治理仅属技术与商业范畴，王室与头部科技巨头共推伦理原则预示合规成本提前到来。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "头部AI巨头需将社会伦理与尊严原则嵌入产品架构，合规研发开支增加。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "作为OpenAI主要盟友，需在全球范围内适应高标准AI伦理治理框架",
+              "direction": "mixed"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "AI安全审计、合规软件及隐私计算赛道迎来政策面催化。",
+          "stocks": [
+            {
+              "name": "帕兰提尔",
+              "code": "PLTR",
+              "market": "美股",
+              "exposure_logic": "提供企业级AI数据治理与安全平台，受益于合规需求大增",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "欧洲及英联邦加速构建独立于中美之外的AI标准，重塑数字经济地缘格局。",
+          "stocks": [
+            {
+              "name": "阿斯麦",
+              "code": "ASML",
+              "market": "美股",
+              "exposure_logic": "欧洲核心科技资产，受益于欧洲本土科技治理与基建投入",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-05-22",
+          "event_title": "欧盟正式通过《人工智能法案》初稿",
+          "t1_reaction": "板块盘中情绪扰动，合规概念股获得阶段性超额收益",
+          "t5_reaction": "市场回归基本面，合规软件及咨询服务商持续受益",
+          "lesson": "伦理与监管框架的落地不会扼杀行业，但会加速行业洗牌并利好合规服务商"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "企业级AI安全审计预算占比",
+          "threshold": "年增速超过 35%",
+          "action_implication": "配置网络安全与AI治理软件服务商"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "主要科技巨头因合规争议暂停欧洲业务",
+          "threshold": "区域营收占比下降超 10%",
+          "action_implication": "减持全球化布局过宽的软件服务标的"
+        }
+      ],
+      "_ts": 1796467580.4636326
+    },
+    "英国国王查尔斯三世会见谷歌英伟达openai等科技企业发": {
+      "one_liner": "英国王室牵头发布邓弗里斯庄园AI原则，确立AI治理伦理框架并加剧全球科技监管合规赛跑。",
+      "expectation_gap": "市场此前认为AI治理仅属技术与商业范畴，王室与头部科技巨头共推伦理原则预示合规成本提前到来。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "头部AI巨头需将社会伦理与尊严原则嵌入产品架构，合规研发开支增加。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "作为OpenAI主要盟友，需在全球范围内适应高标准AI伦理治理框架",
+              "direction": "mixed"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "AI安全审计、合规软件及隐私计算赛道迎来政策面催化。",
+          "stocks": [
+            {
+              "name": "帕兰提尔",
+              "code": "PLTR",
+              "market": "美股",
+              "exposure_logic": "提供企业级AI数据治理与安全平台，受益于合规需求大增",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "欧洲及英联邦加速构建独立于中美之外的AI标准，重塑数字经济地缘格局。",
+          "stocks": [
+            {
+              "name": "阿斯麦",
+              "code": "ASML",
+              "market": "美股",
+              "exposure_logic": "欧洲核心科技资产，受益于欧洲本土科技治理与基建投入",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-05-22",
+          "event_title": "欧盟正式通过《人工智能法案》初稿",
+          "t1_reaction": "板块盘中情绪扰动，合规概念股获得阶段性超额收益",
+          "t5_reaction": "市场回归基本面，合规软件及咨询服务商持续受益",
+          "lesson": "伦理与监管框架的落地不会扼杀行业，但会加速行业洗牌并利好合规服务商"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "企业级AI安全审计预算占比",
+          "threshold": "年增速超过 35%",
+          "action_implication": "配置网络安全与AI治理软件服务商"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "主要科技巨头因合规争议暂停欧洲业务",
+          "threshold": "区域营收占比下降超 10%",
+          "action_implication": "减持全球化布局过宽的软件服务标的"
+        }
+      ],
+      "_ts": 1796467580.4636326
+    },
+    "evt_70e05c76d9f8": {
+      "one_liner": "OpenAI备忘录直面IPO压力并要求员工适应上市公司规范，标志着AI行业从野蛮生长迈向资本化成熟期。",
+      "expectation_gap": "市场此前对AI初创巨头的盈利模式可持续性存疑，超大规模IPO筹备将重构一级市场向二级市场的估值映射。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "OpenAI推进IPO直接催化其核心算力供应商及一级市场投资人估值重估。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "作为OpenAI核心股东与云伙伴，直接享受资产证券化红利",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "对标OpenAI商业化落地的A股与港股大模型及应用软件厂商获得估值锚。",
+          "stocks": [
+            {
+              "name": "金山办公",
+              "code": "688111.SH",
+              "market": "A股",
+              "exposure_logic": "国内AI办公商业化落地标的，受益于AI应用成熟期估值对标",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "超级IPO吸金效应分流美股大盘流动性，科技股内部出现分化。",
+          "stocks": [
+            {
+              "name": "标普500ETF",
+              "code": "SPY",
+              "market": "美股",
+              "exposure_logic": "巨头上市抽水效应在短期内增加大盘波动率",
+              "direction": "mixed"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2019-05-10",
+          "event_title": "优步(Uber)等超级独角兽美股IPO冲刺期",
+          "t1_reaction": "一二级市场联动预期升温，相关概念股交投活跃",
+          "t5_reaction": "上市前后流动性阶段性分流，板块内部优胜劣汰加速",
+          "lesson": "超级独角兽走向公开市场将提高财务透明度，倒逼整个行业从讲故事转向兑现利润"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "OpenAI商业化年化收入(ARR)",
+          "threshold": "突破 100 亿美元大关",
+          "action_implication": "全面看多AI应用层与算力基础设施长期景气度"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "IPO筹备期现金流消耗速度",
+          "threshold": "季度亏损超预期扩大 30%",
+          "action_implication": "防范高估值科技股泡沫破裂，转向防御板块"
+        }
+      ],
+      "_ts": 1796467580.4636326
+    },
+    "openai告知员工必须直面压力适应上市公司的要求": {
+      "one_liner": "OpenAI备忘录直面IPO压力并要求员工适应上市公司规范，标志着AI行业从野蛮生长迈向资本化成熟期。",
+      "expectation_gap": "市场此前对AI初创巨头的盈利模式可持续性存疑，超大规模IPO筹备将重构一级市场向二级市场的估值映射。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "OpenAI推进IPO直接催化其核心算力供应商及一级市场投资人估值重估。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "作为OpenAI核心股东与云伙伴，直接享受资产证券化红利",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "对标OpenAI商业化落地的A股与港股大模型及应用软件厂商获得估值锚。",
+          "stocks": [
+            {
+              "name": "金山办公",
+              "code": "688111.SH",
+              "market": "A股",
+              "exposure_logic": "国内AI办公商业化落地标的，受益于AI应用成熟期估值对标",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "超级IPO吸金效应分流美股大盘流动性，科技股内部出现分化。",
+          "stocks": [
+            {
+              "name": "标普500ETF",
+              "code": "SPY",
+              "market": "美股",
+              "exposure_logic": "巨头上市抽水效应在短期内增加大盘波动率",
+              "direction": "mixed"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2019-05-10",
+          "event_title": "优步(Uber)等超级独角兽美股IPO冲刺期",
+          "t1_reaction": "一二级市场联动预期升温，相关概念股交投活跃",
+          "t5_reaction": "上市前后流动性阶段性分流，板块内部优胜劣汰加速",
+          "lesson": "超级独角兽走向公开市场将提高财务透明度，倒逼整个行业从讲故事转向兑现利润"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "OpenAI商业化年化收入(ARR)",
+          "threshold": "突破 100 亿美元大关",
+          "action_implication": "全面看多AI应用层与算力基础设施长期景气度"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "IPO筹备期现金流消耗速度",
+          "threshold": "季度亏损超预期扩大 30%",
+          "action_implication": "防范高估值科技股泡沫破裂，转向防御板块"
+        }
+      ],
+      "_ts": 1796467580.4636326
     }
   }
 }
