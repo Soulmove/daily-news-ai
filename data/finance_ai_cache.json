@@ -1,6 +1,6 @@
 {
-  "ts": 1796519098.723009,
-  "updated_at": "2026-12-06T09:01:54+08:00",
+  "ts": 1796547329.0525415,
+  "updated_at": "2026-12-06T16:52:36+08:00",
   "items": {
     "evt_b99316d373d8": {
       "one_liner": "黄仁勋国会作证引发对AI算力垄断地位及高管延续性的重新评估，直接压制高估值算力硬件龙头。",
@@ -6019,6 +6019,450 @@
         }
       ],
       "_ts": 1796519098.723009
+    },
+    "evt_ba39a79a2771": {
+      "one_liner": "美联储重新降息前的阵痛期指向流动性收紧，压制高估值纳斯达克科技股与加密资产，提振美元指数与美债配置价值。",
+      "expectation_gap": "市场此前过度计价降息直接带来的强劲复苏，忽视了通货再燃迫使美联储在降息前制造资产负债表震荡的痛苦路径。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "流动性预期回撤直接压缩无盈利科技股估值，美债长端利率震荡上行压制高风险资产。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "直接持仓高估值科技巨头，受流动性阵痛冲击显著",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "资金成本抬升传导至一级市场股权融资，美股高杠杆中小企业及生物医药板块现金流承压。",
+          "stocks": [
+            {
+              "name": "标普生物科技ETF",
+              "code": "XBI",
+              "market": "美股",
+              "exposure_logic": "高度依赖再融资的未盈利创新药企面临估值杀跌",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险资金流向美元现金及短久期美债避险，贵金属短期因实际利率高企震荡回落。",
+          "stocks": [
+            {
+              "name": "黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "高利率维持期内压制无息资产，避险资金阶段性分流",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-03-16",
+          "event_title": "美联储开启加息周期前夕的市场震荡",
+          "t1_reaction": "权益市场因预期靴子落地短暂反弹后开启下行",
+          "t5_reaction": "纳指持续下挫，成长股估值遭遇系统性向下重估",
+          "lesson": "在宏观流动性转向的阵痛期，绝对收益策略优于盲目右侧抄底"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美国核心PCE同比",
+          "threshold": "< 2.5%",
+          "action_implication": "阵痛期结束，立即加仓超跌科技龙头"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "> 4.60%",
+          "action_implication": "全面降低权益仓位，转向现金与短债"
+        }
+      ],
+      "_ts": 1796547329.0525415
+    },
+    "美银警告美联储想要重新降息市场可能得先经历一轮阵痛": {
+      "one_liner": "美联储重新降息前的阵痛期指向流动性收紧，压制高估值纳斯达克科技股与加密资产，提振美元指数与美债配置价值。",
+      "expectation_gap": "市场此前过度计价降息直接带来的强劲复苏，忽视了通货再燃迫使美联储在降息前制造资产负债表震荡的痛苦路径。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "流动性预期回撤直接压缩无盈利科技股估值，美债长端利率震荡上行压制高风险资产。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "直接持仓高估值科技巨头，受流动性阵痛冲击显著",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "资金成本抬升传导至一级市场股权融资，美股高杠杆中小企业及生物医药板块现金流承压。",
+          "stocks": [
+            {
+              "name": "标普生物科技ETF",
+              "code": "XBI",
+              "market": "美股",
+              "exposure_logic": "高度依赖再融资的未盈利创新药企面临估值杀跌",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险资金流向美元现金及短久期美债避险，贵金属短期因实际利率高企震荡回落。",
+          "stocks": [
+            {
+              "name": "黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "高利率维持期内压制无息资产，避险资金阶段性分流",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-03-16",
+          "event_title": "美联储开启加息周期前夕的市场震荡",
+          "t1_reaction": "权益市场因预期靴子落地短暂反弹后开启下行",
+          "t5_reaction": "纳指持续下挫，成长股估值遭遇系统性向下重估",
+          "lesson": "在宏观流动性转向的阵痛期，绝对收益策略优于盲目右侧抄底"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美国核心PCE同比",
+          "threshold": "< 2.5%",
+          "action_implication": "阵痛期结束，立即加仓超跌科技龙头"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "> 4.60%",
+          "action_implication": "全面降低权益仓位，转向现金与短债"
+        }
+      ],
+      "_ts": 1796547329.0525415
+    },
+    "evt_966381d9260a": {
+      "one_liner": "超级央行周落地加息预期引发全球无风险利率重定价，全球权益资产估值承压，银行净息差改善。",
+      "expectation_gap": "市场部分多头仍抱有央行鸽派转向的幻想，加息板上钉钉将彻底击碎宽松幻觉，引发全球资产二次定价。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "基准利率超预期上行直接推高全球借贷成本，银行板块净息差扩大获得短期利好。",
+          "stocks": [
+            {
+              "name": "摩根大通",
+              "code": "JPM",
+              "market": "美股",
+              "exposure_logic": "受益于高利率环境下的净利息收入扩张",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "跨国资本回流美元资产，新兴市场汇率受压，港股及A股外资流出压力阶段性加大。",
+          "stocks": [
+            {
+              "name": "恒生指数ETF",
+              "code": "02800.HK",
+              "market": "港股",
+              "exposure_logic": "流动性敏感型市场，面临外资流出与估值压制",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "全球大宗商品定价中枢因美元走强而走弱，资源品板块面临估值与商品价格双杀。",
+          "stocks": [
+            {
+              "name": "紫金矿业",
+              "code": "601899.SH",
+              "market": "A股",
+              "exposure_logic": "全球流动性紧缩压制以美元计价的大宗商品弹性",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-06-15",
+          "event_title": "美联储历史性加息75个基点冲击",
+          "t1_reaction": "全球资本市场剧烈震荡，风险资产集体跳水",
+          "t5_reaction": "流动性虹吸效应显现，非美货币全线走弱",
+          "lesson": "紧缩周期确立时应严格规避高负债及高外债敞口标的"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美元指数DXY",
+          "threshold": "< 102.5",
+          "action_implication": "若加息落地后美元未创新高，视为利空出尽"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "美元兑离岸人民币",
+          "threshold": "> 7.30",
+          "action_implication": "外资加速流出，减仓A股核心资产"
+        }
+      ],
+      "_ts": 1796547329.0525415
+    },
+    "超级央行周来了美联储加息几乎板上钉钉": {
+      "one_liner": "超级央行周落地加息预期引发全球无风险利率重定价，全球权益资产估值承压，银行净息差改善。",
+      "expectation_gap": "市场部分多头仍抱有央行鸽派转向的幻想，加息板上钉钉将彻底击碎宽松幻觉，引发全球资产二次定价。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "基准利率超预期上行直接推高全球借贷成本，银行板块净息差扩大获得短期利好。",
+          "stocks": [
+            {
+              "name": "摩根大通",
+              "code": "JPM",
+              "market": "美股",
+              "exposure_logic": "受益于高利率环境下的净利息收入扩张",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "跨国资本回流美元资产，新兴市场汇率受压，港股及A股外资流出压力阶段性加大。",
+          "stocks": [
+            {
+              "name": "恒生指数ETF",
+              "code": "02800.HK",
+              "market": "港股",
+              "exposure_logic": "流动性敏感型市场，面临外资流出与估值压制",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "全球大宗商品定价中枢因美元走强而走弱，资源品板块面临估值与商品价格双杀。",
+          "stocks": [
+            {
+              "name": "紫金矿业",
+              "code": "601899.SH",
+              "market": "A股",
+              "exposure_logic": "全球流动性紧缩压制以美元计价的大宗商品弹性",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-06-15",
+          "event_title": "美联储历史性加息75个基点冲击",
+          "t1_reaction": "全球资本市场剧烈震荡，风险资产集体跳水",
+          "t5_reaction": "流动性虹吸效应显现，非美货币全线走弱",
+          "lesson": "紧缩周期确立时应严格规避高负债及高外债敞口标的"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美元指数DXY",
+          "threshold": "< 102.5",
+          "action_implication": "若加息落地后美元未创新高，视为利空出尽"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "美元兑离岸人民币",
+          "threshold": "> 7.30",
+          "action_implication": "外资加速流出，减仓A股核心资产"
+        }
+      ],
+      "_ts": 1796547329.0525415
+    },
+    "evt_d1861b44da76": {
+      "one_liner": "Anthropic与OpenAI联合警示加密漏洞，催生后量子密码学与网络安全板块爆发，传统加密应用面临合规与技术重构。",
+      "expectation_gap": "市场原本低估了基础大模型在非公开测试中暴露底层安全漏洞的宏观破坏力，预期差在于网络安全合规支出的爆发式增长。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "政府与企业采购后量子加密及网络安全服务的预算将强制性大幅增加。",
+          "stocks": [
+            {
+              "name": "Palo Alto Networks",
+              "code": "PANW",
+              "market": "美股",
+              "exposure_logic": "全球顶尖网络安全龙头，直接受益于加密标准升级防护需求",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "国内信息安全与密码法标准相关的国产替代厂商迎来技术升级与订单催化。",
+          "stocks": [
+            {
+              "name": "启明星辰",
+              "code": "002439.SZ",
+              "market": "A股",
+              "exposure_logic": "国内密码技术与网络安全骨干企业，受益于量子抗性升级",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "传统依赖标准非对称加密的区块链底层资产因长远解密风险面临估值重估。",
+          "stocks": [
+            {
+              "name": "比特币ETF",
+              "code": "BITO",
+              "market": "美股",
+              "exposure_logic": "长期面临量子计算攻击加密算法的潜在颠覆性担忧",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2021-12-10",
+          "event_title": "Log4j高危漏洞爆发事件",
+          "t1_reaction": "网络安全板块逆势大涨，龙头个股资金净流入显著",
+          "t5_reaction": "企业级安全防护支出预期上调，相关概念股持续走强",
+          "lesson": "底层架构安全事件往往引发中长期强监管与IT资本开支结构性倾斜"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美国NIST后量子密码标准落地进度",
+          "threshold": "加速商业化部署",
+          "action_implication": "超配网络安全及量子通信硬件板块"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "云厂商安全合规Capex增速",
+          "threshold": "< 5%",
+          "action_implication": "安全板块概念炒作退潮，及时兑现收益"
+        }
+      ],
+      "_ts": 1796547329.0525415
+    },
+    "anthropic与openai联合声明未发布模型发现互": {
+      "one_liner": "Anthropic与OpenAI联合警示加密漏洞，催生后量子密码学与网络安全板块爆发，传统加密应用面临合规与技术重构。",
+      "expectation_gap": "市场原本低估了基础大模型在非公开测试中暴露底层安全漏洞的宏观破坏力，预期差在于网络安全合规支出的爆发式增长。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "政府与企业采购后量子加密及网络安全服务的预算将强制性大幅增加。",
+          "stocks": [
+            {
+              "name": "Palo Alto Networks",
+              "code": "PANW",
+              "market": "美股",
+              "exposure_logic": "全球顶尖网络安全龙头，直接受益于加密标准升级防护需求",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "国内信息安全与密码法标准相关的国产替代厂商迎来技术升级与订单催化。",
+          "stocks": [
+            {
+              "name": "启明星辰",
+              "code": "002439.SZ",
+              "market": "A股",
+              "exposure_logic": "国内密码技术与网络安全骨干企业，受益于量子抗性升级",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "传统依赖标准非对称加密的区块链底层资产因长远解密风险面临估值重估。",
+          "stocks": [
+            {
+              "name": "比特币ETF",
+              "code": "BITO",
+              "market": "美股",
+              "exposure_logic": "长期面临量子计算攻击加密算法的潜在颠覆性担忧",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2021-12-10",
+          "event_title": "Log4j高危漏洞爆发事件",
+          "t1_reaction": "网络安全板块逆势大涨，龙头个股资金净流入显著",
+          "t5_reaction": "企业级安全防护支出预期上调，相关概念股持续走强",
+          "lesson": "底层架构安全事件往往引发中长期强监管与IT资本开支结构性倾斜"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美国NIST后量子密码标准落地进度",
+          "threshold": "加速商业化部署",
+          "action_implication": "超配网络安全及量子通信硬件板块"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "云厂商安全合规Capex增速",
+          "threshold": "< 5%",
+          "action_implication": "安全板块概念炒作退潮，及时兑现收益"
+        }
+      ],
+      "_ts": 1796547329.0525415
     }
   }
 }
