@@ -8,7 +8,14 @@ import { resetBootstrapCacheForTests } from '../src/db'
 import { createWorkerApp } from '../src/index'
 import { computeSimulatedOnlineCount } from '../src/presence'
 import type { Env } from '../src/types'
-import { WIRE_R2_EDGE_KEY, getWireLatestDoc, inferSeverityAndTag, mergeWireClusterItems, runWireCron } from '../src/wireCron'
+import {
+  WIRE_R2_EDGE_KEY,
+  cleanupOldWireItems,
+  getWireLatestDoc,
+  inferSeverityAndTag,
+  mergeWireClusterItems,
+  runWireCron,
+} from '../src/wireCron'
 
 class MockD1PreparedStatement {
   private bound: unknown[] = []
@@ -104,6 +111,10 @@ class MockR2Bucket {
       body: raw,
     }
   }
+
+  async head(key: string) {
+    return this.store.has(key) ? { key } : null
+  }
 }
 
 function createTestEnv(overrides: Partial<Env> = {}): { env: Env; r2: MockR2Bucket; db: MockD1Database } {
@@ -112,7 +123,8 @@ function createTestEnv(overrides: Partial<Env> = {}): { env: Env; r2: MockR2Buck
   const schemaPath3 = resolve(__dirname, '../migrations/0003_prediction_arena.sql')
   const schemaPath4 = resolve(__dirname, '../migrations/0004_presence_and_traffic.sql')
   const schemaPath5 = resolve(__dirname, '../migrations/0005_ai_usage_telemetry.sql')
-  const schemaSql = `${readFileSync(schemaPath1, 'utf-8')}\n${readFileSync(schemaPath2, 'utf-8')}\n${readFileSync(schemaPath3, 'utf-8')}\n${readFileSync(schemaPath4, 'utf-8')}\n${readFileSync(schemaPath5, 'utf-8')}`
+  const schemaPath6 = resolve(__dirname, '../migrations/0006_drop_redundant_indexes.sql')
+  const schemaSql = `${readFileSync(schemaPath1, 'utf-8')}\n${readFileSync(schemaPath2, 'utf-8')}\n${readFileSync(schemaPath3, 'utf-8')}\n${readFileSync(schemaPath4, 'utf-8')}\n${readFileSync(schemaPath5, 'utf-8')}\n${readFileSync(schemaPath6, 'utf-8')}`
   const db = new MockD1Database(schemaSql)
   const r2 = new MockR2Bucket()
   const env: Env = {
@@ -1853,8 +1865,9 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     const revertedStatus = (await (await app.request('https://mirrorinfo.xyz/api/presence/status', {}, env)).json()) as {
       count: number
       mode: string
+      poll_interval_sec: number
     }
-    expect(revertedStatus).toMatchObject({ mode: 'real', count: 2 })
+    expect(revertedStatus).toMatchObject({ mode: 'real', count: 2, poll_interval_sec: 90 })
 
     // Verify Admin IP traffic report & 24h hourly breakdown before/after leave
     const trRes = await app.request(
@@ -1864,7 +1877,7 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     )
     expect(trRes.status).toBe(200)
     const tr = (await trRes.json()) as {
-      online: { real_total: number; real_logged_in: number; real_guest: number }
+      online: { real_total: number; real_logged_in: number; real_guest: number; window_sec: number }
       summary: { total_visits: number; auth_visits: number; guest_visits: number; unique_ips: number }
       hourly: Array<{ hour: number; total_visits: number }>
       ip_rows: Array<{
@@ -1877,7 +1890,7 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
         platforms: string[]
       }>
     }
-    expect(tr.online).toMatchObject({ real_total: 2, real_logged_in: 1, real_guest: 1 })
+    expect(tr.online).toMatchObject({ real_total: 2, real_logged_in: 1, real_guest: 1, window_sec: 180 })
     expect(tr.summary).toMatchObject({ total_visits: 5, auth_visits: 2, guest_visits: 3, unique_ips: 2 })
     expect(tr.hourly).toHaveLength(24)
     const ipAuth = tr.ip_rows.find((r) => r.ip === '203.0.113.10')
@@ -2037,7 +2050,7 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     expect(merged.find((m) => m.title.includes('科威特'))?.source_count).toBe(2)
 
     // Verify runWireCron fetches, inserts both sources into D1, deduplicates on read, and writes live_wire_edge.json to R2
-    const { env, r2 } = createTestEnv({ SITE_ACCESS_MODE: 'public' })
+    const { env, r2, db } = createTestEnv({ SITE_ACCESS_MODE: 'public' })
     const epochSec = Math.floor(Date.now() / 1000) - 60
     const cstIsoNow = new Date(epochSec * 1000 + 8 * 3600_000).toISOString().slice(0, 19).replace('T', ' ')
 
@@ -2096,6 +2109,7 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     try {
       const cronRes = await runWireCron(env)
       expect(cronRes.inserted).toBe(2)
+      expect(cronRes.skipped_existing).toBe(0)
       const edgeRaw = await r2.get(WIRE_R2_EDGE_KEY)
       expect(edgeRaw).not.toBeNull()
       const edgeDoc = (await edgeRaw!.json()) as {
@@ -2117,10 +2131,44 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
       expect(docLatest.items).toHaveLength(1)
       expect(docLatest.items[0].source_count).toBe(2)
 
-      // Even if R2 put throws transiently, runWireCron still succeeds
+      // Verify second run with identical upstream items executes ZERO D1 batch writes and ZERO redundant R2 puts
+      const batchSpy = vi.spyOn(db, 'batch')
+      const putSpy = vi.spyOn(r2, 'put')
+      const secondRes = await runWireCron(env)
+      expect(secondRes).toMatchObject({ inserted: 0, skipped_existing: 2 })
+      expect(batchSpy).not.toHaveBeenCalled()
+      expect(putSpy).not.toHaveBeenCalled()
+      batchSpy.mockRestore()
+      putSpy.mockRestore()
+
+      // Verify missing R2 edge snapshot self-heals even when zero new wire items arrive
+      r2.store.delete(WIRE_R2_EDGE_KEY)
+      const healRes = await runWireCron(env)
+      expect(healRes).toMatchObject({ inserted: 0, skipped_existing: 2 })
+      expect(await r2.get(WIRE_R2_EDGE_KEY)).not.toBeNull()
+
+      // Verify migration 0006 dropped redundant secondary indexes
+      const idxRows = await db
+        .prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND name IN ('idx_wire_dedup', 'idx_presence_logged_seen', 'idx_daily_ip_day_visits', 'idx_daily_ip_day_seen')")
+        .all<{ name: string }>()
+      expect(idxRows.results).toHaveLength(0)
+
+      // Verify 30-minute cleanupOldWireItems deletes >72h rows while preserving fresh items
+      await db
+        .prepare(
+          `INSERT INTO live_wire_items (id, dedup_key, source_id, source_name, category, title, excerpt, url, published_at, fetched_at, importance, severity_tier)
+           VALUES ('old_wire_1', 'oldkey', 'sina-7x24', '新浪财经', 'finance', '过期快讯', '', 'https://example.com', '2020-01-01T00:00:00+08:00', '2020-01-01T00:00:00+08:00', 'normal', 'B')`,
+        )
+        .run()
+      await cleanupOldWireItems(env.DB)
+      const remainingWire = await db.prepare('SELECT id FROM live_wire_items').all<{ id: string }>()
+      expect(remainingWire.results.map((r) => r.id)).not.toContain('old_wire_1')
+      expect(remainingWire.results).toHaveLength(2)
+
+      // Even if R2 put throws transiently on forced publish, runWireCron still succeeds
       const origPut = r2.put.bind(r2)
       r2.put = () => Promise.reject(new Error('R2 temporarily unavailable'))
-      await expect(runWireCron(env)).resolves.toMatchObject({ inserted: 2 })
+      await expect(runWireCron(env, { forcePublishR2: true })).resolves.toMatchObject({ inserted: 0, skipped_existing: 2 })
       r2.put = origPut
     } finally {
       vi.unstubAllGlobals()
@@ -2209,7 +2257,7 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
       ],
     })
     const settledNowWin = resolve21hSettlementWindow('settled_21h')
-    const sampleEvMs = settledNowWin.start_ms + 3 * 3600_000
+    const sampleEvMs = settledNowWin.end_ms - 1_000
     await r2.put('data/ai_usage_telemetry.json', {
       schema_version: '1.0',
       updated_at: new Date().toISOString(),

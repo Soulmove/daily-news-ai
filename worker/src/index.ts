@@ -10,7 +10,7 @@ import { publicAndCoreRoutes } from './routes/appRoutes'
 import { authRoutes } from './routes/auth'
 import { shareMetaRoutes } from './shareMeta'
 import type { Env, HonoVariables } from './types'
-import { runWireCron } from './wireCron'
+import { cleanupOldWireItems, runWireCron } from './wireCron'
 
 const PRIVATE_GATE_PUBLIC_ALLOWLIST = new Set([
   '/api/health',
@@ -127,6 +127,7 @@ export default {
             await ensureLatest21hAiSnapshot(env, schedMs, false)
           }
           if (cstMin % 30 < 2) {
+            await cleanupOldWireItems(env.DB)
             await cleanupOldPresenceAndTraffic(env.DB)
             await cleanupOldAiUsageEvents(env.DB)
           }

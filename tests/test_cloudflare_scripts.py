@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,7 @@ from scripts.send_digest import build_digest_markdown, send_digest
 from scripts.sync_to_r2 import (
     cache_control_for_key,
     collect_sync_files,
+    select_expired_r2_archive_keys,
     sync_to_r2,
 )
 
@@ -80,6 +82,143 @@ class CloudflareScriptsTests(unittest.TestCase):
                 res = sync_to_r2(tmp)
                 self.assertEqual(res["uploaded"], 0)
                 self.assertEqual(res["failed"], 0)
+                self.assertEqual(res["deleted"], 0)
+
+    def test_select_expired_r2_archive_keys_and_sync_prune(self) -> None:
+        now_cst = dt.datetime(2026, 12, 6, 12, 0, tzinfo=dt.timezone(dt.timedelta(hours=8)))
+        remote_keys = [
+            # Expired raw (>3 days: < 2026-12-03)
+            "archives/raw/2026-12-01/10-00/data_tech.json",
+            "archives/raw/2026-12-02-08-00/meta.json",
+            # Retained raw (>= 2026-12-03)
+            "archives/raw/2026-12-03/10-00/data_tech.json",
+            "archives/raw/2026-12-06/10-00/data_tech.json",
+            # Expired smart (>14 days: < 2026-11-22)
+            "archives/smart/2026-11-20/19-49/analysis_finance.json",
+            "archives/smart/2026-11-20/19-49/comments_finance.json",
+            # Retained smart (>= 2026-11-22)
+            "archives/smart/2026-11-22/18-00/analysis_finance.json",
+            "archives/smart/2026-12-05/18-00/analysis_finance.json",
+            # Protected index/root/history/data files
+            "archives/raw/index.json",
+            "archives/smart/index.json",
+            "data/manifest.json",
+            "history/smart_index.json",
+            "analysis_finance.json",
+        ]
+
+        # When manifest references 2026-11-20/19-49, protect that batch even if older than 14 days
+        manifest_protect = {
+            "smart": {
+                "latest_path": "archives/smart/2026-11-20/19-49/",
+                "meta_path": "archives/smart/2026-11-20/19-49/batch_meta.json",
+                "categories": {
+                    "finance": {
+                        "path": "archives/smart/2026-11-20/19-49/analysis_finance.json",
+                        "comments_path": "archives/smart/2026-11-20/19-49/comments_finance.json",
+                    }
+                },
+            }
+        }
+        expired_protected = select_expired_r2_archive_keys(
+            remote_keys, manifest_data=manifest_protect, now_cst=now_cst
+        )
+        self.assertEqual(
+            expired_protected,
+            [
+                "archives/raw/2026-12-01/10-00/data_tech.json",
+                "archives/raw/2026-12-02-08-00/meta.json",
+            ],
+        )
+
+        # Without manifest reference, both expired raw and expired smart are selected (index/data/history untouched)
+        expired_all = select_expired_r2_archive_keys(remote_keys, now_cst=now_cst)
+        self.assertEqual(
+            expired_all,
+            [
+                "archives/raw/2026-12-01/10-00/data_tech.json",
+                "archives/raw/2026-12-02-08-00/meta.json",
+                "archives/smart/2026-11-20/19-49/analysis_finance.json",
+                "archives/smart/2026-11-20/19-49/comments_finance.json",
+            ],
+        )
+
+        # scope='raw' only prunes raw archives
+        expired_raw_only = select_expired_r2_archive_keys(
+            remote_keys, now_cst=now_cst, allowed_kinds=("raw",)
+        )
+        self.assertEqual(
+            expired_raw_only,
+            [
+                "archives/raw/2026-12-01/10-00/data_tech.json",
+                "archives/raw/2026-12-02-08-00/meta.json",
+            ],
+        )
+
+        # Verify sync_to_r2 integration: deletes expired keys unless prune_expired=False or full_archives=True or scope='weekly'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir(parents=True)
+            (root / "data" / "live_wire.json").write_text('{"items":[]}', encoding="utf-8")
+            (root / "data" / "weekly_digest.json").write_text("{}", encoding="utf-8")
+            (root / "data" / "manifest.json").write_text(
+                json.dumps({"smart": {"latest_path": "archives/smart/2026-12-05/18-00/"}}),
+                encoding="utf-8",
+            )
+
+            deleted_batches = []
+            uploaded_keys = []
+
+            def _fake_backend(_ep, _bk, _ak, _sk):
+                def _list():
+                    return {
+                        "archives/raw/2020-01-01/00-00/data_tech.json": "oldmd5",
+                        "archives/smart/2020-01-01/00-00/analysis_finance.json": "oldmd5",
+                        "archives/smart/2026-12-05/18-00/analysis_finance.json": "curmd5",
+                        "data/manifest.json": "manmd5",
+                    }
+
+                def _put(key, _body, _ct, _cc):
+                    uploaded_keys.append(key)
+
+                def _delete(keys):
+                    deleted_batches.append(list(keys))
+                    return len(keys)
+
+                return _list, _put, _delete
+
+            env_cfg = {
+                "R2_ENDPOINT": "https://example.r2.cloudflarestorage.com",
+                "R2_ACCESS_KEY_ID": "ak",
+                "R2_SECRET_ACCESS_KEY": "sk",
+                "R2_BUCKET": "mirrorbrief-data",
+            }
+            with patch.dict(os.environ, env_cfg, clear=True), patch(
+                "scripts.sync_to_r2._create_backend", side_effect=_fake_backend
+            ):
+                res_prune = sync_to_r2(root, scope="full")
+                self.assertEqual(res_prune["failed"], 0)
+                self.assertEqual(res_prune["deleted"], 2)
+                self.assertEqual(
+                    deleted_batches[-1],
+                    [
+                        "archives/raw/2020-01-01/00-00/data_tech.json",
+                        "archives/smart/2020-01-01/00-00/analysis_finance.json",
+                    ],
+                )
+
+                deleted_batches.clear()
+                res_no_prune = sync_to_r2(root, scope="full", prune_expired=False)
+                self.assertEqual(res_no_prune["deleted"], 0)
+                self.assertEqual(deleted_batches, [])
+
+                res_full_arch = sync_to_r2(root, scope="full", full_archives=True)
+                self.assertEqual(res_full_arch["deleted"], 0)
+                self.assertEqual(deleted_batches, [])
+
+                res_weekly = sync_to_r2(root, scope="weekly")
+                self.assertEqual(res_weekly["deleted"], 0)
+                self.assertEqual(deleted_batches, [])
 
     def test_send_digest_bark_feishu_wecom_telegram_and_skip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

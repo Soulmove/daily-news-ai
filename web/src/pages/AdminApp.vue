@@ -1959,7 +1959,7 @@ onBeforeUnmount(() => {
               <div>
                 <div class="text-[11px] text-slate-500 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>当前真实在线（2 分钟心跳 · 同 IP 去重）</span>
+                  <span>当前真实在线（3 分钟心跳 · 同 IP 去重）</span>
                 </div>
                 <div class="font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums">
                   <span class="text-lg text-emerald-600 dark:text-emerald-400">{{ liveRealOnline.total }}</span>
@@ -2492,7 +2492,7 @@ onBeforeUnmount(() => {
                   <span class="text-slate-600 dark:text-slate-300 tabular-nums">
                     已登录 <strong class="text-slate-900 dark:text-white">{{ liveRealOnline.logged_in }}</strong> ·
                     未登录 <strong class="text-slate-900 dark:text-white">{{ liveRealOnline.guest }}</strong> ·
-                    活跃窗口 2 分钟（{{ trafficReport?.active_sessions?.length ?? 0 }} 会话）
+                    活跃窗口 3 分钟（{{ trafficReport?.active_sessions?.length ?? 0 }} 会话）
                   </span>
                 </div>
               </div>
@@ -2960,7 +2960,7 @@ onBeforeUnmount(() => {
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Clock class="w-4 h-4 text-emerald-500" />
-                <span>当前活跃在线会话列表（去重后 {{ liveRealOnline.total }} 人在线 · {{ trafficReport?.active_sessions?.length ?? 0 }} 个浏览器会话，最近 2 分钟心跳）</span>
+                <span>当前活跃在线会话列表（去重后 {{ liveRealOnline.total }} 人在线 · {{ trafficReport?.active_sessions?.length ?? 0 }} 个浏览器会话，最近 3 分钟心跳）</span>
               </h3>
               <button
                 type="button"
@@ -2972,7 +2972,7 @@ onBeforeUnmount(() => {
             </div>
             <div v-if="trafficSessionsExpanded">
               <div v-if="!trafficReport?.active_sessions?.length" class="py-4 text-center text-slate-400">
-                当前 2 分钟窗口内暂无活跃会话心跳
+                当前 3 分钟窗口内暂无活跃会话心跳
               </div>
               <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
                 <div

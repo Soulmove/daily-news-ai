@@ -1,8 +1,8 @@
 import { getDefaultEdgeCache } from './quotes'
 import type { UserRow } from './types'
 
-export const ONLINE_WINDOW_MS = 120_000
-export const PRESENCE_POLL_INTERVAL_SEC = 50
+export const ONLINE_WINDOW_MS = 180_000
+export const PRESENCE_POLL_INTERVAL_SEC = 90
 export const PRESENCE_STATUS_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/presence_status_v1'
 
 export async function purgePresenceStatusEdgeCache(): Promise<void> {

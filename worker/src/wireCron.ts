@@ -510,7 +510,15 @@ async function fetchSinaWire(fetchedIso: string): Promise<RawWireCandidate[]> {
   return out
 }
 
-export async function runWireCron(env: Env): Promise<{ inserted: number; total_fetched: number; updated_at: string }> {
+export async function cleanupOldWireItems(db: D1Database): Promise<void> {
+  const staleCutoff = nowShanghaiIso(-72 * 3600_000)
+  await db.prepare('DELETE FROM live_wire_items WHERE published_at < ?1').bind(staleCutoff).run()
+}
+
+export async function runWireCron(
+  env: Env,
+  opts: { forcePublishR2?: boolean } = {},
+): Promise<{ inserted: number; skipped_existing: number; total_fetched: number; updated_at: string }> {
   const fetchedIso = nowShanghaiIso()
   const [wscnGlobal, wscnTech, sina] = await Promise.all([
     fetchWallstreetcnWireChannel('global-channel', 'finance', 'wscn-global-channel', '华尔街见闻 7×24', fetchedIso),
@@ -529,18 +537,26 @@ export async function runWireCron(env: Env): Promise<{ inserted: number; total_f
     unique.push(item)
   }
 
-  if (unique.length > 0) {
-    const stmts = unique.slice(0, 60).map((it) =>
+  const candidates = unique.slice(0, 60)
+  let newItems: RawWireCandidate[] = []
+  if (candidates.length > 0) {
+    const placeholders = candidates.map((_, idx) => `?${idx + 1}`).join(', ')
+    const existingRes = await env.DB.prepare(
+      `SELECT id FROM live_wire_items WHERE id IN (${placeholders})`,
+    )
+      .bind(...candidates.map((it) => it.id))
+      .all<{ id: string }>()
+    const existingIds = new Set((existingRes.results || []).map((r) => r.id))
+    newItems = candidates.filter((it) => !existingIds.has(it.id))
+  }
+
+  if (newItems.length > 0) {
+    const stmts = newItems.map((it) =>
       env.DB.prepare(
-        `INSERT INTO live_wire_items (
+        `INSERT OR IGNORE INTO live_wire_items (
            id, dedup_key, source_id, source_name, category, title, excerpt, url,
            published_at, fetched_at, importance, severity_tier, heavy_reason_tag, metric_label, thumbnail_url
-         ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)
-         ON CONFLICT(id) DO UPDATE SET
-           fetched_at = excluded.fetched_at,
-           importance = excluded.importance,
-           severity_tier = excluded.severity_tier,
-           heavy_reason_tag = excluded.heavy_reason_tag`,
+         ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)`,
       ).bind(
         it.id,
         it.dedupKey,
@@ -560,22 +576,40 @@ export async function runWireCron(env: Env): Promise<{ inserted: number; total_f
       ),
     )
     await env.DB.batch(stmts)
-    const staleCutoff = nowShanghaiIso(-72 * 3600_000)
-    await env.DB.prepare('DELETE FROM live_wire_items WHERE published_at < ?1').bind(staleCutoff).run()
   }
 
-  const cache = getDefaultEdgeCache()
-  if (cache) {
+  if (newItems.length > 0 || opts.forcePublishR2) {
+    const cache = getDefaultEdgeCache()
+    if (cache) {
+      try {
+        await cache.delete(new Request(WIRE_CACHE_KEY))
+      } catch {
+        // Ignore cache delete failures
+      }
+    }
+    await publishWireSnapshotToR2(env)
+  } else if (env.R2_DATA) {
+    let hasEdgeSnapshot = true
     try {
-      await cache.delete(new Request(WIRE_CACHE_KEY))
+      const existingObj =
+        typeof env.R2_DATA.head === 'function'
+          ? await env.R2_DATA.head(WIRE_R2_EDGE_KEY)
+          : await env.R2_DATA.get(WIRE_R2_EDGE_KEY)
+      hasEdgeSnapshot = existingObj !== null
     } catch {
-      // Ignore cache delete failures
+      hasEdgeSnapshot = true
+    }
+    if (!hasEdgeSnapshot) {
+      await publishWireSnapshotToR2(env)
     }
   }
 
-  await publishWireSnapshotToR2(env)
-
-  return { inserted: unique.length, total_fetched: combined.length, updated_at: fetchedIso }
+  return {
+    inserted: newItems.length,
+    skipped_existing: candidates.length - newItems.length,
+    total_fetched: combined.length,
+    updated_at: fetchedIso,
+  }
 }
 
 const CAT_TAG_MAP: Record<string, string> = {

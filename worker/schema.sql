@@ -273,7 +273,6 @@ CREATE TABLE IF NOT EXISTS live_wire_items (
     thumbnail_url TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_wire_pub ON live_wire_items(published_at DESC);
-CREATE INDEX IF NOT EXISTS idx_wire_dedup ON live_wire_items(dedup_key);
 
 -- Editorial overrides & heavy news scheduling managed by admins
 CREATE TABLE IF NOT EXISTS editorial_overrides (
@@ -307,7 +306,6 @@ CREATE TABLE IF NOT EXISTS presence_sessions (
     last_seen_ms INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_presence_last_seen ON presence_sessions(last_seen_ms DESC);
-CREATE INDEX IF NOT EXISTS idx_presence_logged_seen ON presence_sessions(is_logged_in, last_seen_ms DESC);
 
 CREATE TABLE IF NOT EXISTS daily_ip_visits (
     day_cst TEXT NOT NULL,
@@ -326,8 +324,6 @@ CREATE TABLE IF NOT EXISTS daily_ip_visits (
     last_seen_at TEXT NOT NULL,
     PRIMARY KEY (day_cst, ip)
 );
-CREATE INDEX IF NOT EXISTS idx_daily_ip_day_visits ON daily_ip_visits(day_cst, visit_count DESC, last_seen_at DESC);
-CREATE INDEX IF NOT EXISTS idx_daily_ip_day_seen ON daily_ip_visits(day_cst, last_seen_at DESC);
 
 CREATE TABLE IF NOT EXISTS hourly_visit_stats (
     day_cst TEXT NOT NULL,

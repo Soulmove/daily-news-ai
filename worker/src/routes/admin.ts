@@ -668,7 +668,7 @@ adminRoutes.delete('/editorial-overrides/:key', async (c) => {
 adminRoutes.post('/sync-now', async (c) => {
   const admin = c.get('user')!
   const [wireRes, quotesDoc] = await Promise.all([
-    runWireCron(c.env),
+    runWireCron(c.env, { forcePublishR2: true }),
     fetchAndBuildMarketQuotes(c.env),
   ])
 

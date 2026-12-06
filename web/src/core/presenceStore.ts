@@ -5,7 +5,7 @@ import { isAndroidAppShell } from './mobilePush'
 export const PRESENCE_CONFIG_SYNC_KEY = 'mirrorbrief_presence_sync_ts'
 export const PRESENCE_CACHE_KEY = 'mirrorbrief_presence_cache_v1'
 
-const HEARTBEAT_INTERVAL_MS = 50_000
+const HEARTBEAT_INTERVAL_MS = 90_000
 const STATUS_POLL_INTERVAL_MS = 25_000
 const IDLE_SLEEP_MS = 10 * 60_000
 

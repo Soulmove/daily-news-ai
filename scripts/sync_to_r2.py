@@ -15,12 +15,15 @@ import json
 import mimetypes
 import os
 from pathlib import Path
+import re
 import sys
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Set, Tuple
 from urllib.parse import quote, urlparse
 import xml.etree.ElementTree as ET
 
 import requests
+
+_ARCHIVE_DATE_RE = re.compile(r"^archives/(raw|smart)/(20\d{2}-\d{2}-\d{2})(?:/|-)")
 
 
 def md5_hex(data: bytes) -> str:
@@ -153,6 +156,156 @@ def collect_sync_files(base_dir: Path, scope: str = "full", full_archives: bool 
     return ordered
 
 
+def _collect_protected_manifest_paths(
+    manifest_data: Optional[Dict[str, object]],
+) -> Tuple[Set[str], Set[str]]:
+    """Collect exact keys and directory prefixes referenced by manifest.json so active batches are never pruned."""
+    protected_exact: Set[str] = set()
+    protected_prefixes: Set[str] = set()
+    if not isinstance(manifest_data, dict):
+        return protected_exact, protected_prefixes
+
+    def _protect(raw_val: object) -> None:
+        if not isinstance(raw_val, str):
+            return
+        clean = raw_val.strip().lstrip("./")
+        if not clean:
+            return
+        protected_exact.add(clean)
+        if clean.endswith("/"):
+            protected_prefixes.add(clean)
+        elif "/" in clean:
+            protected_prefixes.add(clean.rsplit("/", 1)[0] + "/")
+
+    for section_key in ("raw", "smart"):
+        sec = manifest_data.get(section_key)
+        if not isinstance(sec, dict):
+            continue
+        for field in ("latest_path", "input_raw_path", "meta_path"):
+            _protect(sec.get(field))
+        categories = sec.get("categories")
+        if isinstance(categories, dict):
+            for info in categories.values():
+                if isinstance(info, dict):
+                    for field in ("path", "comments_path"):
+                        _protect(info.get(field))
+
+    return protected_exact, protected_prefixes
+
+
+def select_expired_r2_archive_keys(
+    remote_keys: Iterable[str],
+    *,
+    manifest_data: Optional[Dict[str, object]] = None,
+    now_cst: Optional[dt.datetime] = None,
+    raw_keep_days: int = 3,
+    smart_keep_days: int = 14,
+    allowed_kinds: Tuple[str, ...] = ("raw", "smart"),
+) -> List[str]:
+    """Select expired archives/raw and archives/smart R2 keys while protecting active manifest targets."""
+    ref_cst = now_cst or dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
+    today_date = ref_cst.date()
+    raw_cutoff = today_date - dt.timedelta(days=max(1, int(raw_keep_days)))
+    smart_cutoff = today_date - dt.timedelta(days=max(1, int(smart_keep_days)))
+    protected_exact, protected_prefixes = _collect_protected_manifest_paths(manifest_data)
+
+    expired: Set[str] = set()
+    for raw_key in remote_keys:
+        key = str(raw_key).lstrip("./")
+        m = _ARCHIVE_DATE_RE.match(key)
+        if not m:
+            continue
+        kind, date_str = m.group(1), m.group(2)
+        if kind not in allowed_kinds:
+            continue
+        try:
+            key_date = dt.date.fromisoformat(date_str)
+        except ValueError:
+            continue
+        cutoff = raw_cutoff if kind == "raw" else smart_cutoff
+        if key_date >= cutoff:
+            continue
+        if key in protected_exact or any(key.startswith(pref) for pref in protected_prefixes):
+            continue
+        expired.add(key)
+    return sorted(expired)
+
+
+def _collect_protected_manifest_paths(
+    manifest_data: Optional[Dict[str, object]],
+) -> Tuple[Set[str], Set[str]]:
+    """Collect exact keys and directory prefixes referenced by manifest.json so active batches are never pruned."""
+    protected_exact: Set[str] = set()
+    protected_prefixes: Set[str] = set()
+    if not isinstance(manifest_data, dict):
+        return protected_exact, protected_prefixes
+
+    def _protect(raw_val: object) -> None:
+        if not isinstance(raw_val, str):
+            return
+        clean = raw_val.strip().lstrip("./")
+        if not clean:
+            return
+        protected_exact.add(clean)
+        if clean.endswith("/"):
+            protected_prefixes.add(clean)
+        elif "/" in clean:
+            protected_prefixes.add(clean.rsplit("/", 1)[0] + "/")
+
+    for section_key in ("raw", "smart"):
+        sec = manifest_data.get(section_key)
+        if not isinstance(sec, dict):
+            continue
+        for field in ("latest_path", "input_raw_path", "meta_path"):
+            _protect(sec.get(field))
+        categories = sec.get("categories")
+        if isinstance(categories, dict):
+            for info in categories.values():
+                if isinstance(info, dict):
+                    for field in ("path", "comments_path"):
+                        _protect(info.get(field))
+
+    return protected_exact, protected_prefixes
+
+
+def select_expired_r2_archive_keys(
+    remote_keys: Iterable[str],
+    *,
+    manifest_data: Optional[Dict[str, object]] = None,
+    now_cst: Optional[dt.datetime] = None,
+    raw_keep_days: int = 3,
+    smart_keep_days: int = 14,
+    allowed_kinds: Tuple[str, ...] = ("raw", "smart"),
+) -> List[str]:
+    """Select expired archives/raw and archives/smart R2 keys while protecting active manifest targets."""
+    ref_cst = now_cst or dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
+    today_date = ref_cst.date()
+    raw_cutoff = today_date - dt.timedelta(days=max(1, int(raw_keep_days)))
+    smart_cutoff = today_date - dt.timedelta(days=max(1, int(smart_keep_days)))
+    protected_exact, protected_prefixes = _collect_protected_manifest_paths(manifest_data)
+
+    expired: Set[str] = set()
+    for raw_key in remote_keys:
+        key = str(raw_key).lstrip("./")
+        m = _ARCHIVE_DATE_RE.match(key)
+        if not m:
+            continue
+        kind, date_str = m.group(1), m.group(2)
+        if kind not in allowed_kinds:
+            continue
+        try:
+            key_date = dt.date.fromisoformat(date_str)
+        except ValueError:
+            continue
+        cutoff = raw_cutoff if kind == "raw" else smart_cutoff
+        if key_date >= cutoff:
+            continue
+        if key in protected_exact or any(key.startswith(pref) for pref in protected_prefixes):
+            continue
+        expired.add(key)
+    return sorted(expired)
+
+
 class _SigV4Client:
     """Minimal dependency-free S3v4 R2 client fallback when boto3 is not installed locally."""
 
@@ -235,6 +388,25 @@ class _SigV4Client:
         r = requests.put(f"{self.scheme}://{self.host}{uri}", headers=headers, data=body, timeout=30)
         r.raise_for_status()
 
+    def delete_object(self, key: str) -> bool:
+        uri = f"/{self.bucket}/{quote(key, safe='/')}"
+        headers = self._sign_headers("DELETE", uri, "", b"", {})
+        r = requests.delete(f"{self.scheme}://{self.host}{uri}", headers=headers, timeout=20)
+        if r.ok or r.status_code == 404:
+            return True
+        r.raise_for_status()
+        return True
+
+    def delete_objects(self, keys: List[str]) -> int:
+        deleted = 0
+        for key in keys:
+            try:
+                if self.delete_object(key):
+                    deleted += 1
+            except Exception as exc:
+                print(f"::warning::R2 delete error ({key}): {exc}")
+        return deleted
+
 
 def _create_backend(endpoint: str, bucket: str, access_key: str, secret_key: str):
     try:
@@ -268,10 +440,26 @@ def _create_backend(endpoint: str, bucket: str, access_key: str, secret_key: str
                 CacheControl=cache_control,
             )
 
-        return list_etags, put_object
+        def delete_objects(keys: List[str]) -> int:
+            deleted = 0
+            for idx in range(0, len(keys), 1000):
+                chunk = keys[idx : idx + 1000]
+                if not chunk:
+                    continue
+                resp = s3.delete_objects(
+                    Bucket=bucket,
+                    Delete={"Objects": [{"Key": k} for k in chunk], "Quiet": True},
+                )
+                errors = resp.get("Errors") or []
+                deleted += max(0, len(chunk) - len(errors))
+                for err in errors[:5]:
+                    print(f"::warning::R2 batch delete error: {err}")
+            return deleted
+
+        return list_etags, put_object, delete_objects
     except ImportError:
         cli = _SigV4Client(endpoint, bucket, access_key, secret_key)
-        return cli.list_etags, cli.put_object
+        return cli.list_etags, cli.put_object, cli.delete_objects
 
 
 def sync_to_r2(
@@ -281,6 +469,9 @@ def sync_to_r2(
     full_archives: bool = False,
     dry_run: bool = False,
     max_workers: int = 8,
+    prune_expired: bool = True,
+    raw_keep_days: int = 3,
+    smart_keep_days: int = 14,
 ) -> Dict[str, int]:
     root = Path(base_dir)
     endpoint = (os.environ.get("R2_ENDPOINT") or "").strip()
@@ -290,14 +481,14 @@ def sync_to_r2(
 
     if not endpoint or not access_key or not secret_key:
         print("R2 credentials not configured (R2_ENDPOINT / R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY); skipping R2 sync.")
-        return {"total": 0, "uploaded": 0, "skipped": 0, "failed": 0}
+        return {"total": 0, "uploaded": 0, "skipped": 0, "failed": 0, "deleted": 0}
 
     files = collect_sync_files(root, scope=scope, full_archives=full_archives)
     if not files:
         print("No data files found to sync to R2.")
-        return {"total": 0, "uploaded": 0, "skipped": 0, "failed": 0}
+        return {"total": 0, "uploaded": 0, "skipped": 0, "failed": 0, "deleted": 0}
 
-    list_etags, put_object = _create_backend(endpoint, bucket, access_key, secret_key)
+    list_etags, put_object, delete_objects = _create_backend(endpoint, bucket, access_key, secret_key)
     remote_etags = list_etags()
 
     manifest_item: Optional[Path] = None
@@ -348,17 +539,51 @@ def sync_to_r2(
             failed += 1
             print(f"::warning::R2 manifest upload failed: {exc}")
 
-    print(f"R2 sync complete: bucket={bucket}, total={len(files)}, uploaded={uploaded}, skipped={skipped}, failed={failed}")
+    deleted = 0
+    if prune_expired and failed == 0 and not full_archives and scope in ("raw", "full"):
+        manifest_data: Optional[Dict[str, object]] = None
+        manifest_path = root / "data" / "manifest.json"
+        if manifest_path.is_file():
+            try:
+                loaded = json.loads(manifest_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    manifest_data = loaded
+            except Exception:
+                manifest_data = None
+        allowed_kinds = ("raw",) if scope == "raw" else ("raw", "smart")
+        expired_keys = select_expired_r2_archive_keys(
+            remote_etags.keys(),
+            manifest_data=manifest_data,
+            raw_keep_days=raw_keep_days,
+            smart_keep_days=smart_keep_days,
+            allowed_kinds=allowed_kinds,
+        )
+        if expired_keys:
+            if dry_run:
+                deleted = len(expired_keys)
+            else:
+                try:
+                    deleted = delete_objects(expired_keys)
+                except Exception as exc:
+                    print(f"::warning::R2 archive prune failed: {exc}")
+
+    print(
+        f"R2 sync complete: bucket={bucket}, total={len(files)}, "
+        f"uploaded={uploaded}, skipped={skipped}, failed={failed}, deleted={deleted}"
+    )
     summary_file = (os.environ.get("GITHUB_STEP_SUMMARY") or "").strip()
     if summary_file:
         try:
             with open(summary_file, "a", encoding="utf-8") as fh:
-                fh.write("\n### ☁️ Cloudflare R2 Incremental Sync\n")
-                fh.write(f"- **Bucket**: `{bucket}` | **Uploaded**: `{uploaded}` | **Unchanged Skipped**: `{skipped}` | **Failed**: `{failed}`\n")
+                fh.write("\n### Cloudflare R2 Incremental Sync\n")
+                fh.write(
+                    f"- **Bucket**: `{bucket}` | **Uploaded**: `{uploaded}` | "
+                    f"**Unchanged Skipped**: `{skipped}` | **Failed**: `{failed}` | **Pruned Expired**: `{deleted}`\n"
+                )
         except Exception:
             pass
 
-    return {"total": len(files), "uploaded": uploaded, "skipped": skipped, "failed": failed}
+    return {"total": len(files), "uploaded": uploaded, "skipped": skipped, "failed": failed, "deleted": deleted}
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -367,12 +592,18 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--full-archives", action="store_true", help="Upload all historical archives/ folders incrementally")
     parser.add_argument("--base-dir", default=".")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--raw-keep-days", type=int, default=3, help="Days of archives/raw/ to retain on R2")
+    parser.add_argument("--smart-keep-days", type=int, default=14, help="Days of archives/smart/ to retain on R2")
+    parser.add_argument("--no-prune", action="store_true", help="Disable automatic deletion of expired R2 archives")
     args = parser.parse_args(argv)
     res = sync_to_r2(
         args.base_dir,
         scope=args.scope,
         full_archives=args.full_archives,
         dry_run=args.dry_run,
+        prune_expired=not args.no_prune,
+        raw_keep_days=args.raw_keep_days,
+        smart_keep_days=args.smart_keep_days,
     )
     return 0 if res["failed"] == 0 else 1
 
