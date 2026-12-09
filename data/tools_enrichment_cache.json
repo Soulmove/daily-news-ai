@@ -1,6 +1,6 @@
 {
-  "ts": 1796152827.933106,
-  "updated_at": "2026-12-02T03:16:42+08:00",
+  "ts": 1796795458.406175,
+  "updated_at": "2026-12-09T13:45:57+08:00",
   "profiles": {
     "tool_gh_anthropics_anthropic-sdk-python": {
       "pain_point": "简化与Claude API集成，处理复杂请求与错误。",
@@ -181,6 +181,31 @@
       "pain_point": "解决药物研发中预测细胞对治疗干预反应的复杂性，加速癌症治疗方案筛选。",
       "best_for": "适用于虚拟药物筛选、基因编辑效果预测及个性化癌症治疗研究。",
       "comparison_note": "专注于生物医学领域，预测细胞对药物和基因干预的反应，与通用语言模型用途迥异。"
+    },
+    "tool_hf_qwen_qwen4-35b-a3b-fp8": {
+      "pain_point": "高精度图文多模态对话显存开销巨大且推理延迟高",
+      "best_for": "阿里系生态内的大规模图文跨模态智能交互系统",
+      "comparison_note": "采用FP8量化与MoE稀疏架构，在35B量级下兼顾性能与效率"
+    },
+    "tool_hf_tencent_wemm-video-35ba3b-nvfp4": {
+      "pain_point": "长视频流媒体解析时序语义丢失且算力消耗严重",
+      "best_for": "视频监控、智能剪辑等长时视频联合语义解析任务",
+      "comparison_note": "主打腾讯混元技术底座，融合NVFP4量化专注视频帧代码工程专项"
+    },
+    "tool_hf_nvidia_kumo-labs-tabular-language-predictor": {
+      "pain_point": "结构化表格数据与自然语言指令难以进行高效联合预测",
+      "best_for": "企业级结构化表格数据分析与自然语言联合预测场景",
+      "comparison_note": "由英伟达主导开发，深度原生适配主流Transformers与vLLM部署框架"
+    },
+    "tool_hf_microsoft_sico-gui-9b": {
+      "pain_point": "轻量化设备难以精准解析复杂图形界面及多模态图表",
+      "best_for": "终端图形界面分析、视觉问答及轻量图表解析自动化",
+      "comparison_note": "微软出品的9B中等参数跨模态模型，专注于图形用户界面的原生视觉感知"
+    },
+    "tool_hf_google_magenta-realtime-3": {
+      "pain_point": "实时多模态场景下深度学习模型流式响应延迟无法满足需求",
+      "best_for": "实时生成式流媒体交互与高吞吐深度学习推理管线构建",
+      "comparison_note": "Google DeepMind研发，针对实时流式任务进行深度优化并无缝对接vLLM"
     }
   }
 }

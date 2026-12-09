@@ -1,0 +1,257 @@
+{
+  "schema_version": "4.2",
+  "batch_id": "smart-20261209-134557",
+  "input_batch_id": "raw-20261209-134502",
+  "input_raw_path": "archives/raw/2026-12-09/13-45/",
+  "input_cutoff_at": "2026-12-09T13:45:02+08:00",
+  "generated_at": "2026-12-09T13:45:57+08:00",
+  "published_at": "2026-12-09T13:49:21+08:00",
+  "status": "complete",
+  "mode": "ai",
+  "generation_mode": "ai_v3_mega_overlay",
+  "quality_flags": [],
+  "model_name": "gemini-2.5-flash",
+  "has_comments": true,
+  "gemini_quota": {
+    "total_configured_keys": 12,
+    "healthy_keys": 12,
+    "cooled_down_keys": 0,
+    "exhausted_keys": 0,
+    "daily_calls_total": 20,
+    "daily_tokens_total": 68751,
+    "date_utc": "2026-12-09",
+    "updated_at": "2026-12-09T05:51:10Z",
+    "duplicate_env_aliases": {
+      "GOOGLE_API_KEY": "KEY_TECH"
+    },
+    "active_model_breakers": {
+      "gemini-4-hydrogen": {
+        "kind": "transient",
+        "until": "2026-12-09T05:51:46Z",
+        "consecutive": 1,
+        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+      },
+      "gemini-3.8-flash": {
+        "kind": "transient",
+        "until": "2026-12-09T05:52:29Z",
+        "consecutive": 1,
+        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+      },
+      "gemini-3.6-flash": {
+        "kind": "transient",
+        "until": "2026-12-09T05:53:14Z",
+        "consecutive": 1,
+        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+      },
+      "gemini-3-flash": {
+        "kind": "transient",
+        "until": "2026-12-09T05:53:58Z",
+        "consecutive": 1,
+        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+      }
+    },
+    "active_tool_breakers": {
+      "google_search": {
+        "until": "2026-12-09T09:50:34Z",
+        "consecutive": 1,
+        "reason": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
+      }
+    },
+    "keys": [
+      {
+        "slot": "KEY_TECH",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 532,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-09T05:50:22Z"
+      },
+      {
+        "slot": "KEY_GLOBAL",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 13348,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-09T05:50:30Z"
+      },
+      {
+        "slot": "KEY_FINANCE",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 6202,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-09T05:50:52Z"
+      },
+      {
+        "slot": "KEY_GENERAL",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 213,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-09T05:50:36Z"
+      },
+      {
+        "slot": "KEY_1",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 161,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-09T05:51:10Z"
+      },
+      {
+        "slot": "KEY_2",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 11396,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-09T05:50:58Z"
+      },
+      {
+        "slot": "KEY_3",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 5406,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-09T05:51:07Z"
+      },
+      {
+        "slot": "KEY_4",
+        "status": "healthy",
+        "daily_calls": 1,
+        "daily_tokens": 11304,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-09T03:34:28Z"
+      },
+      {
+        "slot": "KEY_5",
+        "status": "healthy",
+        "daily_calls": 1,
+        "daily_tokens": 0,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
+        "last_success_at": "2026-12-07T08:28:45Z"
+      },
+      {
+        "slot": "KEY_6",
+        "status": "healthy",
+        "daily_calls": 1,
+        "daily_tokens": 546,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-09T05:46:01Z"
+      },
+      {
+        "slot": "KEY_7",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 19472,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-09T05:50:54Z"
+      },
+      {
+        "slot": "KEY_8",
+        "status": "healthy",
+        "daily_calls": 1,
+        "daily_tokens": 171,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-09T05:49:21Z"
+      }
+    ]
+  },
+  "categories": {
+    "finance": {
+      "batch_id": "smart-20261209-134557",
+      "path": "archives/smart/2026-12-09/13-45/analysis_finance.json",
+      "comments_path": "archives/smart/2026-12-09/13-45/comments_finance.json",
+      "input_batch_id": "raw-20261209-134502",
+      "input_cutoff_at": "2026-12-09T13:45:02+08:00",
+      "generated_at": "2026-12-09T13:45:57+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 12,
+      "verified_count": 12,
+      "needs_verification_count": 0,
+      "has_comments": true
+    },
+    "global": {
+      "batch_id": "smart-20261209-134557",
+      "path": "archives/smart/2026-12-09/13-45/analysis_global.json",
+      "comments_path": "archives/smart/2026-12-09/13-45/comments_global.json",
+      "input_batch_id": "raw-20261209-134502",
+      "input_cutoff_at": "2026-12-09T13:45:02+08:00",
+      "generated_at": "2026-12-09T13:45:57+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 10,
+      "verified_count": 10,
+      "needs_verification_count": 0,
+      "has_comments": true
+    },
+    "tech": {
+      "batch_id": "smart-20261209-134557",
+      "path": "archives/smart/2026-12-09/13-45/analysis_tech.json",
+      "comments_path": "archives/smart/2026-12-09/13-45/comments_tech.json",
+      "input_batch_id": "raw-20261209-134502",
+      "input_cutoff_at": "2026-12-09T13:45:02+08:00",
+      "generated_at": "2026-12-09T13:45:57+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 12,
+      "verified_count": 12,
+      "needs_verification_count": 0,
+      "has_comments": true
+    },
+    "general": {
+      "batch_id": "smart-20261209-134557",
+      "path": "archives/smart/2026-12-09/13-45/analysis_general.json",
+      "comments_path": "archives/smart/2026-12-09/13-45/comments_general.json",
+      "input_batch_id": "raw-20261209-134502",
+      "input_cutoff_at": "2026-12-09T13:45:02+08:00",
+      "generated_at": "2026-12-09T13:45:57+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 12,
+      "verified_count": 12,
+      "needs_verification_count": 0,
+      "has_comments": true
+    }
+  }
+}
