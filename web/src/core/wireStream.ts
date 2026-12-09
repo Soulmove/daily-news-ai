@@ -1,5 +1,6 @@
 import { getApiBase } from './auth'
-import { resolveDataUrl } from './dataBase'
+import { resolveFallbackDataUrl, tripDataMirrorFallback } from './dataBase'
+import { fetchJson } from './fetcher'
 import type { AiProgressDoc, LiveWireDoc } from './types'
 
 export type WireTransportMode = 'sse' | 'polling' | 'paused'
@@ -21,8 +22,10 @@ export interface LiveWireStreamOptions {
   sseUrl?: string
   pollUrl?: string
   aiPollUrl?: string
-  directWireUrl?: string
-  directAiUrl?: string
+  directWireUrl?: string | (() => string | undefined)
+  directAiUrl?: string | (() => string | undefined)
+  directWirePath?: string
+  directAiPath?: string
   shouldPreferDirectR2?: () => boolean
   allowStaticFallback?: () => boolean
   pollIntervalMs?: number
@@ -122,35 +125,88 @@ export function createLiveWireController(opts: LiveWireStreamOptions): LiveWireS
     }
   }
 
-  async function fetchDirectR2Json<T>(url: string): Promise<T | null> {
-    if (typeof fetch === 'undefined') return null
+  function resolveOptUrl(val?: string | (() => string | undefined)): string | undefined {
+    return typeof val === 'function' ? val() : val
+  }
+
+  function isMirrorEndpointUrl(url: string): boolean {
+    return url.startsWith('/api/r2-mirror/') || url.includes('/api/r2-mirror/')
+  }
+
+  async function attemptDirectJson<T>(
+    url: string,
+    attachMirrorAuth: boolean,
+  ): Promise<{ doc: T | null; networkError: boolean }> {
+    if (typeof fetch === 'undefined') return { doc: null, networkError: false }
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
+    const timer = controller ? setTimeout(() => controller.abort(), 3800) : null
     try {
+      const headers: Record<string, string> = { Accept: 'application/json' }
+      if (attachMirrorAuth) {
+        const token = opts.getAuthToken?.()
+        if (token) headers.Authorization = `Bearer ${token}`
+      }
       // Never attach Authorization or random query strings to public R2 so CORS stays simple and ETag 304 works natively
-      const resp = await fetch(url, {
+      const init: RequestInit = {
         cache: 'no-cache',
-        headers: { Accept: 'application/json' },
-      })
-      if (!resp.ok) return null
-      return (await resp.json()) as T
+        headers,
+      }
+      if (controller) init.signal = controller.signal
+      const resp = await fetch(url, init)
+      if (!resp.ok) {
+        return { doc: null, networkError: resp.status >= 500 }
+      }
+      const parsed = (await resp.json()) as T
+      return { doc: parsed, networkError: false }
     } catch {
-      return null
+      return { doc: null, networkError: true }
+    } finally {
+      if (timer !== null) clearTimeout(timer)
     }
+  }
+
+  async function fetchDirectR2Json<T>(
+    url: string,
+    relPath?: string,
+  ): Promise<{ doc: T | null; shouldTripMirror: boolean }> {
+    const first = await attemptDirectJson<T>(url, isMirrorEndpointUrl(url))
+    if (first.doc !== null) {
+      return { doc: first.doc, shouldTripMirror: false }
+    }
+    if (first.networkError) {
+      const mirrorUrl = relPath ? resolveFallbackDataUrl(relPath, false) : null
+      if (mirrorUrl && mirrorUrl !== url) {
+        const mirrorRes = await attemptDirectJson<T>(mirrorUrl, true)
+        if (mirrorRes.doc !== null) {
+          tripDataMirrorFallback()
+          return { doc: mirrorRes.doc, shouldTripMirror: true }
+        }
+      }
+      return { doc: null, shouldTripMirror: true }
+    }
+    return { doc: null, shouldTripMirror: false }
   }
 
   async function fetchJsonNoStore<T>(url: string): Promise<T | null> {
     if (typeof fetch === 'undefined') return null
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
+    const timer = controller ? setTimeout(() => controller.abort(), 8000) : null
     try {
       const headers: Record<string, string> = { Accept: 'application/json' }
       const token = opts.getAuthToken?.()
       if (token) headers.Authorization = `Bearer ${token}`
-      const resp = await fetch(`${url}${url.includes('?') ? '&' : '?'}_t=${Date.now()}`, {
+      const init: RequestInit = {
         cache: 'no-store',
         headers,
-      })
+      }
+      if (controller) init.signal = controller.signal
+      const resp = await fetch(`${url}${url.includes('?') ? '&' : '?'}_t=${Date.now()}`, init)
       if (!resp.ok) return null
       return (await resp.json()) as T
     } catch {
       return null
+    } finally {
+      if (timer !== null) clearTimeout(timer)
     }
   }
 
@@ -164,12 +220,21 @@ export function createLiveWireController(opts: LiveWireStreamOptions): LiveWireS
 
     const preferDirectR2 = Boolean(opts.shouldPreferDirectR2?.())
     const allowFallback = opts.allowStaticFallback ? opts.allowStaticFallback() : true
+    const directWireUrl = resolveOptUrl(opts.directWireUrl)
+    const directAiUrl = resolveOptUrl(opts.directAiUrl)
 
     let wireDoc: LiveWireDoc | null = null
-    if (preferDirectR2 && opts.directWireUrl) {
-      wireDoc = await fetchDirectR2Json<LiveWireDoc>(opts.directWireUrl)
+    if (preferDirectR2 && directWireUrl) {
+      const wireRes = await fetchDirectR2Json<LiveWireDoc>(
+        directWireUrl,
+        opts.directWirePath ?? 'data/live_wire_edge.json',
+      )
+      wireDoc = wireRes.doc
       if (!isValidWireDoc(wireDoc)) {
         wireDoc = await fetchJsonNoStore<LiveWireDoc>(pollUrl)
+        if (isValidWireDoc(wireDoc) && wireRes.shouldTripMirror) {
+          tripDataMirrorFallback()
+        }
       }
     } else {
       wireDoc = await fetchJsonNoStore<LiveWireDoc>(pollUrl)
@@ -183,7 +248,11 @@ export function createLiveWireController(opts: LiveWireStreamOptions): LiveWireS
       }
     }
     if ((!wireDoc || !Array.isArray(wireDoc.items) || wireDoc.items.length === 0) && allowFallback) {
-      wireDoc = await fetchJsonNoStore<LiveWireDoc>(resolveDataUrl('data/live_wire.json', true))
+      wireDoc = await fetchJson<LiveWireDoc>('data/live_wire.json', {
+        noStore: true,
+        cacheBust: true,
+        timeoutMs: 8000,
+      }).catch(() => null)
     }
     if (!stopped && wireDoc) applyWireDoc(wireDoc, false)
 
@@ -193,10 +262,17 @@ export function createLiveWireController(opts: LiveWireStreamOptions): LiveWireS
       if (aiDue) {
         lastAiPollMs = now
         let aiDoc: AiProgressDoc | null = null
-        if (preferDirectR2 && opts.directAiUrl) {
-          aiDoc = await fetchDirectR2Json<AiProgressDoc>(opts.directAiUrl)
+        if (preferDirectR2 && directAiUrl) {
+          const aiRes = await fetchDirectR2Json<AiProgressDoc>(
+            directAiUrl,
+            opts.directAiPath ?? 'data/ai_progress.json',
+          )
+          aiDoc = aiRes.doc
           if (!aiDoc || !Array.isArray(aiDoc.timeline)) {
             aiDoc = await fetchJsonNoStore<AiProgressDoc>(aiPollUrl)
+            if (aiDoc && Array.isArray(aiDoc.timeline) && aiRes.shouldTripMirror) {
+              tripDataMirrorFallback()
+            }
           }
         } else {
           aiDoc = await fetchJsonNoStore<AiProgressDoc>(aiPollUrl)
@@ -209,7 +285,11 @@ export function createLiveWireController(opts: LiveWireStreamOptions): LiveWireS
           }
         }
         if ((!aiDoc || !Array.isArray(aiDoc.timeline)) && allowFallback) {
-          aiDoc = await fetchJsonNoStore<AiProgressDoc>(resolveDataUrl('data/ai_progress.json', true))
+          aiDoc = await fetchJson<AiProgressDoc>('data/ai_progress.json', {
+            noStore: true,
+            cacheBust: true,
+            timeoutMs: 8000,
+          }).catch(() => null)
         }
         if (!stopped && aiDoc) applyAiDoc(aiDoc, false)
       }

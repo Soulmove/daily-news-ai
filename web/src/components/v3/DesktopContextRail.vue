@@ -24,7 +24,7 @@ import {
   translateSourceName,
 } from '../../core/i18n'
 import { parseTimestampMs } from '../../core/time'
-import { normalizeExternalUrl } from '../../core/legacyAdapter'
+import { isGoogleNewsRedirectUrl, normalizeExternalUrl, sortDirectSourcesFirst } from '../../core/legacyAdapter'
 import { marketDownTextClass, marketUpTextClass } from '../../core/uiPrefs'
 import {
   countUpcomingCatalystsWithinHours,
@@ -79,14 +79,7 @@ const emit = defineEmits<{
   (e: 'open-weekly-report'): void
 }>()
 
-const sortedSources = computed(() => {
-  const list = [...(props.selectedEvent?.sources || [])]
-  return list.sort((a, b) => {
-    const ag = (a.url || '').includes('news.google.com/rss/articles/') ? 1 : 0
-    const bg = (b.url || '').includes('news.google.com/rss/articles/') ? 1 : 0
-    return ag - bg
-  })
-})
+const sortedSources = computed(() => sortDirectSourcesFirst(props.selectedEvent?.sources || []))
 
 const primarySourceUrl = computed(() => {
   for (const s of sortedSources.value) {
@@ -343,10 +336,14 @@ onUnmounted(() => {
               target="_blank"
               rel="noopener noreferrer"
               @click.stop="emit('mark-read', selectedEvent)"
+              :title="isGoogleNewsRedirectUrl(src.url) ? t('外媒聚合跳转链（国内免梯可能无法直开）', 'Google News redirect link') : undefined"
               class="py-1.5 px-1 -mx-1 rounded-lg flex items-center justify-between gap-2 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors group"
             >
               <div class="min-w-0">
-                <div class="text-zinc-400 text-[11px]">{{ translateSourceName(src.publisher_name || src.source_name, src.title) }}</div>
+                <div class="text-zinc-400 text-[11px] flex items-center gap-1">
+                  <span>{{ translateSourceName(src.publisher_name || src.source_name, src.title) }}</span>
+                  <span v-if="isGoogleNewsRedirectUrl(src.url)" class="text-[10px] text-amber-600 dark:text-amber-400">{{ t('(外媒聚合)', '(Aggregator)') }}</span>
+                </div>
                 <div class="text-zinc-800 dark:text-zinc-200 truncate group-hover:text-[#007AFF]">{{ pickBiText(src.title_zh || src.title, src.title) }}</div>
               </div>
               <ExternalLink class="w-3.5 h-3.5 text-[#007AFF] shrink-0" :stroke-width="1.5" />

@@ -1,4 +1,44 @@
+import { t } from './i18n'
+import { formatShanghaiDateOnly, parseTimestampMs } from './time'
 import type { LiveWireItem, LiveWireSourceRef } from './types'
+
+export interface WireTimeBucket {
+  id: string
+  label: string
+  shortLabel: string
+}
+
+/** Group live-wire timestamps into fine-grained Asia/Shanghai time buckets for high-density scanning. */
+export function getWireTimeBucket(iso: string | undefined, nowMsVal: number): WireTimeBucket {
+  const ms = parseTimestampMs(iso)
+  if (ms === null) {
+    return { id: 'earlier', label: t('更早', 'Earlier'), shortLabel: t('前', 'Old') }
+  }
+  const todayStr = formatShanghaiDateOnly(new Date(nowMsVal).toISOString())
+  const yesterdayStr = formatShanghaiDateOnly(new Date(nowMsVal - 86_400_000).toISOString())
+  const itemDate = formatShanghaiDateOnly(new Date(ms).toISOString())
+
+  if (itemDate === todayStr) {
+    const shHour = (new Date(ms).getUTCHours() + 8) % 24
+    if (shHour >= 22) {
+      return { id: 'today_late', label: t('今天深夜', 'Late Tonight'), shortLabel: t('夜', 'Night') }
+    }
+    if (shHour >= 18) {
+      return { id: 'today_evening', label: t('今天晚间', 'Tonight'), shortLabel: t('晚', 'Eve') }
+    }
+    if (shHour >= 12) {
+      return { id: 'today_pm', label: t('今天下午', 'Today PM'), shortLabel: t('午', 'PM') }
+    }
+    if (shHour >= 6) {
+      return { id: 'today_am', label: t('今天上午', 'Today AM'), shortLabel: t('早', 'AM') }
+    }
+    return { id: 'today_dawn', label: t('今天凌晨', 'Early AM'), shortLabel: t('晨', 'Dawn') }
+  }
+  if (itemDate === yesterdayStr) {
+    return { id: 'yesterday', label: t('昨天', 'Yesterday'), shortLabel: t('昨', 'Yst') }
+  }
+  return { id: 'earlier', label: t('更早', 'Earlier'), shortLabel: t('前', 'Old') }
+}
 
 const WIRE_FILLER_RE =
   /表示|指出|称|透露|宣布|据悉|消息|报道|项目|事宜|方面|进行|已经|已就|有关|相关|的|了|在|中|是|与|和|对|他|她|其|将|为|于/g

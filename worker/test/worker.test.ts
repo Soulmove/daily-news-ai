@@ -4,9 +4,12 @@ import { resolve } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ensureLatest21hAiSnapshot, resolve21hSettlementWindow } from '../src/aiTelemetry'
 import { decryptJson, encryptJson, hashPassword, signJwt, verifyJwt, verifyPassword } from '../src/crypto'
-import { resetBootstrapCacheForTests } from '../src/db'
+import { purgeAccessModeCache, resetBootstrapCacheForTests } from '../src/db'
 import { createWorkerApp } from '../src/index'
+import { ARENA_ANON_FULL_CACHE_KEY, ARENA_ANON_SLIM_CACHE_KEY, buildDailyPredictionProgress } from '../src/predictionArena'
 import { computeSimulatedOnlineCount } from '../src/presence'
+import { QUOTES_R2_EDGE_KEY, publishMarketQuotesEdgeToR2 } from '../src/quotes'
+import { buildMirrorCacheKey, extractRawMirrorKeyFromUrl, parseAndValidateR2MirrorKey } from '../src/r2Mirror'
 import type { Env } from '../src/types'
 import {
   WIRE_R2_EDGE_KEY,
@@ -96,6 +99,16 @@ class MockR2Bucket {
   public store = new Map<string, string>()
   public metadata = new Map<string, unknown>()
 
+  private etagFor(key: string, raw: string): string {
+    let h = 2166136261
+    const s = `${key}:${raw}`
+    for (let i = 0; i < s.length; i += 1) {
+      h ^= s.charCodeAt(i)
+      h = Math.imul(h, 16777619)
+    }
+    return (h >>> 0).toString(16).padStart(8, '0')
+  }
+
   put(key: string, val: unknown, opts?: unknown) {
     this.store.set(key, typeof val === 'string' ? val : JSON.stringify(val))
     if (opts !== undefined) this.metadata.set(key, opts)
@@ -105,7 +118,13 @@ class MockR2Bucket {
   async get(key: string) {
     const raw = this.store.get(key)
     if (raw === undefined) return null
+    const etag = this.etagFor(key, raw)
+    const size = new TextEncoder().encode(raw).length
     return {
+      key,
+      etag,
+      httpEtag: `"${etag}"`,
+      size,
       text: async () => raw,
       json: async () => JSON.parse(raw),
       body: raw,
@@ -113,7 +132,48 @@ class MockR2Bucket {
   }
 
   async head(key: string) {
-    return this.store.has(key) ? { key } : null
+    const raw = this.store.get(key)
+    if (raw === undefined) return null
+    const etag = this.etagFor(key, raw)
+    const size = new TextEncoder().encode(raw).length
+    return {
+      key,
+      etag,
+      httpEtag: `"${etag}"`,
+      size,
+    }
+  }
+}
+
+class MockEdgeCache {
+  public store = new Map<string, { status: number; headers: Array<[string, string]>; body: ArrayBuffer }>()
+
+  private keyOf(req: RequestInfo | URL): string {
+    if (typeof req === 'string') return req
+    if (req instanceof URL) return req.toString()
+    return req.url
+  }
+
+  async match(req: RequestInfo | URL): Promise<Response | undefined> {
+    const entry = this.store.get(this.keyOf(req))
+    if (!entry) return undefined
+    return new Response(entry.body.slice(0), {
+      status: entry.status,
+      headers: new Headers(entry.headers),
+    })
+  }
+
+  async put(req: RequestInfo | URL, resp: Response): Promise<void> {
+    const body = await resp.arrayBuffer()
+    this.store.set(this.keyOf(req), {
+      status: resp.status,
+      headers: Array.from(resp.headers.entries()),
+      body,
+    })
+  }
+
+  async delete(req: RequestInfo | URL): Promise<boolean> {
+    return this.store.delete(this.keyOf(req))
   }
 }
 
@@ -145,9 +205,11 @@ function createTestEnv(overrides: Partial<Env> = {}): { env: Env; r2: MockR2Buck
 }
 
 describe('MirrorBrief Worker Crypto & API Suite', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     resetBootstrapCacheForTests()
+    await purgeAccessModeCache()
     vi.restoreAllMocks()
+    vi.unstubAllGlobals()
   })
 
   it('uses native Web Crypto PBKDF2-SHA256, AES-256-GCM, and HS256 JWT cleanly within CPU budget', async () => {
@@ -2355,5 +2417,593 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     expect(rollJson.summary.total_tokens).toBe(2300)
     expect(rollJson.summary.worker_calls).toBe(1)
     expect(rollJson.summary.pipeline_calls).toBe(1)
+  })
+
+  it('serves whitelisted R2 mirror paths with accurate MIME types, HEAD metadata, and 404 for missing keys', async () => {
+    const { env, r2 } = createTestEnv({ SITE_ACCESS_MODE: 'public' })
+    const mockCache = new MockEdgeCache()
+    vi.stubGlobal('caches', { default: mockCache })
+
+    await r2.put('data/manifest.json', { ok: true, kind: 'manifest' })
+    await r2.put('data/weekly_digests/2026-W48.json', { week_id: '2026-W48' })
+    await r2.put('data/calendar.ics', 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n')
+    await r2.put('analysis_finance.json', { events: [{ event_id: 'f1' }] })
+    await r2.put('comments_tech.json', { summary: 'tech comments' })
+    await r2.put('data_global.json', { items: [1, 2] })
+    await r2.put('feed.xml', '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"></rss>')
+    await r2.put('archives/smart/2026-12-08/16-13/analysis_finance.json', { archived: 'smart' })
+    await r2.put('archives/raw/2026-12-08/19-19/meta.json', { archived: 'raw' })
+    await r2.put('history/2026-12-08.json', { history: true })
+
+    const app = createWorkerApp()
+
+    const cases: Array<{ path: string; expectedMime: string; snippet: string }> = [
+      { path: 'data/manifest.json', expectedMime: 'application/json; charset=utf-8', snippet: '"manifest"' },
+      { path: 'data/weekly_digests/2026-W48.json', expectedMime: 'application/json; charset=utf-8', snippet: '2026-W48' },
+      { path: 'data/calendar.ics', expectedMime: 'text/calendar; charset=utf-8', snippet: 'BEGIN:VCALENDAR' },
+      { path: 'analysis_finance.json', expectedMime: 'application/json; charset=utf-8', snippet: '"f1"' },
+      { path: 'comments_tech.json', expectedMime: 'application/json; charset=utf-8', snippet: 'tech comments' },
+      { path: 'data_global.json', expectedMime: 'application/json; charset=utf-8', snippet: '[1,2]' },
+      { path: 'feed.xml', expectedMime: 'application/xml; charset=utf-8', snippet: '<rss version="2.0">' },
+      { path: 'archives/smart/2026-12-08/16-13/analysis_finance.json', expectedMime: 'application/json; charset=utf-8', snippet: '"smart"' },
+      { path: 'archives/raw/2026-12-08/19-19/meta.json', expectedMime: 'application/json; charset=utf-8', snippet: '"raw"' },
+      { path: 'history/2026-12-08.json', expectedMime: 'application/json; charset=utf-8', snippet: '"history"' },
+    ]
+
+    for (const tc of cases) {
+      const resp = await app.request(`https://mirrorinfo.xyz/api/r2-mirror/${tc.path}`, {}, env)
+      expect(resp.status).toBe(200)
+      expect(resp.headers.get('content-type')).toBe(tc.expectedMime)
+      expect(resp.headers.get('etag')).toMatch(/^"[0-9a-f]+"$/)
+      expect(resp.headers.get('x-mirrorbrief-source')).toBe('r2-mirror')
+      expect(resp.headers.get('x-content-type-options')).toBe('nosniff')
+      expect(await resp.text()).toContain(tc.snippet)
+    }
+
+    // Clear cache and test HEAD without invoking r2.get or polluting GET cache
+    mockCache.store.clear()
+    const getSpy = vi.spyOn(r2, 'get')
+    const headSpy = vi.spyOn(r2, 'head')
+    const headResp = await app.request(
+      'https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json',
+      { method: 'HEAD' },
+      env,
+    )
+    expect(headResp.status).toBe(200)
+    expect(headResp.headers.get('content-type')).toBe('application/json; charset=utf-8')
+    expect(headResp.headers.get('etag')).toMatch(/^"[0-9a-f]+"$/)
+    expect(Number(headResp.headers.get('content-length'))).toBeGreaterThan(0)
+    expect(await headResp.text()).toBe('')
+    expect(headSpy).toHaveBeenCalledTimes(1)
+    expect(getSpy).not.toHaveBeenCalled()
+    expect(mockCache.store.size).toBe(0)
+    getSpy.mockRestore()
+    headSpy.mockRestore()
+
+    const missResp = await app.request('https://mirrorinfo.xyz/api/r2-mirror/data/not_created_yet.json', {}, env)
+    expect(missResp.status).toBe(404)
+    expect(await missResp.json()).toEqual({ detail: 'Object not found', key: 'data/not_created_yet.json' })
+  })
+
+  it('blocks path traversal (400) and unauthorized or blocklisted keys (403) on /api/r2-mirror/*', async () => {
+    const { env, r2 } = createTestEnv({ SITE_ACCESS_MODE: 'public' })
+    await r2.put('data/gemini_quota_state.json', { keys: { KEY_1: { secret: true } } })
+    await r2.put('data/ai_usage_telemetry.json', { events: [] })
+    await r2.put('data/secret.txt', 'secret-text')
+    await r2.put('secret.json', { top_secret: true })
+    await r2.put('analysis_admin.json', { admin: true })
+    await r2.put('archives/other/2026-12-08.json', { other: true })
+
+    // Direct validation unit assertions (including unnormalized URL paths)
+    const bad400RawKeys = [
+      '',
+      '../secret.json',
+      'data/../manifest.json',
+      'data/%2e%2e/secret.json',
+      'data/%252e%252e/secret.json',
+      'data\\manifest.json',
+      'data%5cmanifest.json',
+      'data//manifest.json',
+      'data/manifest.json%00',
+      '%E0%A4%A',
+      '.hidden.json',
+      `data/${'a'.repeat(180)}.json`,
+      'data/./manifest.json',
+    ]
+    for (const rawKey of bad400RawKeys) {
+      expect(parseAndValidateR2MirrorKey(rawKey)).toMatchObject({ ok: false, status: 400 })
+    }
+    expect(extractRawMirrorKeyFromUrl('https://mirrorinfo.xyz/api/r2-mirror/data/../manifest.json')).toBe(
+      'data/../manifest.json',
+    )
+
+    const forbidden403Keys = [
+      'data/gemini_quota_state.json',
+      'data/ai_usage_telemetry.json',
+      'data/secret.txt',
+      'secret.json',
+      'analysis_admin.json',
+      'archives/other/2026-12-08.json',
+    ]
+    for (const key of forbidden403Keys) {
+      expect(parseAndValidateR2MirrorKey(key)).toMatchObject({ ok: false, status: 403 })
+    }
+
+    const app = createWorkerApp()
+
+    const http400Urls = [
+      'https://mirrorinfo.xyz/api/r2-mirror/',
+      'https://mirrorinfo.xyz/api/r2-mirror',
+      'https://mirrorinfo.xyz/api/r2-mirror/data/%2e%2e%2fsecret.json',
+      'https://mirrorinfo.xyz/api/r2-mirror/data/%252e%252e/secret.json',
+      'https://mirrorinfo.xyz/api/r2-mirror/data%5cmanifest.json',
+      'https://mirrorinfo.xyz/api/r2-mirror/data//manifest.json',
+      'https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json%00',
+      'https://mirrorinfo.xyz/api/r2-mirror/%E0%A4%A',
+      'https://mirrorinfo.xyz/api/r2-mirror/.hidden.json',
+      `https://mirrorinfo.xyz/api/r2-mirror/data/${'a'.repeat(180)}.json`,
+      'https://mirrorinfo.xyz/api/r2-mirror/data/%2e%2fmanifest.json',
+    ]
+    for (const url of http400Urls) {
+      const resp = await app.request(url, {}, env)
+      expect(resp.status).toBe(400)
+      expect(resp.headers.get('x-mirrorbrief-source')).toBe('r2-mirror')
+    }
+
+    // WHATWG URL parser normalizes /data/%2e%2e/secret.json -> /secret.json before reaching Worker, which is still blocked (403)
+    const normalizedTraversal = await app.request(
+      'https://mirrorinfo.xyz/api/r2-mirror/data/%2e%2e/secret.json',
+      {},
+      env,
+    )
+    expect(normalizedTraversal.status).toBe(403)
+
+    for (const key of forbidden403Keys) {
+      const resp = await app.request(`https://mirrorinfo.xyz/api/r2-mirror/${key}`, {}, env)
+      expect(resp.status).toBe(403)
+      expect(resp.headers.get('x-mirrorbrief-source')).toBe('r2-mirror')
+    }
+  })
+
+  it('caches R2 mirror responses with tiered Cache-Control, canonical _v refresh, and ETag 304 validation', async () => {
+    const { env, r2 } = createTestEnv({ SITE_ACCESS_MODE: 'public' })
+    const mockCache = new MockEdgeCache()
+    vi.stubGlobal('caches', { default: mockCache })
+
+    await r2.put('data/manifest.json', { version: 1 })
+    await r2.put('data/live_wire_edge.json', { items: [{ id: 'w1' }] })
+    await r2.put('archives/smart/2026-12-08/16-13/analysis_finance.json', { events: [] })
+
+    const app = createWorkerApp()
+    const getSpy = vi.spyOn(r2, 'get')
+
+    // 1. First read -> MISS & populates canonical parameter-less cache key
+    const r1 = await app.request('https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json', {}, env)
+    expect(r1.status).toBe(200)
+    expect(r1.headers.get('x-mirrorbrief-cache')).toBe('MISS')
+    expect(r1.headers.get('cache-control')).toBe('public, max-age=30')
+    expect(await r1.json()).toEqual({ version: 1 })
+    expect(getSpy).toHaveBeenCalledTimes(1)
+    const canonicalKey = buildMirrorCacheKey('data/manifest.json')
+    expect(canonicalKey).toBe('https://mirrorinfo.xyz/__edge_cache/r2_mirror_v1/data/manifest.json')
+    const canonicalUrl = new URL(canonicalKey)
+    expect(canonicalUrl.hostname).toBe('mirrorinfo.xyz')
+    expect(canonicalUrl.search).toBe('')
+    expect(mockCache.store.has(canonicalKey)).toBe(true)
+
+    // 2. Second read -> HIT without calling r2.get again
+    const r2Hit = await app.request('https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json', {}, env)
+    expect(r2Hit.status).toBe(200)
+    expect(r2Hit.headers.get('x-mirrorbrief-cache')).toBe('HIT')
+    expect(getSpy).toHaveBeenCalledTimes(1)
+    const etagV1 = r2Hit.headers.get('etag') || ''
+    expect(etagV1).toMatch(/^"[0-9a-f]+"$/)
+
+    // 3. ETag 304 on cache HIT (exact match)
+    const r304Hit = await app.request(
+      'https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json',
+      { headers: { 'If-None-Match': etagV1 } },
+      env,
+    )
+    expect(r304Hit.status).toBe(304)
+    expect(r304Hit.headers.get('x-mirrorbrief-cache')).toBe('HIT')
+    expect(r304Hit.headers.get('etag')).toBe(etagV1)
+    expect(await r304Hit.text()).toBe('')
+
+    // 4. Tiered Cache-Control for immutable archive and live_wire_edge
+    const archResp = await app.request(
+      'https://mirrorinfo.xyz/api/r2-mirror/archives/smart/2026-12-08/16-13/analysis_finance.json',
+      {},
+      env,
+    )
+    expect(archResp.status).toBe(200)
+    expect(archResp.headers.get('cache-control')).toBe('public, max-age=31536000, immutable')
+
+    const wireResp = await app.request('https://mirrorinfo.xyz/api/r2-mirror/data/live_wire_edge.json', {}, env)
+    expect(wireResp.status).toBe(200)
+    expect(wireResp.headers.get('cache-control')).toBe('public, max-age=20')
+
+    // 5. Update R2 object and request with ?_v=... -> BYPASS, returns v2, refreshes canonical cache key without fragmentation
+    const cacheSizeBeforeV = mockCache.store.size
+    await r2.put('data/manifest.json', { version: 2 })
+    const rBypass = await app.request('https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json?_v=17000001', {}, env)
+    expect(rBypass.status).toBe(200)
+    expect(rBypass.headers.get('x-mirrorbrief-cache')).toBe('BYPASS')
+    expect(await rBypass.json()).toEqual({ version: 2 })
+    expect(mockCache.store.size).toBe(cacheSizeBeforeV)
+    const etagV2 = rBypass.headers.get('etag') || ''
+    expect(etagV2).not.toBe(etagV1)
+
+    // Subsequent plain request receives updated v2 from cache HIT
+    const rHitV2 = await app.request('https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json', {}, env)
+    expect(rHitV2.status).toBe(200)
+    expect(rHitV2.headers.get('x-mirrorbrief-cache')).toBe('HIT')
+    expect(await rHitV2.json()).toEqual({ version: 2 })
+
+    // 6. ETag 304 with weak tag and comma-separated list on BYPASS refresh
+    const r304Bypass = await app.request(
+      'https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json?_v=17000002',
+      { headers: { 'If-None-Match': `"other-etag", W/${etagV2}` } },
+      env,
+    )
+    expect(r304Bypass.status).toBe(304)
+    expect(r304Bypass.headers.get('x-mirrorbrief-cache')).toBe('BYPASS')
+    expect(r304Bypass.headers.get('etag')).toBe(etagV2)
+    expect(await r304Bypass.text()).toBe('')
+  })
+
+  it('enforces public/invite_only/private_gate access modes and executes zero D1 queries on warm R2 mirror hits', async () => {
+    // 1. Public mode allows anonymous mirror & advertises data_fallback_base_url
+    const pubSetup = createTestEnv({ SITE_ACCESS_MODE: 'public' })
+    await pubSetup.r2.put('data/manifest.json', { mode: 'public' })
+    const pubApp = createWorkerApp()
+
+    const pubCfg = await pubApp.request('https://mirrorinfo.xyz/api/public/access-config', {}, pubSetup.env)
+    expect(pubCfg.status).toBe(200)
+    expect(await pubCfg.json()).toMatchObject({
+      access_mode: 'public',
+      data_fallback_base_url: '/api/r2-mirror',
+    })
+
+    const pubMirror = await pubApp.request('https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json', {}, pubSetup.env)
+    expect(pubMirror.status).toBe(200)
+    expect(await pubMirror.json()).toEqual({ mode: 'public' })
+
+    // 2. Invite-only mode allows anonymous mirror with ZERO D1 calls on warm hits (even with Authorization header)
+    const { env, r2, db } = createTestEnv({ SITE_ACCESS_MODE: 'invite_only' })
+    await r2.put('data/manifest.json', { mode: 'invite_only' })
+    const mockCache = new MockEdgeCache()
+    vi.stubGlobal('caches', { default: mockCache })
+
+    const app = createWorkerApp()
+    const warmUp = await app.request('https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json', {}, env)
+    expect(warmUp.status).toBe(200)
+
+    const prepareSpy = vi.spyOn(db, 'prepare')
+    const warmAnon = await app.request('https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json', {}, env)
+    expect(warmAnon.status).toBe(200)
+    expect(warmAnon.headers.get('x-mirrorbrief-cache')).toBe('HIT')
+
+    const warmWithAuth = await app.request(
+      'https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json',
+      { headers: { Authorization: 'Bearer some.fake.token' } },
+      env,
+    )
+    expect(warmWithAuth.status).toBe(200)
+    expect(prepareSpy).not.toHaveBeenCalled()
+    prepareSpy.mockRestore()
+
+    // 3. Login as super_admin and switch dynamically to private_gate
+    const adminLogin = await app.request(
+      'https://mirrorinfo.xyz/api/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'admin', password: 'AdminPass123!' }),
+      },
+      env,
+    )
+    expect(adminLogin.status).toBe(200)
+    const { token } = (await adminLogin.json()) as { token: string }
+
+    const toPrivate = await app.request(
+      'https://mirrorinfo.xyz/api/admin/site-settings',
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ access_mode: 'private_gate' }),
+      },
+      env,
+    )
+    expect(toPrivate.status).toBe(200)
+
+    // Unauthenticated mirror request is immediately blocked with 401
+    const unauthPriv = await app.request('https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json', {}, env)
+    expect(unauthPriv.status).toBe(401)
+    expect(await unauthPriv.json()).toMatchObject({ access_mode: 'private_gate', login_required: true })
+
+    // Authenticated mirror request succeeds with private, no-store and BYPASS without touching MockEdgeCache
+    const matchSpy = vi.spyOn(mockCache, 'match')
+    const putSpy = vi.spyOn(mockCache, 'put')
+    const authPriv = await app.request(
+      'https://mirrorinfo.xyz/api/r2-mirror/data/manifest.json',
+      { headers: { Authorization: `Bearer ${token}` } },
+      env,
+    )
+    expect(authPriv.status).toBe(200)
+    expect(authPriv.headers.get('cache-control')).toBe('private, no-store')
+    expect(authPriv.headers.get('x-mirrorbrief-cache')).toBe('BYPASS')
+    expect(await authPriv.json()).toEqual({ mode: 'invite_only' })
+    expect(matchSpy).not.toHaveBeenCalled()
+    expect(putSpy).not.toHaveBeenCalled()
+  })
+
+  it('enriches daily_predictions with latest_progress, caches anon arena responses, refreshes edge R2 quotes, and handles sendBeacon/aborted presence pings', async () => {
+    const { env, r2, db } = createTestEnv({ SITE_ACCESS_MODE: 'public' })
+    const mockCache = new MockEdgeCache()
+    vi.stubGlobal('caches', { default: mockCache })
+
+    // 1. Fresher data/market_quotes_edge.json beats older data/market_quotes.json with zero D1 calls
+    const dbPrepSpy = vi.spyOn(db, 'prepare')
+    const okPublish = await publishMarketQuotesEdgeToR2(env, {
+      schema_version: '5.2',
+      updated_at: '2026-12-08T23:05:00+08:00',
+      quote_time_hhmm: '23:05',
+      session_status: 'trading',
+      status: 'ok',
+      source_note: 'edge',
+      source_note_en: 'edge',
+      indices: [],
+      quotes: {
+        '000001.SH': {
+          symbol: 'sh000001',
+          ticker: '000001.SH',
+          name: '上证指数',
+          name_en: 'SSE',
+          market: 'A股',
+          role: 'index',
+          price: 3412.5,
+          change: 22.1,
+          pct_change: 0.65,
+          atr_20d_pct: 1.1,
+          quote_time_hhmm: '23:05',
+          source: 'Edge',
+        },
+      },
+    })
+    expect(okPublish).toBe(true)
+    expect(dbPrepSpy).not.toHaveBeenCalled()
+    dbPrepSpy.mockRestore()
+
+    await r2.put('data/market_quotes.json', {
+      schema_version: '5.2',
+      updated_at: '2026-12-08T16:15:00+08:00',
+      quote_time_hhmm: '16:15',
+      session_status: 'closed',
+      status: 'ok',
+      indices: [],
+      quotes: {
+        '000001.SH': {
+          symbol: 'sh000001',
+          ticker: '000001.SH',
+          name: '上证指数',
+          name_en: 'SSE',
+          market: 'A股',
+          role: 'index',
+          price: 3350.0,
+          change: 0,
+          pct_change: 0.1,
+          atr_20d_pct: 1.1,
+          quote_time_hhmm: '16:15',
+          source: 'Static',
+        },
+        NVDA: {
+          symbol: 'usNVDA',
+          ticker: 'NVDA',
+          name: '英伟达',
+          name_en: 'NVIDIA',
+          market: '美股',
+          role: 'stock',
+          price: 145.0,
+          change: 1.2,
+          pct_change: 0.8,
+          atr_20d_pct: 2.5,
+          quote_time_hhmm: '16:15',
+          source: 'Static',
+        },
+      },
+    })
+    await r2.put('data/predictions_public.json', {
+      predictions: [{ prediction_id: 'pub_1', title: 'Public seed prediction', status: 'open' }],
+    })
+
+    // Verify /api/market/quotes falls back to fresher market_quotes_edge.json when upstream fails
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Upstream timeout')))
+    const app = createWorkerApp()
+    const qResp = await app.request('https://mirrorinfo.xyz/api/market/quotes', {}, env)
+    expect(qResp.status).toBe(200)
+    const qJson = (await qResp.json()) as { quotes: Record<string, { price: number }> }
+    expect(qJson.quotes['000001.SH'].price).toBe(3412.5)
+    expect(r2.store.has(QUOTES_R2_EDGE_KEY)).toBe(true)
+
+    // 2. Seed daily_predictions and verify arena progress enrichment, anon cache, include_public=0, and invalidation
+    const adminLogin = await app.request(
+      'https://mirrorinfo.xyz/api/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'admin', password: 'AdminPass123!' }),
+      },
+      env,
+    )
+    const { token: adminToken } = (await adminLogin.json()) as { token: string }
+
+    await app.request(
+      'https://mirrorinfo.xyz/api/admin/predictions/run-daily-cron',
+      { method: 'POST', headers: { Authorization: `Bearer ${adminToken}` } },
+      env,
+    )
+
+    // Update edge quote so sse shows measurable progress delta against target_price
+    await r2.put('data/market_quotes_edge.json', {
+      schema_version: '5.2',
+      updated_at: new Date().toISOString(),
+      quote_time_hhmm: '23:08',
+      session_status: 'trading',
+      status: 'ok',
+      indices: [],
+      quotes: {
+        '000001.SH': {
+          symbol: 'sh000001',
+          ticker: '000001.SH',
+          name: '上证指数',
+          name_en: 'SSE',
+          market: 'A股',
+          role: 'index',
+          price: 3446.63,
+          change: 34.13,
+          pct_change: 1.0,
+          atr_20d_pct: 1.1,
+          quote_time_hhmm: '23:08',
+          source: 'Edge',
+        },
+      },
+    })
+    await mockCache.delete(new Request('https://mirrorinfo.xyz/__edge_cache/market_quotes_v1'))
+
+    const arenaMiss = await app.request('https://mirrorinfo.xyz/api/predictions/arena', {}, env)
+    expect(arenaMiss.status).toBe(200)
+    expect(arenaMiss.headers.get('x-mirrorbrief-cache')).toBe('MISS')
+    expect(arenaMiss.headers.get('cache-control')).toBe('public, max-age=15')
+    const arenaData1 = (await arenaMiss.json()) as {
+      daily_predictions: Array<{
+        id: string
+        win_rule: string
+        latest_progress: string
+        current_price: number | null
+        quote_time_hhmm: string | null
+        distance_to_target_pct: number | null
+      }>
+      public_predictions: Array<Record<string, unknown>>
+    }
+    expect(arenaData1.public_predictions).toHaveLength(1)
+    const sseRow = arenaData1.daily_predictions.find((d) => d.id.endsWith('_sse'))!
+    expect(sseRow.latest_progress).toContain('3446.63')
+    expect(sseRow.latest_progress).not.toBe(sseRow.win_rule)
+    expect(sseRow.current_price).toBe(3446.63)
+    expect(sseRow.quote_time_hhmm).toBe('23:08')
+    expect(typeof sseRow.distance_to_target_pct).toBe('number')
+    expect(mockCache.store.has(ARENA_ANON_FULL_CACHE_KEY)).toBe(true)
+
+    const arenaHit = await app.request('https://mirrorinfo.xyz/api/predictions/arena', {}, env)
+    expect(arenaHit.status).toBe(200)
+    expect(arenaHit.headers.get('x-mirrorbrief-cache')).toBe('HIT')
+
+    const arenaSlim = await app.request('https://mirrorinfo.xyz/api/predictions/arena?include_public=0', {}, env)
+    expect(arenaSlim.status).toBe(200)
+    expect(arenaSlim.headers.get('x-mirrorbrief-cache')).toBe('MISS')
+    const slimData = (await arenaSlim.json()) as { public_predictions: unknown[]; daily_predictions: unknown[] }
+    expect(slimData.public_predictions).toHaveLength(0)
+    expect(slimData.daily_predictions.length).toBeGreaterThanOrEqual(1)
+    expect(mockCache.store.has(ARENA_ANON_SLIM_CACHE_KEY)).toBe(true)
+
+    // Vote invalidates anon arena cache
+    const voteRes = await app.request(
+      `https://mirrorinfo.xyz/api/predictions/${sseRow.id}/vote`,
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
+        body: JSON.stringify({ prob_pct: 72, reason_tag: '流动性驱动' }),
+      },
+      env,
+    )
+    expect(voteRes.status).toBe(200)
+    expect(mockCache.store.has(ARENA_ANON_FULL_CACHE_KEY)).toBe(false)
+    expect(mockCache.store.has(ARENA_ANON_SLIM_CACHE_KEY)).toBe(false)
+
+    // Settle updates latest_progress to settled outcome and purges arena cache
+    await app.request('https://mirrorinfo.xyz/api/predictions/arena', {}, env)
+    expect(mockCache.store.has(ARENA_ANON_FULL_CACHE_KEY)).toBe(true)
+    const settleRes = await app.request(
+      `https://mirrorinfo.xyz/api/admin/predictions/${sseRow.id}/settle`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
+        body: JSON.stringify({ outcome: 'yes', settled_value: 3450 }),
+      },
+      env,
+    )
+    expect(settleRes.status).toBe(200)
+    expect(mockCache.store.has(ARENA_ANON_FULL_CACHE_KEY)).toBe(false)
+
+    const afterSettle = (await (
+      await app.request('https://mirrorinfo.xyz/api/predictions/arena', {}, env)
+    ).json()) as { daily_predictions: Array<{ id: string; latest_progress: string }> }
+    expect(afterSettle.daily_predictions.find((d) => d.id === sseRow.id)?.latest_progress).toContain('3450')
+
+    // Unit-check buildDailyPredictionProgress for user_proposal without ticker
+    const propProgress = buildDailyPredictionProgress(
+      {
+        id: 'pred_co_1',
+        source_type: 'user_proposal',
+        category: 'macro',
+        title: 'Test proposal',
+        question: 'Q',
+        win_rule: 'W',
+        lose_rule: 'L',
+        ticker: '',
+        base_price: null,
+        target_price: null,
+        ai_prob_pct: 50,
+        created_at: new Date(Date.now() - 3600_000).toISOString(),
+        lock_at: new Date(Date.now() + 3600_000).toISOString(),
+        due_at: new Date(Date.now() + 7200_000).toISOString(),
+        status: 'open',
+        outcome: null,
+        settled_value: null,
+        settled_at: null,
+        proposer_user_id: 1,
+        proposer_username: 'admin',
+      },
+      {},
+    )
+    expect(propProgress.latest_progress).toBe('开放投票中 · 待到期后依据一手信源核验')
+    expect(propProgress.current_price).toBeNull()
+
+    // 3. sendBeacon text/plain presence ping & aborted ping zero-D1-write guard
+    const beaconPing = await app.request(
+      'https://mirrorinfo.xyz/api/presence/ping',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8', 'cf-connecting-ip': '198.51.100.77' },
+        body: JSON.stringify({ is_visit: true, device_id: 'beacon-dev-0001', platform: 'mobile', tab: 'wire' }),
+      },
+      env,
+    )
+    expect(beaconPing.status).toBe(200)
+    const sessRow = await db
+      .prepare('SELECT session_key, platform, current_tab FROM presence_sessions WHERE session_key = ?1')
+      .bind('dev:beacon-dev-0001')
+      .first<{ session_key: string; platform: string; current_tab: string }>()
+    expect(sessRow).toEqual({ session_key: 'dev:beacon-dev-0001', platform: 'mobile', current_tab: 'wire' })
+
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const ac = new AbortController()
+    ac.abort()
+    const abortedReq = new Request('https://mirrorinfo.xyz/api/presence/ping', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '198.51.100.78' },
+      body: JSON.stringify({ is_visit: true, device_id: 'aborted-dev-0002' }),
+      signal: ac.signal,
+    })
+    const abortedResp = await app.fetch(abortedReq, env)
+    expect(abortedResp.status).toBe(204)
+    const abortedSession = await db
+      .prepare('SELECT session_key FROM presence_sessions WHERE session_key = ?1')
+      .bind('dev:aborted-dev-0002')
+      .first()
+    expect(abortedSession).toBeNull()
+    expect(errSpy).not.toHaveBeenCalled()
+    errSpy.mockRestore()
   })
 })

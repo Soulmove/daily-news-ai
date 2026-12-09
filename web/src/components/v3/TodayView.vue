@@ -135,6 +135,7 @@ const emit = defineEmits<{
   (e: 'clear-search'): void
   (e: 'open-auth'): void
   (e: 'open-echo-share-card'): void
+  (e: 'refresh-topics'): void
 }>()
 
 const filterDrawerOpen = ref(false)
@@ -207,7 +208,12 @@ const todaySection = computed<'feed' | 'pillars' | 'topics' | 'cocoon'>({
 watch(
   todaySection,
   (sec) => {
-    if (sec === 'topics') markTopicsTabSeen()
+    if (sec === 'topics') {
+      markTopicsTabSeen()
+      if ((props.topics?.length || 0) + (props.archivedTopics?.length || 0) === 0 && !props.topicsLoading) {
+        emit('refresh-topics')
+      }
+    }
   },
 )
 
@@ -662,19 +668,55 @@ const sortedMatchedList = computed(() => {
 
 const pagedMatched = computed(() => paginateItems(sortedMatchedList.value, visibleLimit.value))
 
+/** Cross-domain blindspot picks eligible to weave into the primary feed (computed independently so fallback list never duplicates them) */
+const interwovenBlindspotItems = computed<FeedRenderRow[]>(() => {
+  const baseRows = pagedMatched.value.visible
+  if (
+    onlyReadLater.value ||
+    onlyHeavy.value ||
+    antiEchoMode.value ||
+    Boolean((props.searchQuery || '').trim()) ||
+    props.freshBucket !== 'all' ||
+    baseRows.length === 0
+  ) {
+    return []
+  }
+  const alreadyIds = new Set(baseRows.map((i) => i.event.event_id))
+  const blindPicks = blindspotDiscovery.value
+    .filter((b) => b.isBlindspot && !alreadyIds.has(b.ev.event_id))
+    .slice(0, 2)
+  return blindPicks.map((bp) => ({
+    item: {
+      event: bp.ev,
+      matched: false,
+      score: 0,
+      matchReasons: [t('跨界破茧 · 盲区高热', 'Cross-Domain Blindspot')],
+      downweighted: false,
+      isReadLater: props.readLaterSet.has(bp.ev.event_id),
+    },
+    crossDomainBadge: t(`跨界破茧 · ${bp.domainLabel}`, `Cross-Domain · ${bp.domainLabel}`),
+    crossDomainHint: buildCrossDomainHint(bp.ev),
+  }))
+})
+
+const interwovenBlindspotIdSet = computed(() => new Set(interwovenBlindspotItems.value.map((r) => r.item.event.event_id)))
+
 const sortedFallbackList = computed(() => {
+  const dedupedFallback = scoredResults.value.fallbackList.filter(
+    (i) => !interwovenBlindspotIdSet.value.has(i.event.event_id),
+  )
   if (sortBy.value === 'relevance') {
-    return rotateLeadScoredList(scoredResults.value.fallbackList)
+    return rotateLeadScoredList(dedupedFallback)
   }
   const orderedEvents = sortEvents(
-    scoredResults.value.fallbackList.map((i) => i.event),
+    dedupedFallback.map((i) => i.event),
     sortBy.value,
     props.watchlist,
     props.mutedSet,
     props.downweightedSet,
     props.nowMs,
   )
-  const byId = new Map(scoredResults.value.fallbackList.map((i) => [i.event.event_id, i]))
+  const byId = new Map(dedupedFallback.map((i) => [i.event.event_id, i]))
   return orderedEvents.map((ev) => byId.get(ev.event_id)!).filter(Boolean)
 })
 
@@ -728,39 +770,14 @@ function buildCrossDomainHint(ev: SmartEvent): string {
   )
 }
 
-/** Weave 1-2 full blindspot EventCards naturally inside 精选 feed (retiring old 4-button stub tab) */
+/** Weave 1-2 full blindspot EventCards naturally inside primary feed without duplicating them into fallback */
 const interwovenFeedRows = computed<FeedRenderRow[]>(() => {
   const baseRows: FeedRenderRow[] = pagedMatched.value.visible.map((item) => ({ item }))
-  if (
-    onlyReadLater.value ||
-    onlyHeavy.value ||
-    antiEchoMode.value ||
-    Boolean((props.searchQuery || '').trim()) ||
-    props.freshBucket !== 'all' ||
-    baseRows.length === 0
-  ) {
-    return baseRows
-  }
-  const alreadyIds = new Set(baseRows.map((r) => r.item.event.event_id))
-  const blindPicks = blindspotDiscovery.value
-    .filter((b) => b.isBlindspot && !alreadyIds.has(b.ev.event_id))
-    .slice(0, 2)
-  if (blindPicks.length === 0) return baseRows
+  const picks = interwovenBlindspotItems.value
+  if (picks.length === 0) return baseRows
 
   const out = [...baseRows]
-  blindPicks.forEach((bp, idx) => {
-    const row: FeedRenderRow = {
-      item: {
-        event: bp.ev,
-        matched: false,
-        score: 0,
-        matchReasons: [t('跨界破茧 · 盲区高热', 'Cross-Domain Blindspot')],
-        downweighted: false,
-        isReadLater: props.readLaterSet.has(bp.ev.event_id),
-      },
-      crossDomainBadge: t(`跨界破茧 · ${bp.domainLabel}`, `Cross-Domain · ${bp.domainLabel}`),
-      crossDomainHint: buildCrossDomainHint(bp.ev),
-    }
+  picks.forEach((row, idx) => {
     const insertAt = Math.min(out.length, idx === 0 ? 2 : 6)
     out.splice(insertAt, 0, row)
   })
@@ -1049,8 +1066,24 @@ const cocoonDiversityPanel = computed(() => {
         @open-qa-topic="emit('open-qa-topic', $event)"
         @jump-event-id="(evId, url) => emit('jump-event-id', evId, url)"
       />
-      <div v-else class="ios-card p-6 text-center text-xs text-zinc-500">
-        {{ t('当前暂无活跃专题，可稍后刷新查看。', 'No active topics at the moment.') }}
+      <div v-else class="ios-card p-6 text-center space-y-2.5 text-xs text-zinc-500">
+        <p>{{ t('当前暂无活跃专题，可刷新查看或前往事件追踪档案。', 'No active topics at the moment. Refresh or view tracking dossiers.') }}</p>
+        <div class="flex items-center justify-center gap-2">
+          <button
+            type="button"
+            @click="emit('refresh-topics')"
+            class="px-3 py-1.5 rounded-lg bg-[#007AFF] text-white font-medium hover:bg-[#0066D6]"
+          >
+            {{ t('刷新专题', 'Refresh Topics') }}
+          </button>
+          <button
+            type="button"
+            @click="emit('switch-tab', 'tracking')"
+            class="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 font-medium hover:bg-zinc-50 dark:hover:bg-zinc-800"
+          >
+            {{ t('前往事件追踪', 'View Tracking') }}
+          </button>
+        </div>
       </div>
     </div>
 

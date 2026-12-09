@@ -1,4 +1,7 @@
-import { resolveDataUrl } from './dataBase'
+import {
+  resolveDataCandidateUrls,
+  tripDataMirrorFallback,
+} from './dataBase'
 import {
   adaptRawCategoryPlatforms,
   adaptSimulatedComments,
@@ -29,30 +32,202 @@ import type {
 } from './types'
 
 const ALL_CATEGORIES: CategoryKey[] = ['finance', 'global', 'tech', 'general']
+const DEFAULT_EXTERNAL_PRIMARY_TIMEOUT_MS = 3800
+const DEFAULT_HEDGE_DELAY_MS = 1800
+const DEFAULT_FALLBACK_TIMEOUT_MS = 10000
 
-function toRelativeUrl(relPath: string, cacheBust = false): string {
-  return resolveDataUrl(relPath, cacheBust)
+class HttpStatusError extends Error {
+  status: number
+  constructor(status: number, relPath: string) {
+    super(`HTTP ${status} for ${relPath}`)
+    this.name = 'HttpStatusError'
+    this.status = status
+  }
 }
 
-export async function fetchJson<T>(
+function isNonRecoverableClientHttpError(err: unknown): err is HttpStatusError {
+  return (
+    err instanceof HttpStatusError &&
+    err.status >= 400 &&
+    err.status < 500 &&
+    err.status !== 408 &&
+    err.status !== 429
+  )
+}
+
+function readStoredAuthToken(): string | null {
+  try {
+    const storage =
+      typeof localStorage !== 'undefined'
+        ? localStorage
+        : typeof window !== 'undefined'
+          ? window.localStorage
+          : null
+    const raw = storage?.getItem('insight_auth_session_v1')
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as { token?: unknown }
+    return typeof parsed?.token === 'string' && parsed.token.trim() ? parsed.token.trim() : null
+  } catch {
+    return null
+  }
+}
+
+async function attemptFetchJson<T>(
+  url: string,
   relPath: string,
-  opts: { noStore?: boolean; cacheMode?: RequestCache; cacheBust?: boolean; timeoutMs?: number } = {},
+  timeoutMs: number,
+  cacheMode: RequestCache,
+  attachAuth: boolean,
+  externalSignal?: AbortSignal,
 ): Promise<T> {
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 12000)
+  const onExternalAbort = () => controller.abort()
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      controller.abort()
+    } else {
+      externalSignal.addEventListener('abort', onExternalAbort, { once: true })
+    }
+  }
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
-    const url = toRelativeUrl(relPath, Boolean(opts.cacheBust))
-    const resp = await fetch(url, {
-      cache: opts.cacheMode ?? (opts.noStore ? 'no-store' : 'default'),
+    const token = attachAuth ? readStoredAuthToken() : null
+    const init: RequestInit = {
+      cache: cacheMode,
       signal: controller.signal,
-    })
+    }
+    if (token) {
+      init.headers = { Authorization: `Bearer ${token}` }
+    }
+    const resp = await fetch(url, init)
     if (!resp.ok) {
-      throw new Error(`HTTP ${resp.status} for ${relPath}`)
+      throw new HttpStatusError(resp.status, relPath)
     }
     return (await resp.json()) as T
   } finally {
     clearTimeout(timer)
+    if (externalSignal) {
+      externalSignal.removeEventListener('abort', onExternalAbort)
+    }
   }
+}
+
+export async function fetchJson<T>(
+  relPath: string,
+  opts: {
+    noStore?: boolean
+    cacheMode?: RequestCache
+    cacheBust?: boolean
+    timeoutMs?: number
+    primaryTimeoutMs?: number
+    hedgeDelayMs?: number
+  } = {},
+): Promise<T> {
+  const cacheMode = opts.cacheMode ?? (opts.noStore ? 'no-store' : 'default')
+  const { primary, fallback, isMirrorPrimary } = resolveDataCandidateUrls(relPath, Boolean(opts.cacheBust))
+  const totalTimeoutMs = opts.timeoutMs ?? 12000
+  const primaryAuth = isMirrorPrimary || primary.startsWith('/api/r2-mirror/')
+
+  if (!fallback) {
+    return await attemptFetchJson<T>(primary, relPath, totalTimeoutMs, cacheMode, primaryAuth)
+  }
+
+  const primaryTimeoutMs = Math.min(opts.primaryTimeoutMs ?? DEFAULT_EXTERNAL_PRIMARY_TIMEOUT_MS, totalTimeoutMs)
+  const hedgeDelayMs = Math.min(
+    opts.hedgeDelayMs ?? DEFAULT_HEDGE_DELAY_MS,
+    Math.max(200, Math.floor(primaryTimeoutMs * 0.5)),
+  )
+  const fallbackTimeoutMs = Math.min(DEFAULT_FALLBACK_TIMEOUT_MS, Math.max(6000, totalTimeoutMs))
+
+  return await new Promise<T>((resolve, reject) => {
+    const primaryCtrl = new AbortController()
+    const fallbackCtrl = new AbortController()
+    let settled = false
+    let fallbackStarted = false
+    let primaryDone = false
+    let fallbackDone = false
+    let primaryErr: unknown = null
+    let fallbackErr: unknown = null
+    let hedgeTimer: ReturnType<typeof setTimeout> | null = null
+
+    const clearHedgeTimer = () => {
+      if (hedgeTimer !== null) {
+        clearTimeout(hedgeTimer)
+        hedgeTimer = null
+      }
+    }
+
+    const pickFailureError = () => {
+      if (fallbackErr instanceof HttpStatusError && fallbackErr.status === 401) {
+        return fallbackErr
+      }
+      return fallbackErr ?? primaryErr ?? new Error(`Failed to fetch ${relPath}`)
+    }
+
+    const startFallback = () => {
+      if (settled || fallbackStarted) return
+      fallbackStarted = true
+      clearHedgeTimer()
+
+      attemptFetchJson<T>(fallback, relPath, fallbackTimeoutMs, cacheMode, true, fallbackCtrl.signal).then(
+        (data) => {
+          fallbackDone = true
+          if (settled) return
+          settled = true
+          primaryCtrl.abort()
+          tripDataMirrorFallback()
+          resolve(data)
+        },
+        (err) => {
+          fallbackDone = true
+          fallbackErr = err
+          if (settled) return
+          if (primaryDone) {
+            settled = true
+            reject(pickFailureError())
+          }
+        },
+      )
+    }
+
+    hedgeTimer = setTimeout(startFallback, hedgeDelayMs)
+
+    attemptFetchJson<T>(primary, relPath, primaryTimeoutMs, cacheMode, primaryAuth, primaryCtrl.signal).then(
+      (data) => {
+        primaryDone = true
+        clearHedgeTimer()
+        if (settled) return
+        settled = true
+        if (fallbackStarted) {
+          fallbackCtrl.abort()
+        }
+        resolve(data)
+      },
+      (err) => {
+        primaryDone = true
+        primaryErr = err
+        clearHedgeTimer()
+        if (settled) return
+
+        // Never fail over or trip mirror breaker on explicit 4xx client/missing responses
+        if (isNonRecoverableClientHttpError(err)) {
+          settled = true
+          if (fallbackStarted) {
+            fallbackCtrl.abort()
+          }
+          reject(err)
+          return
+        }
+
+        if (!fallbackStarted) {
+          startFallback()
+        } else if (fallbackDone) {
+          settled = true
+          reject(pickFailureError())
+        }
+      },
+    )
+  })
 }
 
 export async function fetchManifest(forceFresh = false): Promise<ManifestV2 | null> {

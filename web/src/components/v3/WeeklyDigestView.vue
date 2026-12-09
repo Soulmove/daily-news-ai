@@ -37,7 +37,8 @@ import {
 } from 'lucide-vue-next'
 import type { PublicSiteSettings } from '../../core/auth'
 import { appLang, t } from '../../core/i18n'
-import { normalizeExternalUrl } from '../../core/legacyAdapter'
+import { isGoogleNewsRedirectUrl, normalizeExternalUrl, sortDirectSourcesFirst } from '../../core/legacyAdapter'
+import { formatShanghaiDateOnly, formatShanghaiDateTime, parseTimestampMs } from '../../core/time'
 import {
   loadWeeklyHabitState,
   saveWeeklyHabitState,
@@ -393,7 +394,7 @@ const p0TopHighlights = computed<WeeklyDigestItem[]>(() => {
       if (it.priority === 'P0') items.push(it)
     }
   }
-  return items.sort((a, b) => b.weekly_score - a.weekly_score).slice(0, 6)
+  return items.sort((a, b) => b.weekly_score - a.weekly_score)
 })
 
 const filteredSectors = computed(() => {
@@ -466,20 +467,60 @@ const unlinkedOpenPredictions = computed<PredictionRecord[]>(() => {
   return openStationPredictions.value.filter((p) => !linked.has(p.prediction_id)).slice(0, 4)
 })
 
+const todayShanghaiDate = computed(() => formatShanghaiDateOnly(new Date(props.nowMs).toISOString()))
+
+function normalizeScheduleDateStr(raw: string | null | undefined): string | null {
+  const s = String(raw || '').trim()
+  if (!s) return null
+  const fallbackYear = (props.doc?.week_start || '').slice(0, 4) || todayShanghaiDate.value.slice(0, 4)
+  const fullIso = /(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(s)
+  if (fullIso) {
+    return `${fullIso[1]}-${fullIso[2].padStart(2, '0')}-${fullIso[3].padStart(2, '0')}`
+  }
+  const fullZh = /(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/.exec(s)
+  if (fullZh) {
+    return `${fullZh[1]}-${fullZh[2].padStart(2, '0')}-${fullZh[3].padStart(2, '0')}`
+  }
+  const mdZh = /(\d{1,2})\s*月\s*(\d{1,2})\s*日/.exec(s)
+  if (mdZh) {
+    const mNum = Number(mdZh[1])
+    const startMonth = Number((props.doc?.week_start || '').slice(5, 7) || 0)
+    const yearNum =
+      startMonth >= 11 && mNum <= 2 ? Number(fallbackYear) + 1 : Number(fallbackYear)
+    return `${yearNum}-${String(mNum).padStart(2, '0')}-${mdZh[2].padStart(2, '0')}`
+  }
+  const mdDash = /^(\d{1,2})[-/.](\d{1,2})$/.exec(s)
+  if (mdDash) {
+    const mNum = Number(mdDash[1])
+    const startMonth = Number((props.doc?.week_start || '').slice(5, 7) || 0)
+    const yearNum =
+      startMonth >= 11 && mNum <= 2 ? Number(fallbackYear) + 1 : Number(fallbackYear)
+    return `${yearNum}-${String(mNum).padStart(2, '0')}-${mdDash[2].padStart(2, '0')}`
+  }
+  return null
+}
+
+function isWatchTimeExpired(raw: string | null | undefined): boolean {
+  const norm = normalizeScheduleDateStr(raw)
+  return Boolean(norm && norm < todayShanghaiDate.value)
+}
+
 const mergedUpcomingSchedule = computed<
-  { date: string; title: string; sectorLabel: string; watch: string }[]
+  { date: string; title: string; sectorLabel: string; watch: string; isExpired: boolean }[]
 >(() => {
-  const rows: { date: string; title: string; sectorLabel: string; watch: string }[] = []
+  const rows: { date: string; title: string; sectorLabel: string; watch: string; isExpired: boolean }[] = []
   const seenTitles = new Set<string>()
   for (const c of props.doc?.next_week_catalysts || []) {
     const key = (c.title || '').trim().toLowerCase()
     if (!key || seenTitles.has(key)) continue
     seenTitles.add(key)
+    const norm = normalizeScheduleDateStr(c.date)
     rows.push({
       date: c.date,
       title: c.title,
       sectorLabel: getSectorName(c.sector_id),
       watch: c.why_watch,
+      isExpired: Boolean(norm && norm < todayShanghaiDate.value),
     })
   }
   for (const ce of props.calendarEvents || []) {
@@ -489,24 +530,24 @@ const mergedUpcomingSchedule = computed<
     seenTitles.add(key)
     const d = ce.scheduled_at
       ? ce.scheduled_at.slice(0, 10)
-      : ce.original_time_note || t('下周关注窗口', 'Upcoming')
+      : ce.original_time_note || t('近期关注窗口', 'Upcoming')
+    const norm = normalizeScheduleDateStr(d)
+    if (norm && norm < todayShanghaiDate.value) continue
     rows.push({
       date: d,
       title: ce.title,
       sectorLabel: ce.region_label || ce.category || '',
       watch: ce.watch_variable || ce.pre_expectation || '',
+      isExpired: false,
     })
-    if (rows.length >= 6) break
+    if (rows.filter((r) => !r.isExpired).length >= 6) break
   }
-  return rows
+  return [...rows.filter((r) => !r.isExpired), ...rows.filter((r) => r.isExpired)]
 })
 
 const DAY_NAMES_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
 
-const scheduleBadgeText = computed(() => {
-  if (props.siteSettings.weekly_digest_enabled === false) {
-    return t('每周盘点定时更新：管理员已设为手动/暂停', 'Weekly schedule: Paused / Manual')
-  }
+const resolvedScheduleConfig = computed(() => {
   const day = Number.isFinite(Number(props.siteSettings.weekly_digest_day))
     ? Math.max(0, Math.min(6, Number(props.siteSettings.weekly_digest_day)))
     : props.doc?.schedule?.day ?? 0
@@ -516,6 +557,90 @@ const scheduleBadgeText = computed(() => {
   const minute = Number.isFinite(Number(props.siteSettings.weekly_digest_minute))
     ? Math.max(0, Math.min(59, Number(props.siteSettings.weekly_digest_minute)))
     : props.doc?.schedule?.minute ?? 0
+  return { day, hour, minute }
+})
+
+const latestIssueWeekId = computed(() => props.indexDoc?.latest_week_id || props.indexDoc?.issues?.[0]?.week_id || '')
+const isViewingArchiveIssue = computed(() =>
+  Boolean(latestIssueWeekId.value && props.doc?.week_id && latestIssueWeekId.value !== props.doc.week_id),
+)
+
+const issueOptions = computed(() => {
+  const list = props.indexDoc?.issues || []
+  if (list.length > 0) return list
+  if (!props.doc) return []
+  return [
+    {
+      week_id: props.doc.week_id,
+      label: props.doc.week_id,
+      date_range: props.doc.date_range_label,
+      week_start: props.doc.week_start,
+      week_end: props.doc.week_end,
+      week_theme: props.doc.week_theme,
+      generated_at: props.doc.generated_at,
+      total_items: props.doc.stats?.selected_items ?? totalItemCount.value,
+      p0_count: props.doc.stats?.p0_count ?? 0,
+      path: 'data/weekly_digest.json',
+    },
+  ]
+})
+
+const generatedAtDisplay = computed(() =>
+  props.doc?.generated_at ? formatShanghaiDateTime(props.doc.generated_at, true) : '',
+)
+
+const isCatchUpIssue = computed(() => props.doc?.schedule?.trigger_mode === 'catch_up')
+
+const digestLagInfo = computed<{ isOverdue: boolean; lagText: string; staleDays: number }>(() => {
+  if (!props.doc || isViewingArchiveIssue.value || props.siteSettings.weekly_digest_enabled === false) {
+    return { isOverdue: false, lagText: '', staleDays: 0 }
+  }
+  const { day, hour, minute } = resolvedScheduleConfig.value
+  const cstNow = new Date(props.nowMs + 8 * 3_600_000)
+  const curDay = cstNow.getUTCDay()
+  const curMinsOfDay = cstNow.getUTCHours() * 60 + cstNow.getUTCMinutes()
+  const targetMinsOfDay = hour * 60 + minute
+  let daysSinceLastSlot = (curDay - day + 7) % 7
+  if (daysSinceLastSlot === 0 && curMinsOfDay < targetMinsOfDay) {
+    daysSinceLastSlot = 7
+  }
+  const lastSlotCstMidnightMs = Date.UTC(
+    cstNow.getUTCFullYear(),
+    cstNow.getUTCMonth(),
+    cstNow.getUTCDate() - daysSinceLastSlot,
+  )
+  const lastScheduledUtcMs = lastSlotCstMidnightMs + targetMinsOfDay * 60_000 - 8 * 3_600_000
+
+  const genMs = parseTimestampMs(props.doc.generated_at)
+  const weekEndMs = props.doc.week_end ? parseTimestampMs(`${props.doc.week_end}T23:59:59+08:00`) : null
+  const msPastScheduled = props.nowMs - lastScheduledUtcMs
+  const msPastWeekEnd = weekEndMs !== null ? props.nowMs - weekEndMs : 0
+  const staleDays = weekEndMs !== null ? Math.max(0, Math.floor(msPastWeekEnd / 86_400_000)) : 0
+
+  const missedLastSlot =
+    msPastScheduled > 3 * 3_600_000 &&
+    (genMs === null || genMs < lastScheduledUtcMs - 12 * 3_600_000) &&
+    (weekEndMs === null || weekEndMs < lastScheduledUtcMs)
+
+  if (!missedLastSlot && msPastWeekEnd <= 7 * 86_400_000) {
+    return { isOverdue: false, lagText: '', staleDays }
+  }
+
+  const totalLagHours = Math.max(1, Math.floor(msPastScheduled / 3_600_000))
+  const lagDays = Math.floor(totalLagHours / 24)
+  const lagHours = totalLagHours % 24
+  const lagText =
+    lagDays > 0
+      ? t(`${lagDays} 天 ${lagHours} 小时`, `${lagDays}d ${lagHours}h`)
+      : t(`${totalLagHours} 小时`, `${totalLagHours}h`)
+  return { isOverdue: true, lagText, staleDays }
+})
+
+const scheduleBadgeText = computed(() => {
+  if (props.siteSettings.weekly_digest_enabled === false) {
+    return t('每周盘点定时更新：管理员已设为手动/暂停', 'Weekly schedule: Paused / Manual')
+  }
+  const { day, hour, minute } = resolvedScheduleConfig.value
   const hh = String(hour).padStart(2, '0')
   const mm = String(minute).padStart(2, '0')
   return t(
@@ -526,9 +651,8 @@ const scheduleBadgeText = computed(() => {
 
 const nextIssueCountdownText = computed(() => {
   if (props.siteSettings.weekly_digest_enabled === false) return ''
-  const day = Number(props.siteSettings.weekly_digest_day ?? props.doc?.schedule?.day ?? 0)
-  const hour = Number(props.siteSettings.weekly_digest_hour ?? props.doc?.schedule?.hour ?? 18)
-  const minute = Number(props.siteSettings.weekly_digest_minute ?? props.doc?.schedule?.minute ?? 0)
+  if (digestLagInfo.value.isOverdue || isViewingArchiveIssue.value) return ''
+  const { day, hour, minute } = resolvedScheduleConfig.value
 
   const cstNow = new Date(props.nowMs + 8 * 3_600_000)
   const curDay = cstNow.getUTCDay()
@@ -742,24 +866,71 @@ async function copyWeeklyDigestText() {
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
+              <span
+                v-if="generatedAtDisplay"
+                class="inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[11px] font-mono text-zinc-600 dark:text-zinc-300"
+                data-testid="weekly-generated-at"
+              >
                 <Clock class="w-3 h-3 text-[#007AFF] shrink-0" :stroke-width="1.75" />
+                <span>{{ t(`更新于 ${generatedAtDisplay}`, `Updated ${generatedAtDisplay} CST`) }}</span>
+                <span v-if="isCatchUpIssue" class="px-1 py-0.2 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-sans font-semibold">
+                  {{ t('自动补发', 'Catch-up') }}
+                </span>
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
                 <span>{{ scheduleBadgeText }}</span>
                 <span v-if="nextIssueCountdownText" class="hidden sm:inline text-zinc-400">· {{ nextIssueCountdownText }}</span>
               </span>
 
               <select
-                v-if="indexDoc && (indexDoc.issues || []).length > 1"
+                v-if="issueOptions.length > 0"
                 :value="doc.week_id"
                 @change="(e) => emit('select-week', (e.target as HTMLSelectElement).value)"
                 class="h-7 px-2.5 rounded-full bg-white dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.12] text-[11px] font-semibold text-zinc-800 dark:text-zinc-100"
-                :aria-label="t('切换往期周刊', 'Select weekly issue')"
+                :aria-label="t('切换或查看周刊期号', 'Select weekly issue')"
+                data-testid="weekly-issue-select"
               >
-                <option v-for="iss in indexDoc.issues || []" :key="iss.week_id" :value="iss.week_id">
-                  {{ iss.week_id }} ({{ iss.date_range }})
+                <option v-for="iss in issueOptions" :key="iss.week_id" :value="iss.week_id">
+                  {{ iss.week_id }} ({{ iss.date_range }}){{ issueOptions.length === 1 ? t(' · 仅1期', ' · 1 issue') : '' }}
                 </option>
               </select>
             </div>
+          </div>
+
+          <div
+            v-if="digestLagInfo.isOverdue"
+            class="rounded-xl border border-amber-500/30 bg-amber-500/[0.09] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-800 dark:text-amber-200"
+            data-testid="weekly-lag-banner"
+          >
+            <span>
+              {{
+                t(
+                  `当前展示的是 ${doc.week_id}（更新于 ${generatedAtDisplay} CST），已超过原定出刊窗口约 ${digestLagInfo.lagText}，新一期正在等待云端补发同步。`,
+                  `Showing ${doc.week_id} (updated ${generatedAtDisplay} CST) — overdue by ~${digestLagInfo.lagText}; awaiting cloud catch-up.`,
+                )
+              }}
+            </span>
+            <button
+              type="button"
+              :disabled="loading"
+              @click="emit('refresh')"
+              class="ios-tap px-2.5 py-1 rounded-lg bg-amber-600 text-white text-[11px] font-semibold disabled:opacity-60 shrink-0"
+            >
+              {{ loading ? t('检测中…', 'Checking…') : t('立即检查新刊', 'Check New Issue') }}
+            </button>
+          </div>
+          <div
+            v-else-if="isViewingArchiveIssue"
+            class="rounded-xl border border-[#007AFF]/25 bg-[#007AFF]/[0.07] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#007AFF] dark:text-[#66B2FF]"
+          >
+            <span>{{ t(`正在浏览往期归档 ${doc.week_id}（更新于 ${generatedAtDisplay} CST）`, `Viewing archived issue ${doc.week_id}`) }}</span>
+            <button
+              type="button"
+              @click="emit('select-week', latestIssueWeekId)"
+              class="ios-tap px-2.5 py-1 rounded-lg bg-[#007AFF] text-white text-[11px] font-semibold shrink-0"
+            >
+              {{ t(`切回最新 (${latestIssueWeekId})`, `Latest (${latestIssueWeekId})`) }}
+            </button>
           </div>
 
           <!-- Plain Theme Headline -->
@@ -922,8 +1093,9 @@ async function copyWeeklyDigestText() {
               </button>
               <button
                 type="button"
+                :disabled="loading"
                 @click="emit('refresh')"
-                class="ios-tap mobile-pressable inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.12] text-zinc-600 dark:text-zinc-300"
+                class="ios-tap mobile-pressable inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.12] text-zinc-600 dark:text-zinc-300 disabled:opacity-60"
                 :title="t('刷新周刊与实时预测', 'Refresh')"
                 :aria-label="t('刷新周刊与实时预测', 'Refresh')"
               >
@@ -934,13 +1106,13 @@ async function copyWeeklyDigestText() {
         </div>
       </div>
 
-      <!-- 2. Compact 1-Row Sticky Sector Switcher + Inline Filter Trigger -->
-      <div class="ios-card px-2.5 py-2 mobile-sticky-subbar flex items-center gap-1.5">
-        <div class="flex items-center gap-1.5 min-w-0 flex-1 overflow-x-auto no-scrollbar scroll-fade-x pr-4">
+      <!-- 2. Wrapping Multi-Sector Switcher (Zero Horizontal Clipping at 390px & 1440px) + Accessible Filter Trigger -->
+      <div class="ios-card px-2.5 py-2 mobile-sticky-subbar flex flex-wrap items-center justify-between gap-1.5">
+        <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
           <button
             type="button"
             @click="activeSectorFilter = 'all'; triggerHaptic(6)"
-            class="ios-tap mobile-pressable inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+            class="ios-tap mobile-pressable inline-flex items-center gap-1 h-8 px-2.5 sm:px-3 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
             :class="
               activeSectorFilter === 'all'
                 ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-white'
@@ -957,7 +1129,7 @@ async function copyWeeklyDigestText() {
             :key="sec.sector_id"
             type="button"
             @click="activeSectorFilter = activeSectorFilter === sec.sector_id ? 'all' : sec.sector_id; triggerHaptic(6)"
-            class="ios-tap mobile-pressable inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+            class="ios-tap mobile-pressable inline-flex items-center gap-1 h-8 px-2.5 sm:px-3 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
             :class="
               activeSectorFilter === sec.sector_id
                 ? SECTOR_VISUALS[sec.sector_id].pillActive
@@ -975,16 +1147,19 @@ async function copyWeeklyDigestText() {
           v-if="viewMode !== 'outlook'"
           type="button"
           @click="filtersOpen = !filtersOpen; triggerHaptic(6)"
-          class="ios-tap mobile-pressable inline-flex items-center gap-1 h-8 px-2.5 rounded-xl text-[11.5px] font-semibold shrink-0 transition-colors border"
+          class="ios-tap mobile-pressable inline-flex items-center gap-1 h-8 px-2.5 rounded-xl text-[11.5px] font-semibold shrink-0 transition-colors border ml-auto"
           :class="
             filtersOpen || hasActiveSecondaryFilters
               ? 'bg-[#007AFF] text-white border-[#007AFF]'
               : 'bg-[#F5F5F7] dark:bg-[#2C2C2E] text-zinc-700 dark:text-zinc-200 border-transparent'
           "
+          :aria-label="t('展开重要度与关键词筛选', 'Toggle filters')"
+          :title="t('筛选重要度与关键词', 'Filter events')"
+          :aria-expanded="filtersOpen"
           data-testid="weekly-filter-toggle"
         >
           <SlidersHorizontal class="w-3.5 h-3.5" />
-          <span class="hidden sm:inline">{{ t('筛选', 'Filter') }}</span>
+          <span>{{ t('筛选', 'Filter') }}</span>
         </button>
       </div>
 
@@ -1073,6 +1248,9 @@ async function copyWeeklyDigestText() {
               <p class="text-xs text-zinc-600 dark:text-zinc-300">
                 {{ t('不谈空话：每条直接给倾向判断、顺风加码条件、翻车红线，并与站内实时概率押注打通。', 'Actionable scenarios with clear upside triggers, downside lines, and live station odds.') }}
               </p>
+              <p v-if="digestLagInfo.isOverdue" class="text-[11px] text-amber-700 dark:text-amber-300">
+                {{ t('提示：当前周刊为滞后期归档，部分周度推演窗口已过，请结合下方站内实时预测题参考。', 'Note: This issue is past its target window; check live station predictions below.') }}
+              </p>
             </div>
             <button
               type="button"
@@ -1108,8 +1286,14 @@ async function copyWeeklyDigestText() {
                     <span>{{ item.direction_label }}</span>
                   </span>
                 </div>
-                <span class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                  {{ item.watch_time }}
+                <span class="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                  <span>{{ item.watch_time }}</span>
+                  <span
+                    v-if="isWatchTimeExpired(item.watch_time)"
+                    class="px-1.5 py-0.2 rounded bg-zinc-500/15 text-zinc-500 dark:text-zinc-400 font-sans text-[10px]"
+                  >
+                    {{ t('窗口已过', 'Past') }}
+                  </span>
                 </span>
               </div>
 
@@ -1298,9 +1482,19 @@ async function copyWeeklyDigestText() {
                 {{ t('下周日程正在随全站数据实时更新中。', 'Calendar updating from live feed.') }}
               </div>
               <div v-else class="space-y-2">
-                <div v-for="(ev, idx) in mergedUpcomingSchedule" :key="idx" class="ios-surface-2 px-3 py-2 space-y-0.5">
+                <div
+                  v-for="(ev, idx) in mergedUpcomingSchedule"
+                  :key="idx"
+                  class="ios-surface-2 px-3 py-2 space-y-0.5"
+                  :class="ev.isExpired ? 'opacity-65' : ''"
+                >
                   <div class="flex items-center justify-between gap-2 text-[11px]">
-                    <span class="font-mono font-bold text-[#007AFF] dark:text-[#0A84FF]">{{ ev.date }}</span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="font-mono font-bold" :class="ev.isExpired ? 'text-zinc-500 dark:text-zinc-400 line-through' : 'text-[#007AFF] dark:text-[#0A84FF]'">{{ ev.date }}</span>
+                      <span v-if="ev.isExpired" class="px-1.5 py-0.2 rounded bg-zinc-500/15 text-zinc-500 dark:text-zinc-400 text-[10px] font-medium">
+                        {{ t('已过日程', 'Expired') }}
+                      </span>
+                    </span>
                     <span class="text-zinc-500 dark:text-zinc-400">{{ ev.sectorLabel }}</span>
                   </div>
                   <div class="text-xs font-bold text-zinc-900 dark:text-white">{{ ev.title }}</div>
@@ -1654,15 +1848,17 @@ async function copyWeeklyDigestText() {
                       >
                         {{ asset }}
                       </span>
-                      <template v-for="(src, sIdx) in (item.sources || []).slice(0, 3)" :key="`${item.id}-src-${sIdx}`">
+                      <template v-for="(src, sIdx) in sortDirectSourcesFirst(item.sources || []).slice(0, 3)" :key="`${item.id}-src-${sIdx}`">
                         <a
                           v-if="normalizeExternalUrl(src.url)"
                           :href="normalizeExternalUrl(src.url) || undefined"
                           target="_blank"
                           rel="noopener noreferrer"
+                          :title="isGoogleNewsRedirectUrl(src.url) ? t('外媒聚合跳转链（国内免梯可能无法直开）', 'Google News redirect link') : undefined"
                           class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.12] text-zinc-600 dark:text-zinc-300 hover:border-[#007AFF] hover:text-[#007AFF] transition-colors"
                         >
                           <span>{{ src.source_name }}</span>
+                          <span v-if="isGoogleNewsRedirectUrl(src.url)" class="text-[9.5px] text-amber-600 dark:text-amber-400">{{ t('(外媒聚合)', '(Aggregator)') }}</span>
                           <ExternalLink class="w-2.5 h-2.5" />
                         </a>
                       </template>
@@ -1863,9 +2059,15 @@ async function copyWeeklyDigestText() {
                 v-for="(cat, idx) in mergedUpcomingSchedule.slice(0, 4)"
                 :key="idx"
                 class="ios-surface-2 p-3 space-y-1"
+                :class="cat.isExpired ? 'opacity-65' : ''"
               >
                 <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
-                  <span class="font-mono font-bold text-[#007AFF] dark:text-[#0A84FF]">{{ cat.date }}</span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="font-mono font-bold" :class="cat.isExpired ? 'text-zinc-500 dark:text-zinc-400 line-through' : 'text-[#007AFF] dark:text-[#0A84FF]'">{{ cat.date }}</span>
+                    <span v-if="cat.isExpired" class="px-1.5 py-0.2 rounded bg-zinc-500/15 text-zinc-500 dark:text-zinc-400 text-[10px] font-medium">
+                      {{ t('已过日程', 'Expired') }}
+                    </span>
+                  </span>
                   <span class="text-zinc-500 dark:text-zinc-400">{{ cat.sectorLabel }}</span>
                 </div>
                 <div class="text-xs font-bold text-zinc-900 dark:text-white">

@@ -8,6 +8,7 @@ import {
   verifyPassword,
 } from './crypto'
 import { getRealOnlineCounts } from './presence'
+import { getDefaultEdgeCache } from './quotes'
 import type {
   AccessMode,
   CloudSyncCounts,
@@ -22,10 +23,10 @@ import type {
 const AVATAR_PRESET_RE = /^preset:[a-z0-9_-]{1,32}$/
 const AVATAR_DATA_URL_RE = /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/
 
-let bootstrapChecked = false
+let bootstrappedDbs = new WeakSet<D1Database>()
 
 export function resetBootstrapCacheForTests(): void {
-  bootstrapChecked = false
+  bootstrappedDbs = new WeakSet<D1Database>()
 }
 
 export function sanitizeAvatarValue(raw: unknown): string {
@@ -59,10 +60,10 @@ export function toPublicUser(u: UserRow): PublicUser {
 }
 
 export async function ensureBootstrapAdmin(env: Env): Promise<void> {
-  if (bootstrapChecked) return
+  if (bootstrappedDbs.has(env.DB)) return
   const adminUser = (env.ADMIN_BOOTSTRAP_USER || 'admin').trim()
   const adminPass = (env.ADMIN_BOOTSTRAP_PASS || '').trim()
-  bootstrapChecked = true
+  bootstrappedDbs.add(env.DB)
   if (!adminPass || !adminUser) return
 
   const existing = await env.DB.prepare('SELECT id, role FROM users WHERE username = ?1 LIMIT 1')
@@ -769,15 +770,78 @@ export function resolveAccessMode(raw?: string): AccessMode {
   return 'invite_only'
 }
 
-export async function getEffectiveAccessMode(db: D1Database, envFallback?: string): Promise<AccessMode> {
+const ACCESS_MODE_TTL_MS = 30_000
+export const ACCESS_MODE_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/access_mode_v1'
+const accessModeMemo = new WeakMap<D1Database, { dbMode: AccessMode | null; expiresAt: number }>()
+
+export async function purgeAccessModeCache(db?: D1Database): Promise<void> {
+  if (db) {
+    accessModeMemo.delete(db)
+  }
+  const cache = getDefaultEdgeCache()
+  if (!cache) return
+  try {
+    await cache.delete(new Request(ACCESS_MODE_CACHE_KEY))
+  } catch {
+    // Ignore edge cache deletion failures
+  }
+}
+
+export async function getEffectiveAccessMode(
+  db: D1Database,
+  envFallback?: string,
+  opts?: { bypassCache?: boolean },
+): Promise<AccessMode> {
+  const nowMs = Date.now()
+  if (!opts?.bypassCache) {
+    const memo = accessModeMemo.get(db)
+    if (memo && nowMs < memo.expiresAt) {
+      return memo.dbMode ?? resolveAccessMode(envFallback)
+    }
+
+    const cache = getDefaultEdgeCache()
+    if (cache) {
+      try {
+        const hit = await cache.match(new Request(ACCESS_MODE_CACHE_KEY))
+        if (hit) {
+          const parsed = (await hit.json()) as { mode?: unknown }
+          const cachedMode =
+            typeof parsed?.mode === 'string' && isValidAccessMode(parsed.mode) ? parsed.mode : null
+          accessModeMemo.set(db, { dbMode: cachedMode, expiresAt: nowMs + ACCESS_MODE_TTL_MS })
+          return cachedMode ?? resolveAccessMode(envFallback)
+        }
+      } catch {
+        // Ignore cache read error and fall back to D1
+      }
+    }
+  }
+
   const row = await db
     .prepare("SELECT value FROM site_settings WHERE key = 'access_mode' LIMIT 1")
     .first<{ value: string }>()
   const clean = (row?.value || '').trim().toLowerCase()
-  if (clean === 'public' || clean === 'invite_only' || clean === 'private_gate') {
-    return clean
+  const dbMode: AccessMode | null = isValidAccessMode(clean) ? clean : null
+
+  accessModeMemo.set(db, { dbMode, expiresAt: nowMs + ACCESS_MODE_TTL_MS })
+  const cache = getDefaultEdgeCache()
+  if (cache) {
+    try {
+      await cache.put(
+        new Request(ACCESS_MODE_CACHE_KEY),
+        new Response(JSON.stringify({ mode: dbMode }), {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'public, max-age=30',
+          },
+        }),
+      )
+    } catch {
+      // Ignore edge cache write error
+    }
   }
-  return resolveAccessMode(envFallback)
+
+  return dbMode ?? resolveAccessMode(envFallback)
 }
 
 export async function getSiteSettings(db: D1Database, envFallback?: string): Promise<Record<string, unknown>> {
@@ -950,6 +1014,9 @@ export async function saveSiteSettings(
 
   if (stmts.length > 0) {
     await db.batch(stmts)
+  }
+  if (Object.prototype.hasOwnProperty.call(patch, 'access_mode')) {
+    await purgeAccessModeCache(db)
   }
   return { ...current, updated_at: ts }
 }

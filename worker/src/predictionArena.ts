@@ -1,7 +1,15 @@
 import { nowShanghaiIso } from './crypto'
 import { getSiteSettings } from './db'
 import { getPredictionCrowdStats } from './dbExtras'
-import { fetchAndBuildMarketQuotes, type MarketQuoteEntry, type MarketQuotesDoc } from './quotes'
+import {
+  QUOTES_CACHE_KEY,
+  fetchAndBuildMarketQuotes,
+  getDefaultEdgeCache,
+  publishMarketQuotesEdgeToR2,
+  readFresherR2QuotesDoc,
+  type MarketQuoteEntry,
+  type MarketQuotesDoc,
+} from './quotes'
 import type { Env } from './types'
 
 export const ALLOWED_REASON_TAGS = [
@@ -193,23 +201,134 @@ export function computeRankTier(profile: {
   return '见习观察员'
 }
 
-async function loadQuotesDocForArena(env: Env, overrideDoc?: MarketQuotesDoc | null): Promise<MarketQuotesDoc | null> {
-  if (overrideDoc) return overrideDoc
+export const ARENA_ANON_FULL_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/prediction_arena_anon_full_v1'
+export const ARENA_ANON_SLIM_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/prediction_arena_anon_slim_v1'
+
+export async function purgePredictionArenaEdgeCache(): Promise<void> {
+  const cache = getDefaultEdgeCache()
+  if (!cache) return
   try {
-    const obj = await env.R2_DATA.get('data/market_quotes.json')
-    if (obj) {
-      const parsed = (await obj.json()) as MarketQuotesDoc
-      if (parsed && parsed.quotes && Object.keys(parsed.quotes).length > 0) {
-        return parsed
-      }
-    }
+    await Promise.all([
+      cache.delete(new Request(ARENA_ANON_FULL_CACHE_KEY)),
+      cache.delete(new Request(ARENA_ANON_SLIM_CACHE_KEY)),
+    ])
   } catch {
-    // Fall back to live Edge quotes fetcher
+    // Ignore edge cache deletion failures
+  }
+}
+
+async function loadQuotesDocForArena(
+  env: Env,
+  overrideDoc?: MarketQuotesDoc | null,
+  nowMs = Date.now(),
+): Promise<MarketQuotesDoc | null> {
+  if (overrideDoc) return overrideDoc
+  const r2Doc = await readFresherR2QuotesDoc(env)
+  const rawTs =
+    (r2Doc as { updated_at?: unknown; generated_at?: unknown } | null)?.updated_at ||
+    (r2Doc as { generated_at?: unknown } | null)?.generated_at ||
+    ''
+  const tsMs = Date.parse(String(rawTs || ''))
+  if (r2Doc && Number.isFinite(tsMs) && nowMs - tsMs <= 15 * 60_000) {
+    return r2Doc
   }
   try {
-    return await fetchAndBuildMarketQuotes(env)
+    const liveDoc = await fetchAndBuildMarketQuotes(env)
+    if (liveDoc && liveDoc.status === 'ok' && liveDoc.quotes && Object.keys(liveDoc.quotes).length > 0) {
+      await publishMarketQuotesEdgeToR2(env, liveDoc)
+      return liveDoc
+    }
+    return r2Doc ?? liveDoc
   } catch {
-    return null
+    return r2Doc
+  }
+}
+
+async function loadCachedQuotesMapForArena(env: Env): Promise<Record<string, MarketQuoteEntry>> {
+  const cache = getDefaultEdgeCache()
+  if (cache) {
+    try {
+      const hit = await cache.match(new Request(QUOTES_CACHE_KEY))
+      if (hit) {
+        const doc = (await hit.json()) as MarketQuotesDoc
+        if (doc?.quotes && typeof doc.quotes === 'object' && Object.keys(doc.quotes).length > 0) {
+          return doc.quotes
+        }
+      }
+    } catch {
+      // Ignore edge cache read error
+    }
+  }
+  const r2Doc = await readFresherR2QuotesDoc(env)
+  return r2Doc?.quotes && typeof r2Doc.quotes === 'object' ? r2Doc.quotes : {}
+}
+
+export function buildDailyPredictionProgress(
+  row: DailyPredictionRow,
+  quotesMap: Record<string, MarketQuoteEntry>,
+  nowMs = Date.now(),
+): {
+  latest_progress: string
+  current_price: number | null
+  quote_time_hhmm: string | null
+  distance_to_target_pct: number | null
+} {
+  const q = row.ticker ? quotesMap[row.ticker] : undefined
+  const rawPrice = q ? Number(q.price) : NaN
+  const livePrice = Number.isFinite(rawPrice) && rawPrice > 0 ? rawPrice : null
+  const rawTarget =
+    row.target_price !== null && row.target_price !== undefined
+      ? Number(row.target_price)
+      : row.base_price !== null && row.base_price !== undefined
+        ? Number(row.base_price)
+        : NaN
+  const refPrice = Number.isFinite(rawTarget) && rawTarget > 0 ? rawTarget : null
+  const distanceToTargetPct =
+    livePrice !== null && refPrice !== null ? Number((((livePrice - refPrice) / refPrice) * 100).toFixed(2)) : null
+  const quoteTimeHhmm = q?.quote_time_hhmm ? String(q.quote_time_hhmm).trim() : null
+
+  let latestProgress = ''
+  if (row.status === 'settled') {
+    const outcomeLabel =
+      row.outcome === 'yes'
+        ? '已命中（达成）'
+        : row.outcome === 'no'
+          ? '未达成'
+          : row.outcome === 'void'
+            ? '已作废退回'
+            : '已结算'
+    if (row.settled_value !== null && row.settled_value !== undefined) {
+      latestProgress = `${outcomeLabel} · 结算观测值 ${row.settled_value}`
+    } else {
+      const settledTag = row.settled_at ? ` (${row.settled_at.slice(5, 16).replace('T', ' ')})` : ''
+      latestProgress = `${outcomeLabel}${settledTag}`
+    }
+  } else if (isPredictionLocked(row.due_at, row.status, row.lock_at, nowMs)) {
+    if (livePrice !== null && refPrice !== null) {
+      const diffLabel =
+        distanceToTargetPct !== null ? ` (${distanceToTargetPct >= 0 ? '+' : ''}${distanceToTargetPct}%)` : ''
+      const timeTag = quoteTimeHhmm ? ` (${quoteTimeHhmm})` : ''
+      latestProgress = `已封盘待结算 · 参考 ${row.ticker} ${livePrice} vs 目标 ${refPrice}${diffLabel}${timeTag}`
+    } else {
+      latestProgress = '已封盘，等待到期客观结算'
+    }
+  } else if (livePrice !== null && refPrice !== null) {
+    const diffLabel =
+      distanceToTargetPct !== null ? ` ${distanceToTargetPct >= 0 ? '+' : ''}${distanceToTargetPct}%` : ''
+    const statusWord = livePrice > refPrice ? '暂高于目标' : '暂低于目标'
+    const timeTag = quoteTimeHhmm ? ` (${quoteTimeHhmm})` : ''
+    latestProgress = `当前参考 ${row.ticker} ${livePrice}（基准/目标 ${refPrice}，${statusWord}${diffLabel}）${timeTag}`
+  } else if (row.ticker && refPrice !== null) {
+    latestProgress = `进行中 · 参考基准 ${row.ticker} ${refPrice}，待收盘/到期核验`
+  } else {
+    latestProgress = '开放投票中 · 待到期后依据一手信源核验'
+  }
+
+  return {
+    latest_progress: latestProgress,
+    current_price: livePrice,
+    quote_time_hhmm: quoteTimeHhmm,
+    distance_to_target_pct: distanceToTargetPct,
   }
 }
 
@@ -238,7 +357,7 @@ export async function ensureDailyMarketPredictions(
     return { created: 0, skipped: true, ids: [] }
   }
 
-  const quotesDoc = await loadQuotesDocForArena(env, opts.quotesDoc)
+  const quotesDoc = await loadQuotesDocForArena(env, opts.quotesDoc, nowMs)
   const quotesMap = quotesDoc?.quotes || {}
   const nextAsianTradingOffset = parts.dow === 5 ? 3 : parts.dow === 6 ? 2 : 1
   const nextAsianDay = addShanghaiDaysDateStr(nowMs, nextAsianTradingOffset).dateStr
@@ -611,7 +730,7 @@ export async function runPredictionArenaCron(
     const dueMs = parseIsoMs(row.due_at)
     if (row.source_type === 'auto_market' && dueMs !== null && nowMs >= dueMs && row.ticker) {
       if (!quotesDoc) {
-        quotesDoc = await loadQuotesDocForArena(env, null)
+        quotesDoc = await loadQuotesDocForArena(env, null, nowMs)
       }
       const q = quotesDoc?.quotes?.[row.ticker]
       const price = q ? Number(q.price) : NaN
@@ -628,6 +747,10 @@ export async function runPredictionArenaCron(
         if (!res.already_settled) settledCount += 1
       }
     }
+  }
+
+  if (genRes.created > 0 || lockedCount > 0 || settledCount > 0) {
+    await purgePredictionArenaEdgeCache()
   }
 
   return { generated: genRes.created, locked: lockedCount, settled: settledCount }
@@ -950,23 +1073,29 @@ export async function listDailyPredictions(db: D1Database, limit = 60): Promise<
 
 export async function buildPredictionArenaPayload(
   env: Env,
-  opts: { userId: number | null; minVotes: number; nowMs?: number },
+  opts: { userId: number | null; minVotes: number; nowMs?: number; includePublic?: boolean },
 ): Promise<Record<string, unknown>> {
   const nowMs = opts.nowMs ?? Date.now()
+  const includePublic = opts.includePublic !== false
   const seasonKey = getShanghaiSeasonKey(nowMs)
 
-  let publicPredictions: Array<Record<string, unknown>> = []
-  try {
-    const r2Obj = await env.R2_DATA.get('data/predictions_public.json')
-    if (r2Obj) {
-      const doc = (await r2Obj.json()) as { predictions?: Array<Record<string, unknown>> }
-      if (Array.isArray(doc?.predictions)) publicPredictions = doc.predictions
+  const readPublicPredictions = async (): Promise<Array<Record<string, unknown>>> => {
+    if (!includePublic) return []
+    try {
+      const r2Obj = await env.R2_DATA.get('data/predictions_public.json')
+      if (r2Obj) {
+        const doc = (await r2Obj.json()) as { predictions?: Array<Record<string, unknown>> }
+        if (Array.isArray(doc?.predictions)) return doc.predictions
+      }
+    } catch {
+      // Ignore R2 errors
     }
-  } catch {
-    publicPredictions = []
+    return []
   }
 
-  const [dailyRows, crowdStats, lbRes, myProfileRow] = await Promise.all([
+  const [publicPredictions, quotesMap, dailyRows, crowdStats, lbRes, myProfileRow] = await Promise.all([
+    readPublicPredictions(),
+    loadCachedQuotesMapForArena(env),
     listDailyPredictions(env.DB, 40),
     getPredictionCrowdStats(env.DB, { userId: opts.userId, minVotes: opts.minVotes }),
     env.DB.prepare(
@@ -1034,9 +1163,14 @@ export async function buildPredictionArenaPayload(
     }
   }
 
+  const enrichedDailyRows = dailyRows.map((row) => ({
+    ...row,
+    ...buildDailyPredictionProgress(row, quotesMap, nowMs),
+  }))
+
   return {
     season_key: seasonKey,
-    daily_predictions: dailyRows,
+    daily_predictions: enrichedDailyRows,
     public_predictions: publicPredictions,
     crowd_stats: crowdStats.items,
     min_votes: crowdStats.min_votes,

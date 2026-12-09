@@ -16,7 +16,7 @@ Stage 2 (AI Assisted Editorial Synthesis):
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 import json
 from pathlib import Path
 import re
@@ -341,6 +341,7 @@ def distill_weekly_candidates(
     *,
     ref_dt: Optional[datetime] = None,
     max_per_sector: int = 6,
+    include_root: bool = True,
 ) -> Dict[str, Any]:
     """
     Stage 1 pure deterministic distillation:
@@ -356,14 +357,16 @@ def distill_weekly_candidates(
     if not effective_dates:
         effective_dates = [today_date.isoformat()]
 
-    snapshots = _load_archive_snapshots(base_path, effective_dates, include_root=True)
+    snapshots = _load_archive_snapshots(base_path, effective_dates, include_root=include_root)
     window_mode = "natural_week"
     # Early in a new week (e.g., Mon/Tue morning before many archives), broaden scan window gently if sparse
     distinct_days_found = {s[0] for s in snapshots}
     if len(distinct_days_found) < 2 and (base_path / "archives" / "smart").is_dir():
         rolling_dates = [(today_date - timedelta(days=i)).isoformat() for i in range(6, -1, -1)]
-        snapshots = _load_archive_snapshots(base_path, rolling_dates, include_root=True)
+        snapshots = _load_archive_snapshots(base_path, rolling_dates, include_root=include_root)
         window_mode = "natural_week_with_trailing_7d_backfill"
+    if not snapshots and not include_root:
+        snapshots = _load_archive_snapshots(base_path, effective_dates, include_root=True)
 
     # Load supplementary finance impact & calendar
     finance_doc = load_json_if_exists(base_path / "data" / "finance_impact.json") or {}
@@ -1172,11 +1175,13 @@ def build_and_write_weekly_digest(
     base_dir: Path | str = ".",
     *,
     ref_dt: Optional[datetime] = None,
+    generated_at_dt: Optional[datetime] = None,
     use_ai: bool = True,
+    include_root: bool = True,
     schedule_meta: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     base_path = Path(base_dir)
-    stage1 = distill_weekly_candidates(base_path, ref_dt=ref_dt)
+    stage1 = distill_weekly_candidates(base_path, ref_dt=ref_dt, include_root=include_root)
     synth = _enrich_with_ai(stage1, base_path, use_ai=use_ai)
     overrides = synth.get("item_overrides") or {}
 
@@ -1213,7 +1218,7 @@ def build_and_write_weekly_digest(
         )
 
     week_info = stage1["week_info"]
-    now_iso = to_iso_shanghai(ref_dt or now_shanghai())
+    now_iso = to_iso_shanghai(generated_at_dt or ref_dt or now_shanghai())
     sched = schedule_meta or {"day": 0, "hour": 18, "minute": 0, "label": "每周日 18:00 (Asia/Shanghai)"}
 
     doc = {
@@ -1283,6 +1288,9 @@ def build_and_write_weekly_digest(
     return doc
 
 
+_WEEK_ID_RE = re.compile(r"^\d{4}-W\d{2}$")
+
+
 def fetch_remote_weekly_schedule(settings_url: str) -> Dict[str, Any]:
     req = Request(settings_url, headers={"User-Agent": "MirrorBrief-WeeklyCron/3.0"})
     with urlopen(req, timeout=12) as resp:
@@ -1291,15 +1299,183 @@ def fetch_remote_weekly_schedule(settings_url: str) -> Dict[str, Any]:
     hour = int(raw.get("weekly_digest_hour", 18))
     minute = int(raw.get("weekly_digest_minute", 0))
     enabled = bool(raw.get("weekly_digest_enabled", True))
+    catchup_enabled = bool(raw.get("weekly_digest_catchup_enabled", True))
     day = max(0, min(6, day))
     hour = max(0, min(23, hour))
     minute = max(0, min(59, minute))
     return {
         "enabled": enabled,
+        "catchup_enabled": catchup_enabled,
         "day": day,
         "hour": hour,
         "minute": minute,
         "label": f"每{DAY_LABELS_ZH[day]} {hour:02d}:{minute:02d} (Asia/Shanghai)",
+    }
+
+
+def evaluate_weekly_schedule(
+    base_path: Path,
+    *,
+    now_dt: datetime,
+    sched: Dict[str, Any],
+    force: bool = False,
+    allow_catchup: bool = True,
+    max_catchup_hours: float = 168.0,
+) -> Dict[str, Any]:
+    """Evaluate whether weekly digest should run on-time, catch up an overdue week, or skip."""
+    now_sh = now_dt.astimezone(SHANGHAI_TZ)
+    cur_week = compute_natural_week_bounds(now_sh)
+
+    if force:
+        return {
+            "should_run": True,
+            "trigger_mode": "forced",
+            "due_week_id": cur_week["week_id"],
+            "due_target_dt": now_sh,
+            "target_ref_dt": now_sh,
+            "lag_minutes": 0.0,
+            "reason": "forced via --force",
+        }
+
+    if not bool(sched.get("enabled", True)):
+        return {
+            "should_run": False,
+            "trigger_mode": "skip_disabled",
+            "due_week_id": cur_week["week_id"],
+            "due_target_dt": now_sh,
+            "target_ref_dt": now_sh,
+            "lag_minutes": 0.0,
+            "reason": "weekly_digest_enabled=false in site_settings.",
+        }
+
+    monday_date = date.fromisoformat(cur_week["week_start"])
+    target_py_weekday = (int(sched.get("day", 0)) - 1) % 7
+    target_date = monday_date + timedelta(days=target_py_weekday)
+    target_hour = max(0, min(23, int(sched.get("hour", 18))))
+    target_minute = max(0, min(59, int(sched.get("minute", 0))))
+    this_week_target_dt = datetime(
+        target_date.year,
+        target_date.month,
+        target_date.day,
+        target_hour,
+        target_minute,
+        tzinfo=SHANGHAI_TZ,
+    )
+
+    if now_sh >= this_week_target_dt:
+        due_target_dt = this_week_target_dt
+        due_week = cur_week
+        target_ref_dt = now_sh
+    else:
+        due_target_dt = this_week_target_dt - timedelta(days=7)
+        due_week = compute_natural_week_bounds(due_target_dt)
+        due_sunday = date.fromisoformat(due_week["week_end"])
+        target_ref_dt = datetime(
+            due_sunday.year,
+            due_sunday.month,
+            due_sunday.day,
+            23,
+            59,
+            59,
+            tzinfo=SHANGHAI_TZ,
+        )
+
+    due_week_id = due_week["week_id"]
+    lag_minutes = max(0.0, (now_sh - due_target_dt).total_seconds() / 60.0)
+
+    existing_latest = load_json_if_exists(base_path / "data" / "weekly_digest.json") or {}
+    existing_issue = load_json_if_exists(base_path / "data" / "weekly_digests" / f"{due_week_id}.json") or {}
+    existing_index = load_json_if_exists(base_path / "data" / "weekly_digests_index.json") or {}
+
+    candidate_gen_times: List[str] = []
+    if isinstance(existing_latest, dict) and existing_latest.get("week_id") == due_week_id:
+        if existing_latest.get("generated_at"):
+            candidate_gen_times.append(str(existing_latest.get("generated_at")))
+    if isinstance(existing_issue, dict) and existing_issue.get("week_id") == due_week_id:
+        if existing_issue.get("generated_at"):
+            candidate_gen_times.append(str(existing_issue.get("generated_at")))
+    if isinstance(existing_index, dict) and isinstance(existing_index.get("issues"), list):
+        for entry in existing_index["issues"]:
+            if isinstance(entry, dict) and entry.get("week_id") == due_week_id and entry.get("generated_at"):
+                candidate_gen_times.append(str(entry.get("generated_at")))
+
+    for raw_gen_at in candidate_gen_times:
+        gen_dt = parse_iso_datetime(raw_gen_at)
+        if gen_dt is not None and gen_dt.astimezone(SHANGHAI_TZ) >= due_target_dt:
+            return {
+                "should_run": False,
+                "trigger_mode": "skip_already_generated",
+                "due_week_id": due_week_id,
+                "due_target_dt": due_target_dt,
+                "target_ref_dt": target_ref_dt,
+                "lag_minutes": lag_minutes,
+                "reason": (
+                    f"week {due_week_id} already generated at {raw_gen_at} "
+                    f"(>= target {to_iso_shanghai(due_target_dt)})."
+                ),
+            }
+
+    if isinstance(existing_latest, dict):
+        latest_wid = str(existing_latest.get("week_id") or "").strip()
+        if _WEEK_ID_RE.match(latest_wid) and latest_wid > due_week_id:
+            return {
+                "should_run": False,
+                "trigger_mode": "skip_covered_by_newer",
+                "due_week_id": due_week_id,
+                "due_target_dt": due_target_dt,
+                "target_ref_dt": target_ref_dt,
+                "lag_minutes": lag_minutes,
+                "reason": f"existing weekly_digest.json already covers newer week {latest_wid} (> due {due_week_id}).",
+            }
+
+    if lag_minutes < 60.0:
+        return {
+            "should_run": True,
+            "trigger_mode": "on_time",
+            "due_week_id": due_week_id,
+            "due_target_dt": due_target_dt,
+            "target_ref_dt": target_ref_dt,
+            "lag_minutes": lag_minutes,
+            "reason": f"on-time trigger for {due_week_id} (target {sched.get('label', '')}, lag={lag_minutes:.1f}m).",
+        }
+
+    catchup_allowed = bool(allow_catchup and sched.get("catchup_enabled", True))
+    if not catchup_allowed:
+        return {
+            "should_run": False,
+            "trigger_mode": "skip_catchup_disabled",
+            "due_week_id": due_week_id,
+            "due_target_dt": due_target_dt,
+            "target_ref_dt": target_ref_dt,
+            "lag_minutes": lag_minutes,
+            "reason": (
+                f"missed target {to_iso_shanghai(due_target_dt)} for {due_week_id} "
+                f"(lag={lag_minutes:.1f}m) and catch-up is disabled."
+            ),
+        }
+
+    if lag_minutes > max(0.0, float(max_catchup_hours)) * 60.0:
+        return {
+            "should_run": False,
+            "trigger_mode": "skip_catchup_expired",
+            "due_week_id": due_week_id,
+            "due_target_dt": due_target_dt,
+            "target_ref_dt": target_ref_dt,
+            "lag_minutes": lag_minutes,
+            "reason": (
+                f"missed target {to_iso_shanghai(due_target_dt)} for {due_week_id} "
+                f"(lag={lag_minutes:.1f}m > max {max_catchup_hours}h)."
+            ),
+        }
+
+    return {
+        "should_run": True,
+        "trigger_mode": "catch_up",
+        "due_week_id": due_week_id,
+        "due_target_dt": due_target_dt,
+        "target_ref_dt": target_ref_dt,
+        "lag_minutes": lag_minutes,
+        "reason": f"overdue catch-up for {due_week_id} (missed target {to_iso_shanghai(due_target_dt)}, lag={lag_minutes:.1f}m).",
     }
 
 
@@ -1309,11 +1485,25 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--no-ai", action="store_true", help="Skip Gemini synthesis and use deterministic refinement")
     parser.add_argument("--check-schedule-url", default="", help="Check D1 admin schedule via /api/public/settings before running")
     parser.add_argument("--force", action="store_true", help="Ignore schedule gate and force build")
+    parser.add_argument("--no-catchup", action="store_true", help="Disable automatic catch-up when scheduled slot was missed")
+    parser.add_argument(
+        "--max-catchup-hours",
+        type=float,
+        default=168.0,
+        help="Maximum overdue hours eligible for automatic catch-up (default: 168h / 7 days)",
+    )
     args = parser.parse_args(argv)
 
     base_path = Path(args.base_dir)
     now_dt = now_shanghai()
-    sched = {"enabled": True, "day": 0, "hour": 18, "minute": 0, "label": "每周日 18:00 (Asia/Shanghai)"}
+    sched: Dict[str, Any] = {
+        "enabled": True,
+        "catchup_enabled": True,
+        "day": 0,
+        "hour": 18,
+        "minute": 0,
+        "label": "每周日 18:00 (Asia/Shanghai)",
+    }
 
     if args.check_schedule_url:
         try:
@@ -1321,37 +1511,53 @@ def main(argv: Optional[List[str]] = None) -> int:
         except Exception as exc:
             print(f"[weekly_digest] Warning: could not fetch remote schedule ({exc}), using default Sun 18:00.")
 
-    if not args.force and args.check_schedule_url:
-        if not sched["enabled"]:
-            print("SCHEDULE_SKIP: weekly_digest_enabled=false in site_settings.")
+    if args.check_schedule_url or args.force:
+        decision = evaluate_weekly_schedule(
+            base_path,
+            now_dt=now_dt,
+            sched=sched,
+            force=bool(args.force),
+            allow_catchup=not args.no_catchup,
+            max_catchup_hours=args.max_catchup_hours,
+        )
+        if not decision["should_run"]:
+            print(f"SCHEDULE_SKIP: {decision['reason']}")
             return 0
-        # Python weekday(): Mon=0..Sun=6 -> convert to JS/Cron Sunday=0, Mon=1..Sat=6
-        cur_js_day = (now_dt.weekday() + 1) % 7
-        if cur_js_day != sched["day"] or now_dt.hour != sched["hour"]:
-            print(
-                f"SCHEDULE_SKIP: current Beijing {DAY_LABELS_ZH[cur_js_day]} {now_dt.hour:02d}:{now_dt.minute:02d} "
-                f"!= target {sched['label']}"
-            )
-            return 0
-        existing = load_json_if_exists(base_path / "data" / "weekly_digest.json") or {}
-        if str(existing.get("generated_at") or "")[:10] == now_dt.date().isoformat():
-            print(f"SCHEDULE_SKIP: already generated today ({now_dt.date().isoformat()}).")
-            return 0
+        if decision["trigger_mode"] == "catch_up":
+            print(f"SCHEDULE_CATCHUP: {decision['reason']}")
+        cur_week_id = compute_natural_week_bounds(now_dt)["week_id"]
+        is_cross_week_catchup = (
+            decision["trigger_mode"] == "catch_up" and decision["due_week_id"] != cur_week_id
+        )
+        ref_dt = decision["target_ref_dt"]
+        include_root = not is_cross_week_catchup
+        trigger_mode = decision["trigger_mode"]
+        scheduled_target_iso = to_iso_shanghai(decision["due_target_dt"])
+    else:
+        ref_dt = now_dt
+        include_root = True
+        trigger_mode = "manual"
+        scheduled_target_iso = to_iso_shanghai(now_dt)
 
     doc = build_and_write_weekly_digest(
         base_path,
-        ref_dt=now_dt,
+        ref_dt=ref_dt,
+        generated_at_dt=now_dt,
         use_ai=not args.no_ai,
+        include_root=include_root,
         schedule_meta={
             "day": sched["day"],
             "hour": sched["hour"],
             "minute": sched["minute"],
             "label": sched["label"],
+            "trigger_mode": trigger_mode,
+            "scheduled_target_at": scheduled_target_iso,
         },
     )
     print(
         f"WEEKLY_DIGEST_OK: week={doc['week_id']} range={doc['date_range_label']} "
-        f"mode={doc['generation_mode']} items={doc['stats']['selected_items']} p0={doc['stats']['p0_count']}"
+        f"mode={doc['generation_mode']} trigger={trigger_mode} "
+        f"items={doc['stats']['selected_items']} p0={doc['stats']['p0_count']}"
     )
     return 0
 

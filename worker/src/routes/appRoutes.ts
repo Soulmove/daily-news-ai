@@ -27,6 +27,8 @@ import {
 import { handleQaAsk, type QaRequestBody } from '../qa'
 import {
   ALLOWED_REASON_TAGS,
+  ARENA_ANON_FULL_CACHE_KEY,
+  ARENA_ANON_SLIM_CACHE_KEY,
   buildPredictionArenaPayload,
   computeEarlyMultiplier,
   createPredictionProposal,
@@ -35,8 +37,16 @@ import {
   isPredictionLocked,
   isValidReasonTag,
   listUserPredictionProposals,
+  purgePredictionArenaEdgeCache,
 } from '../predictionArena'
-import { QUOTES_CACHE_KEY, fetchAndBuildMarketQuotes, getDefaultEdgeCache } from '../quotes'
+import {
+  QUOTES_CACHE_KEY,
+  fetchAndBuildMarketQuotes,
+  getDefaultEdgeCache,
+  publishMarketQuotesEdgeToR2,
+  safeWaitUntil,
+} from '../quotes'
+import { handleR2MirrorRequest } from '../r2Mirror'
 import { checkAndHitRateLimit } from '../rateLimit'
 import { resolveShareMeta } from '../shareMeta'
 import type { Env, HonoVariables } from '../types'
@@ -62,11 +72,15 @@ publicAndCoreRoutes.get('/public/access-config', (c) => {
       invite_required: accessMode !== 'public',
       site_url: c.env.SITE_PUBLIC_URL || 'https://mirrorinfo.xyz',
       data_base_url: c.env.DATA_PUBLIC_BASE_URL || 'https://data.mirrorinfo.xyz',
+      data_fallback_base_url: '/api/r2-mirror',
     },
     200,
     { 'Cache-Control': 'no-store' },
   )
 })
+
+publicAndCoreRoutes.on(['GET', 'HEAD'], '/r2-mirror', (c) => handleR2MirrorRequest(c))
+publicAndCoreRoutes.on(['GET', 'HEAD'], '/r2-mirror/*', (c) => handleR2MirrorRequest(c))
 
 publicAndCoreRoutes.get('/public/settings', async (c) => {
   const rawSettings = await getSiteSettings(c.env.DB, c.env.SITE_ACCESS_MODE)
@@ -83,17 +97,56 @@ publicAndCoreRoutes.get('/public/settings', async (c) => {
 
 // ---------------- Live Online Presence & Visit Telemetry ----------------
 
+async function readJsonBodySafe<T extends Record<string, unknown>>(c: {
+  req: { raw: Request; text: () => Promise<string> }
+}): Promise<{ aborted: boolean; body: T }> {
+  if (c.req.raw?.signal?.aborted) {
+    return { aborted: true, body: {} as T }
+  }
+  let rawText = ''
+  try {
+    rawText = await c.req.text()
+  } catch {
+    return { aborted: Boolean(c.req.raw?.signal?.aborted), body: {} as T }
+  }
+  if (c.req.raw?.signal?.aborted) {
+    return { aborted: true, body: {} as T }
+  }
+  if (!rawText || !rawText.trim()) {
+    return { aborted: false, body: {} as T }
+  }
+  try {
+    const parsed = JSON.parse(rawText)
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return { aborted: false, body: parsed as T }
+    }
+  } catch {
+    // Ignore malformed JSON body
+  }
+  return { aborted: false, body: {} as T }
+}
+
 publicAndCoreRoutes.post('/presence/ping', async (c) => {
-  const body = (await c.req.json().catch(() => ({}))) as {
+  const { aborted, body } = await readJsonBodySafe<{
     is_visit?: boolean
     platform?: string
     tab?: string
+    device_id?: string
+  }>(c)
+  if (aborted) {
+    return new Response(null, { status: 204 })
   }
+  const hasDevHeader = Boolean((c.req.header('x-device-id') || '').trim())
+  const rawDev = typeof body.device_id === 'string' ? body.device_id.trim() : ''
+  const sessionKey =
+    !hasDevHeader && rawDev.length >= 8 && rawDev.length <= 128 && /^[A-Za-z0-9_.:-]+$/.test(rawDev)
+      ? `dev:${rawDev}`
+      : c.get('deviceId')
   const cfCountry = String(
     c.req.header('cf-ipcountry') || (c.req.raw as { cf?: { country?: string } }).cf?.country || '',
   ).trim()
   await recordPresencePing(c.env.DB, {
-    sessionKey: c.get('deviceId'),
+    sessionKey,
     ip: c.get('clientIp'),
     country: cfCountry,
     user: c.get('user'),
@@ -115,7 +168,10 @@ publicAndCoreRoutes.post('/presence/ping', async (c) => {
 })
 
 publicAndCoreRoutes.post('/presence/leave', async (c) => {
-  const body = (await c.req.json().catch(() => ({}))) as { device_id?: string }
+  const { aborted, body } = await readJsonBodySafe<{ device_id?: string }>(c)
+  if (aborted) {
+    return new Response(null, { status: 204 })
+  }
   const rawDev = typeof body.device_id === 'string' ? body.device_id.trim() : ''
   const sessionKey =
     rawDev.length >= 8 && rawDev.length <= 128 && /^[A-Za-z0-9_.:-]+$/.test(rawDev)
@@ -162,12 +218,7 @@ publicAndCoreRoutes.get('/presence/status', async (c) => {
         'Cache-Control': 'public, max-age=8',
       },
     })
-    const execCtx = c.executionCtx
-    if (execCtx && typeof execCtx.waitUntil === 'function') {
-      execCtx.waitUntil(cache.put(cacheReq, cacheResp.clone()))
-    } else {
-      await cache.put(cacheReq, cacheResp.clone())
-    }
+    await safeWaitUntil(c, cache.put(cacheReq, cacheResp.clone()))
   }
 
   return new Response(bodyStr, {
@@ -219,6 +270,10 @@ publicAndCoreRoutes.get('/market/quotes', async (c) => {
   const doc = await fetchAndBuildMarketQuotes(c.env)
   const bodyStr = JSON.stringify(doc)
 
+  if (doc.status === 'ok') {
+    await safeWaitUntil(c, publishMarketQuotesEdgeToR2(c.env, doc))
+  }
+
   if (cache && doc.status !== 'unavailable') {
     const cacheResp = new Response(bodyStr, {
       status: 200,
@@ -227,12 +282,7 @@ publicAndCoreRoutes.get('/market/quotes', async (c) => {
         'Cache-Control': doc.status === 'ok' ? 'public, max-age=45' : 'public, max-age=15',
       },
     })
-    const execCtx = c.executionCtx
-    if (execCtx && typeof execCtx.waitUntil === 'function') {
-      execCtx.waitUntil(cache.put(cacheReq, cacheResp.clone()))
-    } else {
-      await cache.put(cacheReq, cacheResp.clone())
-    }
+    await safeWaitUntil(c, cache.put(cacheReq, cacheResp.clone()))
   }
 
   return new Response(bodyStr, {
@@ -280,12 +330,7 @@ publicAndCoreRoutes.get('/wire/latest', async (c) => {
         'Cache-Control': 'public, max-age=30',
       },
     })
-    const execCtx = c.executionCtx
-    if (execCtx && typeof execCtx.waitUntil === 'function') {
-      execCtx.waitUntil(cache.put(cacheReq, cacheResp.clone()))
-    } else {
-      await cache.put(cacheReq, cacheResp.clone())
-    }
+    await safeWaitUntil(c, cache.put(cacheReq, cacheResp.clone()))
   }
 
   return new Response(bodyStr, {
@@ -341,12 +386,7 @@ publicAndCoreRoutes.get('/ai-progress/latest', async (c) => {
         'Cache-Control': 'public, max-age=60',
       },
     })
-    const execCtx = c.executionCtx
-    if (execCtx && typeof execCtx.waitUntil === 'function') {
-      execCtx.waitUntil(cache.put(cacheReq, cacheResp.clone()))
-    } else {
-      await cache.put(cacheReq, cacheResp.clone())
-    }
+    await safeWaitUntil(c, cache.put(cacheReq, cacheResp.clone()))
   }
 
   return new Response(rawText, {
@@ -407,13 +447,69 @@ publicAndCoreRoutes.put('/user/state', requireUser, async (c) => {
 
 publicAndCoreRoutes.get('/predictions/arena', async (c) => {
   const user = c.get('user')
+  const accessMode = c.get('accessMode')
+  const includePublic = !['0', 'false'].includes((c.req.query('include_public') || '').trim().toLowerCase())
+
+  if (!user && accessMode !== 'private_gate') {
+    const cache = getDefaultEdgeCache()
+    const cacheKey = includePublic ? ARENA_ANON_FULL_CACHE_KEY : ARENA_ANON_SLIM_CACHE_KEY
+    const cacheReq = new Request(cacheKey)
+    if (cache) {
+      try {
+        const hit = await cache.match(cacheReq)
+        if (hit) {
+          return new Response(hit.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'public, max-age=15',
+              'X-MirrorBrief-Cache': 'HIT',
+            },
+          })
+        }
+      } catch {
+        // Ignore cache miss error
+      }
+    }
+
+    const settings = await getSiteSettings(c.env.DB, c.env.SITE_ACCESS_MODE)
+    const minUnlock = Math.max(1, Math.min(50, Number(settings.crowd_vote_min_unlock ?? 3)))
+    const payload = await buildPredictionArenaPayload(c.env, {
+      userId: null,
+      minVotes: minUnlock,
+      includePublic,
+    })
+    const bodyStr = JSON.stringify(payload)
+    if (cache) {
+      const cacheResp = new Response(bodyStr, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=15',
+        },
+      })
+      await safeWaitUntil(c, cache.put(cacheReq, cacheResp))
+    }
+    return new Response(bodyStr, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=15',
+        'X-MirrorBrief-Cache': 'MISS',
+      },
+    })
+  }
+
   const settings = await getSiteSettings(c.env.DB, c.env.SITE_ACCESS_MODE)
   const minUnlock = Math.max(1, Math.min(50, Number(settings.crowd_vote_min_unlock ?? 3)))
   const payload = await buildPredictionArenaPayload(c.env, {
     userId: user ? user.id : null,
     minVotes: minUnlock,
+    includePublic,
   })
-  return c.json(payload, 200, { 'Cache-Control': 'no-store' })
+  return c.json(payload, 200, {
+    'Cache-Control': accessMode === 'private_gate' ? 'private, no-store' : 'no-store',
+  })
 })
 
 publicAndCoreRoutes.get('/predictions/crowd', async (c) => {
@@ -472,6 +568,7 @@ publicAndCoreRoutes.put('/predictions/:predictionId/vote', requireUser, async (c
     reasonTag,
     challengerRef: String(body.challenger_ref || '').trim(),
   })
+  await purgePredictionArenaEdgeCache()
   const stats = await getPredictionCrowdStats(c.env.DB, { userId: user.id, minVotes: minUnlock })
   return c.json(
     {

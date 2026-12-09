@@ -16,9 +16,21 @@
         document.documentElement.classList.add('dark')
       }
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {})
-        })
+        var registerMirrorSw = function () {
+          navigator.serviceWorker
+            .register('./sw.js', { scope: './', updateViaCache: 'none' })
+            .then(function (reg) {
+              if (reg && typeof reg.update === 'function') {
+                reg.update().catch(function () {})
+              }
+            })
+            .catch(function () {})
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', registerMirrorSw)
+        } else {
+          registerMirrorSw()
+        }
       }
     } catch (_) {}
   </script>

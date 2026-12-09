@@ -5,7 +5,7 @@ import DialogDirtyGuard from '../DialogDirtyGuard.vue'
 import SmartTime from '../SmartTime.vue'
 import { useDialogBehavior } from '../../core/dialog'
 import { t } from '../../core/i18n'
-import { normalizeExternalUrl } from '../../core/legacyAdapter'
+import { isGoogleNewsRedirectUrl, normalizeExternalUrl } from '../../core/legacyAdapter'
 import { answerQuestionBounded, askEvidenceQa, type EvidenceQaResponse } from '../../core/qa'
 import { loadAiClientConfig, saveAiClientConfig } from '../../core/storage'
 import type {
@@ -172,6 +172,14 @@ function clearAiKey() {
   aiConfig.value = { ...aiConfig.value, apiKey: '' }
   saveAiClientConfig(aiConfig.value)
   liveError.value = null
+}
+
+function switchToDefaultEngineAndAsk() {
+  clearAiKey()
+  showKeySettings.value = false
+  if (question.value.trim()) {
+    void askNow()
+  }
 }
 
 async function askNow(customQ?: string, forceLocalOnly = false) {
@@ -455,6 +463,17 @@ function saveAsNote() {
                 :placeholder="t('Base URL，如 https://api.deepseek.com/v1', 'Base URL, e.g. https://api.deepseek.com/v1')"
                 class="w-full h-9 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
               />
+              <div
+                v-if="aiConfig.provider === 'gemini'"
+                class="rounded-lg bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 px-2.5 py-2 text-[11px] text-amber-800 dark:text-amber-200 leading-relaxed"
+              >
+                {{
+                  t(
+                    '提示：国内免梯网络环境下，浏览器无法直连 Google Gemini 接口。如遇超时失败，请切回上方「镜信云端投研大模型」（服务端代理免梯可用），或改选 OpenAI 兼容接口填写国内直连 Base URL。',
+                    'Note: Direct browser calls to Google Gemini may be blocked on restricted networks. Use the default cloud engine (/api/qa/ask) or an accessible OpenAI-compatible Base URL.',
+                  )
+                }}
+              </div>
               <div class="flex items-center gap-2">
                 <button type="button" @click="persistAiConfig" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700">
                   {{ t('保存自定义配置', 'Save Custom Config') }}
@@ -502,8 +521,24 @@ function saveAsNote() {
           </button>
         </form>
 
-        <div v-if="liveError" class="rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 px-3 py-2 text-xs text-red-700 dark:text-red-300">
-          {{ liveError }}
+        <div v-if="liveError" class="rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 px-3 py-2 text-xs text-red-700 dark:text-red-300 space-y-1.5">
+          <div>{{ liveError }}</div>
+          <div v-if="hasLiveKey" class="flex flex-wrap items-center gap-2 pt-0.5">
+            <button
+              type="button"
+              @click="switchToDefaultEngineAndAsk"
+              class="px-2.5 py-1 rounded-md bg-blue-600 text-white text-[11px] font-semibold hover:bg-blue-700"
+            >
+              {{ t('切回站内云端免梯引擎并重试', 'Switch to Cloud Engine & Retry') }}
+            </button>
+            <button
+              type="button"
+              @click="showKeySettings = true"
+              class="px-2.5 py-1 rounded-md border border-red-300 dark:border-red-700 text-[11px] font-medium hover:bg-red-100/60 dark:hover:bg-red-900/30"
+            >
+              {{ t('修改自定义接口', 'Edit Custom API') }}
+            </button>
+          </div>
         </div>
 
         <div v-if="response" class="rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/40 dark:bg-blue-950/20 p-4 space-y-3">
@@ -546,9 +581,11 @@ function saveAsNote() {
                   target="_blank"
                   rel="noopener noreferrer"
                   @click.stop
+                  :title="isGoogleNewsRedirectUrl(u.url) ? t('外媒聚合跳转链（国内免梯可能无法直开）', 'Google News redirect link') : undefined"
                   class="inline-flex items-center gap-1 px-2 py-1 rounded border border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 text-xs text-blue-700 dark:text-blue-300 hover:underline"
                 >
                   <span>{{ u.label }}</span>
+                  <span v-if="isGoogleNewsRedirectUrl(u.url)" class="text-[10px] text-amber-600 dark:text-amber-400">{{ t('(外媒聚合)', '(Aggregator)') }}</span>
                   <ExternalLink class="w-3 h-3" />
                 </a>
                 <span v-else class="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-xs text-slate-400">

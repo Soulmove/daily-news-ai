@@ -689,6 +689,10 @@ export interface PredictionRecord {
   arena_status?: 'open' | 'locked' | 'settled' | string
   arena_outcome?: 'yes' | 'no' | 'void' | null
   settled_value?: number | null
+  latest_progress?: string | null
+  current_price?: number | null
+  quote_time_hhmm?: string | null
+  distance_to_target_pct?: number | null
 }
 
 export interface TechToolEntry {
@@ -1308,6 +1312,8 @@ export interface WeeklyDigestDoc {
     hour: number
     minute: number
     label: string
+    trigger_mode?: 'on_time' | 'catch_up' | 'forced' | 'manual' | string
+    scheduled_target_at?: string
   }
   week_theme: string
   executive_thesis: string[]

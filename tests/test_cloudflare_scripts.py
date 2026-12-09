@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -329,6 +330,201 @@ class CloudflareScriptsTests(unittest.TestCase):
             if has_crypto:
                 tok = aes256gcm_encrypt_json({"ok": True}, "new-secret-key")
                 self.assertTrue(tok.startswith("aes256gcm$"))
+
+    def test_external_cron_worker_tri_route_dispatch_and_weekly_precheck(self) -> None:
+        worker_uri = (
+            Path(__file__).resolve().parent.parent / "scripts" / "external_cron_worker.js"
+        ).as_uri()
+        boundary_dates = [(2026, 11, 26), (2026, 12, 6), (2026, 12, 7), (2026, 12, 31), (2027, 1, 1)]
+        expected_iso_weeks = {
+            f"{y:04d}-{m:02d}-{d:02d}": f"{iso_y}-W{iso_w:02d}"
+            for (y, m, d) in boundary_dates
+            for (iso_y, iso_w, _) in [dt.date(y, m, d).isocalendar()]
+        }
+        expected_json = json.dumps(expected_iso_weeks)
+
+        js_script = f"""
+import assert from "node:assert/strict";
+import worker, {{
+  computeIsoWeekIdFromYmd,
+  planDispatches,
+}} from {json.dumps(worker_uri)};
+
+const expectedWeeks = {expected_json};
+for (const [ymd, expectedWid] of Object.entries(expectedWeeks)) {{
+  const [y, m, d] = ymd.split("-").map(Number);
+  assert.equal(computeIsoWeekIdFromYmd(y, m, d), expectedWid, `ISO week mismatch for ${{ymd}}`);
+}}
+
+const makeMockFetch = (settingsBody, weeklyBody, opts = {{}}) => async (url) => {{
+  if (opts.throwFetch) throw new Error("network_down");
+  if (url.includes("/api/public/settings")) {{
+    if (opts.settingsStatus && opts.settingsStatus >= 400) {{
+      return {{ ok: false, status: opts.settingsStatus, json: async () => ({{}}) }};
+    }}
+    return {{ ok: true, status: 200, json: async () => settingsBody }};
+  }}
+  if (url.includes("weekly_digest.json")) {{
+    if (opts.weeklyStatus && opts.weeklyStatus >= 400) {{
+      return {{ ok: false, status: opts.weeklyStatus, json: async () => ({{}}) }};
+    }}
+    return {{ ok: true, status: 200, json: async () => weeklyBody }};
+  }}
+  return {{ ok: false, status: 404, json: async () => ({{}}) }};
+}};
+
+const settingsOn = {{
+  weekly_digest_enabled: true,
+  weekly_digest_day: 0,
+  weekly_digest_hour: 18,
+  weekly_digest_minute: 0,
+}};
+
+// :00 and :30 CST -> trigger-crawl
+let p = await planDispatches(Date.parse("2026-12-08T12:00:00+08:00"), {{}});
+assert.deepEqual(p.events.map((e) => e.eventType), ["trigger-crawl"]);
+p = await planDispatches(Date.parse("2026-12-08T12:30:00+08:00"), {{}});
+assert.deepEqual(p.events.map((e) => e.eventType), ["trigger-crawl"]);
+
+// :15 CST even hour -> trigger-briefing; odd hour -> []; quiet hour -> []
+p = await planDispatches(Date.parse("2026-12-08T12:15:00+08:00"), {{}});
+assert.deepEqual(p.events.map((e) => e.eventType), ["trigger-briefing"]);
+p = await planDispatches(Date.parse("2026-12-08T13:15:00+08:00"), {{}});
+assert.deepEqual(p.events.map((e) => e.eventType), []);
+p = await planDispatches(Date.parse("2026-12-08T02:15:00+08:00"), {{ BRIEFING_QUIET_HOURS_CST: "2,3" }});
+assert.deepEqual(p.events.map((e) => e.eventType), []);
+
+// :45 CST with on-time Sun 18:45 and stale 2026-W48 -> trigger-weekly-digest (on_time)
+p = await planDispatches(
+  Date.parse("2026-12-06T18:45:00+08:00"),
+  {{}},
+  {{
+    fetchFn: makeMockFetch(settingsOn, {{
+      week_id: "2026-W48",
+      generated_at: "2026-11-26T18:00:00+08:00",
+    }}),
+  }},
+);
+assert.deepEqual(p.events.map((e) => e.eventType), ["trigger-weekly-digest"]);
+assert.ok(p.events[0].reason.startsWith("on_time:"));
+
+// :45 CST with stale 2026-W48 -> trigger-weekly-digest (catch-up)
+// 2026-12-07T07:45:00+08:00 is 13h45m past Sun 2026-12-06T18:00+08:00 -> overdueHours=13
+p = await planDispatches(
+  Date.parse("2026-12-07T07:45:00+08:00"),
+  {{ WEEKLY_CATCHUP_RETRY_HOURS: "3" }},
+  {{
+    fetchFn: makeMockFetch(settingsOn, {{
+      week_id: "2026-W48",
+      generated_at: "2026-11-26T18:00:00+08:00",
+    }}),
+  }},
+);
+assert.deepEqual(p.events.map((e) => e.eventType), []);
+
+// overdueHours=12 (2026-12-07T06:45+08:00, 12 % 3 === 0) triggers catch-up
+p = await planDispatches(
+  Date.parse("2026-12-07T06:45:00+08:00"),
+  {{ WEEKLY_CATCHUP_RETRY_HOURS: "3" }},
+  {{
+    fetchFn: makeMockFetch(settingsOn, {{
+      week_id: "2026-W48",
+      generated_at: "2026-11-26T18:00:00+08:00",
+    }}),
+  }},
+);
+assert.deepEqual(p.events.map((e) => e.eventType), ["trigger-weekly-digest"]);
+
+// :45 CST with fresh 2026-W49 -> []
+p = await planDispatches(
+  Date.parse("2026-12-07T06:45:00+08:00"),
+  {{}},
+  {{
+    fetchFn: makeMockFetch(settingsOn, {{
+      week_id: "2026-W49",
+      generated_at: "2026-12-06T18:05:00+08:00",
+    }}),
+  }},
+);
+assert.deepEqual(p.events.map((e) => e.eventType), []);
+
+// :45 CST with weekly_digest_enabled: false -> []
+p = await planDispatches(
+  Date.parse("2026-12-06T18:45:00+08:00"),
+  {{}},
+  {{
+    fetchFn: makeMockFetch({{ ...settingsOn, weekly_digest_enabled: false }}, {{
+      week_id: "2026-W48",
+      generated_at: "2026-11-26T18:00:00+08:00",
+    }}),
+  }},
+);
+assert.deepEqual(p.events.map((e) => e.eventType), []);
+
+// :45 CST lag throttling check (Sun 19:45 overdueHours=1 -> [], Sun 21:45 overdueHours=3 -> trigger)
+p = await planDispatches(
+  Date.parse("2026-12-06T19:45:00+08:00"),
+  {{}},
+  {{
+    fetchFn: makeMockFetch(settingsOn, {{
+      week_id: "2026-W48",
+      generated_at: "2026-11-26T18:00:00+08:00",
+    }}),
+  }},
+);
+assert.deepEqual(p.events.map((e) => e.eventType), []);
+
+p = await planDispatches(
+  Date.parse("2026-12-06T21:45:00+08:00"),
+  {{}},
+  {{
+    fetchFn: makeMockFetch(settingsOn, {{
+      week_id: "2026-W48",
+      generated_at: "2026-11-26T18:00:00+08:00",
+    }}),
+  }},
+);
+assert.deepEqual(p.events.map((e) => e.eventType), ["trigger-weekly-digest"]);
+
+// :45 CST precheck failure -> static fallback on Sun 18:45 / Sun 21:45 / Mon 09:45, empty on Wed 14:45
+for (const [iso, expected] of [
+  ["2026-12-06T18:45:00+08:00", ["trigger-weekly-digest"]],
+  ["2026-12-06T21:45:00+08:00", ["trigger-weekly-digest"]],
+  ["2026-12-07T09:45:00+08:00", ["trigger-weekly-digest"]],
+  ["2026-12-09T14:45:00+08:00", []],
+]) {{
+  const pf = await planDispatches(
+    Date.parse(iso),
+    {{}},
+    {{ fetchFn: makeMockFetch(null, null, {{ throwFetch: true }}) }},
+  );
+  assert.deepEqual(pf.events.map((e) => e.eventType), expected, `Fallback mismatch for ${{iso}}`);
+}}
+
+// /health endpoint returns 200 JSON without leaking GITHUB_TOKEN
+const secretTok = "ghp_super_secret_token_do_not_leak";
+const healthResp = await worker.fetch(new Request("https://cron.example/health"), {{
+  GITHUB_TOKEN: secretTok,
+  GITHUB_REPO: "Soulmove/daily-news-ai",
+}});
+assert.equal(healthResp.status, 200);
+const healthText = await healthResp.text();
+assert.ok(!healthText.includes(secretTok), "Token leaked in /health response");
+const healthJson = JSON.parse(healthText);
+assert.equal(healthJson.ok, true);
+assert.equal(healthJson.has_github_token, true);
+assert.equal(healthJson.repo, "Soulmove/daily-news-ai");
+console.log("CRON_WORKER_JS_TEST_OK");
+"""
+        proc = subprocess.run(
+            ["node", "--input-type=module", "-e", js_script],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, f"Node test failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}")
+        self.assertIn("CRON_WORKER_JS_TEST_OK", proc.stdout)
 
 
 if __name__ == "__main__":

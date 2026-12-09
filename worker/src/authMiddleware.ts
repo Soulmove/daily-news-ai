@@ -44,13 +44,26 @@ export async function resolveOptionalUser(
   return user
 }
 
+export function isR2MirrorPath(pathname: string): boolean {
+  return pathname === '/api/r2-mirror' || pathname.startsWith('/api/r2-mirror/')
+}
+
 export async function attachContextMiddleware(
   c: Context<{ Bindings: Env; Variables: HonoVariables }>,
   next: Next,
 ): Promise<Response | void> {
   const ip = getClientIp(c)
-  const deviceId = await resolveDeviceFingerprint(c)
+  const pathname = new URL(c.req.url).pathname
   const accessMode = await getEffectiveAccessMode(c.env.DB, c.env.SITE_ACCESS_MODE)
+  if (isR2MirrorPath(pathname) && accessMode !== 'private_gate') {
+    c.set('clientIp', ip)
+    c.set('deviceId', 'mirror')
+    c.set('accessMode', accessMode)
+    c.set('user', null)
+    await next()
+    return
+  }
+  const deviceId = await resolveDeviceFingerprint(c)
   const user = await resolveOptionalUser(c)
   c.set('clientIp', ip)
   c.set('deviceId', deviceId)

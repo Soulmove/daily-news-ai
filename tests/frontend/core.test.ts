@@ -148,6 +148,19 @@ import {
   translateTagLabel,
   truncateAtSentence,
 } from '../../web/src/core/i18n'
+import {
+  DATA_MIRROR_FALLBACK_SESSION_KEY,
+  getDataBaseUrl,
+  isDataMirrorFallbackActive,
+  resetDataMirrorFallback,
+  resolveDataUrl,
+  setRuntimeDataBaseUrl,
+  setRuntimeDataFallbackBaseUrl,
+} from '../../web/src/core/dataBase'
+import { fetchJson } from '../../web/src/core/fetcher'
+import { isGoogleNewsRedirectUrl, sortDirectSourcesFirst } from '../../web/src/core/legacyAdapter'
+import { callLiveLlmQa } from '../../web/src/core/qa'
+import { getWireTimeBucket } from '../../web/src/core/wireDedup'
 
 function createMemoryStorage(initial: Record<string, string> = {}): StorageLike {
   const store = new Map(Object.entries(initial))
@@ -2486,6 +2499,322 @@ describe('Phase C features: sorting, pagination, confidence, weekly report, echo
       expect(calls.some((c) => c.url.includes('/api/ai-progress/latest') && c.auth === 'Bearer jwt-secret-should-stay-on-worker')).toBe(true)
       expect(calls.some((c) => c.url.includes('data.mirrorinfo.xyz'))).toBe(false)
     } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+})
+
+function createWebStorageMock(initial: Record<string, string> = {}) {
+  const store = new Map(Object.entries(initial))
+  return {
+    get length() {
+      return store.size
+    },
+    key: (idx: number) => Array.from(store.keys())[idx] ?? null,
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => {
+      store.set(k, v)
+    },
+    removeItem: (k: string) => {
+      store.delete(k)
+    },
+    clear: () => {
+      store.clear()
+    },
+  }
+}
+
+describe('dataBase & fetcher weak-network fallback and audit fixes', () => {
+  it('fails over from blocked external R2 to /api/r2-mirror, remembers breaker in sessionStorage, and resets cleanly', async () => {
+    const memSession = createWebStorageMock()
+    const memLocal = createWebStorageMock({
+      insight_auth_session_v1: JSON.stringify({ token: 'user-jwt-123' }),
+    })
+    const calls: Array<{ url: string; auth: string | null }> = []
+
+    vi.stubGlobal('sessionStorage', memSession)
+    vi.stubGlobal('localStorage', memLocal)
+    vi.stubGlobal('window', {
+      location: { href: 'https://mirrorinfo.xyz/', origin: 'https://mirrorinfo.xyz', pathname: '/' },
+      sessionStorage: memSession,
+      localStorage: memLocal,
+    })
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input)
+      const headers = new Headers(init?.headers)
+      calls.push({ url, auth: headers.get('Authorization') })
+      if (url.startsWith('https://data.mirrorinfo.xyz')) {
+        throw new TypeError('Failed to fetch')
+      }
+      if (url.includes('/api/r2-mirror/')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ v: url.includes('manifest') ? 1 : 2 }),
+        } as unknown as Response
+      }
+      return { ok: false, status: 404, json: async () => ({}) } as unknown as Response
+    }))
+
+    resetDataMirrorFallback()
+    setRuntimeDataBaseUrl('https://data.mirrorinfo.xyz')
+    setRuntimeDataFallbackBaseUrl('/api/r2-mirror')
+    try {
+      const first = await fetchJson<{ v: number }>('data/manifest.json', { noStore: true })
+      expect(first.v).toBe(1)
+      expect(isDataMirrorFallbackActive()).toBe(true)
+      expect(memSession.getItem(DATA_MIRROR_FALLBACK_SESSION_KEY)).not.toBeNull()
+
+      const extCall = calls.find((c) => c.url.startsWith('https://data.mirrorinfo.xyz'))
+      const mirrorCall = calls.find((c) => c.url.includes('/api/r2-mirror/data/manifest.json'))
+      expect(extCall?.auth).toBeNull()
+      expect(mirrorCall?.auth).toBe('Bearer user-jwt-123')
+
+      calls.length = 0
+      const second = await fetchJson<{ v: number }>('data/latest.json', { noStore: true })
+      expect(second.v).toBe(2)
+      expect(calls.some((c) => c.url.startsWith('https://data.mirrorinfo.xyz'))).toBe(false)
+      expect(calls[0]?.url).toContain('/api/r2-mirror/data/latest.json')
+
+      resetDataMirrorFallback()
+      expect(isDataMirrorFallbackActive()).toBe(false)
+      expect(resolveDataUrl('data/manifest.json', false)).toBe('https://data.mirrorinfo.xyz/data/manifest.json')
+    } finally {
+      resetDataMirrorFallback()
+      setRuntimeDataBaseUrl(null)
+      setRuntimeDataFallbackBaseUrl('/api/r2-mirror')
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('hedges to same-origin mirror when external R2 hangs silently past hedgeDelayMs', async () => {
+    vi.useFakeTimers()
+    const memSession = createWebStorageMock()
+    const memLocal = createWebStorageMock()
+    let primaryAborted = false
+
+    vi.stubGlobal('sessionStorage', memSession)
+    vi.stubGlobal('localStorage', memLocal)
+    vi.stubGlobal('window', {
+      location: { href: 'https://mirrorinfo.xyz/', origin: 'https://mirrorinfo.xyz', pathname: '/' },
+      sessionStorage: memSession,
+      localStorage: memLocal,
+    })
+    vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input)
+      if (url.startsWith('https://data.mirrorinfo.xyz')) {
+        return new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => {
+            primaryAborted = true
+            reject(new DOMException('Aborted', 'AbortError'))
+          })
+        })
+      }
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: async () => ({ hedged: 1 }),
+      } as unknown as Response)
+    }))
+
+    resetDataMirrorFallback()
+    setRuntimeDataBaseUrl('https://data.mirrorinfo.xyz')
+    setRuntimeDataFallbackBaseUrl('/api/r2-mirror')
+    try {
+      const req = fetchJson<{ hedged: number }>('data/live_wire_edge.json', {
+        noStore: true,
+        hedgeDelayMs: 1800,
+        primaryTimeoutMs: 3800,
+      })
+      await vi.advanceTimersByTimeAsync(1900)
+      const data = await req
+      expect(data.hedged).toBe(1)
+      expect(primaryAborted).toBe(true)
+      expect(isDataMirrorFallbackActive()).toBe(true)
+    } finally {
+      resetDataMirrorFallback()
+      setRuntimeDataBaseUrl(null)
+      vi.useRealTimers()
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('does not trip circuit breaker on 4xx client HTTP errors and propagates 401 from private mirror', async () => {
+    const memSession = createWebStorageMock()
+    const memLocal = createWebStorageMock()
+    let failExternalWith502 = false
+
+    vi.stubGlobal('sessionStorage', memSession)
+    vi.stubGlobal('localStorage', memLocal)
+    vi.stubGlobal('window', {
+      location: { href: 'https://mirrorinfo.xyz/', origin: 'https://mirrorinfo.xyz', pathname: '/' },
+      sessionStorage: memSession,
+      localStorage: memLocal,
+    })
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input)
+      if (url.startsWith('https://data.mirrorinfo.xyz')) {
+        if (failExternalWith502) {
+          return { ok: false, status: 502, json: async () => ({}) } as unknown as Response
+        }
+        return { ok: false, status: 404, json: async () => ({}) } as unknown as Response
+      }
+      return { ok: false, status: 401, json: async () => ({ error: 'auth_required' }) } as unknown as Response
+    }))
+
+    resetDataMirrorFallback()
+    setRuntimeDataBaseUrl('https://data.mirrorinfo.xyz')
+    setRuntimeDataFallbackBaseUrl('/api/r2-mirror')
+    try {
+      await expect(fetchJson('data/missing.json', { noStore: true })).rejects.toThrow(/404/)
+      expect(isDataMirrorFallbackActive()).toBe(false)
+
+      failExternalWith502 = true
+      await expect(fetchJson('data/private.json', { noStore: true })).rejects.toThrow(/401/)
+      expect(isDataMirrorFallbackActive()).toBe(false)
+    } finally {
+      resetDataMirrorFallback()
+      setRuntimeDataBaseUrl(null)
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('fails over createLiveWireController direct edge R2 poll to /api/r2-mirror and reuses active breaker', async () => {
+    vi.useFakeTimers()
+    const memSession = createWebStorageMock()
+    const memLocal = createWebStorageMock()
+    const polledUrls: string[] = []
+    const receivedIds: string[] = []
+
+    vi.stubGlobal('sessionStorage', memSession)
+    vi.stubGlobal('localStorage', memLocal)
+    vi.stubGlobal('window', {
+      location: { href: 'https://mirrorinfo.xyz/', origin: 'https://mirrorinfo.xyz', pathname: '/' },
+      sessionStorage: memSession,
+      localStorage: memLocal,
+    })
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input)
+      polledUrls.push(url)
+      if (url.startsWith('https://data.mirrorinfo.xyz')) {
+        throw new TypeError('Failed to fetch')
+      }
+      if (url.includes('/api/r2-mirror/data/live_wire_edge.json')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            schema_version: '1.0',
+            updated_at: '2026-12-09T12:00:00Z',
+            total: 1,
+            items: [
+              {
+                id: 'wire_mirror_1',
+                title: '快讯镜像恢复测试',
+                excerpt: '验证同域镜像轮询链路正常',
+                source_name: 'Reuters',
+                source_url: 'https://www.reuters.com/world/wire-1',
+                published_at: '2026-12-09T12:00:00Z',
+                importance: 'normal',
+                tag: '宏观',
+              },
+            ],
+          }),
+        } as unknown as Response
+      }
+      return { ok: false, status: 404, json: async () => ({}) } as unknown as Response
+    }))
+
+    resetDataMirrorFallback()
+    setRuntimeDataBaseUrl('https://data.mirrorinfo.xyz')
+    setRuntimeDataFallbackBaseUrl('/api/r2-mirror')
+    const handle = createLiveWireController({
+      pollUrl: 'https://mirrorinfo.xyz/api/wire/latest',
+      directWireUrl: () => (getDataBaseUrl() ? resolveDataUrl('data/live_wire_edge.json', false) : undefined),
+      directWirePath: 'data/live_wire_edge.json',
+      shouldPreferDirectR2: () => Boolean(getDataBaseUrl()),
+      allowStaticFallback: () => false,
+      pollIntervalMs: 45_000,
+      enableSse: false,
+      onUpdate: (doc) => {
+        for (const it of doc.items) receivedIds.push(it.id)
+      },
+    })
+
+    try {
+      await vi.advanceTimersByTimeAsync(50)
+      expect(receivedIds).toContain('wire_mirror_1')
+      expect(isDataMirrorFallbackActive()).toBe(true)
+      expect(resolveDataUrl('data/live_wire_edge.json', false)).toBe('/api/r2-mirror/data/live_wire_edge.json')
+
+      polledUrls.length = 0
+      await vi.advanceTimersByTimeAsync(45_100)
+      expect(polledUrls.some((u) => u.startsWith('https://data.mirrorinfo.xyz'))).toBe(false)
+      expect(polledUrls.some((u) => u.includes('/api/r2-mirror/data/live_wire_edge.json'))).toBe(true)
+    } finally {
+      handle.stop()
+      resetDataMirrorFallback()
+      setRuntimeDataBaseUrl(null)
+      vi.useRealTimers()
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('guides blocked Gemini BYOK callers cleanly, ranks direct links above Google News, and groups Shanghai wire hours finely', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => {
+      throw new TypeError('Failed to fetch')
+    }))
+
+    try {
+      await expect(
+        callLiveLlmQa(
+          '核心影响有哪些？',
+          { provider: 'gemini', apiKey: 'test-gemini-key', model: 'gemini-2.5-flash', baseUrl: '' },
+          {
+            allEvents: [
+              {
+                event_id: 'ev1',
+                title: 'AI Infrastructure Update',
+                category: 'tech',
+                fact_summary: 'Chipmakers expanded capacity.',
+                entities: ['NVIDIA'],
+                evidence_label: '一手信源',
+                sources: [
+                  {
+                    source_name: 'Reuters',
+                    title: 'Chipmakers expanded capacity',
+                    url: 'https://www.reuters.com/tech/chips',
+                  },
+                ],
+                source_count: 1,
+                importance: 'high',
+                key_points: [],
+                impact: 'Supply expansion',
+              } as unknown as SmartEvent,
+            ],
+            dataCutoffAt: '2026-12-09T12:00:00+08:00',
+          },
+        ),
+      ).rejects.toThrow(/\/api\/qa\/ask/)
+
+      expect(isGoogleNewsRedirectUrl('https://news.google.com/rss/articles/CBMiTest')).toBe(true)
+      expect(isGoogleNewsRedirectUrl('https://www.reuters.com/world/item')).toBe(false)
+
+      const sorted = sortDirectSourcesFirst([
+        { name: 'Google News', url: 'https://news.google.com/rss/articles/CBMi1' },
+        { name: 'Reuters', url: 'https://www.reuters.com/world/a' },
+      ])
+      expect(sorted.map((s) => s.name)).toEqual(['Reuters', 'Google News'])
+
+      setAppLang('zh')
+      const nowMs = Date.parse('2026-12-09T23:30:00+08:00')
+      expect(getWireTimeBucket('2026-12-09T22:45:00+08:00', nowMs).label).toBe('今天深夜')
+      expect(getWireTimeBucket('2026-12-09T19:30:00+08:00', nowMs).label).toBe('今天晚间')
+      expect(getWireTimeBucket('2026-12-09T14:00:00+08:00', nowMs).label).toBe('今天下午')
+      expect(getWireTimeBucket('2026-12-09T09:00:00+08:00', nowMs).label).toBe('今天上午')
+      expect(getWireTimeBucket('2026-12-09T03:00:00+08:00', nowMs).label).toBe('今天凌晨')
+    } finally {
+      setAppLang('zh')
       vi.unstubAllGlobals()
     }
   })

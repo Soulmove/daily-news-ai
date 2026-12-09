@@ -670,7 +670,7 @@ def fetch_raw_snapshot(
     }
     if quota_info is not None:
         manifest["gemini_quota"] = quota_info
-        manifest["quota"] = quota_info
+    manifest.pop("quota", None)
     manifest["scheduler"] = {
         "provider": "cloud_runner",
         "raw_cron": "*/15 * * * *",

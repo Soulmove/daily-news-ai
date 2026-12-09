@@ -1284,10 +1284,13 @@ def _query_gemini_google_search_ai_weekly(base_dir: Path | str = ".") -> List[Di
     root = Path(base_dir)
     cache_path = root / "data" / "ai_radar_search_cache.json"
     cached = load_json_if_exists(cache_path, default={}) or {}
+    now_ts = time.time()
     if isinstance(cached, dict) and isinstance(cached.get("items"), list):
-        age_sec = time.time() - float(cached.get("ts") or 0)
+        age_sec = now_ts - float(cached.get("ts") or 0)
         if age_sec < _AI_SEARCH_CACHE_TTL_SEC and cached["items"]:
             return cached["items"]
+    if isinstance(cached, dict) and float(cached.get("retry_after_ts") or 0) > now_ts:
+        return cached["items"] if isinstance(cached.get("items"), list) else []
 
     today = now_shanghai().strftime("%Y-%m-%d")
     prompt = (
@@ -1313,7 +1316,21 @@ def _query_gemini_google_search_ai_weekly(base_dir: Path | str = ".") -> List[Di
         base_dir=root,
     )
     if not res.ok or not res.text:
-        return cached["items"] if isinstance(cached.get("items"), list) else []
+        existing_items = cached["items"] if (isinstance(cached, dict) and isinstance(cached.get("items"), list)) else []
+        try:
+            atomic_write_json(
+                cache_path,
+                {
+                    "schema_version": "4.1",
+                    "ts": cached.get("ts", 0) if isinstance(cached, dict) else 0,
+                    "updated_at": to_iso_shanghai(now_shanghai()),
+                    "retry_after_ts": time.time() + 2 * 3600,
+                    "items": existing_items,
+                },
+            )
+        except Exception:
+            pass
+        return existing_items
 
     m = re.search(r"\[[\s\S]*\]", res.text)
     if not m:

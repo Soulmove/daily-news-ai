@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import { getApiBase } from './auth'
-import { resolveDataUrl } from './dataBase'
+import { fetchJson } from './fetcher'
 import { formatShanghaiHhMm, parseTimestampMs } from './time'
 import type { FinanceImpactDoc, MarketQuoteItem } from './types'
 
@@ -161,8 +161,13 @@ export async function refreshGlobalQuotes(): Promise<void> {
     loadingRef.value = true
     try {
       const apiBase = getApiBase()
+      const apiCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null
+      const apiTimer = apiCtrl ? setTimeout(() => apiCtrl.abort(), 8000) : null
       try {
-        const resp = await fetch(`${apiBase}/api/market/quotes`, { cache: 'no-store' })
+        const resp = await fetch(
+          `${apiBase}/api/market/quotes`,
+          apiCtrl ? { cache: 'no-store', signal: apiCtrl.signal } : { cache: 'no-store' },
+        )
         if (resp.ok) {
           const data = (await resp.json()) as GlobalQuotesResponse
           if (data && (Array.isArray(data.indices) && data.indices.length > 0 || (data.quotes && Object.keys(data.quotes).length > 0))) {
@@ -171,16 +176,28 @@ export async function refreshGlobalQuotes(): Promise<void> {
           }
         }
       } catch {
-        // Fall through to static data file on offline/static hosts
+        // Fall through to R2 mirror-aware static/edge snapshots on offline/static hosts
+      } finally {
+        if (apiTimer !== null) clearTimeout(apiTimer)
       }
-      try {
-        const staticResp = await fetch(resolveDataUrl('data/market_quotes.json', true), { cache: 'no-store' })
-        if (staticResp.ok) {
-          const staticData = (await staticResp.json()) as GlobalQuotesResponse
-          applyQuotesPayload(staticData, 'static')
+      for (const relPath of ['data/market_quotes_edge.json', 'data/market_quotes.json']) {
+        try {
+          const staticData = await fetchJson<GlobalQuotesResponse>(relPath, {
+            noStore: true,
+            cacheBust: true,
+            timeoutMs: 6000,
+          })
+          if (
+            staticData &&
+            ((Array.isArray(staticData.indices) && staticData.indices.length > 0) ||
+              (staticData.quotes && Object.keys(staticData.quotes).length > 0))
+          ) {
+            applyQuotesPayload(staticData, 'static')
+            return
+          }
+        } catch {
+          // Try next snapshot fallback safely
         }
-      } catch {
-        // Keep existing quotes safely
       }
     } finally {
       loadingRef.value = false

@@ -9,7 +9,32 @@ import type {
 import { formatShanghaiDateTime } from './time'
 import { getApiBase, getOrCreateDeviceId, loadAuthSession } from './auth'
 import { appLang, truncateAtSentence } from './i18n'
-import { normalizeExternalUrl } from './legacyAdapter'
+import {
+  normalizeExternalUrl,
+  sortDirectSourcesFirst,
+} from './legacyAdapter'
+
+const BYOK_TIMEOUT_MS = 8000
+const SERVER_QA_TIMEOUT_MS = 15000
+
+async function fetchWithTimeout(input: string, init: RequestInit, timeoutMs: number): Promise<Response> {
+  if (typeof AbortController === 'undefined') {
+    return fetch(input, init)
+  }
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    return await fetch(input, { ...init, signal: controller.signal })
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+function isNetworkOrTimeoutError(err: unknown): boolean {
+  if (!(err instanceof Error)) return false
+  if (err.name === 'AbortError' || err instanceof TypeError) return true
+  return /abort|timeout|network|failed to fetch|load failed|econn|enotfound|reset/i.test(err.message)
+}
 
 export interface EvidenceQaResponse {
   answerMarkdown: string
@@ -278,7 +303,7 @@ export function answerQuestionBounded(
 
   return {
     answerMarkdown: lines.join('\n'),
-    evidenceUrls: urls.slice(0, 6),
+    evidenceUrls: sortDirectSourcesFirst(urls).slice(0, 6),
     dataCutoffAt: cutoff,
     missingDisclosures: missing,
     engineMode: 'local_retrieval',
@@ -382,9 +407,10 @@ export async function callLiveLlmQa(
   if (config.provider === 'gemini') {
     const modelsToTry = Array.from(new Set([config.model.trim() || 'gemini-2.5-flash']))
     let lastErr = ''
+    let sawNetworkOrTimeout = false
     for (const mdl of modelsToTry) {
       try {
-        const resp = await fetch(
+        const resp = await fetchWithTimeout(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
             method: 'POST',
@@ -394,6 +420,7 @@ export async function callLiveLlmQa(
               generationConfig: { temperature: 0.25, maxOutputTokens: 1200 },
             }),
           },
+          BYOK_TIMEOUT_MS,
         )
         if (!resp.ok) {
           lastErr = `HTTP ${resp.status} (${mdl})`
@@ -414,29 +441,51 @@ export async function callLiveLlmQa(
           }
         }
       } catch (err) {
+        if (isNetworkOrTimeoutError(err)) {
+          sawNetworkOrTimeout = true
+        }
         lastErr = err instanceof Error ? err.message : String(err)
       }
+    }
+    if (sawNetworkOrTimeout) {
+      throw new Error(
+        '当前网络无法直连 Google Gemini（国内免梯环境常见阻断或超时）。建议切回镜信默认云端服务端通道（/api/qa/ask，免梯可用），或在「模型」中改用国内可直连的 OpenAI 兼容接口（如 DeepSeek）。',
+      )
     }
     throw new Error(`Gemini API 调用失败：${lastErr || '未知错误'}`)
   }
 
   const base = (config.baseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '')
   const mdl = config.model.trim() || 'gpt-4o-mini'
-  const resp = await fetch(`${base}/chat/completions`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: mdl,
-      temperature: 0.25,
-      messages: [
-        { role: 'system', content: '你是严谨的新闻与投研分析助手，只基于提供素材作答并标明缺失信息。' },
-        { role: 'user', content: prompt },
-      ],
-    }),
-  })
+  let resp: Response
+  try {
+    resp = await fetchWithTimeout(
+      `${base}/chat/completions`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model: mdl,
+          temperature: 0.25,
+          messages: [
+            { role: 'system', content: '你是严谨的新闻与投研分析助手，只基于提供素材作答并标明缺失信息。' },
+            { role: 'user', content: prompt },
+          ],
+        }),
+      },
+      BYOK_TIMEOUT_MS,
+    )
+  } catch (err) {
+    if (isNetworkOrTimeoutError(err)) {
+      throw new Error(
+        `自定义接口 (${base}) 连接超时或网络不可达，请检查 Base URL 或切回镜信默认云端问答通道（/api/qa/ask）。`,
+      )
+    }
+    throw err
+  }
   if (!resp.ok) {
     throw new Error(`OpenAI 兼容接口返回 HTTP ${resp.status}`)
   }
@@ -488,17 +537,21 @@ export async function askEvidenceQa(
       if (token) {
         headers.Authorization = `Bearer ${token}`
       }
-      const resp = await fetch(`${getApiBase()}/api/qa/ask`, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          question,
-          target_type: targetType,
-          target_id: targetId,
-          lang: appLang.value,
-          history: options?.history || [],
-        }),
-      })
+      const resp = await fetchWithTimeout(
+        `${getApiBase()}/api/qa/ask`,
+        {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            question,
+            target_type: targetType,
+            target_id: targetId,
+            lang: appLang.value,
+            history: options?.history || [],
+          }),
+        },
+        SERVER_QA_TIMEOUT_MS,
+      )
       if (resp.status === 429) {
         const errData = (await resp.json().catch(() => ({}))) as {
           detail?: string
@@ -522,12 +575,14 @@ export async function askEvidenceQa(
         const data = (await resp.json()) as EvidenceQaResponse
         if (data?.answerMarkdown) {
           if (Array.isArray(data.evidenceUrls)) {
-            data.evidenceUrls = data.evidenceUrls
-              .map((u) => {
-                const safeUrl = normalizeExternalUrl(u?.url)
-                return safeUrl ? { label: u.label, url: safeUrl } : null
-              })
-              .filter((u): u is { label: string; url: string } => Boolean(u))
+            data.evidenceUrls = sortDirectSourcesFirst(
+              data.evidenceUrls
+                .map((u) => {
+                  const safeUrl = normalizeExternalUrl(u?.url)
+                  return safeUrl ? { label: u.label, url: safeUrl } : null
+                })
+                .filter((u): u is { label: string; url: string } => Boolean(u)),
+            )
           }
           return data
         }

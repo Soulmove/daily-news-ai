@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 from datetime import datetime
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -20,7 +22,9 @@ from pipeline.weekly_digest import (
     classify_weekly_sector,
     compute_natural_week_bounds,
     distill_weekly_candidates,
+    evaluate_weekly_schedule,
     is_weekly_intraday_noise,
+    main as weekly_main,
 )
 
 
@@ -421,3 +425,191 @@ class WeeklyDigestTests(unittest.TestCase):
             # 1 editorial call + 2 batched item calls for 16 items (12 + 4)
             self.assertEqual([c["scope"] for c in calls], ["weekly_digest", "weekly_digest_items", "weekly_digest_items"])
             self.assertNotIn("坚决拥护", json.dumps(doc, ensure_ascii=False))
+
+    def test_schedule_on_time_catchup_midweek_refresh_and_guards(self) -> None:
+        sched = {
+            "enabled": True,
+            "catchup_enabled": True,
+            "day": 0,
+            "hour": 18,
+            "minute": 0,
+            "label": "每周日 18:00 (Asia/Shanghai)",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data" / "weekly_digests").mkdir(parents=True)
+
+            # 1. On-time trigger at Sun 2026-12-06 18:05 CST
+            sun_ontime = datetime(2026, 12, 6, 18, 5, tzinfo=SHANGHAI_TZ)
+            d1 = evaluate_weekly_schedule(root, now_dt=sun_ontime, sched=sched)
+            self.assertTrue(d1["should_run"])
+            self.assertEqual(d1["trigger_mode"], "on_time")
+            self.assertEqual(d1["due_week_id"], "2026-W49")
+
+            # Same-day overdue catch-up at Sun 2026-12-06 22:30 CST (4.5h lag)
+            sun_late = datetime(2026, 12, 6, 22, 30, tzinfo=SHANGHAI_TZ)
+            d2 = evaluate_weekly_schedule(root, now_dt=sun_late, sched=sched)
+            self.assertTrue(d2["should_run"])
+            self.assertEqual(d2["trigger_mode"], "catch_up")
+            self.assertAlmostEqual(d2["lag_minutes"], 270.0, places=1)
+
+            # Once 2026-W49 is generated after target, subsequent checks skip cleanly
+            (root / "data" / "weekly_digest.json").write_text(
+                json.dumps({"week_id": "2026-W49", "generated_at": "2026-12-06T22:30:00+08:00"}),
+                encoding="utf-8",
+            )
+            d3 = evaluate_weekly_schedule(root, now_dt=datetime(2026, 12, 7, 9, 0, tzinfo=SHANGHAI_TZ), sched=sched)
+            self.assertFalse(d3["should_run"])
+            self.assertEqual(d3["trigger_mode"], "skip_already_generated")
+
+            # 2. Mid-week forced preview (Thu 2026-12-03) MUST still refresh after Sun 18:00 passes
+            (root / "data" / "weekly_digest.json").write_text(
+                json.dumps({"week_id": "2026-W49", "generated_at": "2026-12-03T16:00:00+08:00"}),
+                encoding="utf-8",
+            )
+            d_refresh = evaluate_weekly_schedule(root, now_dt=sun_ontime, sched=sched)
+            self.assertTrue(d_refresh["should_run"])
+            self.assertEqual(d_refresh["trigger_mode"], "on_time")
+
+            # 3. Newer-week regression guard prevents overwriting 2026-W50 with 2026-W49
+            (root / "data" / "weekly_digest.json").write_text(
+                json.dumps({"week_id": "2026-W50", "generated_at": "2026-12-08T10:00:00+08:00"}),
+                encoding="utf-8",
+            )
+            d_newer = evaluate_weekly_schedule(
+                root,
+                now_dt=datetime(2026, 12, 7, 10, 0, tzinfo=SHANGHAI_TZ),
+                sched=sched,
+            )
+            self.assertFalse(d_newer["should_run"])
+            self.assertEqual(d_newer["trigger_mode"], "skip_covered_by_newer")
+
+            # 4. Explicit disable, --no-catchup, max-catchup-hours, and --force semantics
+            (root / "data" / "weekly_digest.json").write_text(
+                json.dumps({"week_id": "2026-W48", "generated_at": "2026-11-26T18:00:00+08:00"}),
+                encoding="utf-8",
+            )
+            d_disabled = evaluate_weekly_schedule(
+                root,
+                now_dt=sun_ontime,
+                sched={**sched, "enabled": False},
+            )
+            self.assertFalse(d_disabled["should_run"])
+            self.assertEqual(d_disabled["trigger_mode"], "skip_disabled")
+
+            d_no_catchup = evaluate_weekly_schedule(
+                root,
+                now_dt=sun_late,
+                sched=sched,
+                allow_catchup=False,
+            )
+            self.assertFalse(d_no_catchup["should_run"])
+            self.assertEqual(d_no_catchup["trigger_mode"], "skip_catchup_disabled")
+
+            d_expired = evaluate_weekly_schedule(
+                root,
+                now_dt=sun_late,
+                sched=sched,
+                max_catchup_hours=2.0,
+            )
+            self.assertFalse(d_expired["should_run"])
+            self.assertEqual(d_expired["trigger_mode"], "skip_catchup_expired")
+
+            d_forced = evaluate_weekly_schedule(
+                root,
+                now_dt=sun_late,
+                sched={**sched, "enabled": False},
+                force=True,
+                allow_catchup=False,
+            )
+            self.assertTrue(d_forced["should_run"])
+            self.assertEqual(d_forced["trigger_mode"], "forced")
+
+    def test_cross_week_monday_catchup_end_to_end_via_cli(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            w49_dir = root / "archives" / "smart" / "2026-12-06" / "18-00"
+            w49_dir.mkdir(parents=True)
+            (root / "data").mkdir(parents=True)
+
+            ev_w49 = _sample_event(
+                "evt_w49_fed",
+                "美联储释放十二月议息会议维持利率不变最新信号",
+                "finance",
+                severity="S",
+                evidence_status="official_confirmed",
+                source_name="路透社",
+                url="https://www.reuters.com/markets/fed-hold",
+            )
+            ev_w49["latest_reported_at"] = "2026-12-06T15:00:00+08:00"
+            (w49_dir / "analysis_finance.json").write_text(
+                json.dumps({"generated_at": "2026-12-06T18:00:00+08:00", "events": [ev_w49]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+
+            # Root analysis file belongs to Monday W50 and MUST NOT leak into W49 cross-week catch-up
+            ev_w50_monday = _sample_event(
+                "evt_w50_mon",
+                "周一新一周突发重磅消息不可混入上周周记",
+                "tech",
+                severity="S",
+                source_name="新华社",
+                url="https://news.cn/w50-monday",
+            )
+            ev_w50_monday["latest_reported_at"] = "2026-12-07T07:10:00+08:00"
+            (root / "analysis_tech.json").write_text(
+                json.dumps({"generated_at": "2026-12-07T07:10:00+08:00", "events": [ev_w50_monday]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+
+            # Stuck at 2026-W48 (2026-11-26)
+            (root / "data" / "weekly_digest.json").write_text(
+                json.dumps({"week_id": "2026-W48", "generated_at": "2026-11-26T18:00:00+08:00"}),
+                encoding="utf-8",
+            )
+
+            mon_catchup = datetime(2026, 12, 7, 7, 30, tzinfo=SHANGHAI_TZ)
+            remote_sched = {
+                "enabled": True,
+                "catchup_enabled": True,
+                "day": 0,
+                "hour": 18,
+                "minute": 0,
+                "label": "每周日 18:00 (Asia/Shanghai)",
+            }
+
+            buf1 = io.StringIO()
+            with patch("pipeline.weekly_digest.now_shanghai", return_value=mon_catchup), patch(
+                "pipeline.weekly_digest.fetch_remote_weekly_schedule", return_value=remote_sched
+            ), contextlib.redirect_stdout(buf1):
+                rc1 = weekly_main(
+                    ["--base-dir", str(root), "--no-ai", "--check-schedule-url", "https://example.test/settings"]
+                )
+
+            self.assertEqual(rc1, 0)
+            out1 = buf1.getvalue()
+            self.assertIn("SCHEDULE_CATCHUP:", out1)
+            self.assertIn("WEEKLY_DIGEST_OK: week=2026-W49", out1)
+
+            doc = json.loads((root / "data" / "weekly_digest.json").read_text(encoding="utf-8"))
+            self.assertEqual(doc["week_id"], "2026-W49")
+            self.assertEqual(doc["generated_at"], "2026-12-07T07:30:00+08:00")
+            self.assertEqual(doc["schedule"]["trigger_mode"], "catch_up")
+            self.assertEqual(doc["schedule"]["scheduled_target_at"], "2026-12-06T18:00:00+08:00")
+            serialized = json.dumps(doc, ensure_ascii=False)
+            self.assertIn("美联储释放十二月议息会议维持利率不变最新信号", serialized)
+            self.assertNotIn("周一新一周突发重磅消息不可混入上周周记", serialized)
+
+            # Second run 32 minutes later skips cleanly without rebuilding
+            buf2 = io.StringIO()
+            with patch(
+                "pipeline.weekly_digest.now_shanghai",
+                return_value=datetime(2026, 12, 7, 8, 2, tzinfo=SHANGHAI_TZ),
+            ), patch(
+                "pipeline.weekly_digest.fetch_remote_weekly_schedule", return_value=remote_sched
+            ), contextlib.redirect_stdout(buf2):
+                rc2 = weekly_main(
+                    ["--base-dir", str(root), "--no-ai", "--check-schedule-url", "https://example.test/settings"]
+                )
+            self.assertEqual(rc2, 0)
+            self.assertIn("SCHEDULE_SKIP:", buf2.getvalue())

@@ -75,6 +75,9 @@ let currentTabGetter: () => string = () => 'today'
 let lastHiddenAtMs: number | null = null
 let trackingStarted = false
 let listenersBound = false
+let pingInFlight: Promise<void> | null = null
+let lastPingTab = ''
+let lastPingAtMs = 0
 
 function detectClientPlatform(): 'desktop' | 'mobile' | 'android' {
   if (isAndroidAppShell()) return 'android'
@@ -165,21 +168,40 @@ export async function refreshPresenceStatusNow(): Promise<void> {
 }
 
 export async function triggerPresenceHeartbeat(isVisit = false): Promise<void> {
-  try {
-    const res = await apiPresencePing(
-      {
-        is_visit: isVisit,
-        platform: detectClientPlatform(),
-        tab: currentTabGetter(),
-      },
-      currentTokenGetter(),
-    )
-    if (res && typeof res.count === 'number') {
-      applyPresenceResponse(res)
-    }
-  } catch {
-    // Silent fallback — never block UI if telemetry fails
+  const tab = currentTabGetter()
+  const now = Date.now()
+  if (!isVisit && tab === lastPingTab && now - lastPingAtMs < 4_000) {
+    return pingInFlight ?? undefined
   }
+  if (pingInFlight && !isVisit) {
+    return pingInFlight
+  }
+  lastPingTab = tab
+  lastPingAtMs = now
+  let run: Promise<void> | null = null
+  run = (async () => {
+    try {
+      const res = await apiPresencePing(
+        {
+          is_visit: isVisit,
+          platform: detectClientPlatform(),
+          tab,
+        },
+        currentTokenGetter(),
+      )
+      if (res && typeof res.count === 'number') {
+        applyPresenceResponse(res)
+      }
+    } catch {
+      // Silent fallback — never block UI if telemetry fails
+    } finally {
+      if (run && pingInFlight === run) {
+        pingInFlight = null
+      }
+    }
+  })()
+  pingInFlight = run
+  return run
 }
 
 export function broadcastPresenceConfigChange(): void {
@@ -307,6 +329,9 @@ export function stopPresenceTracking(): void {
   }
   clearSimDriftTimer()
   trackingStarted = false
+  pingInFlight = null
+  lastPingTab = ''
+  lastPingAtMs = 0
   if (typeof window !== 'undefined' && listenersBound) {
     listenersBound = false
     document.removeEventListener('visibilitychange', onVisibilityChange)

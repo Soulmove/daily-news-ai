@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -66,6 +67,8 @@ _SCOPE_PRIORITY: Dict[str, Tuple[str, ...]] = {
     "deep_topics_cal": ("KEY_5", "KEY_GENERAL", "KEY_1", "GOOGLE_API_KEY", "KEY_6"),
     "deep_finance_impact": ("KEY_FINANCE", "KEY_1", "KEY_3", "GOOGLE_API_KEY", "KEY_4"),
     "weekly_digest": ("KEY_1", "KEY_FINANCE", "KEY_GLOBAL", "KEY_TECH", "KEY_3", "GOOGLE_API_KEY"),
+    "mega_pred_settle": ("KEY_7", "KEY_3", "KEY_GENERAL", "KEY_1", "KEY_5", "GOOGLE_API_KEY"),
+    "weekly_digest_items": ("KEY_2", "KEY_GLOBAL", "KEY_FINANCE", "KEY_4", "KEY_8", "GOOGLE_API_KEY"),
 }
 
 # Verified per-key model quota specs across all 8 Gemini models (total 1,120 RPD/key x 13 = 14,560 RPD, all 250K TPM)
@@ -106,6 +109,10 @@ _SCOPE_CURSORS: Dict[str, int] = {}
 _MEMORY_STATE: Dict[str, Dict[str, Any]] = {}
 _TELEMETRY_MEMORY: Dict[str, Dict[str, Any]] = {}
 _LAST_CALL_MONO: Dict[Tuple[str, str, str], float] = {}
+_LAST_KEY_CALL_MONO: Dict[Tuple[str, str], float] = {}
+_KEY_MIN_SPACING_SEC = 1.5
+_TELEMETRY_KEEP_DAYS = 7
+_TELEMETRY_MAX_EVENTS = 1500
 _RESOLVED_MODELS_CACHE: Dict[str, Tuple[float, Dict[str, str]]] = {}
 _SKIP_NON_TEXT_RE = re.compile(r"(?:embedding|imagen|veo|tts|audio|robotics|aqa|lyria|gemma-3n-e)", re.I)
 AI_USAGE_TELEMETRY_FILENAME = "ai_usage_telemetry.json"
@@ -164,25 +171,65 @@ def _fingerprint_key(secret: str) -> str:
     return hashlib.sha256(secret.encode("utf-8")).hexdigest()[:8]
 
 
-def collect_api_key_slots(preferred_first: Sequence[str] = ()) -> List[KeySlot]:
-    """Collect all unique Gemini API keys from the 13 configured environment variables."""
-    ordered_names: List[str] = []
-    for n in preferred_first:
-        if n not in ordered_names:
-            ordered_names.append(n)
-    for n in ALL_KEY_ENV_NAMES:
-        if n not in ordered_names:
-            ordered_names.append(n)
+def _collect_canonical_slots_and_aliases() -> Tuple[List[KeySlot], Dict[str, str], Dict[str, str]]:
+    """Collect deduplicated canonical key slots and map duplicate env aliases back to canonical slot names."""
+    canonical_slots: List[KeySlot] = []
+    secret_to_canonical: Dict[str, str] = {}
+    env_to_canonical: Dict[str, str] = {}
+    duplicate_aliases: Dict[str, str] = {}
 
-    seen_secrets: set[str] = set()
-    slots: List[KeySlot] = []
-    for name in ordered_names:
+    for name in ALL_KEY_ENV_NAMES:
         val = (os.environ.get(name) or "").strip()
-        if not val or val in seen_secrets:
+        if not val:
             continue
-        seen_secrets.add(val)
-        slots.append(KeySlot(slot=name, fingerprint=_fingerprint_key(val), secret=val))
+        existing = secret_to_canonical.get(val)
+        if existing:
+            env_to_canonical[name] = existing
+            duplicate_aliases[name] = existing
+            continue
+        secret_to_canonical[val] = name
+        env_to_canonical[name] = name
+        canonical_slots.append(KeySlot(slot=name, fingerprint=_fingerprint_key(val), secret=val))
+    return canonical_slots, env_to_canonical, duplicate_aliases
+
+
+def collect_api_key_slots(preferred_first: Sequence[str] = ()) -> List[KeySlot]:
+    """Collect all unique Gemini API keys across configured env vars, unifying duplicate aliases."""
+    canonical_slots, env_to_canonical, _ = _collect_canonical_slots_and_aliases()
+    by_canonical = {s.slot: s for s in canonical_slots}
+    seen_secrets = {s.secret for s in canonical_slots}
+    seen_slots: set[str] = set()
+    slots: List[KeySlot] = []
+
+    for n in preferred_first:
+        canon = env_to_canonical.get(n, n)
+        if canon in by_canonical:
+            if canon not in seen_slots:
+                seen_slots.add(canon)
+                slots.append(by_canonical[canon])
+            continue
+        val = (os.environ.get(n) or "").strip()
+        if val and val not in seen_secrets and n not in seen_slots:
+            seen_secrets.add(val)
+            seen_slots.add(n)
+            slots.append(KeySlot(slot=n, fingerprint=_fingerprint_key(val), secret=val))
+
+    for s in canonical_slots:
+        if s.slot not in seen_slots:
+            seen_slots.add(s.slot)
+            slots.append(s)
     return slots
+
+
+def _prune_ts_map(raw_map: Any, now: datetime) -> Dict[str, str]:
+    if not isinstance(raw_map, dict):
+        return {}
+    cleaned: Dict[str, str] = {}
+    for key, ts in raw_map.items():
+        dt = _parse_utc(ts)
+        if dt is not None and dt > now:
+            cleaned[str(key)] = _iso_utc(dt)
+    return cleaned
 
 
 def _state_file_path(base_dir: Path | str | None) -> Optional[Path]:
@@ -206,6 +253,39 @@ def _load_quota_ledger(base_dir: Path | str | None = ".") -> Dict[str, Any]:
     if not isinstance(raw, dict):
         raw = _MEMORY_STATE.get(mem_key) or {}
 
+    same_day = raw.get("date_utc") == today
+    raw_mb = raw.get("model_breakers") if isinstance(raw.get("model_breakers"), dict) else {}
+    normalized_model_breakers: Dict[str, Dict[str, Any]] = {}
+    for m_key, b_rec in raw_mb.items():
+        if not isinstance(b_rec, dict):
+            continue
+        until_dt = _parse_utc(b_rec.get("until"))
+        if until_dt is None or until_dt <= now:
+            continue
+        kind = str(b_rec.get("kind") or "transient")
+        if not same_day and kind != "missing":
+            continue
+        normalized_model_breakers[str(m_key)] = {
+            "kind": kind,
+            "until": _iso_utc(until_dt),
+            "consecutive": int(b_rec.get("consecutive") or 1),
+            "reason": str(b_rec.get("reason") or ""),
+        }
+
+    raw_tb = raw.get("tool_breakers") if (same_day and isinstance(raw.get("tool_breakers"), dict)) else {}
+    normalized_tool_breakers: Dict[str, Dict[str, Any]] = {}
+    for t_key, t_rec in raw_tb.items():
+        if not isinstance(t_rec, dict):
+            continue
+        until_dt = _parse_utc(t_rec.get("until"))
+        if until_dt is None or until_dt <= now:
+            continue
+        normalized_tool_breakers[str(t_key)] = {
+            "until": _iso_utc(until_dt),
+            "consecutive": int(t_rec.get("consecutive") or 1),
+            "reason": str(t_rec.get("reason") or ""),
+        }
+
     keys_map = raw.get("keys") if isinstance(raw.get("keys"), dict) else {}
     normalized_keys: Dict[str, Dict[str, Any]] = {}
     for slot, rec in keys_map.items():
@@ -220,12 +300,21 @@ def _load_quota_ledger(base_dir: Path | str | None = ".") -> Dict[str, Any]:
             rec_copy["model_daily_calls"] = {}
             rec_copy["model_daily_tokens"] = {}
             rec_copy["exhausted_until"] = None
+            rec_copy["cooldown_until"] = None
             rec_copy["model_exhausted_until"] = {}
+            rec_copy["model_cooldown_until"] = {}
+            rec_copy["tool_cooldown_until"] = {}
+            rec_copy["model_429_streak"] = {}
+            rec_copy["consecutive_errors"] = 0
+            rec_copy["last_error_code"] = None
+            rec_copy["last_error"] = None
         else:
             if not isinstance(rec_copy.get("model_daily_calls"), dict):
                 rec_copy["model_daily_calls"] = {}
             if not isinstance(rec_copy.get("model_daily_tokens"), dict):
                 rec_copy["model_daily_tokens"] = {}
+            if not isinstance(rec_copy.get("model_429_streak"), dict):
+                rec_copy["model_429_streak"] = {}
             rec_copy["daily_tokens"] = int(rec_copy.get("daily_tokens") or 0)
             ex_dt = _parse_utc(rec_copy.get("exhausted_until"))
             if ex_dt and ex_dt <= now:
@@ -233,14 +322,9 @@ def _load_quota_ledger(base_dir: Path | str | None = ".") -> Dict[str, Any]:
             cd_dt = _parse_utc(rec_copy.get("cooldown_until"))
             if cd_dt and cd_dt <= now:
                 rec_copy["cooldown_until"] = None
-            mod_ex = rec_copy.get("model_exhausted_until")
-            if isinstance(mod_ex, dict):
-                rec_copy["model_exhausted_until"] = {
-                    m: ts for m, ts in mod_ex.items()
-                    if (_parse_utc(ts) or now) > now
-                }
-            else:
-                rec_copy["model_exhausted_until"] = {}
+            rec_copy["model_exhausted_until"] = _prune_ts_map(rec_copy.get("model_exhausted_until"), now)
+            rec_copy["model_cooldown_until"] = _prune_ts_map(rec_copy.get("model_cooldown_until"), now)
+            rec_copy["tool_cooldown_until"] = _prune_ts_map(rec_copy.get("tool_cooldown_until"), now)
         normalized_keys[slot] = rec_copy
 
     resolved_models = raw.get("resolved_models") if isinstance(raw.get("resolved_models"), dict) else {}
@@ -251,6 +335,8 @@ def _load_quota_ledger(base_dir: Path | str | None = ".") -> Dict[str, Any]:
         "updated_at": _iso_utc(now),
         "resolved_models": resolved_models,
         "resolved_models_at": resolved_models_at,
+        "model_breakers": normalized_model_breakers,
+        "tool_breakers": normalized_tool_breakers,
         "keys": normalized_keys,
     }
     _MEMORY_STATE[mem_key] = ledger
@@ -455,7 +541,7 @@ def _extract_usage_tokens(resp: Any, prompt: str, text: str) -> Tuple[int, int, 
 
 
 def _record_telemetry_event(base_dir: Path | str | None, event: Dict[str, Any]) -> None:
-    """Append AI call telemetry event (zero secrets) to data/ai_usage_telemetry.json with 16-day pruning."""
+    """Append AI call telemetry event (zero secrets) to data/ai_usage_telemetry.json with rolling pruning."""
     path = _telemetry_file_path(base_dir)
     mem_key = str(path.resolve()) if path is not None else "__memory__"
     raw: Any = None
@@ -469,11 +555,11 @@ def _record_telemetry_event(base_dir: Path | str | None, event: Dict[str, Any]) 
 
     events_in = raw.get("events") if isinstance(raw.get("events"), list) else []
     now_utc = _utc_now()
-    cutoff_ms = int(now_utc.timestamp() * 1000) - 16 * 86_400_000
+    cutoff_ms = int(now_utc.timestamp() * 1000) - _TELEMETRY_KEEP_DAYS * 86_400_000
     events = [ev for ev in events_in if isinstance(ev, dict) and int(ev.get("ts_ms") or 0) >= cutoff_ms]
     events.append(event)
-    if len(events) > 6000:
-        events = events[-6000:]
+    if len(events) > _TELEMETRY_MAX_EVENTS:
+        events = events[-_TELEMETRY_MAX_EVENTS:]
 
     doc = {
         "schema_version": "1.0",
@@ -484,7 +570,7 @@ def _record_telemetry_event(base_dir: Path | str | None, event: Dict[str, Any]) 
     _TELEMETRY_MEMORY[mem_key] = doc
     if path is not None:
         try:
-            atomic_write_json(path, doc)
+            atomic_write_json(path, doc, indent=None)
         except Exception:
             pass
 
@@ -503,7 +589,10 @@ def _ensure_slot_record(ledger: Dict[str, Any], slot: KeySlot) -> Dict[str, Any]
             "model_daily_tokens": {},
             "cooldown_until": None,
             "exhausted_until": None,
+            "model_cooldown_until": {},
             "model_exhausted_until": {},
+            "tool_cooldown_until": {},
+            "model_429_streak": {},
             "last_error_code": None,
             "last_error": None,
             "last_success_at": None,
@@ -515,7 +604,94 @@ def _ensure_slot_record(ledger: Dict[str, Any], slot: KeySlot) -> Dict[str, Any]
         rec.setdefault("daily_tokens", 0)
         if not isinstance(rec.get("model_daily_tokens"), dict):
             rec["model_daily_tokens"] = {}
+        if not isinstance(rec.get("model_cooldown_until"), dict):
+            rec["model_cooldown_until"] = {}
+        if not isinstance(rec.get("model_exhausted_until"), dict):
+            rec["model_exhausted_until"] = {}
+        if not isinstance(rec.get("tool_cooldown_until"), dict):
+            rec["tool_cooldown_until"] = {}
+        if not isinstance(rec.get("model_429_streak"), dict):
+            rec["model_429_streak"] = {}
     return rec
+
+
+def _reconcile_alias_ledger_records(ledger: Dict[str, Any], slots: Sequence[KeySlot]) -> bool:
+    """Merge orphan duplicate-alias records (matching fingerprint) into their canonical slot."""
+    keys_map = ledger.get("keys")
+    if not isinstance(keys_map, dict) or not slots:
+        return False
+    fp_to_canonical = {s.fingerprint: s.slot for s in slots}
+    active_names = {s.slot for s in slots}
+    changed = False
+    for slot_name in list(keys_map.keys()):
+        if slot_name in active_names:
+            continue
+        rec = keys_map.get(slot_name)
+        if not isinstance(rec, dict):
+            continue
+        fp = str(rec.get("fingerprint") or "")
+        canon_name = fp_to_canonical.get(fp)
+        if not canon_name or canon_name not in keys_map:
+            continue
+        target = keys_map[canon_name]
+        if not isinstance(target, dict):
+            continue
+        target["daily_calls"] = int(target.get("daily_calls") or 0) + int(rec.get("daily_calls") or 0)
+        target["daily_tokens"] = int(target.get("daily_tokens") or 0) + int(rec.get("daily_tokens") or 0)
+        t_calls = target.setdefault("model_daily_calls", {})
+        for m_k, cnt in (rec.get("model_daily_calls") or {}).items():
+            t_calls[m_k] = int(t_calls.get(m_k) or 0) + int(cnt or 0)
+        t_toks = target.setdefault("model_daily_tokens", {})
+        for m_k, tok in (rec.get("model_daily_tokens") or {}).items():
+            t_toks[m_k] = int(t_toks.get(m_k) or 0) + int(tok or 0)
+        rec_ls = _parse_utc(rec.get("last_success_at"))
+        tgt_ls = _parse_utc(target.get("last_success_at"))
+        if rec_ls and (tgt_ls is None or rec_ls > tgt_ls):
+            target["last_success_at"] = _iso_utc(rec_ls)
+        del keys_map[slot_name]
+        changed = True
+    return changed
+
+
+def _extract_retry_delay_seconds(msg: str) -> Optional[int]:
+    m = re.search(r"(?:retry\s+in\s+|retryDelay['\"]?\s*[:=]\s*['\"]?)(\d+(?:\.\d+)?)\s*s", str(msg or ""), re.I)
+    if not m:
+        return None
+    try:
+        return min(900, max(1, int(math.ceil(float(m.group(1))))))
+    except Exception:
+        return None
+
+
+def _is_zero_limit_quota_error(msg: str) -> bool:
+    low = str(msg or "").lower()
+    return any(k in low for k in ("limit: 0", "limit:0", "quota_value: 0", "limit=0"))
+
+
+def _detect_tool_capability(tools: Optional[List[Any]]) -> Optional[str]:
+    if not tools:
+        return None
+    for t in tools:
+        if isinstance(t, dict) and "google_search" in t:
+            return "google_search"
+        if getattr(t, "google_search", None):
+            return "google_search"
+        rep = repr(t).lower()
+        if "googlesearch" in rep or "google_search" in rep:
+            return "google_search"
+    return "tools"
+
+
+def is_tool_grounding_available(capability: str = "google_search", *, base_dir: Path | str | None = ".") -> bool:
+    """Return True unless a shared circuit breaker for this tool capability is active."""
+    with _POOL_LOCK:
+        ledger = _load_quota_ledger(base_dir)
+        tb = (ledger.get("tool_breakers") or {}).get(capability)
+        if isinstance(tb, dict):
+            until_dt = _parse_utc(tb.get("until"))
+            if until_dt is not None and until_dt > _utc_now():
+                return False
+        return True
 
 
 def _classify_gemini_error(exc: Exception) -> Tuple[str, str, int, bool, bool]:
@@ -536,11 +712,25 @@ def _classify_gemini_error(exc: Exception) -> Tuple[str, str, int, bool, bool]:
     if "429" in low or "resource_exhausted" in low or "quota" in low or "rate limit" in low:
         is_daily = any(
             k in low
-            for k in ("perday", "per_day", "per day", "daily", "rpd", "requestsperday", "limit: 0")
+            for k in (
+                "perday",
+                "per_day",
+                "per day",
+                "daily",
+                "rpd",
+                "requestsperday",
+                "requests_per_day",
+                "limit: 0",
+                "limit:0",
+                "quota_value: 0",
+                "limit=0",
+            )
         )
         if is_daily:
             return "QUOTA_EXHAUSTED", short_msg, 6 * 3600, True, False
-        return "RATE_LIMIT_429", short_msg, 60, False, False
+        retry_s = _extract_retry_delay_seconds(msg)
+        cd = min(900, max(60, retry_s + 5)) if retry_s is not None else 60
+        return "RATE_LIMIT_429", short_msg, cd, False, False
 
     if any(k in low for k in ("500", "502", "503", "504", "unavailable", "deadline", "timeout", "timed out", "connection")):
         return "TRANSIENT_ERROR", short_msg, 20, False, False
@@ -548,9 +738,18 @@ def _classify_gemini_error(exc: Exception) -> Tuple[str, str, int, bool, bool]:
     return "API_ERROR", short_msg, 45, False, False
 
 
-def _is_slot_available_for_model(rec: Dict[str, Any], model_name: str, now: datetime) -> bool:
+def _is_slot_available_for_model(
+    rec: Dict[str, Any],
+    model_name: str,
+    now: datetime,
+    *,
+    is_tool_call: bool = False,
+) -> bool:
     ex_dt = _parse_utc(rec.get("exhausted_until"))
     if ex_dt and ex_dt > now:
+        return False
+    cd_dt = _parse_utc(rec.get("cooldown_until"))
+    if cd_dt and cd_dt > now:
         return False
     canon_m = _canonical_model_key(model_name)
     mod_cd = rec.get("model_cooldown_until") or {}
@@ -558,15 +757,17 @@ def _is_slot_available_for_model(rec: Dict[str, Any], model_name: str, now: date
         mc_dt = _parse_utc(mod_cd.get(key_m))
         if mc_dt and mc_dt > now:
             return False
-    if not mod_cd:
-        cd_dt = _parse_utc(rec.get("cooldown_until"))
-        if cd_dt and cd_dt > now:
-            return False
     mod_ex = rec.get("model_exhausted_until") or {}
     for key_m in (model_name, canon_m):
         m_dt = _parse_utc(mod_ex.get(key_m))
         if m_dt and m_dt > now:
             return False
+    if is_tool_call:
+        tool_cd = rec.get("tool_cooldown_until") or {}
+        for key_m in (model_name, canon_m):
+            tc_dt = _parse_utc(tool_cd.get(key_m))
+            if tc_dt and tc_dt > now:
+                return False
     spec = MODEL_QUOTA_SPECS.get(canon_m)
     if spec:
         mod_calls = rec.get("model_daily_calls") or {}
@@ -574,6 +775,27 @@ def _is_slot_available_for_model(rec: Dict[str, Any], model_name: str, now: date
         if used_today >= int(spec.get("soft_rpd") or spec.get("rpd") or 20):
             return False
     return True
+
+
+def _has_any_usable_model(
+    rec: Dict[str, Any],
+    now: datetime,
+    ledger: Optional[Dict[str, Any]] = None,
+) -> bool:
+    ex_dt = _parse_utc(rec.get("exhausted_until"))
+    cd_dt = _parse_utc(rec.get("cooldown_until"))
+    if (ex_dt and ex_dt > now) or (cd_dt and cd_dt > now):
+        return False
+    model_breakers = (ledger or {}).get("model_breakers") or {}
+    for model_name in MODEL_QUOTA_SPECS:
+        brk = model_breakers.get(model_name)
+        if isinstance(brk, dict) and brk.get("kind") == "missing":
+            until_dt = _parse_utc(brk.get("until"))
+            if until_dt and until_dt > now:
+                continue
+        if _is_slot_available_for_model(rec, model_name, now):
+            return True
+    return False
 
 
 def get_ordered_key_slots(
@@ -598,9 +820,7 @@ def get_ordered_key_slots(
 
         for idx, slot in enumerate(all_slots):
             rec = _ensure_slot_record(ledger, slot)
-            ex_dt = _parse_utc(rec.get("exhausted_until"))
-            cd_dt = _parse_utc(rec.get("cooldown_until"))
-            if (ex_dt and ex_dt > now) or (cd_dt and cd_dt > now):
+            if not _has_any_usable_model(rec, now, ledger):
                 cooled.append(slot)
                 continue
             daily_calls = int(rec.get("daily_calls") or 0)
@@ -612,7 +832,7 @@ def get_ordered_key_slots(
 
 
 def count_healthy_keys(base_dir: Path | str | None = ".") -> int:
-    """Count keys not currently cooled down or exhausted."""
+    """Count keys with at least one usable model not cooled down or exhausted."""
     slots = collect_api_key_slots()
     if not slots:
         return 0
@@ -622,23 +842,23 @@ def count_healthy_keys(base_dir: Path | str | None = ".") -> int:
         cnt = 0
         for s in slots:
             rec = _ensure_slot_record(ledger, s)
-            ex_dt = _parse_utc(rec.get("exhausted_until"))
-            cd_dt = _parse_utc(rec.get("cooldown_until"))
-            if (not ex_dt or ex_dt <= now) and (not cd_dt or cd_dt <= now):
+            if _has_any_usable_model(rec, now, ledger):
                 cnt += 1
         return cnt
 
 
 def get_quota_summary(base_dir: Path | str | None = ".") -> Dict[str, Any]:
     """Build safe quota telemetry (zero secrets) for manifest.json & ensure ledger persists cleanly."""
-    slots = collect_api_key_slots()
+    slots, _, duplicate_aliases = _collect_canonical_slots_and_aliases()
     with _POOL_LOCK:
         ledger = _load_quota_ledger(base_dir)
         path = _state_file_path(base_dir)
+        changed = False
         if slots:
             for slot in slots:
                 _ensure_slot_record(ledger, slot)
-            if path is not None and not path.exists():
+            changed = _reconcile_alias_ledger_records(ledger, slots)
+            if changed or (path is not None and not path.exists()):
                 _save_quota_ledger(ledger, base_dir)
         now = _utc_now()
         healthy = 0
@@ -691,6 +911,26 @@ def get_quota_summary(base_dir: Path | str | None = ".") -> Dict[str, Any]:
                 }
             )
 
+        active_model_breakers = {
+            m: {
+                "kind": b.get("kind"),
+                "until": b.get("until"),
+                "consecutive": int(b.get("consecutive") or 1),
+                "reason": b.get("reason"),
+            }
+            for m, b in (ledger.get("model_breakers") or {}).items()
+            if isinstance(b, dict)
+        }
+        active_tool_breakers = {
+            t: {
+                "until": b.get("until"),
+                "consecutive": int(b.get("consecutive") or 1),
+                "reason": b.get("reason"),
+            }
+            for t, b in (ledger.get("tool_breakers") or {}).items()
+            if isinstance(b, dict)
+        }
+
         return {
             "total_configured_keys": len(slots),
             "healthy_keys": healthy,
@@ -700,6 +940,9 @@ def get_quota_summary(base_dir: Path | str | None = ".") -> Dict[str, Any]:
             "daily_tokens_total": total_tokens,
             "date_utc": ledger.get("date_utc"),
             "updated_at": ledger.get("updated_at"),
+            "duplicate_env_aliases": dict(duplicate_aliases),
+            "active_model_breakers": active_model_breakers,
+            "active_tool_breakers": active_tool_breakers,
             "keys": key_rows,
         }
 
@@ -745,57 +988,176 @@ def call_gemini_raw(
             unique_models.append(mapped_m)
 
     root_key = str(Path(base_dir).resolve()) if base_dir is not None else "__memory__"
+    state_path = _state_file_path(base_dir)
+    rm_cache_key = str(state_path.resolve()) if state_path is not None else "__memory__"
     primary_canonical = _canonical_model_key(unique_models[0]) if unique_models else ""
     call_tier = str(tier or ("custom" if models else "tier1"))
+    tool_cap = _detect_tool_capability(tools)
+
+    if tool_cap:
+        with _POOL_LOCK:
+            ledger = _load_quota_ledger(base_dir)
+            tb = (ledger.get("tool_breakers") or {}).get(tool_cap)
+            if isinstance(tb, dict):
+                tb_until = _parse_utc(tb.get("until"))
+                if tb_until is not None and tb_until > _utc_now():
+                    return GeminiCallResult(
+                        ok=False,
+                        attempts=0,
+                        quota_exhausted=True,
+                        degraded=True,
+                        error_message=f"Tool grounding circuit open ({tool_cap} until {tb['until']}): {tb.get('reason') or 'RATE_LIMIT_429'}",
+                    )
+
+    with _POOL_LOCK:
+        ledger = _load_quota_ledger(base_dir)
+        now_mb = _utc_now()
+        model_breakers = ledger.get("model_breakers") or {}
+        healthy_models: List[str] = []
+        soft_cooled_pairs: List[Tuple[datetime, int, str]] = []
+        for idx_m, cand_m in enumerate(unique_models):
+            canon_cand = _canonical_model_key(cand_m)
+            brk = model_breakers.get(canon_cand)
+            brk_until = _parse_utc(brk.get("until")) if isinstance(brk, dict) else None
+            if isinstance(brk, dict) and brk_until is not None and brk_until > now_mb:
+                if brk.get("kind") == "missing":
+                    continue
+                soft_cooled_pairs.append((brk_until, idx_m, cand_m))
+            else:
+                healthy_models.append(cand_m)
+        soft_cooled_pairs.sort(key=lambda item: (item[0], item[1]))
+        ordered_models = healthy_models if healthy_models else [item[2] for item in soft_cooled_pairs]
+
+    if not ordered_models:
+        return GeminiCallResult(
+            ok=False,
+            attempts=0,
+            degraded=True,
+            error_message="All candidate models are in 404 MODEL_NOT_FOUND cooldown",
+        )
+
     unavailable_models: set[str] = set()
     failed_slots_by_model: Dict[str, set[str]] = {}
     per_key_errors: List[Dict[str, str]] = []
     attempts = 0
-    max_attempts = min(24, max(12, len(slots) + 8))
+    max_attempts = min(6, max(4, len(ordered_models) * 2)) if tool_cap else min(18, max(10, len(slots) + 4))
     deadline = time.monotonic() + 180.0
     saw_quota_exhaustion = False
+    tool_model_429_trips = 0
+    tool_429_distinct_keys: set[str] = set()
+    tool_saw_zero_limit = False
+    tool_breaker_tripped = False
 
-    for model_idx, model_name in enumerate(unique_models):
-        if model_name in unavailable_models or attempts >= max_attempts or time.monotonic() >= deadline:
+    def _build_telemetry_event(
+        *,
+        ev_dt: datetime,
+        slot_obj: KeySlot,
+        attempt_no: int,
+        canon_model: str,
+        actual_model: str,
+        ok_flag: bool,
+        err_code_val: Optional[str],
+        p_tok: int,
+        o_tok: int,
+        t_tok: int,
+        tok_source: str,
+        lat_ms: int,
+    ) -> Dict[str, Any]:
+        ev_ms_val = int(ev_dt.timestamp() * 1000)
+        return {
+            "id": f"pl_{ev_ms_val}_{slot_obj.fingerprint}_{attempt_no}",
+            "ts_utc": _iso_utc(ev_dt),
+            "ts_cst": ev_dt.astimezone(_SHANGHAI_TZ).strftime("%Y-%m-%dT%H:%M:%S+08:00"),
+            "ts_ms": ev_ms_val,
+            "source": "pipeline",
+            "scope": scope,
+            "tier": call_tier,
+            "primary_model": primary_canonical or canon_model,
+            "model": canon_model,
+            "model_actual": actual_model,
+            "is_fallback": bool(primary_canonical and canon_model != primary_canonical),
+            "key_slot": slot_obj.slot,
+            "key_fingerprint": slot_obj.fingerprint,
+            "ok": ok_flag,
+            "error_code": err_code_val,
+            "prompt_tokens": p_tok,
+            "output_tokens": o_tok,
+            "total_tokens": t_tok,
+            "token_source": tok_source,
+            "latency_ms": lat_ms,
+        }
+
+    for model_idx, model_name in enumerate(ordered_models):
+        if tool_breaker_tripped or model_name in unavailable_models or attempts >= max_attempts or time.monotonic() >= deadline:
             continue
         canon_m = _canonical_model_key(model_name)
         spec = MODEL_QUOTA_SPECS.get(canon_m, {"rpm": 5, "min_interval_sec": 13.0})
         min_interval = float(spec.get("min_interval_sec") or 13.0)
-        has_fallback_after = model_idx < len(unique_models) - 1
+        has_fallback_after = model_idx < len(ordered_models) - 1
         req_timeout_ms = max(5_000, int(timeout_ms))
         failed_for_model = failed_slots_by_model.setdefault(model_name, set())
+        model_429_keys = 0
 
-        # Order candidate slots for THIS model: ready (RPM cooled down) keys first, lowest per-model RPD first
+        # Order candidate slots for THIS model: ready (RPM cooled down) keys first, burst-spaced, lowest RPD first
         with _POOL_LOCK:
             ledger = _load_quota_ledger(base_dir)
             now_utc = _utc_now()
             now_mono = time.monotonic()
-            candidate_rows: List[Tuple[int, int, int, int, KeySlot]] = []
+            candidate_rows: List[Tuple[int, int, int, int, int, KeySlot]] = []
             for pos, s in enumerate(slots):
                 if s.slot in failed_for_model:
                     continue
                 rec = _ensure_slot_record(ledger, s)
-                if not _is_slot_available_for_model(rec, model_name, now_utc):
+                if not _is_slot_available_for_model(rec, model_name, now_utc, is_tool_call=bool(tool_cap)):
                     continue
                 mod_calls = int((rec.get("model_daily_calls") or {}).get(canon_m) or 0)
                 total_calls = int(rec.get("daily_calls") or 0)
                 last_m_ts = _LAST_CALL_MONO.get((root_key, s.fingerprint, canon_m), 0.0)
+                last_k_ts = _LAST_KEY_CALL_MONO.get((root_key, s.fingerprint), 0.0)
                 in_rpm_window = 1 if (last_m_ts > 0.0 and (now_mono - last_m_ts) < min_interval) else 0
-                candidate_rows.append((in_rpm_window, mod_calls, total_calls, pos, s))
-            candidate_rows.sort(key=lambda r: (r[0], r[1], r[2], r[3]))
+                in_key_burst_window = 1 if (last_k_ts > 0.0 and (now_mono - last_k_ts) < _KEY_MIN_SPACING_SEC) else 0
+                candidate_rows.append((in_rpm_window, in_key_burst_window, mod_calls, total_calls, pos, s))
+            candidate_rows.sort(key=lambda r: (r[0], r[1], r[2], r[3], r[4]))
 
-        for in_rpm_window, _, _, _, slot in candidate_rows:
-            if slot.slot in failed_for_model or attempts >= max_attempts or time.monotonic() >= deadline:
+        for _, _, _, _, _, slot in candidate_rows:
+            if tool_breaker_tripped or slot.slot in failed_for_model or attempts >= max_attempts or time.monotonic() >= deadline:
                 continue
-            if in_rpm_window and has_fallback_after:
-                # Skip throttled keys when another model is ready; never trip 6/5 RPM limit
-                continue
+            proceed = False
+            sleep_sec = 0.0
             with _POOL_LOCK:
                 ledger = _load_quota_ledger(base_dir)
                 rec = _ensure_slot_record(ledger, slot)
-                if not _is_slot_available_for_model(rec, model_name, _utc_now()):
-                    continue
-                _LAST_CALL_MONO[(root_key, slot.fingerprint, canon_m)] = time.monotonic()
+                if _is_slot_available_for_model(rec, model_name, _utc_now(), is_tool_call=bool(tool_cap)):
+                    now_mono_chk = time.monotonic()
+                    last_m_ts = _LAST_CALL_MONO.get((root_key, slot.fingerprint, canon_m), 0.0)
+                    elapsed_m = now_mono_chk - last_m_ts
+                    if last_m_ts > 0.0 and elapsed_m < min_interval:
+                        if has_fallback_after:
+                            proceed = False
+                        else:
+                            wait_s = min_interval - elapsed_m
+                            if 0 < wait_s <= 6.0 and (now_mono_chk + wait_s) < deadline:
+                                sleep_sec = wait_s
+                            else:
+                                _LAST_CALL_MONO[(root_key, slot.fingerprint, canon_m)] = now_mono_chk
+                                _LAST_KEY_CALL_MONO[(root_key, slot.fingerprint)] = now_mono_chk
+                                proceed = True
+                    else:
+                        _LAST_CALL_MONO[(root_key, slot.fingerprint, canon_m)] = now_mono_chk
+                        _LAST_KEY_CALL_MONO[(root_key, slot.fingerprint)] = now_mono_chk
+                        proceed = True
+            if sleep_sec > 0.0:
+                time.sleep(sleep_sec)
+                with _POOL_LOCK:
+                    ledger = _load_quota_ledger(base_dir)
+                    rec = _ensure_slot_record(ledger, slot)
+                    if _is_slot_available_for_model(rec, model_name, _utc_now(), is_tool_call=bool(tool_cap)):
+                        now_stamp = time.monotonic()
+                        _LAST_CALL_MONO[(root_key, slot.fingerprint, canon_m)] = now_stamp
+                        _LAST_KEY_CALL_MONO[(root_key, slot.fingerprint)] = now_stamp
+                        proceed = True
+            if not proceed:
+                continue
 
             attempts += 1
             attempt_t0 = time.monotonic()
@@ -823,9 +1185,6 @@ def call_gemini_raw(
                 if text.strip():
                     prompt_t, output_t, total_t, tok_src = _extract_usage_tokens(resp, prompt, text)
                     now_ev = _utc_now()
-                    now_ev_cst = now_ev.astimezone(_SHANGHAI_TZ)
-                    ev_ms = int(now_ev.timestamp() * 1000)
-                    is_fb = bool(primary_canonical and canon_m != primary_canonical)
                     with _POOL_LOCK:
                         ledger = _load_quota_ledger(base_dir)
                         rec = _ensure_slot_record(ledger, slot)
@@ -839,31 +1198,28 @@ def call_gemini_raw(
                         rec["last_error_code"] = None
                         rec["last_error"] = None
                         rec["consecutive_errors"] = 0
+                        rec.setdefault("model_429_streak", {}).pop(canon_m, None)
+                        ledger.setdefault("model_breakers", {}).pop(canon_m, None)
+                        if tool_cap:
+                            ledger.setdefault("tool_breakers", {}).pop(tool_cap, None)
+                            rec.setdefault("tool_cooldown_until", {}).pop(canon_m, None)
                         _save_quota_ledger(ledger, base_dir)
                         _record_telemetry_event(
                             base_dir,
-                            {
-                                "id": f"pl_{ev_ms}_{slot.fingerprint}_{attempts}",
-                                "ts_utc": _iso_utc(now_ev),
-                                "ts_cst": now_ev_cst.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
-                                "ts_ms": ev_ms,
-                                "source": "pipeline",
-                                "scope": scope,
-                                "tier": call_tier,
-                                "primary_model": primary_canonical or canon_m,
-                                "model": canon_m,
-                                "model_actual": model_name,
-                                "is_fallback": is_fb,
-                                "key_slot": slot.slot,
-                                "key_fingerprint": slot.fingerprint,
-                                "ok": True,
-                                "error_code": None,
-                                "prompt_tokens": prompt_t,
-                                "output_tokens": output_t,
-                                "total_tokens": total_t,
-                                "token_source": tok_src,
-                                "latency_ms": latency_ms,
-                            },
+                            _build_telemetry_event(
+                                ev_dt=now_ev,
+                                slot_obj=slot,
+                                attempt_no=attempts,
+                                canon_model=canon_m,
+                                actual_model=model_name,
+                                ok_flag=True,
+                                err_code_val=None,
+                                p_tok=prompt_t,
+                                o_tok=output_t,
+                                t_tok=total_t,
+                                tok_source=tok_src,
+                                lat_ms=latency_ms,
+                            ),
                         )
                     return GeminiCallResult(
                         ok=True,
@@ -882,32 +1238,23 @@ def call_gemini_raw(
                         primary_model=primary_canonical or canon_m,
                     )
                 now_ev = _utc_now()
-                ev_ms = int(now_ev.timestamp() * 1000)
                 with _POOL_LOCK:
                     _record_telemetry_event(
                         base_dir,
-                        {
-                            "id": f"pl_{ev_ms}_{slot.fingerprint}_{attempts}",
-                            "ts_utc": _iso_utc(now_ev),
-                            "ts_cst": now_ev.astimezone(_SHANGHAI_TZ).strftime("%Y-%m-%dT%H:%M:%S+08:00"),
-                            "ts_ms": ev_ms,
-                            "source": "pipeline",
-                            "scope": scope,
-                            "tier": call_tier,
-                            "primary_model": primary_canonical or canon_m,
-                            "model": canon_m,
-                            "model_actual": model_name,
-                            "is_fallback": bool(primary_canonical and canon_m != primary_canonical),
-                            "key_slot": slot.slot,
-                            "key_fingerprint": slot.fingerprint,
-                            "ok": False,
-                            "error_code": "EMPTY_RESPONSE",
-                            "prompt_tokens": 0,
-                            "output_tokens": 0,
-                            "total_tokens": 0,
-                            "token_source": "none",
-                            "latency_ms": latency_ms,
-                        },
+                        _build_telemetry_event(
+                            ev_dt=now_ev,
+                            slot_obj=slot,
+                            attempt_no=attempts,
+                            canon_model=canon_m,
+                            actual_model=model_name,
+                            ok_flag=False,
+                            err_code_val="EMPTY_RESPONSE",
+                            p_tok=0,
+                            o_tok=0,
+                            t_tok=0,
+                            tok_source="none",
+                            lat_ms=latency_ms,
+                        ),
                     )
                 per_key_errors.append(
                     {"slot": slot.slot, "model": model_name, "code": "EMPTY_RESPONSE", "error": "Empty model response text"}
@@ -918,32 +1265,37 @@ def call_gemini_raw(
                 if is_missing_model:
                     unavailable_models.add(model_name)
                     now_ev = _utc_now()
-                    ev_ms = int(now_ev.timestamp() * 1000)
                     with _POOL_LOCK:
+                        ledger = _load_quota_ledger(base_dir)
+                        mb_map = ledger.setdefault("model_breakers", {})
+                        prev_mb = mb_map.get(canon_m) if isinstance(mb_map.get(canon_m), dict) else {}
+                        mb_map[canon_m] = {
+                            "kind": "missing",
+                            "until": _iso_utc(now_ev + timedelta(hours=24)),
+                            "consecutive": int(prev_mb.get("consecutive") or 0) + 1,
+                            "reason": short_msg,
+                        }
+                        if isinstance(ledger.get("resolved_models"), dict):
+                            ledger["resolved_models"].pop(canon_m, None)
+                        if rm_cache_key in _RESOLVED_MODELS_CACHE:
+                            _RESOLVED_MODELS_CACHE[rm_cache_key][1].pop(canon_m, None)
+                        _save_quota_ledger(ledger, base_dir)
                         _record_telemetry_event(
                             base_dir,
-                            {
-                                "id": f"pl_{ev_ms}_{slot.fingerprint}_{attempts}",
-                                "ts_utc": _iso_utc(now_ev),
-                                "ts_cst": now_ev.astimezone(_SHANGHAI_TZ).strftime("%Y-%m-%dT%H:%M:%S+08:00"),
-                                "ts_ms": ev_ms,
-                                "source": "pipeline",
-                                "scope": scope,
-                                "tier": call_tier,
-                                "primary_model": primary_canonical or canon_m,
-                                "model": canon_m,
-                                "model_actual": model_name,
-                                "is_fallback": bool(primary_canonical and canon_m != primary_canonical),
-                                "key_slot": slot.slot,
-                                "key_fingerprint": slot.fingerprint,
-                                "ok": False,
-                                "error_code": err_code,
-                                "prompt_tokens": 0,
-                                "output_tokens": 0,
-                                "total_tokens": 0,
-                                "token_source": "none",
-                                "latency_ms": latency_ms,
-                            },
+                            _build_telemetry_event(
+                                ev_dt=now_ev,
+                                slot_obj=slot,
+                                attempt_no=attempts,
+                                canon_model=canon_m,
+                                actual_model=model_name,
+                                ok_flag=False,
+                                err_code_val=err_code,
+                                p_tok=0,
+                                o_tok=0,
+                                t_tok=0,
+                                tok_source="none",
+                                lat_ms=latency_ms,
+                            ),
                         )
                     per_key_errors.append(
                         {"slot": slot.slot, "model": model_name, "code": err_code, "error": short_msg}
@@ -951,72 +1303,142 @@ def call_gemini_raw(
                     break
 
                 now = _utc_now()
+                is_rate_or_quota = err_code in {"RATE_LIMIT_429", "QUOTA_EXHAUSTED"}
                 if err_code == "AUTH_INVALID":
-                    for m in unique_models:
+                    for m in ordered_models:
                         failed_slots_by_model.setdefault(m, set()).add(slot.slot)
                 else:
-                    if is_daily or err_code == "RATE_LIMIT_429":
-                        saw_quota_exhaustion = saw_quota_exhaustion or is_daily
+                    if is_daily:
+                        saw_quota_exhaustion = True
                     failed_for_model.add(slot.slot)
 
-                ev_ms = int(now.timestamp() * 1000)
-                with _POOL_LOCK:
-                    ledger = _load_quota_ledger(base_dir)
-                    rec = _ensure_slot_record(ledger, slot)
-                    rec["daily_calls"] = int(rec.get("daily_calls") or 0) + 1
-                    mod_counts = rec.setdefault("model_daily_calls", {})
-                    mod_counts[canon_m] = int(mod_counts.get(canon_m) or 0) + 1
-                    rec["last_error_code"] = err_code
-                    rec["last_error"] = short_msg
-                    rec["consecutive_errors"] = int(rec.get("consecutive_errors") or 0) + 1
-                    until_iso = _iso_utc(now + timedelta(seconds=cd_secs))
-                    if err_code == "AUTH_INVALID":
-                        rec["exhausted_until"] = until_iso
-                    elif is_daily:
-                        rec.setdefault("model_exhausted_until", {})[canon_m] = until_iso
-                    else:
-                        rec.setdefault("model_cooldown_until", {})[canon_m] = until_iso
-                    _save_quota_ledger(ledger, base_dir)
-                    _record_telemetry_event(
-                        base_dir,
-                        {
-                            "id": f"pl_{ev_ms}_{slot.fingerprint}_{attempts}",
-                            "ts_utc": _iso_utc(now),
-                            "ts_cst": now.astimezone(_SHANGHAI_TZ).strftime("%Y-%m-%dT%H:%M:%S+08:00"),
-                            "ts_ms": ev_ms,
-                            "source": "pipeline",
-                            "scope": scope,
-                            "tier": call_tier,
-                            "primary_model": primary_canonical or canon_m,
-                            "model": canon_m,
-                            "model_actual": model_name,
-                            "is_fallback": bool(primary_canonical and canon_m != primary_canonical),
-                            "key_slot": slot.slot,
-                            "key_fingerprint": slot.fingerprint,
-                            "ok": False,
-                            "error_code": err_code,
-                            "prompt_tokens": 0,
-                            "output_tokens": 0,
-                            "total_tokens": 0,
-                            "token_source": "none",
-                            "latency_ms": latency_ms,
-                        },
+                if tool_cap and is_rate_or_quota:
+                    model_429_keys += 1
+                    tool_429_distinct_keys.add(slot.fingerprint)
+                    is_zero_limit = _is_zero_limit_quota_error(str(exc))
+                    tool_saw_zero_limit = tool_saw_zero_limit or is_zero_limit
+                    tool_model_cap = 1 if is_zero_limit else min(2, max(1, len(candidate_rows)))
+                    with _POOL_LOCK:
+                        ledger = _load_quota_ledger(base_dir)
+                        rec = _ensure_slot_record(ledger, slot)
+                        rec.setdefault("tool_cooldown_until", {})[canon_m] = _iso_utc(
+                            now + timedelta(seconds=max(cd_secs, 300))
+                        )
+                        rec["last_tool_error"] = short_msg
+                        if model_429_keys >= tool_model_cap:
+                            unavailable_models.add(model_name)
+                            tool_model_429_trips += 1
+                            if tool_model_429_trips >= min(2, len(ordered_models)) and (
+                                tool_saw_zero_limit or len(tool_429_distinct_keys) >= 2
+                            ):
+                                tb_map = ledger.setdefault("tool_breakers", {})
+                                prev_tb = tb_map.get(tool_cap) if isinstance(tb_map.get(tool_cap), dict) else {}
+                                consec_tb = int(prev_tb.get("consecutive") or 0) + 1
+                                tb_hours = 4 if consec_tb == 1 else (8 if consec_tb == 2 else 12)
+                                tb_map[tool_cap] = {
+                                    "until": _iso_utc(now + timedelta(hours=tb_hours)),
+                                    "consecutive": consec_tb,
+                                    "reason": short_msg,
+                                }
+                                saw_quota_exhaustion = True
+                                tool_breaker_tripped = True
+                        _save_quota_ledger(ledger, base_dir)
+                        _record_telemetry_event(
+                            base_dir,
+                            _build_telemetry_event(
+                                ev_dt=now,
+                                slot_obj=slot,
+                                attempt_no=attempts,
+                                canon_model=canon_m,
+                                actual_model=model_name,
+                                ok_flag=False,
+                                err_code_val=err_code,
+                                p_tok=0,
+                                o_tok=0,
+                                t_tok=0,
+                                tok_source="none",
+                                lat_ms=latency_ms,
+                            ),
+                        )
+                    per_key_errors.append(
+                        {"slot": slot.slot, "model": model_name, "code": err_code, "error": short_msg}
                     )
-
-                per_key_errors.append(
-                    {"slot": slot.slot, "model": model_name, "code": err_code, "error": short_msg}
-                )
-                if err_code == "TRANSIENT_ERROR":
+                else:
+                    if is_rate_or_quota:
+                        model_429_keys += 1
                     low_err = short_msg.lower()
-                    is_1strike = any(
+                    is_1strike = err_code == "TRANSIENT_ERROR" and any(
                         k in low_err
                         for k in ("503", "unavailable", "high demand", "504", "deadline", "timeout", "timed out")
+                    )
+                    with _POOL_LOCK:
+                        ledger = _load_quota_ledger(base_dir)
+                        rec = _ensure_slot_record(ledger, slot)
+                        rec["daily_calls"] = int(rec.get("daily_calls") or 0) + 1
+                        mod_counts = rec.setdefault("model_daily_calls", {})
+                        mod_counts[canon_m] = int(mod_counts.get(canon_m) or 0) + 1
+                        rec["last_error_code"] = err_code
+                        rec["last_error"] = short_msg
+                        rec["consecutive_errors"] = int(rec.get("consecutive_errors") or 0) + 1
+                        if err_code == "AUTH_INVALID":
+                            rec["exhausted_until"] = _iso_utc(now + timedelta(seconds=cd_secs))
+                        elif is_daily:
+                            rec.setdefault("model_exhausted_until", {})[canon_m] = _iso_utc(now + timedelta(seconds=cd_secs))
+                        elif err_code == "RATE_LIMIT_429":
+                            streak_map = rec.setdefault("model_429_streak", {})
+                            streak = int(streak_map.get(canon_m) or 0) + 1
+                            streak_map[canon_m] = streak
+                            escalated = {1: 60, 2: 120, 3: 300}.get(streak, 600)
+                            eff_cd = min(900, max(cd_secs, escalated))
+                            rec.setdefault("model_cooldown_until", {})[canon_m] = _iso_utc(now + timedelta(seconds=eff_cd))
+                        else:
+                            rec.setdefault("model_cooldown_until", {})[canon_m] = _iso_utc(now + timedelta(seconds=cd_secs))
+                        if is_1strike and not tool_cap:
+                            mb_map = ledger.setdefault("model_breakers", {})
+                            prev_mb = mb_map.get(canon_m) if isinstance(mb_map.get(canon_m), dict) else {}
+                            consec_mb = int(prev_mb.get("consecutive") or 0) + 1
+                            is_timeout_err = any(k in low_err for k in ("504", "deadline", "timeout", "timed out"))
+                            if is_timeout_err:
+                                brk_secs = 300 if consec_mb == 1 else (1200 if consec_mb == 2 else 3600)
+                            else:
+                                brk_secs = 900 if consec_mb == 1 else (2700 if consec_mb == 2 else 7200)
+                            mb_map[canon_m] = {
+                                "kind": "transient",
+                                "until": _iso_utc(now + timedelta(seconds=brk_secs)),
+                                "consecutive": consec_mb,
+                                "reason": short_msg,
+                            }
+                        _save_quota_ledger(ledger, base_dir)
+                        _record_telemetry_event(
+                            base_dir,
+                            _build_telemetry_event(
+                                ev_dt=now,
+                                slot_obj=slot,
+                                attempt_no=attempts,
+                                canon_model=canon_m,
+                                actual_model=model_name,
+                                ok_flag=False,
+                                err_code_val=err_code,
+                                p_tok=0,
+                                o_tok=0,
+                                t_tok=0,
+                                tok_source="none",
+                                lat_ms=latency_ms,
+                            ),
+                        )
+
+                    per_key_errors.append(
+                        {"slot": slot.slot, "model": model_name, "code": err_code, "error": short_msg}
                     )
                     if is_1strike:
                         # Instant 0s model switch: 1 strike of 503 high demand or 504 timeout marks this model unavailable this run
                         unavailable_models.add(model_name)
+                    elif is_rate_or_quota:
+                        max_429_keys = min(3, max(2, len(candidate_rows) // 4)) if has_fallback_after else min(6, max(1, len(candidate_rows)))
+                        if model_429_keys >= max_429_keys:
+                            unavailable_models.add(model_name)
 
-            if model_name in unavailable_models or time.monotonic() >= deadline:
+            if tool_breaker_tripped or model_name in unavailable_models or time.monotonic() >= deadline:
                 break
 
     last_msg = per_key_errors[-1]["error"] if per_key_errors else "All healthy Gemini keys exhausted or in cooldown"

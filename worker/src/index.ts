@@ -1,10 +1,11 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { cleanupOldAiUsageEvents, ensureLatest21hAiSnapshot } from './aiTelemetry'
-import { attachContextMiddleware } from './authMiddleware'
+import { attachContextMiddleware, isR2MirrorPath } from './authMiddleware'
 import { ensureBootstrapAdmin } from './db'
 import { cleanupOldPresenceAndTraffic } from './presence'
 import { runPredictionArenaCron } from './predictionArena'
+import { fetchAndBuildMarketQuotes, publishMarketQuotesEdgeToR2 } from './quotes'
 import { adminRoutes } from './routes/admin'
 import { publicAndCoreRoutes } from './routes/appRoutes'
 import { authRoutes } from './routes/auth'
@@ -49,14 +50,18 @@ export function createWorkerApp() {
         }
         return allowedList[0] || 'https://mirrorinfo.xyz'
       },
-      allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowHeaders: ['Authorization', 'Content-Type', 'X-Device-ID'],
+      allowMethods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowHeaders: ['Authorization', 'Content-Type', 'X-Device-ID', 'If-None-Match'],
+      exposeHeaders: ['ETag', 'X-MirrorBrief-Source', 'X-MirrorBrief-Cache'],
       maxAge: 86400,
     }),
   )
 
   app.use('/api/*', async (c, next) => {
-    await ensureBootstrapAdmin(c.env)
+    const pathname = new URL(c.req.url).pathname
+    if (!isR2MirrorPath(pathname)) {
+      await ensureBootstrapAdmin(c.env)
+    }
     await next()
   })
 
@@ -93,6 +98,9 @@ export function createWorkerApp() {
   app.notFound((c) => c.json({ detail: 'API route not found' }, 404))
 
   app.onError((err, c) => {
+    if (err instanceof Error && err.name === 'AbortError') {
+      return new Response(null, { status: 499 })
+    }
     console.error('Worker error:', err)
     return c.json({ detail: '服务内部异常，请稍后重试' }, 500)
   })
@@ -125,6 +133,16 @@ export default {
           const cstMin = cstDt.getUTCMinutes()
           if (cstHour === 21 && cstMin <= 35 && cstMin % 10 < 2) {
             await ensureLatest21hAiSnapshot(env, schedMs, false)
+          }
+          if (cstMin % 10 < 2) {
+            try {
+              const qDoc = await fetchAndBuildMarketQuotes(env)
+              if (qDoc.status === 'ok') {
+                await publishMarketQuotesEdgeToR2(env, qDoc)
+              }
+            } catch (err) {
+              console.error('publishMarketQuotesEdgeToR2 failed:', err)
+            }
           }
           if (cstMin % 30 < 2) {
             await cleanupOldWireItems(env.DB)

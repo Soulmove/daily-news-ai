@@ -267,7 +267,7 @@ export function evaluateSmartHealth(
       level: 'stale',
       label: t(`上游采集滞后 (${rawHrs}h)`, `Upstream Crawl Lag (${rawHrs}h)`),
       detail: t(
-        `简报生成于 ${formatRelativeAge(generatedAtIso, nowMs)}，但原始信源抓取已滞后 ${rawHrs} 小时，请注意数据时效`,
+        `简报生成于 ${formatRelativeAge(generatedAtIso, nowMs)}，但原始信源收录已滞后 ${rawHrs} 小时，请注意数据时效`,
         `Briefing generated ${formatRelativeAge(generatedAtIso, nowMs)}, while upstream crawl lags ${rawHrs}h.`,
       ),
       pillClass: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
@@ -292,7 +292,7 @@ export function evaluateSmartHealth(
       label: t(`部分频道沿用上次成功数据${fbSuffix}`, `Partial Cached${fbSuffix ? ` (${fbNames.join(', ')})` : ''}`),
       detail: t(
         fbNames.length > 0
-          ? `${fbNames.join('、')} 在本轮抓取/分析降级，已自动保留该频道最近一次完整成功简报`
+          ? `${fbNames.join('、')} 在本轮收录/分析降级，已自动保留该频道最近一次完整成功简报`
           : '部分分类在本轮更新失败，系统保留该分类最近一次有效简报并标明真实时间',
         fbNames.length > 0
           ? `${fbNames.join(', ')} fell back to their latest verified batch.`

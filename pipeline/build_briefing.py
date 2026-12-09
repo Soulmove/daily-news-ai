@@ -32,6 +32,7 @@ from pipeline.dedup import (
 from pipeline.entities import ENTITY_REGISTRY, match_entities_with_reasons
 from pipeline.gemini_pool import (
     TIER1_DEEP_MODELS,
+    TIER2_HIGH_THROUGHPUT_MODELS,
     call_gemini_json,
     collect_api_key_slots,
     count_healthy_keys,
@@ -348,9 +349,9 @@ def _call_gemini_json_with_meta(
 ) -> Tuple[Any, Optional[str], List[Dict[str, str]], bool]:
     global _LAST_USED_MODEL
     if tier == "tier1":
-        models = list(dict.fromkeys([PRIMARY_MODEL, *TIER1_DEEP_MODELS, FALLBACK_MODEL, "gemini-2.5-flash-lite", SECONDARY_FALLBACK_MODEL]))
+        models = list(dict.fromkeys([PRIMARY_MODEL, *TIER1_DEEP_MODELS, FALLBACK_MODEL, SECONDARY_FALLBACK_MODEL]))
     else:
-        models = list(dict.fromkeys([*TIER1_DEEP_MODELS, PRIMARY_MODEL, FALLBACK_MODEL, SECONDARY_FALLBACK_MODEL]))
+        models = list(dict.fromkeys([*TIER2_HIGH_THROUGHPUT_MODELS, PRIMARY_MODEL, FALLBACK_MODEL, SECONDARY_FALLBACK_MODEL]))
     res = call_gemini_json(
         scope=scope,
         prompt=prompt,
@@ -2299,7 +2300,12 @@ def _overlay_mega_batch_ai_analysis(
             print(f"⚡ [Mega-Batch 1] 100% cache hit ({cache_hits} events), 0 LLM calls.", flush=True)
         return {"ok": cache_hits > 0, "overlaid": cache_hits, "cache_hits": cache_hits, "model_used": None}
 
-    def _run_batch_chunk(chunk_items: List[Tuple[str, dict]], *, max_tokens: int) -> Tuple[int, Optional[str], Optional[str]]:
+    def _run_batch_chunk(
+        chunk_items: List[Tuple[str, dict]],
+        *,
+        max_tokens: int,
+        timeout_ms: int = 45_000,
+    ) -> Tuple[int, Optional[str], Optional[str]]:
         lines_by_cat: Dict[str, List[str]] = {}
         ev_map: Dict[str, Tuple[str, dict]] = {}
         for cat_c, ev in chunk_items:
@@ -2355,7 +2361,7 @@ def _overlay_mega_batch_ai_analysis(
             tier="tier1",
             temperature=0.2,
             max_output_tokens=max_tokens,
-            timeout_ms=25_000,
+            timeout_ms=timeout_ms,
             base_dir=root,
         )
         if not res.ok or not isinstance(res.data, dict):
@@ -2420,7 +2426,7 @@ def _overlay_mega_batch_ai_analysis(
         return applied, res.model_used, res.key_slot
 
     t0 = time.monotonic()
-    overlaid, model_used, key_slot = _run_batch_chunk(uncached, max_tokens=32768)
+    overlaid, model_used, key_slot = _run_batch_chunk(uncached, max_tokens=32768, timeout_ms=45_000)
     min_acceptable = min(len(uncached), max(1, len(uncached) // 4))
     if overlaid < min_acceptable and len(uncached) >= 4:
         # Half-batch split fallback ONLY if 1-shot Mega-Batch failed or returned sparse partial output
@@ -2428,12 +2434,12 @@ def _overlay_mega_batch_ai_analysis(
         half1 = [pair for pair in remaining if pair[0] in ("finance", "global")]
         half2 = [pair for pair in remaining if pair[0] in ("tech", "general")]
         if half1:
-            o1, m1, k1 = _run_batch_chunk(half1, max_tokens=24576)
+            o1, m1, k1 = _run_batch_chunk(half1, max_tokens=24576, timeout_ms=35_000)
             overlaid += o1
             model_used = model_used or m1
             key_slot = key_slot or k1
         if half2:
-            o2, m2, k2 = _run_batch_chunk(half2, max_tokens=24576)
+            o2, m2, k2 = _run_batch_chunk(half2, max_tokens=24576, timeout_ms=35_000)
             overlaid += o2
             model_used = model_used or m2
             key_slot = key_slot or k2
@@ -2747,17 +2753,19 @@ def build_briefing_batch(
     from .bilingual import enrich_bilingual_events
 
     bi_t0 = time.monotonic()
-    print(f"🌐 Starting enrich_bilingual_events across {len(cat_docs)} categories...", flush=True)
+    all_cat_events = [ev for doc in cat_docs.values() for ev in (doc.get("events") or [])]
+    print(f"Starting enrich_bilingual_events across {len(cat_docs)} categories ({len(all_cat_events)} events)...", flush=True)
+    if all_cat_events:
+        enrich_bilingual_events(all_cat_events)
     for doc in cat_docs.values():
         ev_list = doc.get("events") or []
-        enrich_bilingual_events(ev_list)
         ev_by_id = {e.get("event_id"): e for e in ev_list if e.get("event_id")}
         for kc in doc.get("key_changes") or []:
             matched_ev = ev_by_id.get(kc.get("event_id"))
             if matched_ev:
                 kc["headline"] = matched_ev.get("title") or kc.get("headline")
                 kc["detail"] = _smart_truncate(matched_ev.get("fact_summary") or kc.get("detail") or "", 190)
-    print(f"🌐 Finished enrich_bilingual_events in {time.monotonic() - bi_t0:.1f}s", flush=True)
+    print(f"Finished enrich_bilingual_events in {time.monotonic() - bi_t0:.1f}s", flush=True)
 
     published_iso = to_iso_shanghai(now_shanghai())
     if success_cats == 0:
@@ -2848,7 +2856,18 @@ def build_briefing_batch(
         raw_items_by_cat=raw_by_cat,
         abs_smart_dir=abs_smart_dir,
     )
-    print(f"🧠 Finished build_v3_artifacts in {time.monotonic() - v3_t0:.1f}s", flush=True)
+    print(f"Finished build_v3_artifacts in {time.monotonic() - v3_t0:.1f}s", flush=True)
+
+    # Refresh quota summary AFTER V3 enrichment so manifest & batch_meta capture all V3 calls
+    quota_summary = get_quota_summary(root)
+    all_keys_exhausted = quota_summary.get("total_configured_keys", 0) > 0 and quota_summary.get("healthy_keys", 0) == 0
+    if all_keys_exhausted and "gemini_quota_exhausted" not in quality_flags:
+        quality_flags.append("gemini_quota_exhausted")
+    elif not all_keys_exhausted and "gemini_quota_exhausted" in quality_flags:
+        quality_flags.remove("gemini_quota_exhausted")
+    batch_meta["gemini_quota"] = quota_summary
+    batch_meta["quality_flags"] = quality_flags
+    atomic_write_json(abs_smart_dir / "batch_meta.json", batch_meta)
 
     # 3. Update smart history index ONLY after batch succeeded & bound archive growth
     index_entry = {
@@ -2879,7 +2898,7 @@ def build_briefing_batch(
     manifest["schema_version"] = "4.1"
     manifest["site_published_at"] = published_iso
     manifest["gemini_quota"] = quota_summary
-    manifest["quota"] = quota_summary
+    manifest.pop("quota", None)
     manifest["degraded"] = smart_degraded or bool((manifest.get("raw") or {}).get("status") not in {None, "complete", "ok"})
     manifest["alerts"] = alerts
     manifest["scheduler"] = {

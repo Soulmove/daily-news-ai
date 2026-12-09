@@ -433,7 +433,7 @@ onUnmounted(() => {
 
             <span
               v-if="showOnlinePill && presenceState.enabled && presenceState.loaded"
-              class="mobile-online-pill md:hidden inline-flex items-center gap-1 h-6 px-1.5 rounded-full bg-emerald-500/[0.10] dark:bg-emerald-500/[0.16] border border-emerald-500/20 text-[10.5px] font-semibold text-emerald-700 dark:text-emerald-300 tabular-nums shrink-0 whitespace-nowrap select-none"
+              class="mobile-online-pill md:hidden inline-flex items-center gap-1 min-h-[26px] py-0.5 px-2 rounded-full bg-emerald-500/[0.10] dark:bg-emerald-500/[0.16] border border-emerald-500/20 text-[10.5px] font-semibold text-emerald-700 dark:text-emerald-300 tabular-nums shrink-0 whitespace-nowrap select-none"
               data-testid="mobile-online-pill"
               :title="t('当前平台实时在线人数', 'Live online users across Web & Android')"
             >
@@ -446,7 +446,7 @@ onUnmounted(() => {
           <!-- Center (Desktop Web): Centered Live Platform Online Counter Pill -->
           <div
             v-if="showOnlinePill && presenceState.enabled && presenceState.loaded"
-            class="desktop-online-pill hidden md:inline-flex desktop-shell-only xl:absolute xl:left-1/2 xl:-translate-x-1/2 items-center gap-1.5 h-7 px-2.5 lg:px-3 rounded-full bg-emerald-500/[0.08] dark:bg-emerald-500/[0.14] border border-emerald-500/20 text-[12px] font-medium text-emerald-700 dark:text-emerald-300 tabular-nums whitespace-nowrap select-none pointer-events-none shrink-0"
+            class="desktop-online-pill hidden md:inline-flex desktop-shell-only xl:absolute xl:left-1/2 xl:-translate-x-1/2 items-center gap-1.5 min-h-[30px] py-0.5 px-2.5 lg:px-3 rounded-full bg-emerald-500/[0.08] dark:bg-emerald-500/[0.14] border border-emerald-500/20 text-[12px] font-medium text-emerald-700 dark:text-emerald-300 tabular-nums whitespace-nowrap select-none pointer-events-none shrink-0"
             data-testid="desktop-online-pill"
             :title="t('当前平台实时在线人数', 'Live online users across Web & Android')"
           >
@@ -818,7 +818,7 @@ onUnmounted(() => {
 
     <main
       id="main-content"
-      class="flex-1 w-full mx-auto px-2.5 sm:px-5 pt-2 sm:pt-3 pb-24 md:pb-8"
+      class="flex-1 w-full mx-auto px-2.5 sm:px-5 pt-2 sm:pt-3 pb-28 md:pb-8"
       :class="containerWidthClass"
     >
       <slot />

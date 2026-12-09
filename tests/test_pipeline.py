@@ -5385,6 +5385,515 @@ class GeminiPoolTelemetryTests(unittest.TestCase):
                 self.assertEqual(q_sum["daily_tokens_total"], 470)
                 self.assertEqual(q_sum["daily_calls_total"], 2)
 
+    def test_duplicate_secret_canonicalization_and_orphan_alias_merge(self) -> None:
+        import os
+        from pipeline.gemini_pool import (
+            _fingerprint_key,
+            _iso_utc,
+            _utc_date_str,
+            _utc_now,
+            collect_api_key_slots,
+            get_ordered_key_slots,
+            get_quota_summary,
+        )
+        from pipeline.manifest import atomic_write_json
+
+        dup_secret = "AIzaDupUnitTestSecret001"
+        env_map = {
+            "KEY_TECH": dup_secret,
+            "GOOGLE_API_KEY": dup_secret,
+            "KEY_1": "AIzaUniqueKey1",
+            "KEY_2": "AIzaUniqueKey2",
+            "KEY_3": "AIzaUniqueKey3",
+            "KEY_4": "AIzaUniqueKey4",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            atomic_write_json(
+                root / "data" / "gemini_quota_state.json",
+                {
+                    "schema_version": "4.2",
+                    "date_utc": _utc_date_str(),
+                    "updated_at": _iso_utc(_utc_now()),
+                    "keys": {
+                        "GOOGLE_API_KEY": {
+                            "slot": "GOOGLE_API_KEY",
+                            "fingerprint": _fingerprint_key(dup_secret),
+                            "date_utc": _utc_date_str(),
+                            "daily_calls": 4,
+                            "daily_tokens": 12476,
+                            "model_daily_calls": {"gemini-3.5-flash-lite": 4},
+                            "model_daily_tokens": {"gemini-3.5-flash-lite": 12476},
+                            "last_success_at": _iso_utc(_utc_now()),
+                        }
+                    },
+                },
+            )
+            with patch.dict(os.environ, env_map, clear=True):
+                s_default = collect_api_key_slots()
+                self.assertEqual(len(s_default), 5)
+                self.assertIn("KEY_TECH", [s.slot for s in s_default])
+                self.assertNotIn("GOOGLE_API_KEY", [s.slot for s in s_default])
+
+                s_matrix = get_ordered_key_slots("deep_ai_matrix", base_dir=root)
+                s_bilingual = get_ordered_key_slots("bilingual", base_dir=root)
+                self.assertEqual(len(s_matrix), 5)
+                self.assertEqual(len(s_bilingual), 5)
+                self.assertNotIn("GOOGLE_API_KEY", [s.slot for s in s_matrix])
+                self.assertNotIn("GOOGLE_API_KEY", [s.slot for s in s_bilingual])
+
+                qsum = get_quota_summary(root)
+                self.assertEqual(qsum["total_configured_keys"], 5)
+                self.assertEqual(qsum["duplicate_env_aliases"], {"GOOGLE_API_KEY": "KEY_TECH"})
+                self.assertTrue(all(r["status"] != "unconfigured" for r in qsum["keys"]))
+                self.assertFalse(any(r["slot"] == "GOOGLE_API_KEY" for r in qsum["keys"]))
+                tech_row = next(r for r in qsum["keys"] if r["slot"] == "KEY_TECH")
+                self.assertEqual(tech_row["daily_calls"], 4)
+                self.assertEqual(tech_row["daily_tokens"], 12476)
+
+    def test_tool_grounding_429_fast_breaker_and_plain_text_non_poisoning(self) -> None:
+        import os
+        import sys
+        import types as py_types
+        from pipeline.gemini_pool import call_gemini_raw, get_quota_summary, is_tool_grounding_available
+        from pipeline.manifest import load_json_if_exists
+
+        env_12 = {
+            "KEY_TECH": "sec-t",
+            "KEY_GLOBAL": "sec-g",
+            "KEY_FINANCE": "sec-f",
+            "KEY_GENERAL": "sec-gen",
+            **{f"KEY_{i}": f"sec-{i}" for i in range(1, 9)},
+        }
+
+        class _Resp:
+            text = '{"ok": true}'
+
+        class _GenConfig:
+            def __init__(self, **kwargs):
+                self.kwargs = kwargs
+
+        class _HttpOptions:
+            def __init__(self, timeout=None):
+                self.timeout = timeout
+
+        tool_calls = 0
+        plain_calls = 0
+
+        class _ModelsApi:
+            def list(self):
+                return []
+
+            def generate_content(self, model=None, contents=None, config=None):
+                nonlocal tool_calls, plain_calls
+                del model, contents
+                if getattr(config, "kwargs", {}).get("tools"):
+                    tool_calls += 1
+                    raise RuntimeError("429 RESOURCE_EXHAUSTED: Search Grounding quota exceeded")
+                plain_calls += 1
+                return _Resp()
+
+        models_api = _ModelsApi()
+
+        class _Client:
+            def __init__(self, api_key=None, http_options=None):
+                del api_key, http_options
+                self.models = models_api
+
+        fake_genai = py_types.ModuleType("google.genai")
+        fake_genai.Client = _Client
+        fake_types = py_types.ModuleType("google.genai.types")
+        fake_types.GenerateContentConfig = _GenConfig
+        fake_types.HttpOptions = _HttpOptions
+        fake_genai.types = fake_types
+        fake_google = py_types.ModuleType("google")
+        fake_google.genai = fake_genai
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.dict(os.environ, env_12, clear=True), patch.dict(
+                sys.modules, {"google": fake_google, "google.genai": fake_genai, "google.genai.types": fake_types}
+            ):
+                res1 = call_gemini_raw(
+                    scope="deep_ai_matrix",
+                    prompt="matrix",
+                    models=("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash"),
+                    tools=[{"google_search": {}}],
+                    base_dir=root,
+                )
+                self.assertFalse(res1.ok)
+                self.assertLessEqual(res1.attempts, 4)
+                self.assertEqual(tool_calls, res1.attempts)
+                self.assertTrue(res1.quota_exhausted)
+                self.assertFalse(is_tool_grounding_available("google_search", base_dir=root))
+
+                qsum = get_quota_summary(root)
+                self.assertEqual(qsum["healthy_keys"], 12)
+                self.assertEqual(qsum["cooled_down_keys"], 0)
+                self.assertEqual(qsum["exhausted_keys"], 0)
+                self.assertIn("google_search", qsum["active_tool_breakers"])
+
+                ledger = load_json_if_exists(root / "data" / "gemini_quota_state.json", default={})
+                for rec in (ledger.get("keys") or {}).values():
+                    self.assertEqual(rec.get("model_cooldown_until") or {}, {})
+                    self.assertEqual(rec.get("model_exhausted_until") or {}, {})
+                    self.assertIsNone(rec.get("last_error_code"))
+                    self.assertEqual(int(rec.get("daily_calls") or 0), 0)
+
+                res2 = call_gemini_raw(
+                    scope="deep_ai_matrix",
+                    prompt="matrix 2",
+                    models=("gemini-3.5-flash-lite", "gemini-2.5-flash"),
+                    tools=[{"google_search": {}}],
+                    base_dir=root,
+                )
+                self.assertFalse(res2.ok)
+                self.assertEqual(res2.attempts, 0)
+                self.assertTrue(res2.degraded)
+                self.assertTrue(res2.quota_exhausted)
+                self.assertEqual(tool_calls, res1.attempts)
+
+                res3 = call_gemini_raw(
+                    scope="bilingual",
+                    prompt="plain text",
+                    models=("gemini-3.5-flash-lite",),
+                    tools=None,
+                    base_dir=root,
+                )
+                self.assertTrue(res3.ok)
+                self.assertEqual(res3.attempts, 1)
+                self.assertEqual(plain_calls, 1)
+                self.assertEqual(res3.model_used, "gemini-3.5-flash-lite")
+
+    def test_anti_collective_exhaustion_retry_after_and_count_healthy_keys(self) -> None:
+        import os
+        import sys
+        import types as py_types
+        from datetime import timedelta
+        from pipeline.gemini_pool import (
+            MODEL_QUOTA_SPECS,
+            _iso_utc,
+            _parse_utc,
+            _utc_now,
+            call_gemini_raw,
+            count_healthy_keys,
+        )
+        from pipeline.manifest import atomic_write_json, load_json_if_exists
+
+        env_12 = {
+            "KEY_TECH": "sec-t2",
+            "KEY_GLOBAL": "sec-g2",
+            "KEY_FINANCE": "sec-f2",
+            "KEY_GENERAL": "sec-gen2",
+            **{f"KEY_{i}": f"sec2-{i}" for i in range(1, 9)},
+        }
+
+        class _Resp:
+            text = '{"ok": true}'
+
+        class _GenConfig:
+            def __init__(self, **kwargs):
+                self.kwargs = kwargs
+
+        class _HttpOptions:
+            def __init__(self, timeout=None):
+                self.timeout = timeout
+
+        h_calls = 0
+
+        class _ModelsApi:
+            def list(self):
+                return []
+
+            def generate_content(self, model=None, contents=None, config=None):
+                nonlocal h_calls
+                del contents, config
+                if model == "gemini-4-hydrogen":
+                    h_calls += 1
+                    raise RuntimeError("429 RESOURCE_EXHAUSTED: Please retry in 75s")
+                return _Resp()
+
+        class _Client:
+            def __init__(self, api_key=None, http_options=None):
+                del api_key, http_options
+                self.models = _ModelsApi()
+
+        fake_genai = py_types.ModuleType("google.genai")
+        fake_genai.Client = _Client
+        fake_types = py_types.ModuleType("google.genai.types")
+        fake_types.GenerateContentConfig = _GenConfig
+        fake_types.HttpOptions = _HttpOptions
+        fake_genai.types = fake_types
+        fake_google = py_types.ModuleType("google")
+        fake_google.genai = fake_genai
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.dict(os.environ, env_12, clear=True), patch.dict(
+                sys.modules, {"google": fake_google, "google.genai": fake_genai, "google.genai.types": fake_types}
+            ):
+                res = call_gemini_raw(
+                    scope="briefing:mega",
+                    prompt="mega",
+                    models=("gemini-4-hydrogen", "gemini-2.5-flash"),
+                    base_dir=root,
+                )
+                self.assertTrue(res.ok)
+                self.assertEqual(res.model_used, "gemini-2.5-flash")
+                self.assertLessEqual(h_calls, 3)
+                self.assertEqual(res.attempts, h_calls + 1)
+                self.assertEqual(count_healthy_keys(root), 12)
+
+                ledger = load_json_if_exists(root / "data" / "gemini_quota_state.json", default={})
+                now = _utc_now()
+                cooled_on_h = 0
+                for rec in (ledger.get("keys") or {}).values():
+                    cd_ts = (rec.get("model_cooldown_until") or {}).get("gemini-4-hydrogen")
+                    if cd_ts:
+                        cooled_on_h += 1
+                        cd_dt = _parse_utc(cd_ts)
+                        self.assertIsNotNone(cd_dt)
+                        self.assertGreaterEqual((cd_dt - now).total_seconds(), 70.0)
+                self.assertEqual(cooled_on_h, h_calls)
+                self.assertGreaterEqual(12 - cooled_on_h, 9)
+
+        # Verify streak escalation (60s -> 120s) and count_healthy_keys == 0 when all models exhausted
+        class _Always429Api:
+            def list(self):
+                return []
+
+            def generate_content(self, model=None, contents=None, config=None):
+                del model, contents, config
+                raise RuntimeError("429 RESOURCE_EXHAUSTED: rate limit exceeded")
+
+        class _Always429Client:
+            def __init__(self, api_key=None, http_options=None):
+                del api_key, http_options
+                self.models = _Always429Api()
+
+        fake_genai_2 = py_types.ModuleType("google.genai")
+        fake_genai_2.Client = _Always429Client
+        fake_genai_2.types = fake_types
+        fake_google_2 = py_types.ModuleType("google")
+        fake_google_2.genai = fake_genai_2
+
+        with tempfile.TemporaryDirectory() as tmp2:
+            sub_root = Path(tmp2)
+            with patch.dict(os.environ, {"KEY_1": "sec-esc-1"}, clear=True), patch.dict(
+                sys.modules, {"google": fake_google_2, "google.genai": fake_genai_2, "google.genai.types": fake_types}
+            ):
+                r1 = call_gemini_raw(scope="default", prompt="p1", models=("gemini-4-hydrogen",), base_dir=sub_root)
+                self.assertFalse(r1.ok)
+                l1 = load_json_if_exists(sub_root / "data" / "gemini_quota_state.json", default={})
+                k1 = l1["keys"]["KEY_1"]
+                self.assertEqual(k1["model_429_streak"]["gemini-4-hydrogen"], 1)
+                cd1 = (_parse_utc(k1["model_cooldown_until"]["gemini-4-hydrogen"]) - _utc_now()).total_seconds()
+                self.assertGreaterEqual(cd1, 45.0)
+                self.assertLess(cd1, 100.0)
+
+                k1["model_cooldown_until"] = {}
+                atomic_write_json(sub_root / "data" / "gemini_quota_state.json", l1)
+
+                r2 = call_gemini_raw(scope="default", prompt="p2", models=("gemini-4-hydrogen",), base_dir=sub_root)
+                self.assertFalse(r2.ok)
+                l2 = load_json_if_exists(sub_root / "data" / "gemini_quota_state.json", default={})
+                k2 = l2["keys"]["KEY_1"]
+                self.assertEqual(k2["model_429_streak"]["gemini-4-hydrogen"], 2)
+                cd2 = (_parse_utc(k2["model_cooldown_until"]["gemini-4-hydrogen"]) - _utc_now()).total_seconds()
+                self.assertGreaterEqual(cd2, 110.0)
+
+                future_iso = _iso_utc(_utc_now() + timedelta(hours=3))
+                k2["model_exhausted_until"] = {m: future_iso for m in MODEL_QUOTA_SPECS}
+                atomic_write_json(sub_root / "data" / "gemini_quota_state.json", l2)
+                self.assertEqual(count_healthy_keys(sub_root), 0)
+
+    def test_model_breakers_404_transient_and_self_healing(self) -> None:
+        import os
+        import sys
+        import types as py_types
+        from pipeline.gemini_pool import call_gemini_raw, get_quota_summary
+
+        called: list[str] = []
+        allow_hydrogen = False
+
+        class _Resp:
+            text = '{"ok": true}'
+
+        class _GenConfig:
+            def __init__(self, **kwargs):
+                self.kwargs = kwargs
+
+        class _HttpOptions:
+            def __init__(self, timeout=None):
+                self.timeout = timeout
+
+        class _ModelsApi:
+            def list(self):
+                return []
+
+            def generate_content(self, model=None, contents=None, config=None):
+                del contents, config
+                called.append(str(model))
+                if model == "gemini-2.5-flash-lite":
+                    raise RuntimeError("404 NOT_FOUND: models/gemini-2.5-flash-lite is not found")
+                if model == "gemini-4-hydrogen" and not allow_hydrogen:
+                    raise RuntimeError("503 UNAVAILABLE: overloaded")
+                return _Resp()
+
+        class _Client:
+            def __init__(self, api_key=None, http_options=None):
+                del api_key, http_options
+                self.models = _ModelsApi()
+
+        fake_genai = py_types.ModuleType("google.genai")
+        fake_genai.Client = _Client
+        fake_types = py_types.ModuleType("google.genai.types")
+        fake_types.GenerateContentConfig = _GenConfig
+        fake_types.HttpOptions = _HttpOptions
+        fake_genai.types = fake_types
+        fake_google = py_types.ModuleType("google")
+        fake_google.genai = fake_genai
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.dict(os.environ, {"KEY_1": "sec-mb1", "KEY_2": "sec-mb2"}, clear=True), patch.dict(
+                sys.modules, {"google": fake_google, "google.genai": fake_genai, "google.genai.types": fake_types}
+            ):
+                res1 = call_gemini_raw(
+                    scope="default",
+                    prompt="call 1",
+                    models=("gemini-2.5-flash-lite", "gemini-4-hydrogen", "gemini-2.5-flash"),
+                    base_dir=root,
+                )
+                self.assertTrue(res1.ok)
+                self.assertEqual(res1.model_used, "gemini-2.5-flash")
+                self.assertEqual(called, ["gemini-2.5-flash-lite", "gemini-4-hydrogen", "gemini-2.5-flash"])
+
+                q1 = get_quota_summary(root)
+                self.assertEqual(q1["active_model_breakers"]["gemini-2.5-flash-lite"]["kind"], "missing")
+                self.assertEqual(q1["active_model_breakers"]["gemini-4-hydrogen"]["kind"], "transient")
+
+                called.clear()
+                res2 = call_gemini_raw(
+                    scope="default",
+                    prompt="call 2",
+                    models=("gemini-2.5-flash-lite", "gemini-4-hydrogen", "gemini-2.5-flash"),
+                    base_dir=root,
+                )
+                self.assertTrue(res2.ok)
+                self.assertEqual(res2.model_used, "gemini-2.5-flash")
+                self.assertEqual(called, ["gemini-2.5-flash"])
+
+                allow_hydrogen = True
+                called.clear()
+                res3 = call_gemini_raw(
+                    scope="default",
+                    prompt="call 3",
+                    models=("gemini-2.5-flash-lite", "gemini-4-hydrogen"),
+                    base_dir=root,
+                )
+                self.assertTrue(res3.ok)
+                self.assertEqual(res3.model_used, "gemini-4-hydrogen")
+                self.assertEqual(called, ["gemini-4-hydrogen"])
+                q3 = get_quota_summary(root)
+                self.assertNotIn("gemini-4-hydrogen", q3["active_model_breakers"])
+                self.assertIn("gemini-2.5-flash-lite", q3["active_model_breakers"])
+
+    def test_telemetry_compaction_and_deep_enrichment_caller_hardening(self) -> None:
+        import time
+        from pipeline.deep_enrichment_engine import build_model_comparison_matrix, enrich_tools_with_ai_comparison
+        from pipeline.gemini_pool import GeminiCallResult, KeySlot, _record_telemetry_event
+        from pipeline.manifest import atomic_write_json, load_json_if_exists
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            now_ms = int(time.time() * 1000)
+            old_ms = now_ms - 10 * 86_400_000
+            recent_ms = now_ms - 3600_000
+            seed_events = [{"id": f"old_{i}", "ts_ms": old_ms} for i in range(100)] + [
+                {"id": f"rec_{i}", "ts_ms": recent_ms} for i in range(1500)
+            ]
+            atomic_write_json(root / "data" / "ai_usage_telemetry.json", {"schema_version": "1.0", "events": seed_events})
+
+            _record_telemetry_event(root, {"id": "new_ev", "ts_ms": now_ms, "ok": True})
+            tele_path = root / "data" / "ai_usage_telemetry.json"
+            raw_txt = tele_path.read_text(encoding="utf-8")
+            self.assertNotIn("\n  ", raw_txt)
+            tele_doc = json.loads(raw_txt)
+            evs = tele_doc["events"]
+            self.assertEqual(len(evs), 1500)
+            self.assertFalse(any(e["id"].startswith("old_") for e in evs))
+            self.assertEqual(evs[-1]["id"], "new_ev")
+
+            with (
+                patch("pipeline.deep_enrichment_engine.collect_api_key_slots", return_value=[KeySlot("KEY_1", "fp1", "sec1")]),
+                patch("pipeline.deep_enrichment_engine.is_tool_grounding_available", return_value=True),
+                patch(
+                    "pipeline.deep_enrichment_engine.call_gemini_raw",
+                    return_value=GeminiCallResult(ok=False, error_message="429"),
+                ) as m_raw,
+            ):
+                m1 = build_model_comparison_matrix(root, generated_at_iso="2026-12-08T10:00:00+08:00")
+                self.assertGreaterEqual(len(m1), 12)
+                self.assertEqual(m_raw.call_count, 1)
+                m_cache = load_json_if_exists(root / "data" / "model_matrix_cache.json", default={})
+                self.assertGreater(float(m_cache.get("retry_after_ts") or 0), time.time())
+
+                m2 = build_model_comparison_matrix(root, generated_at_iso="2026-12-08T11:00:00+08:00")
+                self.assertGreaterEqual(len(m2), 12)
+                self.assertEqual(m_raw.call_count, 1)
+
+            custom_tools = [
+                {"tool_id": "tool_custom_1", "name": "NewAgentTool", "repo": "acme/new-agent", "summary": "Fast agent router"}
+            ]
+            with (
+                patch("pipeline.deep_enrichment_engine.collect_api_key_slots", return_value=[KeySlot("KEY_1", "fp1", "sec1")]),
+                patch(
+                    "pipeline.deep_enrichment_engine.call_gemini_json",
+                    return_value=GeminiCallResult(
+                        ok=True,
+                        data=[
+                            {
+                                "tool_id": "tool_custom_1",
+                                "pain_point": "痛点A",
+                                "best_for": "场景B",
+                                "comparison_note": "差异C",
+                            }
+                        ],
+                    ),
+                ) as m_json_ok,
+            ):
+                out_ok = enrich_tools_with_ai_comparison(custom_tools, root, generated_at_iso="2026-12-08T10:00:00+08:00")
+                self.assertEqual(m_json_ok.call_count, 1)
+                self.assertEqual(m_json_ok.call_args.kwargs.get("tier"), "tier2")
+                self.assertEqual(m_json_ok.call_args.kwargs.get("scope"), "deep_github_tools")
+                self.assertNotIn("tools", m_json_ok.call_args.kwargs)
+                self.assertEqual(out_ok[0]["pain_point"], "痛点A")
+                self.assertEqual(out_ok[0]["best_for"], "场景B")
+                self.assertEqual(out_ok[0]["comparison_note"], "差异C")
+
+        with tempfile.TemporaryDirectory() as tmp2:
+            root2 = Path(tmp2)
+            custom_tools_2 = [
+                {"tool_id": "tool_custom_2", "name": "OtherTool", "repo": "acme/other", "summary": "Tool summary"}
+            ]
+            with (
+                patch("pipeline.deep_enrichment_engine.collect_api_key_slots", return_value=[KeySlot("KEY_1", "fp1", "sec1")]),
+                patch(
+                    "pipeline.deep_enrichment_engine.call_gemini_json",
+                    return_value=GeminiCallResult(ok=False, error_message="failed"),
+                ) as m_json_fail,
+            ):
+                out_fb1 = enrich_tools_with_ai_comparison(custom_tools_2, root2, generated_at_iso="2026-12-08T10:00:00+08:00")
+                self.assertEqual(m_json_fail.call_count, 1)
+                self.assertTrue(out_fb1[0]["pain_point"])
+                t_cache = load_json_if_exists(root2 / "data" / "tools_enrichment_cache.json", default={})
+                self.assertGreater(float(t_cache.get("retry_after_ts") or 0), time.time())
+
+                out_fb2 = enrich_tools_with_ai_comparison(custom_tools_2, root2, generated_at_iso="2026-12-08T11:00:00+08:00")
+                self.assertEqual(m_json_fail.call_count, 1)
+                self.assertTrue(out_fb2[0]["pain_point"])
+
 
 if __name__ == "__main__":
     unittest.main()

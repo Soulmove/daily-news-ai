@@ -41,7 +41,7 @@ watch(
 </script>
 
 <template>
-  <span class="inline-flex items-baseline overflow-hidden tabular-nums align-baseline">
+  <span class="inline-flex items-center overflow-hidden tabular-nums leading-[1.35] py-[1px] align-middle">
     <span
       :key="rollKey"
       class="inline-block"

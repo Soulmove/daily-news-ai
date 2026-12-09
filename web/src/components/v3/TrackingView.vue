@@ -41,6 +41,7 @@ const emit = defineEmits<{
   (e: 'open-qa-storyline', dossier: StorylineDossier): void
   (e: 'back-to-today'): void
   (e: 'clear-search'): void
+  (e: 'retry'): void
 }>()
 
 const filterCat = ref<string>('all')
@@ -587,6 +588,35 @@ function resetAllFilters() {
 
       <LoadingSkeleton v-if="loading && Object.keys(storylines).length === 0" variant="grid" :count="6" />
 
+      <div
+        v-else-if="Object.keys(storylines).length === 0"
+        class="ios-card p-6 text-center space-y-2.5"
+        data-testid="tracking-empty-data"
+      >
+        <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">
+          {{ t('事件追踪数据暂未同步', 'Event tracking dossiers unavailable') }}
+        </p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          {{ t('当前未能拉取事件档案索引，请检查网络连接或点击重试。', 'Unable to fetch storyline dossiers right now. Check your connection and retry.') }}
+        </p>
+        <div class="pt-1 flex items-center justify-center gap-2">
+          <button
+            type="button"
+            @click="emit('retry')"
+            class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+          >
+            {{ t('重新加载事件追踪', 'Retry Loading Tracking') }}
+          </button>
+          <button
+            type="button"
+            @click="emit('back-to-today')"
+            class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+          >
+            {{ t('返回今日要闻', 'Back to Today') }}
+          </button>
+        </div>
+      </div>
+
       <EmptySearchState
         v-else-if="storylineList.length === 0"
         :query="props.searchQuery"
@@ -609,7 +639,7 @@ function resetAllFilters() {
                 {{ st.current_stage }}
               </span>
               <span class="text-slate-500 tabular-nums">
-                {{ t(`时间线 ${st.timeline.length} 节点 · ${st.sources.length} 出处`, `${st.timeline.length} timeline · ${st.sources.length} sources`) }}
+                {{ t(`时间线 ${(st.timeline || []).length} 节点 · ${(st.sources || []).length} 出处`, `${(st.timeline || []).length} timeline · ${(st.sources || []).length} sources`) }}
               </span>
             </div>
             <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">

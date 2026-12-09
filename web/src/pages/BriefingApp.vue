@@ -103,6 +103,7 @@ import {
   apiFetchMe,
   apiFetchPredictionArena,
   apiFetchPredictionCrowd,
+  apiFetchPublicAccessConfig,
   apiFetchPublicOverrides,
   apiGetPublicSettings,
   apiPullCloudState,
@@ -383,6 +384,7 @@ const entitiesLoaded = ref(false)
 const storylinesMap = ref<Record<string, StorylineDossier>>({})
 const storylinesLoaded = ref(false)
 const storylinesLoading = ref(false)
+let storylinesInFlight: Promise<void> | null = null
 const serverCalendarEvents = ref<CatalystEvent[]>([])
 const calendarLoaded = ref(false)
 const calendarLoading = ref(false)
@@ -401,6 +403,7 @@ const focusedEventModalEvent = ref<SmartEvent | null>(null)
 const predictionsNote = ref('')
 const predictionsLoaded = ref(false)
 const predictionsLoading = ref(false)
+let predictionsInFlight: Promise<void> | null = null
 const majorTopics = ref<MajorTopicSpotlight[]>([])
 const archivedTopics = ref<MajorTopicSpotlight[]>([])
 const topicsLoaded = ref(false)
@@ -423,6 +426,7 @@ const weeklyDigestsIndexDoc = ref<WeeklyDigestsIndexDoc | null>(null)
 const selectedWeekId = ref<string | null>(initialUrl.week || null)
 const weeklyLoading = ref(false)
 const weeklyLoaded = ref(false)
+let weeklyLoadSeq = 0
 const lastSeenWeekId = ref<string | null>(
   typeof window !== 'undefined' ? window.localStorage.getItem(WEEKLY_LAST_SEEN_KEY) : null,
 )
@@ -463,6 +467,7 @@ async function refreshSiteSettingsAndOverrides() {
     const [settingsRes, overridesRes] = await Promise.all([
       apiGetPublicSettings(),
       apiFetchPublicOverrides(),
+      apiFetchPublicAccessConfig(),
     ])
     siteSettings.value = settingsRes
     if (overridesRes) editorialOverrides.value = overridesRes
@@ -1126,14 +1131,21 @@ async function loadEntities(forceFresh = false) {
 
 async function loadStorylines(forceFresh = false) {
   if (!forceFresh && storylinesLoaded.value) return
-  storylinesLoading.value = true
-  try {
-    const res = await fetchStorylinesIndex(manifest.value, forceFresh)
-    storylinesMap.value = res.storylines
-    storylinesLoaded.value = true
-  } finally {
-    storylinesLoading.value = false
-  }
+  if (storylinesInFlight) return storylinesInFlight
+  storylinesInFlight = (async () => {
+    storylinesLoading.value = true
+    try {
+      const res = await fetchStorylinesIndex(manifest.value, forceFresh)
+      storylinesMap.value = res.storylines
+      if (Object.keys(res.storylines).length > 0 || !(manifest.value?.v3?.storylines_count)) {
+        storylinesLoaded.value = true
+      }
+    } finally {
+      storylinesLoading.value = false
+      storylinesInFlight = null
+    }
+  })()
+  return storylinesInFlight
 }
 
 async function loadCalendar(forceFresh = false) {
@@ -1253,7 +1265,17 @@ function mapDailyRowToPredictionRecord(row: DailyPredictionRow): PredictionRecor
     core_assumption: '',
     invalidation_trigger: '',
     probability_pct: Number(row.ai_prob_pct ?? 50),
-    current_judgment: row.win_rule || row.question,
+    current_judgment:
+      row.latest_progress ||
+      (row.status === 'settled'
+        ? '已客观核验结算'
+        : row.status === 'locked'
+          ? '已封盘 · 等待客观结算'
+          : '开放投票中 · 待到期后依据客观信源核验'),
+    latest_progress: row.latest_progress ?? null,
+    current_price: row.current_price ?? null,
+    quote_time_hhmm: row.quote_time_hhmm ?? null,
+    distance_to_target_pct: row.distance_to_target_pct ?? null,
     versions: [],
     settlement:
       row.status === 'settled'
@@ -1612,37 +1634,44 @@ async function handleSubmitPredictionProposal(body: {
 
 async function loadPredictions(forceFresh = false) {
   if (!forceFresh && predictionsLoaded.value) return
-  predictionsLoading.value = true
-  try {
-    const [res, arenaRes] = await Promise.all([
-      fetchPredictionsPublic(manifest.value, forceFresh),
-      apiFetchPredictionArena(authSession.value?.token).catch(() => null),
-    ])
-    seedPredictions.value = res.predictions
-    predictionsNote.value = res.note
-    if (arenaRes) {
-      dailyArenaPredictions.value = (arenaRes.daily_predictions || []).map(mapDailyRowToPredictionRecord)
-      crowdStatsMap.value = arenaRes.crowd_stats || {}
-      arenaProfile.value = arenaRes.my_profile || null
-      arenaLeaderboard.value = arenaRes.leaderboard || []
-      if (arenaRes.allowed_reason_tags?.length) {
-        arenaReasonTags.value = arenaRes.allowed_reason_tags
+  if (predictionsInFlight) return predictionsInFlight
+  predictionsInFlight = (async () => {
+    predictionsLoading.value = true
+    try {
+      const [res, arenaRes] = await Promise.all([
+        fetchPredictionsPublic(manifest.value, forceFresh),
+        apiFetchPredictionArena(authSession.value?.token, { includePublic: false }).catch(() => null),
+      ])
+      seedPredictions.value = res.predictions
+      predictionsNote.value = res.note
+      if (arenaRes) {
+        dailyArenaPredictions.value = (arenaRes.daily_predictions || []).map(mapDailyRowToPredictionRecord)
+        crowdStatsMap.value = arenaRes.crowd_stats || {}
+        arenaProfile.value = arenaRes.my_profile || null
+        arenaLeaderboard.value = arenaRes.leaderboard || []
+        if (arenaRes.allowed_reason_tags?.length) {
+          arenaReasonTags.value = arenaRes.allowed_reason_tags
+        }
+        arenaSeasonKey.value = arenaRes.season_key || ''
+        if (arenaRes.my_profile) {
+          const expMs = Date.parse(arenaRes.my_profile.bonus_qa_expires_at || '')
+          predictionBonusQaQuota.value =
+            arenaRes.my_profile.bonus_qa_quota > 0 && (Number.isNaN(expMs) || expMs > Date.now())
+              ? Number(arenaRes.my_profile.bonus_qa_quota)
+              : 0
+        }
+      } else {
+        await loadCrowdStats()
       }
-      arenaSeasonKey.value = arenaRes.season_key || ''
-      if (arenaRes.my_profile) {
-        const expMs = Date.parse(arenaRes.my_profile.bonus_qa_expires_at || '')
-        predictionBonusQaQuota.value =
-          arenaRes.my_profile.bonus_qa_quota > 0 && (Number.isNaN(expMs) || expMs > Date.now())
-            ? Number(arenaRes.my_profile.bonus_qa_quota)
-            : 0
+      if (res.predictions.length > 0 || arenaRes !== null) {
+        predictionsLoaded.value = true
       }
-    } else {
-      await loadCrowdStats()
+    } finally {
+      predictionsLoading.value = false
+      predictionsInFlight = null
     }
-    predictionsLoaded.value = true
-  } finally {
-    predictionsLoading.value = false
-  }
+  })()
+  return predictionsInFlight
 }
 
 async function ensureCategoryLoaded(cat: CategoryKey, forceFresh = false) {
@@ -1704,7 +1733,9 @@ async function loadTopics(forceFresh = false) {
     const res = await fetchMajorTopics(manifest.value, forceFresh)
     majorTopics.value = res.topics
     archivedTopics.value = res.archived_topics || []
-    topicsLoaded.value = true
+    if ((res.topics.length + (res.archived_topics?.length || 0)) > 0 || !(manifest.value?.v3?.topics_count)) {
+      topicsLoaded.value = true
+    }
   } finally {
     topicsLoading.value = false
   }
@@ -1735,12 +1766,14 @@ async function loadLiveWire(forceFresh = false) {
 
 async function loadWeeklyDigest(weekId?: string | null, forceFresh = false) {
   const targetWeek = weekId ?? selectedWeekId.value ?? null
+  const seq = ++weeklyLoadSeq
   weeklyLoading.value = true
   try {
     const [docRes, idxRes] = await Promise.all([
       fetchWeeklyDigest(targetWeek, forceFresh),
       fetchWeeklyDigestsIndex(forceFresh),
     ])
+    if (seq !== weeklyLoadSeq) return
     if (docRes) {
       weeklyDigestDoc.value = docRes
       if (!selectedWeekId.value && docRes.week_id) {
@@ -1750,9 +1783,13 @@ async function loadWeeklyDigest(weekId?: string | null, forceFresh = false) {
     if (idxRes) {
       weeklyDigestsIndexDoc.value = idxRes
     }
-    weeklyLoaded.value = true
+    if (docRes || idxRes) {
+      weeklyLoaded.value = true
+    }
   } finally {
-    weeklyLoading.value = false
+    if (seq === weeklyLoadSeq) {
+      weeklyLoading.value = false
+    }
   }
 }
 
@@ -1775,8 +1812,13 @@ async function ensureDataForTab(tab: WorkbenchTab, forceFresh = false) {
   } else if (tab === 'wire') {
     await loadLiveWire(forceFresh)
   } else if (tab === 'weekly') {
+    const needsWeekly =
+      forceFresh ||
+      !weeklyLoaded.value ||
+      !weeklyDigestDoc.value ||
+      Boolean(selectedWeekId.value && weeklyDigestDoc.value.week_id !== selectedWeekId.value)
     await Promise.all([
-      loadWeeklyDigest(selectedWeekId.value, forceFresh),
+      needsWeekly ? loadWeeklyDigest(selectedWeekId.value, forceFresh) : Promise.resolve(),
       loadPredictions(forceFresh),
       loadCalendar(forceFresh),
     ])
@@ -2366,11 +2408,11 @@ function openLibraryModal(subTab: 'saved' | 'read_later' | 'notes' = 'saved') {
 }
 
 const desktopNavItems = computed(() => [
-  { id: 'today' as WorkbenchTab, label: t('今日要闻', 'Today'), shortLabel: t('要闻', 'Today'), icon: Compass, count: !loadingAllCats.value && allCatsReady.value ? canonicalTodayEvents.value.length : 0 },
+  { id: 'today' as WorkbenchTab, label: t('今日要闻', 'Today'), shortLabel: t('要闻', 'Today'), icon: Compass, count: !loadingAllCats.value && allCatsReady.value ? visibleTodayEvents.value.length : 0 },
   { id: 'wire' as WorkbenchTab, label: t('7×24 快讯', 'Live Wire'), shortLabel: t('快讯', 'Live'), icon: Radio, count: effectiveLiveWireDoc.value?.total || 0 },
   { id: 'finance' as WorkbenchTab, label: t('股市传导', 'Markets'), shortLabel: t('股市', 'Markets'), icon: TrendingUp, count: financeImpactDoc.value?.event_impacts?.length || 0 },
   { id: 'ai_progress' as WorkbenchTab, label: t('AI 前沿', 'AI Frontier'), shortLabel: t('AI前沿', 'AI'), icon: Bot, count: aiProgressDoc.value?.timeline.length || manifest.value?.v3?.ai_progress_count || 0 },
-  { id: 'predictions' as WorkbenchTab, label: t('预测日程', 'Forecasts'), shortLabel: t('预测', 'Pred'), icon: Target, count: mergedPredictions.value.length || calendarTabTotalCount.value || 0 },
+  { id: 'predictions' as WorkbenchTab, label: t('预测日程', 'Forecasts'), shortLabel: t('预测', 'Pred'), icon: Target, count: predictionsLoaded.value ? mergedPredictions.value.length : 0 },
   { id: 'tracking' as WorkbenchTab, label: t('事件追踪', 'Tracking'), shortLabel: t('追踪', 'Track'), icon: GitBranch, count: Object.keys(storylinesMap.value).length || manifest.value?.v3?.storylines_count || 0 },
 ])
 
@@ -4087,10 +4129,11 @@ function startLiveWorkbench() {
   void loadInitial(false)
   if (!isHistoryMode.value) {
     startGlobalQuotesPolling()
-    const hasDirectR2 = Boolean(getDataBaseUrl())
     wireStreamHandle = createLiveWireController({
-      directWireUrl: hasDirectR2 ? resolveDataUrl('data/live_wire_edge.json', false) : undefined,
-      directAiUrl: hasDirectR2 ? resolveDataUrl('data/ai_progress.json', false) : undefined,
+      directWireUrl: () => (getDataBaseUrl() ? resolveDataUrl('data/live_wire_edge.json', false) : undefined),
+      directAiUrl: () => (getDataBaseUrl() ? resolveDataUrl('data/ai_progress.json', false) : undefined),
+      directWirePath: 'data/live_wire_edge.json',
+      directAiPath: 'data/ai_progress.json',
       shouldPreferDirectR2: () => Boolean(getDataBaseUrl()) && siteAccessMode.value !== 'private_gate',
       allowStaticFallback: () => siteAccessMode.value !== 'private_gate',
       fetchStaticFallback: () => fetchLiveWire(manifest.value, true),
@@ -4821,6 +4864,7 @@ onBeforeUnmount(() => {
           @open-auth="openAuthModal()"
           @open-echo-share-card="openEchoChamberShareCard"
           @share-poster="openEventBriefShareCard"
+          @refresh-topics="loadTopics(true)"
         >
           <template #pillars>
             <div class="space-y-3">
@@ -5402,6 +5446,7 @@ onBeforeUnmount(() => {
             @open-qa-storyline="openQaForStoryline"
             @back-to-today="switchTab('today')"
             @clear-search="clearFilters"
+            @retry="loadStorylines(true)"
           />
         </div>
       </template>
@@ -6301,7 +6346,7 @@ onBeforeUnmount(() => {
     <!-- Floating Quick Navigation Buttons: Jump to Unread + Back to Top (tucked low above tab bar so card titles never get covered) -->
     <div
       v-if="showFloatingNav"
-      class="fixed right-2 bottom-[66px] md:right-5 md:bottom-6 z-20 flex flex-col gap-1.5 opacity-90 hover:opacity-100 transition-opacity"
+      class="fixed left-3 bottom-[68px] md:left-auto md:right-5 md:bottom-6 z-20 flex flex-row md:flex-col gap-1.5 opacity-90 hover:opacity-100 transition-opacity"
     >
       <button
         v-if="activeTab === 'today' || activeTab === 'briefing'"

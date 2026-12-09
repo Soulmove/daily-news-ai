@@ -20,7 +20,12 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from .gemini_pool import call_gemini_json, call_gemini_raw, collect_api_key_slots
+from .gemini_pool import (
+    call_gemini_json,
+    call_gemini_raw,
+    collect_api_key_slots,
+    is_tool_grounding_available,
+)
 from .manifest import atomic_write_json, load_json_if_exists
 from .time_utils import now_shanghai, parse_iso_datetime, to_iso_shanghai
 
@@ -271,13 +276,16 @@ def build_model_comparison_matrix(root: Path, *, generated_at_iso: str = "") -> 
     """Build or refresh global top 14 flagship LLM comparison matrix via Gemini Search Grounding."""
     cache_path = root / "data" / "model_matrix_cache.json"
     cached = load_json_if_exists(cache_path, default={}) or {}
+    now_ts = time.time()
     if isinstance(cached, dict) and isinstance(cached.get("matrix"), list) and len(cached["matrix"]) >= 12:
-        age = time.time() - float(cached.get("ts") or 0)
+        age = now_ts - float(cached.get("ts") or 0)
         if age < 24 * 3600:
             return cached["matrix"]
 
     baseline = _baseline_model_comparison_matrix()
-    if not collect_api_key_slots():
+    if isinstance(cached, dict) and float(cached.get("retry_after_ts") or 0) > now_ts:
+        return baseline
+    if not collect_api_key_slots() or not is_tool_grounding_available("google_search", base_dir=root):
         return baseline
 
     prompt = (
@@ -290,14 +298,13 @@ def build_model_comparison_matrix(root: Path, *, generated_at_iso: str = "") -> 
     res = call_gemini_raw(
         scope="deep_ai_matrix",
         prompt=prompt,
-        models=("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"),
+        models=("gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"),
         temperature=0.15,
         max_output_tokens=16384,
         timeout_ms=25_000,
         tools=_google_search_tools(),
         base_dir=root,
     )
-    matrix = baseline
     if res.ok and res.text:
         parsed = _extract_json_block(res.text, expect_list=True)
         if isinstance(parsed, list) and len(parsed) >= 10:
@@ -307,9 +314,17 @@ def build_model_comparison_matrix(root: Path, *, generated_at_iso: str = "") -> 
                     continue
                 cleaned.append({k: strip_colored_emojis(str(row.get(k) or "")) for k in baseline[0].keys()})
             if len(cleaned) >= 10:
-                matrix = cleaned
-                atomic_write_json(cache_path, {"ts": time.time(), "updated_at": generated_at_iso, "matrix": matrix})
-    return matrix
+                atomic_write_json(cache_path, {"ts": time.time(), "updated_at": generated_at_iso, "matrix": cleaned})
+                return cleaned
+    backoff_doc: Dict[str, Any] = {
+        "ts": cached.get("ts", 0) if isinstance(cached, dict) else 0,
+        "updated_at": generated_at_iso,
+        "retry_after_ts": time.time() + 6 * 3600,
+    }
+    if isinstance(cached, dict) and isinstance(cached.get("matrix"), list):
+        backoff_doc["matrix"] = cached["matrix"]
+    atomic_write_json(cache_path, backoff_doc)
+    return baseline
 
 
 _TOOL_DOMAIN_PROFILES: Dict[str, Tuple[str, str, str]] = {
@@ -416,42 +431,61 @@ def enrich_tools_with_ai_comparison(
     cache_path = root / "data" / "tools_enrichment_cache.json"
     cached = load_json_if_exists(cache_path, default={}) or {}
     profiles_cache: Dict[str, Dict[str, str]] = dict(cached.get("profiles") or {}) if isinstance(cached, dict) else {}
+    retry_after_ts = float(cached.get("retry_after_ts") or 0) if isinstance(cached, dict) else 0.0
 
-    # Seed missing non-cached tools via Gemini batch if keys exist & missing > 2
+    # Seed missing non-cached tools via Tier-2 JSON (no Search Grounding required)
     missing_names = [
         {"tool_id": str(t.get("tool_id") or ""), "name": str(t.get("name") or ""), "repo": str(t.get("repo") or ""), "summary": str(t.get("summary") or "")[:90]}
         for t in tools
         if str(t.get("tool_id") or "") not in profiles_cache
         and not any(k in f"{t.get('name','')} {t.get('repo','')}".lower() for k in _TOOL_DOMAIN_PROFILES)
     ]
-    if missing_names and collect_api_key_slots():
+    if missing_names and retry_after_ts <= time.time() and collect_api_key_slots():
         prompt = (
-            f"请结合搜索为下列 {len(missing_names[:14])} 个开源 AI 工具/模型权重分别撰写**完全差异化、禁止套话、禁止 Emoji** 的选型对比字段。\n"
+            f"请直接根据下列 {len(missing_names[:14])} 个开源 AI 工具/模型权重的名称、仓库与简介，分别撰写**完全差异化、禁止套话、禁止 Emoji** 的选型对比字段。\n"
             f"输入列表：{json.dumps(missing_names[:14], ensure_ascii=False)}\n"
-            "输出严格 JSON 数组，每项字段：\n"
+            "只输出严格 JSON 数组，每项字段：\n"
             '{"tool_id":"原样传入","pain_point":"45字内核心解决痛点","best_for":"35字内最适用场景","comparison_note":"45字内与同类项目的关键差异"}'
         )
-        res = call_gemini_raw(
+        res = call_gemini_json(
             scope="deep_github_tools",
             prompt=prompt,
-            models=("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"),
+            tier="tier2",
             temperature=0.2,
             max_output_tokens=16384,
-            timeout_ms=25_000,
-            tools=_google_search_tools(),
+            timeout_ms=30_000,
             base_dir=root,
         )
-        if res.ok and res.text:
-            parsed = _extract_json_block(res.text, expect_list=True)
-            if isinstance(parsed, list):
-                for row in parsed:
-                    if isinstance(row, dict) and row.get("tool_id"):
-                        profiles_cache[str(row["tool_id"])] = {
-                            "pain_point": strip_colored_emojis(str(row.get("pain_point") or "")),
-                            "best_for": strip_colored_emojis(str(row.get("best_for") or "")),
-                            "comparison_note": strip_colored_emojis(str(row.get("comparison_note") or "")),
-                        }
-                atomic_write_json(cache_path, {"ts": time.time(), "updated_at": generated_at_iso, "profiles": profiles_cache})
+        parsed = None
+        if res.ok:
+            if isinstance(res.data, list):
+                parsed = res.data
+            elif isinstance(res.data, dict) and isinstance(res.data.get("items"), list):
+                parsed = res.data["items"]
+            elif res.text:
+                parsed = _extract_json_block(res.text, expect_list=True)
+        updated_cnt = 0
+        if isinstance(parsed, list):
+            for row in parsed:
+                if isinstance(row, dict) and row.get("tool_id"):
+                    profiles_cache[str(row["tool_id"])] = {
+                        "pain_point": strip_colored_emojis(str(row.get("pain_point") or "")),
+                        "best_for": strip_colored_emojis(str(row.get("best_for") or "")),
+                        "comparison_note": strip_colored_emojis(str(row.get("comparison_note") or "")),
+                    }
+                    updated_cnt += 1
+        if updated_cnt > 0:
+            atomic_write_json(cache_path, {"ts": time.time(), "updated_at": generated_at_iso, "profiles": profiles_cache})
+        else:
+            atomic_write_json(
+                cache_path,
+                {
+                    "ts": cached.get("ts", 0) if isinstance(cached, dict) else 0,
+                    "updated_at": generated_at_iso,
+                    "retry_after_ts": time.time() + 2 * 3600,
+                    "profiles": profiles_cache,
+                },
+            )
 
     enriched: List[Dict[str, Any]] = []
     for t in tools:

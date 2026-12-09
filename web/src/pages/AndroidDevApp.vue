@@ -32,6 +32,7 @@ import {
   type AuthSession,
 } from '../core/auth'
 import { setAppLang } from '../core/i18n'
+import { resolveDataUrl } from '../core/dataBase'
 import {
   buildAndroidDebugUrl,
   clearAndroidAppShellFlag,
@@ -500,7 +501,7 @@ async function runNetworkProbes() {
     { name: 'AI 前沿接口', path: `${apiBase}/api/ai-progress/latest`, method: 'GET' },
     { name: '市场延迟行情', path: `${apiBase}/api/market/quotes`, method: 'GET' },
     { name: '安卓安装包 APK', path: getApkDownloadUrl(), method: 'HEAD' },
-    { name: 'RSS 订阅源', path: './feed.xml', method: 'HEAD' },
+    { name: 'RSS 订阅源', path: resolveDataUrl('feed.xml', false), method: 'HEAD' },
   ]
   const out: ProbeResult[] = []
   for (const tgt of targets) {

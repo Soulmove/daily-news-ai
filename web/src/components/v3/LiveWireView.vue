@@ -5,14 +5,13 @@ import EmptySearchState from '../EmptySearchState.vue'
 import LoadingSkeleton from '../LoadingSkeleton.vue'
 import SmartTime from '../SmartTime.vue'
 import type { LiveWireDoc, LiveWireItem, WatchlistItem } from '../../core/types'
-import { dedupeAndMergeWireItems } from '../../core/wireDedup'
+import { dedupeAndMergeWireItems, getWireTimeBucket } from '../../core/wireDedup'
 import type { WireTransportMode } from '../../core/wireStream'
 import { extractHeadlineQualifiers, resolveEvidenceTierBadge } from '../../core/evidence'
 import { centerPillIntoView } from '../../core/dom'
 import { formatWireHeadline, pickBiText, stripMarkdownArtifacts, t, translateSourceName, truncateAtSentence } from '../../core/i18n'
 import { normalizeExternalUrl } from '../../core/legacyAdapter'
 import { matchesSmartQuery } from '../../core/search'
-import { formatShanghaiDateOnly, parseTimestampMs } from '../../core/time'
 import { markAllWireRead, markWireRead, wireReadIdSet } from '../../core/uiPrefs'
 
 const props = defineProps<{
@@ -93,35 +92,12 @@ const unreadIds = computed(() =>
   filtered.value.filter((it) => !wireReadIdSet.value.has(it.id)).map((it) => it.id),
 )
 
-// Time grouping (Asia/Shanghai): 今天下午 / 今天上午 / 昨天 / 更早
+// Time grouping (Asia/Shanghai): 今天深夜 / 今天晚间 / 今天下午 / 今天上午 / 今天凌晨 / 昨天 / 更早
 interface WireGroup {
   id: string
   label: string
   shortLabel: string
   items: LiveWireItem[]
-}
-
-function getTimeBucket(iso: string | undefined, nowMsVal: number): { id: string; label: string; shortLabel: string } {
-  const ms = parseTimestampMs(iso)
-  if (ms === null) {
-    return { id: 'earlier', label: t('更早', 'Earlier'), shortLabel: t('早', 'Old') }
-  }
-  const todayStr = formatShanghaiDateOnly(new Date(nowMsVal).toISOString())
-  const yesterdayStr = formatShanghaiDateOnly(new Date(nowMsVal - 86_400_000).toISOString())
-  const itemDate = formatShanghaiDateOnly(new Date(ms).toISOString())
-
-  if (itemDate === todayStr) {
-    // Shanghai hour = UTC hour + 8 mod 24
-    const shHour = (new Date(ms).getUTCHours() + 8) % 24
-    if (shHour >= 12) {
-      return { id: 'today_pm', label: t('今天下午', 'Today PM'), shortLabel: t('午', 'PM') }
-    }
-    return { id: 'today_am', label: t('今天上午', 'Today AM'), shortLabel: t('早', 'AM') }
-  }
-  if (itemDate === yesterdayStr) {
-    return { id: 'yesterday', label: t('昨天', 'Yesterday'), shortLabel: t('昨', 'Yst') }
-  }
-  return { id: 'earlier', label: t('更早', 'Earlier'), shortLabel: t('前', 'Old') }
 }
 
 // Lightweight virtual windowing for long wire streams (renders visible slice + generous overscan)
@@ -155,9 +131,9 @@ type VirtualRow =
 
 const grouped = computed<WireGroup[]>(() => {
   const map = new Map<string, WireGroup>()
-  const order = ['today_pm', 'today_am', 'yesterday', 'earlier']
+  const order = ['today_late', 'today_evening', 'today_pm', 'today_am', 'today_dawn', 'yesterday', 'earlier']
   for (const it of filtered.value) {
-    const b = getTimeBucket(it.published_at, effectiveNowMs.value)
+    const b = getWireTimeBucket(it.published_at, effectiveNowMs.value)
     let g = map.get(b.id)
     if (!g) {
       g = { id: b.id, label: b.label, shortLabel: b.shortLabel, items: [] }
@@ -179,7 +155,7 @@ const flatRows = computed<VirtualRow[]>(() => {
   return rows
 })
 
-const shouldVirtualize = computed(() => flatRows.value.length > 40)
+const shouldVirtualize = computed(() => flatRows.value.length > 160)
 
 const virtualWindow = computed(() => {
   const total = flatRows.value.length
@@ -292,7 +268,7 @@ function clearAll() {
   >
     <!-- Ultra-Slim Single-Row iOS Segmented Filter Bar (Smart Sticky on <768px) -->
     <div class="mobile-sticky-subbar flex items-center justify-between gap-2" data-testid="wire-sticky-subbar">
-      <div class="ios-segmented flex-1 sm:flex-initial overflow-x-auto no-scrollbar scroll-fade-x">
+      <div class="ios-segmented min-w-0 flex-1 sm:flex-initial sm:flex-wrap overflow-x-auto sm:overflow-visible no-scrollbar scroll-fade-x pr-5 sm:pr-0.5">
         <button
           v-for="tab in ([
             { k: 'all', label: t('全部', 'All') },
@@ -307,7 +283,7 @@ function clearAll() {
           :key="tab.k"
           type="button"
           @click="(e) => { catFilter = tab.k; centerPillIntoView(e) }"
-          class="mobile-pressable ios-segmented-btn flex-1 sm:flex-initial min-h-[34px] px-2.5 sm:px-3 whitespace-nowrap inline-flex items-center justify-center gap-1.5 shrink-0"
+          class="mobile-pressable ios-segmented-btn flex-none min-h-[34px] px-2.5 sm:px-3 whitespace-nowrap inline-flex items-center justify-center gap-1.5 shrink-0"
           :class="
             catFilter === tab.k
               ? tab.k === 'high' || tab.k === 'major'

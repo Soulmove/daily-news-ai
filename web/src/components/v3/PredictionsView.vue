@@ -483,17 +483,58 @@ function humanVsAiOutcome(rec: PredictionRecord): 'human_win' | 'ai_win' | 'tie'
   return 'tie'
 }
 
-const categoryCounts = computed(() => {
-  const live = props.predictions.filter((p) => p.mode === 'live')
-  return {
-    all: props.predictions.length,
-    tech_ai: live.filter((p) => inferPredictionCategory(p) === 'tech_ai').length,
-    market: live.filter((p) => inferPredictionCategory(p) === 'market').length,
-    macro: live.filter((p) => inferPredictionCategory(p) === 'macro').length,
-    global_space: live.filter((p) => inferPredictionCategory(p) === 'global_space').length,
-    settled: props.predictions.filter((p) => p.status === 'settled' || Boolean(p.settlement)).length,
+function formatLatestProgress(rec: PredictionRecord): string {
+  if (rec.latest_progress && rec.latest_progress.trim()) {
+    return cleanPredText(rec.latest_progress)
   }
-})
+  if (rec.settlement?.note && (rec.status === 'settled' || Boolean(rec.settlement))) {
+    return cleanPredText(rec.settlement.note)
+  }
+  const judg = cleanPredText(pickBiText(rec.current_judgment, (rec as any).current_judgment_en))
+  const win = cleanPredText(rec.win_rule)
+  if (judg && judg !== win && judg !== cleanPredText(rec.question)) {
+    return judg
+  }
+  const quote = resolveQuoteForPrediction(rec)
+  if (quote) {
+    const refTarget = Number(rec.target_price ?? rec.base_price ?? 0)
+    const gap = refTarget > 0
+      ? Number((((Number(quote.price) - refTarget) / refTarget) * 100).toFixed(2))
+      : null
+    const timeHint = rec.quote_time_hhmm ? ` (${rec.quote_time_hhmm})` : ''
+    const gapText = gap !== null
+      ? t(` · 距参考目标 ${gap >= 0 ? '+' : ''}${gap}%`, ` · ${gap >= 0 ? '+' : ''}${gap}% vs target`)
+      : ''
+    return t(
+      `当前参考 ${quote.ticker} ${quote.price}${timeHint}${gapText}`,
+      `Live ref ${quote.ticker} ${quote.price}${timeHint}${gapText}`,
+    )
+  }
+  if (rec.current_price != null && Number.isFinite(Number(rec.current_price))) {
+    const label = rec.ticker || rec.target_entity || t('标的', 'Ref')
+    const timeHint = rec.quote_time_hhmm ? ` (${rec.quote_time_hhmm})` : ''
+    const dist = rec.distance_to_target_pct != null
+      ? t(` · 距参考目标 ${rec.distance_to_target_pct >= 0 ? '+' : ''}${rec.distance_to_target_pct}%`, ` · ${rec.distance_to_target_pct >= 0 ? '+' : ''}${rec.distance_to_target_pct}% vs target`)
+      : ''
+    return t(
+      `当前参考 ${label} ${rec.current_price}${timeHint}${dist}`,
+      `Live ref ${label} ${rec.current_price}${timeHint}${dist}`,
+    )
+  }
+  if (isRecLocked(rec)) {
+    return t('已封盘 · 等待客观信源核验结算', 'Locked · Awaiting objective verification')
+  }
+  return t('开放投票中 · 待到期后依据一手信源核验', 'Open for voting · Verified after expiry')
+}
+
+const categoryCounts = computed(() => ({
+  all: props.predictions.length,
+  tech_ai: props.predictions.filter((p) => inferPredictionCategory(p) === 'tech_ai').length,
+  market: props.predictions.filter((p) => inferPredictionCategory(p) === 'market').length,
+  macro: props.predictions.filter((p) => inferPredictionCategory(p) === 'macro').length,
+  global_space: props.predictions.filter((p) => inferPredictionCategory(p) === 'global_space').length,
+  settled: props.predictions.filter((p) => p.status === 'settled' || Boolean(p.settlement)).length,
+}))
 
 const filteredRecords = computed(() => {
   const q = (props.searchQuery || '').trim().toLowerCase()
@@ -502,7 +543,6 @@ const filteredRecords = computed(() => {
     if (categoryFilter.value === 'settled') {
       if (!isSettled) return false
     } else if (categoryFilter.value !== 'all') {
-      if (p.mode !== 'live') return false
       if (inferPredictionCategory(p) !== categoryFilter.value) return false
     }
     if (q) {
@@ -1525,7 +1565,7 @@ function submitSettle(id: string) {
                 <strong>{{ t('落空条件（猜错）：', 'Lose Rule (No): ') }}</strong>{{ cleanPredText(rec.lose_rule) }}
               </div>
               <div class="text-slate-700 dark:text-slate-200">
-                <strong>{{ t('当前最新进展：', 'Latest Update: ') }}</strong>{{ cleanPredText(pickBiText(rec.current_judgment, (rec as any).current_judgment_en)) }}
+                <strong>{{ t('当前最新进展：', 'Latest Update: ') }}</strong>{{ formatLatestProgress(rec) }}
               </div>
             </div>
           </div>

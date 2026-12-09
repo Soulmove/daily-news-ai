@@ -24,7 +24,11 @@ import SmartTime from '../SmartTime.vue'
 import { getApiBase } from '../../core/auth'
 import { extractHeadlineQualifiers, resolveEvidenceTierBadge } from '../../core/evidence'
 import { pickBiText, t, translatePortfolioSector, translateSourceName } from '../../core/i18n'
-import { normalizeExternalUrl } from '../../core/legacyAdapter'
+import {
+  isGoogleNewsRedirectUrl,
+  normalizeExternalUrl,
+  sortDirectSourcesFirst,
+} from '../../core/legacyAdapter'
 import { getReactionSummary, loadReactionsBatch, toggleStructuredReaction } from '../../core/reactionsStore'
 import { matchesSmartQuery } from '../../core/search'
 import { globalQuotesStore, refreshGlobalQuotes } from '../../core/quotesStore'
@@ -50,6 +54,26 @@ import type {
   PortfolioConfig,
   ResearchNote,
 } from '../../core/types'
+
+function resolvePrimaryImpactSource(item: EventMarketImpact): { url: string | null; isGoogleNews: boolean } {
+  const sorted = sortDirectSourcesFirst(
+    (item.sources || []).filter((s) => Boolean(normalizeExternalUrl(s?.url))),
+  )
+  const firstDirect = sorted.find((s) => !isGoogleNewsRedirectUrl(s?.url))
+  const mainNorm = normalizeExternalUrl(item.source_url)
+  if (mainNorm && !isGoogleNewsRedirectUrl(mainNorm)) {
+    return { url: mainNorm, isGoogleNews: false }
+  }
+  const directUrl = normalizeExternalUrl(firstDirect?.url)
+  if (directUrl) {
+    return { url: directUrl, isGoogleNews: false }
+  }
+  const fallbackNorm = mainNorm || normalizeExternalUrl(sorted[0]?.url)
+  return {
+    url: fallbackNorm,
+    isGoogleNews: Boolean(fallbackNorm && isGoogleNewsRedirectUrl(fallbackNorm)),
+  }
+}
 
 const props = defineProps<{
   doc: FinanceImpactDoc | null
@@ -1011,16 +1035,18 @@ watch(
                 {{ pickBiText(item.event_summary || item.one_liner, item.event_summary_en || item.one_liner_en) }}
               </p>
               <div v-if="(item.sources || []).length > 0" class="flex flex-wrap gap-2 pt-0.5">
-                <template v-for="(src, sidx) in item.sources" :key="src.url || sidx">
+                <template v-for="(src, sidx) in sortDirectSourcesFirst(item.sources || [])" :key="src.url || sidx">
                   <a
                     v-if="normalizeExternalUrl(src.url)"
                     :href="normalizeExternalUrl(src.url)!"
                     target="_blank"
                     rel="noopener noreferrer"
                     @click.stop="item.event_id && emit('mark-read-event-id', item.event_id)"
+                    :title="isGoogleNewsRedirectUrl(src.url) ? t('外媒聚合跳转链（国内免梯可能无法直开）', 'Google News redirect link') : undefined"
                     class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800 text-[11px] text-blue-700 dark:text-blue-300 hover:underline"
                   >
                     <span>{{ translateSourceName(src.source_name, item.event_title) }}</span>
+                    <span v-if="isGoogleNewsRedirectUrl(src.url)" class="text-[9.5px] text-amber-600 dark:text-amber-400">{{ t('(外媒聚合)', '(Aggregator)') }}</span>
                     <ExternalLink class="w-3 h-3" />
                   </a>
                   <span
@@ -1046,14 +1072,15 @@ watch(
                 <span>{{ inlineBriefId === item.id ? t('收起原简报', 'Hide Brief') : t('原简报', 'Brief') }}</span>
               </button>
               <a
-                v-if="normalizeExternalUrl(item.source_url)"
-                :href="normalizeExternalUrl(item.source_url)!"
+                v-if="resolvePrimaryImpactSource(item).url"
+                :href="resolvePrimaryImpactSource(item).url!"
                 target="_blank"
                 rel="noopener noreferrer"
                 @click.stop="item.event_id && emit('mark-read-event-id', item.event_id)"
+                :title="resolvePrimaryImpactSource(item).isGoogleNews ? t('外媒聚合跳转链（国内免梯可能无法直开）', 'Google News redirect link') : undefined"
                 class="inline-flex items-center gap-1 px-2 min-h-[34px] sm:min-h-[26px] rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600"
               >
-                <span>{{ t('原文', 'Source') }}</span>
+                <span>{{ resolvePrimaryImpactSource(item).isGoogleNews ? t('外媒聚合', 'Aggregator') : t('原文', 'Source') }}</span>
                 <ExternalLink class="w-3 h-3" />
               </a>
               <span

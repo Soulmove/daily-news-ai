@@ -17,7 +17,12 @@ import SmartTime from '../SmartTime.vue'
 import { appLang, pickBiText, t, translateSourceName } from '../../core/i18n'
 import { centerPillIntoView } from '../../core/dom'
 import { stripEmoji } from '../../core/icons'
-import { normalizeExternalUrl, unwrapRawDictText } from '../../core/legacyAdapter'
+import {
+  isGoogleNewsRedirectUrl,
+  normalizeExternalUrl,
+  sortDirectSourcesFirst,
+  unwrapRawDictText,
+} from '../../core/legacyAdapter'
 import { matchesSmartQuery } from '../../core/search'
 import { lockBodyScroll, triggerHaptic, unlockBodyScroll } from '../../core/uiPrefs'
 import type { AiModelLineageNode, AiProgressDoc, AiProgressItem, ManifestV2 } from '../../core/types'
@@ -62,6 +67,62 @@ const activeDoc = computed<AiProgressDoc | null>(() => props.doc)
 
 function isFirstHandItem(it: { is_first_hand?: boolean; source_tier?: string }): boolean {
   return Boolean(it.is_first_hand || it.source_tier === 'first_party')
+}
+
+const COMMERCIAL_OR_INCIDENT_RE =
+  /宕机|故障|中断|报错|崩了|股价|市值|大涨|大跌|涨幅|起诉|诉讼|法院|判决|反垄断|裁员|离职|挖角|收购|融资|ipo|财报|营收|业绩|估值|outage|downtime|lawsuit|sued|court|antitrust|layoff|stock|shares|valuation|funding|revenue|earnings/i
+const EXPLICIT_RELEASE_RE =
+  /发布|推出|上线|开源|预览|正式版|新模型|版本升级|weights|release|launch|preview|introduc|announcing|unveil|\bv\d+(?:\.\d+)?\b/i
+
+function resolveAiItemDimension(item: AiProgressItem): { dim: string; labelZh: string; labelEn: string } {
+  const rawDim = String(item.milestone_dim || '').trim()
+  const rawLabelZh = stripEmoji(item.milestone_dim_label || '')
+  const rawLabelEn = stripEmoji(item.milestone_dim_label_en || '')
+  const hay = `${item.title || ''} ${item.title_en || ''} ${item.what_it_does || ''} ${item.what_it_does_en || ''}`
+
+  if (rawDim === 'flagship_release' || rawLabelZh === '旗舰模型发布') {
+    if (COMMERCIAL_OR_INCIDENT_RE.test(hay) && !EXPLICIT_RELEASE_RE.test(hay)) {
+      return {
+        dim: 'commercial_governance',
+        labelZh: '行业与商业动态',
+        labelEn: 'Industry & Market',
+      }
+    }
+    if (!EXPLICIT_RELEASE_RE.test(hay)) {
+      const catZh = stripEmoji(item.category || '')
+      return {
+        dim: rawDim || 'model_update',
+        labelZh: catZh && catZh !== '旗舰模型发布' ? catZh : 'AI 动态',
+        labelEn: stripEmoji(item.category_en || '') || 'AI Update',
+      }
+    }
+  }
+
+  return {
+    dim: rawDim,
+    labelZh: rawLabelZh || stripEmoji(item.category || ''),
+    labelEn: rawLabelEn || stripEmoji(item.category_en || ''),
+  }
+}
+
+function resolvePrimaryAiSource(item: AiProgressItem): { url: string | null; isGoogleNews: boolean } {
+  const sorted = sortDirectSourcesFirst(
+    (item.related_sources || []).filter((rs) => Boolean(normalizeExternalUrl(rs?.url))),
+  )
+  const firstDirect = sorted.find((rs) => !isGoogleNewsRedirectUrl(rs?.url))
+  const mainNorm = normalizeExternalUrl(item.source_url)
+  if (mainNorm && !isGoogleNewsRedirectUrl(mainNorm)) {
+    return { url: mainNorm, isGoogleNews: false }
+  }
+  const directUrl = normalizeExternalUrl(firstDirect?.url)
+  if (directUrl) {
+    return { url: directUrl, isGoogleNews: false }
+  }
+  const fallbackNorm = mainNorm || normalizeExternalUrl(sorted[0]?.url)
+  return {
+    url: fallbackNorm,
+    isGoogleNews: Boolean(fallbackNorm && isGoogleNewsRedirectUrl(fallbackNorm)),
+  }
 }
 
 function scrubDisplayText(text: string | null | undefined): string {
@@ -159,7 +220,7 @@ const baseFilteredTimeline = computed<AiProgressItem[]>(() => {
     if (regionFilter.value === '国内' && it.region !== '国内') return false
     if (regionFilter.value === '开源' && !it.is_open_source) return false
     if (regionFilter.value === '一手' && !isFirstHandItem(it)) return false
-    if (dimFilter.value !== 'all' && it.milestone_dim !== dimFilter.value) return false
+    if (dimFilter.value !== 'all' && resolveAiItemDimension(it).dim !== dimFilter.value) return false
     if (!q) return true
     return matchesSmartQuery(`${it.title} ${it.title_en || ''} ${it.what_it_does} ${it.company_name}`, q)
   })
@@ -601,7 +662,7 @@ function resetLocalFilters() {
           </div>
 
           <div v-else class="px-3.5 py-2 border-b border-black/[0.05] dark:border-white/[0.06] bg-gradient-to-r from-[#007AFF]/[0.05] via-transparent to-emerald-500/[0.04]">
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-fade-x whitespace-nowrap">
+            <div class="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar scroll-fade-x pr-5 sm:pr-0 whitespace-nowrap">
               <span class="text-[11px] font-semibold text-zinc-600 dark:text-zinc-300 inline-flex items-center gap-1 mr-0.5 shrink-0">
                 <Sparkles class="w-3.5 h-3.5 text-[#007AFF]" :stroke-width="1.75" />
                 <span>{{ t('热门巨头演进谱系：', 'Giant Lineages:') }}</span>
@@ -694,10 +755,10 @@ function resetLocalFilters() {
                       {{ item.company_name }}
                     </span>
                     <span
-                      v-if="item.milestone_dim_label"
+                      v-if="resolveAiItemDimension(item).labelZh || resolveAiItemDimension(item).labelEn"
                       class="shrink-0 px-1.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-[10px] font-medium whitespace-nowrap"
                     >
-                      {{ stripEmoji(pickBiText(item.milestone_dim_label, item.milestone_dim_label_en)) }}
+                      {{ pickBiText(resolveAiItemDimension(item).labelZh, resolveAiItemDimension(item).labelEn) }}
                     </span>
                     <span
                       v-if="(item.related_sources?.length || 0) > 1"
@@ -717,14 +778,15 @@ function resetLocalFilters() {
                       {{ t('简报', 'Brief') }}
                     </button>
                     <a
-                      v-if="normalizeExternalUrl(item.source_url)"
-                      :href="normalizeExternalUrl(item.source_url)!"
+                      v-if="resolvePrimaryAiSource(item).url"
+                      :href="resolvePrimaryAiSource(item).url!"
                       target="_blank"
                       rel="noopener noreferrer"
                       @click.stop="item.event_id && emit('mark-read-event-id', item.event_id)"
+                      :title="resolvePrimaryAiSource(item).isGoogleNews ? t('外媒聚合跳转链（国内免梯可能无法直开）', 'Google News redirect link') : undefined"
                       class="inline-flex items-center gap-0.5 px-1.5 min-h-[28px] rounded-lg text-[11px] text-violet-600 dark:text-violet-400 hover:underline font-medium whitespace-nowrap"
                     >
-                      <span>{{ t('原文', 'Link') }}</span>
+                      <span>{{ resolvePrimaryAiSource(item).isGoogleNews ? t('外媒聚合', 'Aggregator') : t('原文', 'Link') }}</span>
                       <ExternalLink class="w-3 h-3" />
                     </a>
                     <button
@@ -769,18 +831,20 @@ function resetLocalFilters() {
                 </p>
                 <div v-if="(item.related_sources?.length || 0) > 0" class="flex flex-wrap items-center gap-1.5 pt-0.5">
                   <span class="text-[11px] font-medium text-zinc-400">{{ t('多源对照：', 'Sources:') }}</span>
-                  <template v-for="(rs, rIdx) in item.related_sources" :key="rIdx">
+                  <template v-for="(rs, rIdx) in sortDirectSourcesFirst(item.related_sources || [])" :key="rIdx">
                     <a
                       v-if="normalizeExternalUrl(rs.url)"
                       :href="normalizeExternalUrl(rs.url)!"
                       target="_blank"
                       rel="noopener noreferrer"
                       @click.stop="item.event_id && emit('mark-read-event-id', item.event_id)"
+                      :title="isGoogleNewsRedirectUrl(rs.url) ? t('外媒聚合跳转链（国内免梯可能无法直开）', 'Google News redirect link') : undefined"
                       class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white dark:bg-zinc-900 border border-black/[0.08] dark:border-white/[0.1] text-[11px] hover:underline whitespace-nowrap"
                       :class="rs.is_first_hand ? 'text-emerald-700 dark:text-emerald-300 font-semibold' : 'text-zinc-600 dark:text-zinc-300'"
                     >
                       <span>{{ translateSourceName(rs.source_name, item.title) }}</span>
                       <span v-if="rs.is_first_hand" class="text-[9px]">(一手)</span>
+                      <span v-else-if="isGoogleNewsRedirectUrl(rs.url)" class="text-[9px] text-amber-600 dark:text-amber-400">({{ t('外媒聚合', 'Aggregator') }})</span>
                       <ExternalLink class="w-2.5 h-2.5" />
                     </a>
                     <span

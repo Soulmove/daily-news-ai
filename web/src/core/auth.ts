@@ -2,7 +2,8 @@
  * Account authentication, OTP verification, tiered Admin RBAC & encrypted cloud sync client for 镜信 (MirrorBrief).
  */
 
-import { resolveDataUrl } from './dataBase'
+import { setRuntimeDataFallbackBaseUrl } from './dataBase'
+import { fetchJson } from './fetcher'
 import { t } from './i18n'
 
 export type UserRole = 'super_admin' | 'admin' | 'user'
@@ -369,18 +370,43 @@ export async function apiFetchMyFeedback(token?: string | null): Promise<{ items
   }
 }
 
+let overridesInFlight: Promise<import('./overrides').EditorialOverridesDoc | null> | null = null
+let lastOverridesDoc: import('./overrides').EditorialOverridesDoc | null = null
+let lastOverridesAt = 0
+
 export async function apiFetchPublicOverrides(): Promise<import('./overrides').EditorialOverridesDoc | null> {
-  try {
-    return await apiRequest<import('./overrides').EditorialOverridesDoc>('/api/public/overrides', { method: 'GET' })
-  } catch {
-    try {
-      const res = await fetch(resolveDataUrl('data/editorial_overrides.json', true), { cache: 'no-store' })
-      if (!res.ok) return null
-      return (await res.json()) as import('./overrides').EditorialOverridesDoc
-    } catch {
-      return null
-    }
+  if (lastOverridesDoc && Date.now() - lastOverridesAt < 2000) {
+    return lastOverridesDoc
   }
+  if (overridesInFlight) return overridesInFlight
+  overridesInFlight = (async () => {
+    try {
+      const res = await apiRequest<import('./overrides').EditorialOverridesDoc>('/api/public/overrides', { method: 'GET' })
+      if (res) {
+        lastOverridesDoc = res
+        lastOverridesAt = Date.now()
+      }
+      return res
+    } catch {
+      try {
+        const res = await fetchJson<import('./overrides').EditorialOverridesDoc>('data/editorial_overrides.json', {
+          noStore: true,
+          cacheBust: true,
+          timeoutMs: 6000,
+        })
+        if (res) {
+          lastOverridesDoc = res
+          lastOverridesAt = Date.now()
+        }
+        return res
+      } catch {
+        return null
+      }
+    } finally {
+      overridesInFlight = null
+    }
+  })()
+  return overridesInFlight
 }
 
 export async function apiFetchPredictionCrowd(token?: string | null): Promise<{
@@ -450,6 +476,10 @@ export interface DailyPredictionRow {
   settled_at: string | null
   proposer_user_id: number | null
   proposer_username: string
+  latest_progress?: string
+  current_price?: number | null
+  quote_time_hhmm?: string | null
+  distance_to_target_pct?: number | null
 }
 
 export interface PredictionProposalRow {
@@ -512,8 +542,12 @@ export interface PredictionArenaResponse {
   server_time: string
 }
 
-export async function apiFetchPredictionArena(token?: string | null): Promise<PredictionArenaResponse> {
-  return apiRequest('/api/predictions/arena', { method: 'GET' }, token)
+export async function apiFetchPredictionArena(
+  token?: string | null,
+  opts: { includePublic?: boolean } = {},
+): Promise<PredictionArenaResponse> {
+  const qs = opts.includePublic === false ? '?include_public=0' : ''
+  return apiRequest(`/api/predictions/arena${qs}`, { method: 'GET' }, token)
 }
 
 export async function apiSubmitPredictionProposal(
@@ -781,39 +815,84 @@ export interface PublicSiteSettings {
   online_counter_label?: string
 }
 
-export async function apiGetPublicSettings(): Promise<PublicSiteSettings> {
-  try {
-    return await apiRequest<PublicSiteSettings>('/api/public/settings', { method: 'GET' })
-  } catch {
-    return {
-      monitor_public: false,
-      access_mode: 'public',
-      invite_required: false,
-      login_required: false,
-      feedback_enabled: true,
-      feedback_notice: '欢迎反馈页面问题、数据纠错或功能建议，镜信编辑团队将尽快查阅并回复。',
-      feedback_daily_limit: 5,
-      growth_stage: 'stage_1_cold_start',
-      welcome_hero_enabled: true,
-      soft_auth_prompts_enabled: true,
-      guest_qa_daily_limit: 5,
-      auth_qa_daily_limit: 30,
-      crowd_vote_min_unlock: 3,
-      user_referral_enabled: false,
-      user_invite_quota: 3,
-      referral_bonus_qa_quota: 15,
-      invite_waitlist_enabled: false,
-      prediction_daily_market_enabled: true,
-      prediction_rewards_enabled: true,
-      prediction_proposals_enabled: true,
-      weekly_digest_enabled: true,
-      weekly_digest_day: 0,
-      weekly_digest_hour: 18,
-      weekly_digest_minute: 0,
-      online_counter_enabled: true,
-      online_counter_label: '在线',
+export interface PublicAccessConfig {
+  access_mode: SiteAccessMode
+  login_required: boolean
+  invite_required: boolean
+  site_url?: string
+  data_base_url?: string
+  data_fallback_base_url?: string
+}
+
+let accessConfigInFlight: Promise<PublicAccessConfig | null> | null = null
+
+export async function apiFetchPublicAccessConfig(): Promise<PublicAccessConfig | null> {
+  if (accessConfigInFlight) return accessConfigInFlight
+  accessConfigInFlight = (async () => {
+    try {
+      const cfg = await apiRequest<PublicAccessConfig>('/api/public/access-config', { method: 'GET' })
+      if (cfg && typeof cfg.data_fallback_base_url === 'string') {
+        setRuntimeDataFallbackBaseUrl(cfg.data_fallback_base_url)
+      }
+      return cfg
+    } catch {
+      return null
+    } finally {
+      accessConfigInFlight = null
     }
+  })()
+  return accessConfigInFlight
+}
+
+let publicSettingsInFlight: Promise<PublicSiteSettings> | null = null
+let lastPublicSettings: PublicSiteSettings | null = null
+let lastPublicSettingsAt = 0
+
+export async function apiGetPublicSettings(): Promise<PublicSiteSettings> {
+  if (lastPublicSettings && Date.now() - lastPublicSettingsAt < 2000) {
+    return lastPublicSettings
   }
+  if (publicSettingsInFlight) return publicSettingsInFlight
+  publicSettingsInFlight = (async () => {
+    try {
+      const res = await apiRequest<PublicSiteSettings>('/api/public/settings', { method: 'GET' })
+      lastPublicSettings = res
+      lastPublicSettingsAt = Date.now()
+      return res
+    } catch {
+      return {
+        monitor_public: false,
+        access_mode: 'public',
+        invite_required: false,
+        login_required: false,
+        feedback_enabled: true,
+        feedback_notice: '欢迎反馈页面问题、数据纠错或功能建议，镜信编辑团队将尽快查阅并回复。',
+        feedback_daily_limit: 5,
+        growth_stage: 'stage_1_cold_start',
+        welcome_hero_enabled: true,
+        soft_auth_prompts_enabled: true,
+        guest_qa_daily_limit: 5,
+        auth_qa_daily_limit: 30,
+        crowd_vote_min_unlock: 3,
+        user_referral_enabled: false,
+        user_invite_quota: 3,
+        referral_bonus_qa_quota: 15,
+        invite_waitlist_enabled: false,
+        prediction_daily_market_enabled: true,
+        prediction_rewards_enabled: true,
+        prediction_proposals_enabled: true,
+        weekly_digest_enabled: true,
+        weekly_digest_day: 0,
+        weekly_digest_hour: 18,
+        weekly_digest_minute: 0,
+        online_counter_enabled: true,
+        online_counter_label: '在线',
+      }
+    } finally {
+      publicSettingsInFlight = null
+    }
+  })()
+  return publicSettingsInFlight
 }
 
 export async function apiAdminGetSiteSettings(token: string): Promise<PublicSiteSettings> {
@@ -1209,13 +1288,15 @@ export async function apiPresencePing(
   payload: { is_visit?: boolean; platform?: 'desktop' | 'mobile' | 'android'; tab?: string },
   token?: string | null,
 ): Promise<PresencePingResponse> {
+  const deviceId = getOrCreateDeviceId()
   return apiRequest(
     '/api/presence/ping',
     {
       method: 'POST',
       cache: 'no-store',
-      headers: { 'X-Device-ID': getOrCreateDeviceId() },
-      body: JSON.stringify(payload),
+      keepalive: true,
+      headers: { 'X-Device-ID': deviceId },
+      body: JSON.stringify({ ...payload, device_id: deviceId }),
     },
     token || undefined,
   )

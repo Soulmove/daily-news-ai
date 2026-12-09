@@ -33,7 +33,7 @@ import {
 } from '../core/i18n'
 import { formatShanghaiDateTime } from '../core/time'
 import { extractHeadlineQualifiers, resolveEvidenceTierBadge } from '../core/evidence'
-import { normalizeExternalUrl } from '../core/legacyAdapter'
+import { isGoogleNewsRedirectUrl, normalizeExternalUrl, sortDirectSourcesFirst } from '../core/legacyAdapter'
 import { getReactionSummary, toggleStructuredReaction } from '../core/reactionsStore'
 import { buildThreeColumnPerspectives } from '../core/thumbnails'
 import { getConfidentEntities } from '../core/v3Logic'
@@ -304,13 +304,7 @@ const categoryInfo = computed(
   () => CATEGORIES.find((c) => c.id === props.event.category) ?? CATEGORIES[0],
 )
 
-const sortedSources = computed(() =>
-  [...(props.event.sources || [])].sort((a, b) => {
-    const ag = (a.url || '').includes('news.google.com/rss/articles/') ? 1 : 0
-    const bg = (b.url || '').includes('news.google.com/rss/articles/') ? 1 : 0
-    return ag - bg
-  }),
-)
+const sortedSources = computed(() => sortDirectSourcesFirst(props.event.sources || []))
 const primarySource = computed(() => sortedSources.value[0] ?? null)
 
 const originIso = computed(() => props.event.first_reported_at || props.event.published_at || null)
@@ -792,9 +786,11 @@ function runSheetAction(fn: () => void) {
                 target="_blank"
                 rel="noopener noreferrer"
                 @click.stop="triggerExternalSourceRead()"
+                :title="isGoogleNewsRedirectUrl(primarySource.url) ? t('外媒聚合跳转链（国内免梯可能无法直开）', 'Google News redirect link') : undefined"
                 class="ios-tap inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-xl text-xs font-semibold bg-[#007AFF] text-white hover:bg-[#0066D6] transition-colors"
               >
                 <span>{{ translateSourceName(primarySource.publisher_name || primarySource.source_name, primarySource.title || event.title) }}</span>
+                <span v-if="isGoogleNewsRedirectUrl(primarySource.url)" class="text-[10px] opacity-90">{{ t('(外媒聚合)', '(Aggregator)') }}</span>
                 <ExternalLink class="w-3.5 h-3.5 shrink-0" :stroke-width="1.5" />
               </a>
               <span
@@ -836,12 +832,14 @@ function runSheetAction(fn: () => void) {
                   target="_blank"
                   rel="noopener noreferrer"
                   @click.stop="triggerExternalSourceRead()"
+                  :title="isGoogleNewsRedirectUrl(src.url) ? t('外媒聚合跳转链（国内免梯可能无法直开）', 'Google News redirect link') : undefined"
                   class="px-3 py-2 flex items-center justify-between gap-2 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors group"
                   :aria-label="t('打开原文', 'Open source')"
                 >
                   <div class="min-w-0">
                     <div class="text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
                       <span class="font-medium text-zinc-700 dark:text-zinc-200">{{ translateSourceName(src.publisher_name || src.source_name, src.title) }}</span>
+                      <span v-if="isGoogleNewsRedirectUrl(src.url)" class="text-[10px] text-amber-600 dark:text-amber-400">{{ t('外媒聚合', 'Aggregator') }}</span>
                       <SmartTime v-if="src.published_at" :iso="src.published_at" :now-ms="nowMs" />
                     </div>
                     <p class="text-zinc-800 dark:text-zinc-100 truncate mt-0.5 group-hover:text-[#007AFF]">{{ pickBiText(src.title_zh || src.title, src.title) }}</p>

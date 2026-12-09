@@ -217,14 +217,65 @@ async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs: numbe
   }
 }
 
-async function readR2FallbackQuotes(env: Env): Promise<MarketQuotesDoc | null> {
+async function readQuotesDocFromR2Key(env: Env, key: string): Promise<MarketQuotesDoc | null> {
+  if (!env.R2_DATA) return null
   try {
-    const obj = await env.R2_DATA.get('data/market_quotes.json')
+    const obj = await env.R2_DATA.get(key)
     if (!obj) return null
     const parsed = (await obj.json()) as MarketQuotesDoc
     return parsed && typeof parsed === 'object' ? parsed : null
   } catch {
     return null
+  }
+}
+
+function getQuotesDocTimestampMs(doc: MarketQuotesDoc | null): number {
+  if (!doc) return -1
+  const raw =
+    (doc as { updated_at?: unknown }).updated_at ||
+    (doc as { generated_at?: unknown }).generated_at ||
+    ''
+  const ms = Date.parse(String(raw || ''))
+  return Number.isFinite(ms) ? ms : -1
+}
+
+function hasQuoteEntries(doc: MarketQuotesDoc | null): doc is MarketQuotesDoc {
+  return Boolean(doc && doc.quotes && typeof doc.quotes === 'object' && !Array.isArray(doc.quotes) && Object.keys(doc.quotes).length > 0)
+}
+
+export async function readFresherR2QuotesDoc(env: Env): Promise<MarketQuotesDoc | null> {
+  const [edgeDoc, mainDoc] = await Promise.all([
+    readQuotesDocFromR2Key(env, QUOTES_R2_EDGE_KEY),
+    readQuotesDocFromR2Key(env, 'data/market_quotes.json'),
+  ])
+  const edgeHas = hasQuoteEntries(edgeDoc)
+  const mainHas = hasQuoteEntries(mainDoc)
+  if (edgeHas && mainHas) {
+    return getQuotesDocTimestampMs(mainDoc) > getQuotesDocTimestampMs(edgeDoc) ? mainDoc : edgeDoc
+  }
+  if (edgeHas) return edgeDoc
+  if (mainHas) return mainDoc
+  return edgeDoc ?? mainDoc ?? null
+}
+
+async function readR2FallbackQuotes(env: Env): Promise<MarketQuotesDoc | null> {
+  return readFresherR2QuotesDoc(env)
+}
+
+export async function publishMarketQuotesEdgeToR2(env: Env, doc: MarketQuotesDoc): Promise<boolean> {
+  if (!env.R2_DATA || !doc || doc.status !== 'ok' || !hasQuoteEntries(doc)) {
+    return false
+  }
+  try {
+    await env.R2_DATA.put(QUOTES_R2_EDGE_KEY, JSON.stringify(doc), {
+      httpMetadata: {
+        contentType: 'application/json; charset=utf-8',
+        cacheControl: 'public, max-age=45',
+      },
+    })
+    return true
+  } catch {
+    return false
   }
 }
 
@@ -327,4 +378,28 @@ export function getDefaultEdgeCache(): Cache | null {
   }
 }
 
+export interface WaitUntilHost {
+  readonly executionCtx?: {
+    waitUntil?: (promise: Promise<unknown>) => void
+  }
+}
+
+export async function safeWaitUntil(
+  c: WaitUntilHost | null | undefined,
+  promise: Promise<unknown>,
+): Promise<void> {
+  const safePromise = promise.catch(() => undefined)
+  try {
+    const execCtx = c?.executionCtx
+    if (execCtx && typeof execCtx.waitUntil === 'function') {
+      execCtx.waitUntil(safePromise)
+      return
+    }
+  } catch {
+    // Hono throws when ExecutionContext is absent (e.g. Vitest app.request)
+  }
+  await safePromise
+}
+
 export const QUOTES_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/market_quotes_v1'
+export const QUOTES_R2_EDGE_KEY = 'data/market_quotes_edge.json'

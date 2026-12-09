@@ -77,6 +77,28 @@ export const PLATFORM_NAME_MAP: Record<string, string> = {
   qbitai: '量子位 (历史)',
 }
 
+export function isGoogleNewsRedirectUrl(raw: unknown): boolean {
+  if (typeof raw !== 'string') return false
+  const text = raw.trim()
+  if (!text) return false
+  try {
+    const parsed = new URL(text)
+    const host = parsed.hostname.toLowerCase()
+    return host === 'news.google.com' || host.endsWith('.news.google.com')
+  } catch {
+    return /news\.google\.com/i.test(text)
+  }
+}
+
+export function sortDirectSourcesFirst<T extends { url?: string | null }>(sources: readonly T[]): T[] {
+  if (!Array.isArray(sources) || sources.length <= 1) return [...(sources || [])]
+  return [...sources].sort((a, b) => {
+    const ag = isGoogleNewsRedirectUrl(a?.url) ? 1 : 0
+    const bg = isGoogleNewsRedirectUrl(b?.url) ? 1 : 0
+    return ag - bg
+  })
+}
+
 export function normalizeExternalUrl(raw: unknown): string | null {
   if (typeof raw !== 'string') return null
   const text = raw.trim()

@@ -46,12 +46,18 @@ import {
   approvePredictionProposal,
   listDailyPredictions,
   listPredictionProposals,
+  purgePredictionArenaEdgeCache,
   rejectPredictionProposal,
   runPredictionArenaCron,
   settleDailyPrediction,
 } from '../predictionArena'
 import { getAdminTrafficReport, purgePresenceStatusEdgeCache } from '../presence'
-import { QUOTES_CACHE_KEY, fetchAndBuildMarketQuotes, getDefaultEdgeCache } from '../quotes'
+import {
+  QUOTES_CACHE_KEY,
+  fetchAndBuildMarketQuotes,
+  getDefaultEdgeCache,
+  publishMarketQuotesEdgeToR2,
+} from '../quotes'
 import type { AccessMode, Env, HonoVariables, UserRole } from '../types'
 import { getWireLatestDoc, runWireCron } from '../wireCron'
 
@@ -400,7 +406,7 @@ adminRoutes.put('/site-settings', async (c) => {
     if (!isValidAccessMode(rawMode)) {
       return c.json({ detail: '无效的访问门禁模式，仅支持 public / invite_only / private_gate' }, 400)
     }
-    oldMode = await getEffectiveAccessMode(c.env.DB, c.env.SITE_ACCESS_MODE)
+    oldMode = await getEffectiveAccessMode(c.env.DB, c.env.SITE_ACCESS_MODE, { bypassCache: true })
     newMode = rawMode
     body.access_mode = rawMode
   }
@@ -672,6 +678,10 @@ adminRoutes.post('/sync-now', async (c) => {
     fetchAndBuildMarketQuotes(c.env),
   ])
 
+  if (quotesDoc.status === 'ok') {
+    await publishMarketQuotesEdgeToR2(c.env, quotesDoc)
+  }
+
   const cache = getDefaultEdgeCache()
   if (cache) {
     try {
@@ -741,6 +751,7 @@ adminRoutes.post('/predictions/proposals/:id/approve', async (c) => {
     return c.json({ detail: '预测提案不存在' }, 404)
   }
   if (!res.already_approved) {
+    await purgePredictionArenaEdgeCache()
     await logAudit(c.env.DB, {
       action: 'admin_approve_prediction_proposal',
       userId: admin.id,
@@ -798,6 +809,7 @@ adminRoutes.post('/predictions/:predictionId/settle', async (c) => {
     settledValue: body.settled_value ?? null,
     rewardsEnabled: settings.prediction_rewards_enabled !== false,
   })
+  await purgePredictionArenaEdgeCache()
   await logAudit(c.env.DB, {
     action: 'admin_settle_prediction',
     userId: admin.id,
@@ -811,6 +823,7 @@ adminRoutes.post('/predictions/:predictionId/settle', async (c) => {
 adminRoutes.post('/predictions/run-daily-cron', async (c) => {
   const admin = c.get('user')!
   const res = await runPredictionArenaCron(c.env, { forceTradingDay: true })
+  await purgePredictionArenaEdgeCache()
   await logAudit(c.env.DB, {
     action: 'admin_run_prediction_cron',
     userId: admin.id,
