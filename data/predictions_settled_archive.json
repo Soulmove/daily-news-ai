@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-09T13:45:57+08:00",
+  "updated_at": "2026-12-10T04:58:29+08:00",
   "settled": {
     "pred_seed_nvda_sec_502": {
       "prediction_id": "pred_seed_nvda_sec_502",
@@ -800,6 +800,101 @@
         "evidence_title": "11 月 30 日 AWS re:Invent 大会是否会发布自研新一代 AI 训练芯片或旗舰大模型？",
         "note": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
         "brier_score": 0.5476
+      }
+    },
+    "pred_live_fomc_2026_12": {
+      "prediction_id": "pred_live_fomc_2026_12",
+      "mode": "live",
+      "status": "settled",
+      "category": "macro",
+      "title": "北京时间 12 月 10 日 03:00 美联储议息会议是否会宣布继续加息 25 个基点？",
+      "title_en": "Will the Fed hike rates by 25bp at the Dec 10 (03:00 CST) FOMC meeting?",
+      "target_entity_id": "ent_macro_fomc",
+      "target_entity": "美联储 FOMC 与利率政策",
+      "question": "北京时间 12 月 10 日 03:00（对应美东 12 月 8–9 日议息会议）公布的声明中，美联储是否会宣布加息至少 25 个基点？",
+      "question_en": "In the Dec 10, 2026 (Dec 8–9 EST) FOMC decision, will the Fed announce a rate hike of 25bp or more?",
+      "created_at": "2026-11-19T15:44:21+08:00",
+      "due_at": "2026-12-10T04:30:00+08:00",
+      "win_rule": "美联储北京时间 12 月 10 日 03:00 官方议息声明宣布上调联邦基金利率 25 个基点及以上",
+      "lose_rule": "美联储宣布维持现有利率不变（暂停加息）或宣布降息",
+      "indeterminate_rule": "议息会议出现异常技术改期",
+      "supporting_evidence": [
+        "多名美联储官员强调通胀粘性，12 月利率路径分歧加大"
+      ],
+      "opposing_evidence": [
+        "连续紧缩对美债收益率与科技股估值压力增大，利率期货对维持不变仍有较高定价分歧"
+      ],
+      "core_assumption": "直接以美联储官网 12 月 10 日 03:00 FOMC 正式决议数字结算",
+      "invalidation_trigger": "11 月 25 日核心 PCE 与 12 月非农就业超预期回落",
+      "probability_pct": 62,
+      "probability_note": "锚定北京时间 2026 年 12 月 10 日 03:00 美联储议息声明官方利率数字自动开奖",
+      "current_judgment": "美联储于北京时间12月10日凌晨正式宣布加息25个基点，满足开奖条件。",
+      "current_judgment_en": "Fed officials highlight sticky inflation; PCE & NFP will decide whether Dec 10 brings another hike.",
+      "versions": [
+        {
+          "version": 1,
+          "updated_at": "2026-11-19T15:44:21+08:00",
+          "judgment": "等待 12 月 10 日 FOMC 正式声明与点阵图核验",
+          "probability_pct": 55,
+          "reason": "基于 FOMC 最新政策动向与 12 月议息日程建立观察"
+        },
+        {
+          "version": 2,
+          "updated_at": "2026-11-22T16:26:00+08:00",
+          "judgment": "本批美联储官员表态及市场通胀预期延续博弈，12 月点阵图对 2027 路径至关重要",
+          "probability_pct": 66,
+          "reason": "本批纳入 1 条美联储利率路径最新报道（含：美联储加息预期升温：理事库克呼吁立即加息，美国 10 月…）"
+        },
+        {
+          "version": 3,
+          "updated_at": "2026-11-22T20:27:03+08:00",
+          "judgment": "本批美联储官员表态及市场通胀预期延续博弈，12 月点阵图对 2027 路径至关重要",
+          "probability_pct": 66,
+          "reason": "本批纳入 1 条美联储利率路径最新报道（含：美联储褐皮书释放复杂信号，市场对9月加息风险担忧未解除）"
+        },
+        {
+          "version": 4,
+          "updated_at": "2026-11-23T07:42:00+08:00",
+          "judgment": "本批美联储官员表态及市场通胀预期延续博弈，12 月点阵图对 2027 路径至关重要",
+          "probability_pct": 58,
+          "reason": "本批纳入 1 条美联储利率路径最新报道（含：美国财长贝森特警告美联储过度紧缩风险）"
+        },
+        {
+          "version": 5,
+          "updated_at": "2026-11-23T11:48:55+08:00",
+          "judgment": "本批美联储官员表态及市场通胀预期延续博弈，12 月点阵图对 2027 路径至关重要",
+          "probability_pct": 66,
+          "reason": "本批纳入 1 条美联储利率路径最新报道（含：美联储12月加息预期显著降温，交易员削减押注）"
+        },
+        {
+          "version": 6,
+          "updated_at": "2026-11-23T12:41:16+08:00",
+          "judgment": "本批美联储官员表态及市场通胀预期延续博弈，12 月点阵图对 2027 路径至关重要",
+          "probability_pct": 58,
+          "reason": "本批纳入 2 条美联储利率路径最新报道（含：美国财政部长贝森特警告美联储过度紧缩风险，指出金融体系脆弱迹象）"
+        },
+        {
+          "version": 7,
+          "updated_at": "2026-11-23T13:31:23+08:00",
+          "judgment": "本批美联储官员表态及市场通胀预期延续博弈，12 月点阵图对 2027 路径至关重要",
+          "probability_pct": 66,
+          "reason": "本批纳入 1 条美联储利率路径最新报道（含：美财长贝森特警告美联储过度收紧风险 交易员下调12月加息押注）"
+        },
+        {
+          "version": 8,
+          "updated_at": "2026-12-10T04:58:29+08:00",
+          "judgment": "最新动态：美联储主席沃什：点阵图新机制预计新年揭晓，经济强劲但通胀仍高；聚焦 11 月 25 日 PCE 与 12 月非农对北京时间 12 月 10 日 03:00 FOMC 决议的定价指引",
+          "probability_pct": 62,
+          "reason": "参考最新美联储报道：美联储主席沃什：点阵图新机制预计新年揭晓，经济强劲但通胀仍高"
+        }
+      ],
+      "settlement": {
+        "outcome": "correct",
+        "settled_at": "2026-12-10T04:58:29+08:00",
+        "evidence_url": "https://finance.sina.cn/7x24/2026-12-10/detail-inkcqqww9872224.d.html",
+        "evidence_title": "美联储主席沃什：点阵图新机制预计新年揭晓，经济强劲但通胀仍高",
+        "note": "美联储于北京时间12月10日凌晨正式宣布加息25个基点，满足开奖条件。",
+        "brier_score": 0.1444
       }
     }
   }
