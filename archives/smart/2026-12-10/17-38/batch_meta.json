@@ -1,0 +1,275 @@
+{
+  "schema_version": "4.2",
+  "batch_id": "smart-20261210-173805",
+  "input_batch_id": "raw-20261210-173710",
+  "input_raw_path": "archives/raw/2026-12-10/17-37/",
+  "input_cutoff_at": "2026-12-10T17:37:10+08:00",
+  "generated_at": "2026-12-10T17:38:05+08:00",
+  "published_at": "2026-12-10T17:38:41+08:00",
+  "status": "complete",
+  "mode": "ai",
+  "generation_mode": "ai_v3_mega_overlay",
+  "quality_flags": [],
+  "model_name": "gemini-3.5-flash-lite",
+  "has_comments": true,
+  "gemini_quota": {
+    "total_configured_keys": 12,
+    "healthy_keys": 9,
+    "cooled_down_keys": 3,
+    "exhausted_keys": 0,
+    "daily_calls_total": 25,
+    "daily_tokens_total": 21072,
+    "date_utc": "2026-12-10",
+    "updated_at": "2026-12-10T09:41:59Z",
+    "duplicate_env_aliases": {
+      "GOOGLE_API_KEY": "KEY_TECH"
+    },
+    "active_model_breakers": {
+      "gemini-2.5-flash-lite": {
+        "kind": "missing",
+        "until": "2026-12-10T21:03:25Z",
+        "consecutive": 1,
+        "reason": "ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new"
+      },
+      "gemini-3.1-flash-lite": {
+        "kind": "transient",
+        "until": "2026-12-10T11:41:52Z",
+        "consecutive": 3,
+        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      "gemini-3.8-flash": {
+        "kind": "transient",
+        "until": "2026-12-10T11:41:53Z",
+        "consecutive": 3,
+        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      "gemini-4-hydrogen": {
+        "kind": "transient",
+        "until": "2026-12-10T09:53:21Z",
+        "consecutive": 1,
+        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      "gemini-2.5-flash": {
+        "kind": "transient",
+        "until": "2026-12-10T10:25:58Z",
+        "consecutive": 2,
+        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      "gemini-3.5-flash-lite": {
+        "kind": "transient",
+        "until": "2026-12-10T10:26:04Z",
+        "consecutive": 2,
+        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      "gemini-3-flash": {
+        "kind": "transient",
+        "until": "2026-12-10T10:01:52Z",
+        "consecutive": 2,
+        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+      }
+    },
+    "active_tool_breakers": {
+      "google_search": {
+        "until": "2026-12-10T13:40:16Z",
+        "consecutive": 1,
+        "reason": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
+      }
+    },
+    "keys": [
+      {
+        "slot": "KEY_TECH",
+        "status": "cooldown",
+        "daily_calls": 2,
+        "daily_tokens": 0,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
+        "last_success_at": "2026-12-09T21:02:46Z"
+      },
+      {
+        "slot": "KEY_GLOBAL",
+        "status": "cooldown",
+        "daily_calls": 2,
+        "daily_tokens": 0,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
+        "last_success_at": "2026-12-09T21:05:24Z"
+      },
+      {
+        "slot": "KEY_FINANCE",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 2248,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-10T09:40:25Z"
+      },
+      {
+        "slot": "KEY_GENERAL",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 6717,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
+        "last_success_at": "2026-12-10T09:38:35Z"
+      },
+      {
+        "slot": "KEY_1",
+        "status": "healthy",
+        "daily_calls": 3,
+        "daily_tokens": 6661,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-10T09:41:59Z"
+      },
+      {
+        "slot": "KEY_2",
+        "status": "cooldown",
+        "daily_calls": 2,
+        "daily_tokens": 0,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
+        "last_success_at": "2026-12-09T21:04:52Z"
+      },
+      {
+        "slot": "KEY_3",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 0,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
+        "last_success_at": "2026-12-09T21:02:55Z"
+      },
+      {
+        "slot": "KEY_4",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 1245,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-10T09:38:41Z"
+      },
+      {
+        "slot": "KEY_5",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 0,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
+        "last_success_at": "2026-12-09T21:05:12Z"
+      },
+      {
+        "slot": "KEY_6",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 0,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
+        "last_success_at": "2026-12-09T20:58:36Z"
+      },
+      {
+        "slot": "KEY_7",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 0,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
+        "last_success_at": "2026-12-09T05:50:54Z"
+      },
+      {
+        "slot": "KEY_8",
+        "status": "healthy",
+        "daily_calls": 2,
+        "daily_tokens": 4201,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-10T09:40:11Z"
+      }
+    ]
+  },
+  "categories": {
+    "finance": {
+      "batch_id": "smart-20261210-173805",
+      "path": "archives/smart/2026-12-10/17-38/analysis_finance.json",
+      "comments_path": "archives/smart/2026-12-10/17-38/comments_finance.json",
+      "input_batch_id": "raw-20261210-173710",
+      "input_cutoff_at": "2026-12-10T17:37:10+08:00",
+      "generated_at": "2026-12-10T17:38:05+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 6,
+      "verified_count": 6,
+      "needs_verification_count": 0,
+      "has_comments": true
+    },
+    "global": {
+      "batch_id": "smart-20261210-173805",
+      "path": "archives/smart/2026-12-10/17-38/analysis_global.json",
+      "comments_path": "archives/smart/2026-12-10/17-38/comments_global.json",
+      "input_batch_id": "raw-20261210-173710",
+      "input_cutoff_at": "2026-12-10T17:37:10+08:00",
+      "generated_at": "2026-12-10T17:38:05+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 11,
+      "verified_count": 11,
+      "needs_verification_count": 0,
+      "has_comments": true
+    },
+    "tech": {
+      "batch_id": "smart-20261210-173805",
+      "path": "archives/smart/2026-12-10/17-38/analysis_tech.json",
+      "comments_path": "archives/smart/2026-12-10/17-38/comments_tech.json",
+      "input_batch_id": "raw-20261210-173710",
+      "input_cutoff_at": "2026-12-10T17:37:10+08:00",
+      "generated_at": "2026-12-10T17:38:05+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 12,
+      "verified_count": 12,
+      "needs_verification_count": 0,
+      "has_comments": true
+    },
+    "general": {
+      "batch_id": "smart-20261210-173805",
+      "path": "archives/smart/2026-12-10/17-38/analysis_general.json",
+      "comments_path": "archives/smart/2026-12-10/17-38/comments_general.json",
+      "input_batch_id": "raw-20261210-173710",
+      "input_cutoff_at": "2026-12-10T17:37:10+08:00",
+      "generated_at": "2026-12-10T17:38:05+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 12,
+      "verified_count": 12,
+      "needs_verification_count": 0,
+      "has_comments": true
+    }
+  }
+}
