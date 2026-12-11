@@ -1,6 +1,6 @@
 {
   "schema_version": "4.1",
-  "site_published_at": "2026-12-11T11:31:41+08:00",
+  "site_published_at": "2026-12-11T12:14:52+08:00",
   "smart": {
     "latest_batch_id": "smart-20261211-112818",
     "latest_path": "archives/smart/2026-12-11/11-28/",
@@ -81,14 +81,14 @@
     }
   },
   "raw": {
-    "latest_batch_id": "raw-20261211-112722",
-    "latest_path": "archives/raw/2026-12-11/11-27/",
-    "meta_path": "archives/raw/2026-12-11/11-27/meta.json",
-    "connectors_path": "archives/raw/2026-12-11/11-27/connectors.json",
-    "fetched_at": "2026-12-11T11:27:22+08:00",
-    "published_at": "2026-12-11T11:28:06+08:00",
+    "latest_batch_id": "raw-20261211-121420",
+    "latest_path": "archives/raw/2026-12-11/12-14/",
+    "meta_path": "archives/raw/2026-12-11/12-14/meta.json",
+    "connectors_path": "archives/raw/2026-12-11/12-14/connectors.json",
+    "fetched_at": "2026-12-11T12:14:20+08:00",
+    "published_at": "2026-12-11T12:14:52+08:00",
     "target_cadence_minutes": 15,
-    "schedule_source": "ai_compensation_schedule",
+    "schedule_source": "schedule",
     "status": "partial",
     "summary": {
       "configured_sources": 84,
@@ -97,39 +97,39 @@
       "error_sources": 2,
       "stale_sources": 0,
       "retired_sources": 5,
-      "total_raw_items": 1596,
+      "total_raw_items": 1586,
       "first_party_items": 35,
       "healthy_connectors": 7,
       "total_connectors": 7,
-      "deep_fetched_enriched": 24,
-      "deduped_events": 1266
+      "deep_fetched_enriched": 19,
+      "deduped_events": 1263
     },
     "categories": {
       "finance": {
         "file": "data_finance.json",
-        "path": "archives/raw/2026-12-11/11-27/data_finance.json",
+        "path": "archives/raw/2026-12-11/12-14/data_finance.json",
         "status": "partial",
         "source_count": 20,
         "ok_sources": 19,
         "error_sources": 1,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 398
+        "item_count": 395
       },
       "global": {
         "file": "data_global.json",
-        "path": "archives/raw/2026-12-11/11-27/data_global.json",
+        "path": "archives/raw/2026-12-11/12-14/data_global.json",
         "status": "partial",
         "source_count": 15,
         "ok_sources": 14,
         "error_sources": 1,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 285
+        "item_count": 288
       },
       "tech": {
         "file": "data_tech.json",
-        "path": "archives/raw/2026-12-11/11-27/data_tech.json",
+        "path": "archives/raw/2026-12-11/12-14/data_tech.json",
         "status": "partial",
         "source_count": 34,
         "ok_sources": 33,
@@ -140,30 +140,30 @@
       },
       "general": {
         "file": "data_general.json",
-        "path": "archives/raw/2026-12-11/11-27/data_general.json",
+        "path": "archives/raw/2026-12-11/12-14/data_general.json",
         "status": "ok",
         "source_count": 15,
         "ok_sources": 15,
         "error_sources": 0,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 338
+        "item_count": 328
       }
     }
   },
   "scheduler": {
-    "provider": "cloud_engine",
+    "provider": "cloud_runner",
     "raw_cron": "*/15 * * * *",
     "smart_cron": "15 */1 * * *",
-    "note": "云端全天候错峰智能采编与多源交叉核验。"
+    "note": "高频错峰调度（原始抓取每 15 分钟 / 深度研报每小时）；服务端静默增量同步。"
   },
   "connectors": {
     "latest_path": "data/connectors_latest.json",
-    "fetched_at": "2026-12-11T11:27:22+08:00",
+    "fetched_at": "2026-12-11T12:14:20+08:00",
     "summary": {
       "total_connectors": 7,
       "healthy_connectors": 7,
-      "total_first_party_items": 661,
+      "total_first_party_items": 662,
       "tech_tools_count": 31,
       "calendar_events_count": 5
     }
@@ -204,55 +204,31 @@
     "radar_count": 45
   },
   "degraded": true,
-  "alerts": [],
+  "alerts": [
+    {
+      "code": "raw_crawl_degraded",
+      "severity": "warning",
+      "message": "原始抓取状态：partial（错误源 2 个）"
+    }
+  ],
   "gemini_quota": {
     "total_configured_keys": 12,
-    "healthy_keys": 11,
-    "cooled_down_keys": 1,
+    "healthy_keys": 12,
+    "cooled_down_keys": 0,
     "exhausted_keys": 0,
     "daily_calls_total": 18,
     "daily_tokens_total": 32712,
     "date_utc": "2026-12-11",
-    "updated_at": "2026-12-11T03:34:23Z",
+    "updated_at": "2026-12-11T04:14:38Z",
     "duplicate_env_aliases": {
       "GOOGLE_API_KEY": "KEY_TECH"
     },
     "active_model_breakers": {
-      "gemini-3.5-flash-lite": {
-        "kind": "transient",
-        "until": "2026-12-11T03:43:21Z",
-        "consecutive": 1,
-        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
-      },
-      "gemini-3.8-flash": {
-        "kind": "transient",
-        "until": "2026-12-11T03:54:13Z",
-        "consecutive": 2,
-        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
-      },
-      "gemini-3-flash": {
-        "kind": "transient",
-        "until": "2026-12-11T03:36:20Z",
-        "consecutive": 1,
-        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
-      },
-      "gemini-3.1-flash-lite": {
-        "kind": "transient",
-        "until": "2026-12-11T03:38:39Z",
-        "consecutive": 1,
-        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
-      },
       "gemini-2.5-flash-lite": {
         "kind": "missing",
         "until": "2026-12-12T03:33:39Z",
         "consecutive": 1,
         "reason": "ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new"
-      },
-      "gemini-2.5-flash": {
-        "kind": "transient",
-        "until": "2026-12-11T03:48:50Z",
-        "consecutive": 1,
-        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
       }
     },
     "active_tool_breakers": {
@@ -298,7 +274,7 @@
       },
       {
         "slot": "KEY_GENERAL",
-        "status": "cooldown",
+        "status": "healthy",
         "daily_calls": 2,
         "daily_tokens": 12861,
         "cooldown_until": null,
