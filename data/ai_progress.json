@@ -1,16 +1,64 @@
 {
   "schema_version": "4.3",
-  "generated_at": "2026-12-12T04:53:14+08:00",
-  "batch_id": "smart-20261212-045314",
+  "generated_at": "2026-12-12T19:06:25+08:00",
+  "batch_id": "smart-20261212-190625",
   "search_grounded": false,
   "archive_path": "data/ai_progress_archive.json",
-  "archive_total": 341,
+  "archive_total": 342,
   "weekly_digest": {
     "period_label": "近 7 日全球 AI 大事周报（截至 2026-12-12）",
     "period_label_en": "Weekly Global AI Digest (as of 2026-12-12)",
-    "summary": "实时追踪 158 项国内外 AI 关键进展（海外 82 · 国内 68 · 开源 29 · 一手官方 26）。自动聚合官方博客、Hugging Face、GitHub Releases 与 7×24 突发快讯，重大发布秒级入榜。",
-    "summary_en": "Tracking 158 AI milestones (82 global, 68 China, 29 open-source, 26 first-hand official) from lab blogs, Hugging Face, GitHub Releases & 7×24 live wires.",
+    "summary": "实时追踪 158 项国内外 AI 关键进展（海外 82 · 国内 68 · 开源 31 · 一手官方 26）。自动聚合官方博客、Hugging Face、GitHub Releases 与 7×24 突发快讯，重大发布秒级入榜。",
+    "summary_en": "Tracking 158 AI milestones (82 global, 68 China, 31 open-source, 26 first-hand official) from lab blogs, Hugging Face, GitHub Releases & 7×24 live wires.",
     "highlights": [
+      {
+        "id": "ai_tool_tool_gh_langchain-ai_langgraph",
+        "date": "2026-12-12T08:30:23+08:00",
+        "company_id": "indie_opensource",
+        "company_name": "独立实验室 & 开源黑马",
+        "region": "全球开源",
+        "category": "开源工具/仓库",
+        "category_en": "Open-Source Repo",
+        "title": "开源工具更新：LangGraph 1.3.3",
+        "title_en": "Open-source release: LangGraph 1.3.3",
+        "what_it_does": "LangGraph CLI 0.5.1 版本更新，针对命令行工具进行了性能优化与问题修复；提升了开发者的工作流执行效率。",
+        "what_it_does_en": "修复了 TranscriptChannel 线程中时间回溯功能的测试覆盖，提升了状态管理的稳定性。",
+        "who_cares": "",
+        "limitations": "许可证：MIT",
+        "limitations_en": "License: MIT",
+        "source_id": "github-releases",
+        "source_name": "GitHub Releases API",
+        "source_url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3",
+        "is_first_hand": true,
+        "source_tier": "first_party",
+        "is_open_source": true,
+        "milestone_dim": "api_agent_eng",
+        "milestone_dim_label": "API 与 Agent 工程",
+        "milestone_dim_label_en": "API & Agent Eng",
+        "is_recent_72h": true,
+        "related_sources": [
+          {
+            "source_name": "GitHub Releases API",
+            "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases API",
+            "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.1",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases API",
+            "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.1",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases API",
+            "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+            "is_first_hand": true
+          }
+        ]
+      },
       {
         "id": "ai_raw_github-releases_d9c3cdb9933f",
         "date": "2026-12-12T03:46:27+08:00",
@@ -65,66 +113,8 @@
         ]
       },
       {
-        "id": "ai_tool_tool_gh_openai_openai-python",
-        "date": "2026-12-12T03:46:27+08:00",
-        "company_id": "openai",
-        "company_name": "OpenAI",
-        "region": "海外",
-        "category": "开源工具/仓库",
-        "category_en": "Open-Source Repo",
-        "title": "开源工具更新：OpenAI SDK v3.67.0",
-        "title_en": "Open-source release: OpenAI SDK v3.67.0",
-        "what_it_does": "新增 GPT-6.3 Astra 响应与聊天补全支持；引入服务端与客户端视频读取、文本水印设置及持久化推理工具。",
-        "what_it_does_en": "新增 GPT-6.3 Astra 响应与聊天补全支持；引入服务端与客户端视频读取、文本水印设置及持久化推理工具。",
-        "who_cares": "",
-        "limitations": "许可证：Apache-2.0",
-        "limitations_en": "License: Apache-2.0",
-        "source_id": "github-releases",
-        "source_name": "GitHub Releases API",
-        "source_url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
-        "is_first_hand": true,
-        "source_tier": "first_party",
-        "is_open_source": true,
-        "milestone_dim": "api_agent_eng",
-        "milestone_dim_label": "API 与 Agent 工程",
-        "milestone_dim_label_en": "API & Agent Eng",
-        "is_recent_72h": true,
-        "related_sources": [
-          {
-            "source_name": "GitHub Releases API",
-            "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases API",
-            "url": "https://github.com/openai/openai-python/releases/tag/v3.66.0",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases API",
-            "url": "https://github.com/openai/openai-python/releases/tag/v3.63.0",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases API",
-            "url": "https://github.com/openai/openai-python/releases/tag/v3.62.2",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases API",
-            "url": "https://github.com/openai/openai-python/releases/tag/v3.61.0",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases API",
-            "url": "https://github.com/openai/openai-python/releases/tag/v3.60.0",
-            "is_first_hand": true
-          }
-        ]
-      },
-      {
         "id": "ai_ev_evt_fcb74cb7eefc",
-        "date": "2026-12-12T04:53:14+08:00",
+        "date": "2026-12-12T19:06:25+08:00",
         "company_id": "anthropic",
         "company_name": "Anthropic",
         "region": "海外",
@@ -133,7 +123,7 @@
         "title": "Anthropic未公开模型，已经排到Model 7了",
         "title_en": "Anthropic未公开模型，已经排到Model 7了",
         "what_it_does": "Anthropic发布新报告，首次披露内部模型Model 5、Model 6和Model 7的能力数据。20天内，AECI能力指数从179.99提升至186.32。报告称，Model 7能处理的任务时长约为Opus 5.5的3.5倍。",
-        "what_it_does_en": "Anthropic发布新报告，首次披露内部模型Model 5、Model 6和Model 7的能力数据。20天内，AECI能力指数从179.99提升至186.32。报告称，Model 7能处理的任务时长约为Opus 5.5的3.5倍。",
+        "what_it_does_en": "Anthropic 发布新报告首次披露内部模型 Model 5、6、7 的能力数据，20天内 AECI 能力指数从 179.99 升至 186.32，Model 7 处理时长约为 Opus 5.5 的 3.5 倍。",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
@@ -158,7 +148,7 @@
       },
       {
         "id": "ai_ev_evt_775c188aee48",
-        "date": "2026-12-12T04:53:14+08:00",
+        "date": "2026-12-12T19:06:25+08:00",
         "company_id": "openai",
         "company_name": "OpenAI",
         "region": "海外",
@@ -167,7 +157,7 @@
         "title": "OpenAI在中国开公司了，瞄准苹果供应链",
         "title_en": "OpenAI在中国开公司了，瞄准苹果供应链",
         "what_it_does": "OpenAI通过全资子公司“奥链（上海）供应链管理有限公司”进入中国，瞄准消费电子硬件供应链。该公司涉及供应链管理、采购等业务，旨在借助苹果供应商立讯精密等中国产业链资源，开发便携式无屏智能音箱等设备。",
-        "what_it_does_en": "OpenAI通过全资子公司“奥链（上海）供应链管理有限公司”进入中国，瞄准消费电子硬件供应链。该公司涉及供应链管理、采购等业务，旨在借助苹果供应商立讯精密等中国产业链资源，开发便携式无屏智能音箱等设备。",
+        "what_it_does_en": "OpenAI 通过全资子公司“奥链（上海）供应链管理有限公司”正式进入中国，瞄准消费电子硬件供应链。",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
@@ -192,7 +182,7 @@
       },
       {
         "id": "ai_ev_evt_02183191c70b",
-        "date": "2026-12-12T04:53:14+08:00",
+        "date": "2026-12-12T19:06:25+08:00",
         "company_id": "deepseek",
         "company_name": "DeepSeek",
         "region": "国内",
@@ -225,138 +215,96 @@
         "is_recent_72h": true
       },
       {
-        "id": "ai_ev_evt_3ffa32cefc62",
-        "date": "2026-12-12T04:45:53+08:00",
+        "id": "ai_live_rss-the-decoder_494ae1d7c8ff",
+        "date": "2026-12-12T19:01:38+08:00",
         "company_id": "openai",
         "company_name": "OpenAI",
         "region": "海外",
-        "category": "模型与产品",
-        "category_en": "Model & Product",
-        "title": "OpenAI称GPT-6.3 Astra现已原生支持理解视频和音频",
-        "title_en": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
-        "what_it_does": "OpenAI正在推出其全新、更高效的旗舰AI模型GPT-6.3 Astra，该公司称该模型首次能够原生感知音频和视频。",
-        "what_it_does_en": "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time.",
+        "category": "资本与商业",
+        "category_en": "Funding & Strategy",
+        "title": "据报道，OpenAI 几乎未达成所有 11 月目标，但仍瞄准 2027 年 IPO",
+        "title_en": "OpenAI reportedly misses nearly all November targets while still eyeing a 2027 IPO",
+        "what_it_does": "据《华尔街日报》报道，OpenAI 在 11 月几乎未能实现所有季度目标，其中企业业务缺口达 42%。",
+        "what_it_does_en": "OpenAI missed nearly all its quarterly targets in November, falling 42 percent short in its enterprise business, according to The Wall Street Journal.",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
-        "source_id": "rss-the-decoder",
         "source_name": "The Decoder (AI前沿)",
-        "source_url": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode",
-        "is_first_hand": false,
-        "source_tier": "wire_media",
-        "event_id": "evt_3ffa32cefc62",
+        "source_url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo",
+        "event_id": null,
         "is_open_source": false,
+        "is_first_hand": false,
+        "source_tier": "realtime_wire",
+        "milestone_dim": "commercial_governance",
+        "milestone_dim_label": "商业化与安全治理",
+        "milestone_dim_label_en": "Governance & Commercial",
         "related_sources": [
           {
             "source_name": "The Decoder (AI前沿)",
-            "url": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "The Verge",
-            "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "VentureBeat",
-            "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSUVmSlFiZHF1SS1UaWxDZlBBOGY2X2dUb244ZHRpajFQQ1pwMDlGMEpuMFB3M1dLTDZxVzVCRFVGcmpoemNXZjZhZ1ZMaFhtYURNUEtTSkFjY3l4RXNrbFdQMzNtSV9uQVpBLUxELWJtbUVtNk0xbUdEeDZuSGdrYlhUVG1ZLU9wa254WVExWXQta3B0MzlNbld3MDNlOFpVekxJclhPRDhwVHhCM0JZNnM5Tmpvd0Z6ay1fUlB1VGFiUHh4cnc?oc=5",
-            "is_first_hand": false
-          }
-        ],
-        "milestone_dim": "flagship_release",
-        "milestone_dim_label": "旗舰模型发布",
-        "milestone_dim_label_en": "Flagship Model",
-        "is_recent_72h": true
-      },
-      {
-        "id": "ai_raw_theverge-rss_25441fb3a000",
-        "date": "2026-12-12T04:45:53+08:00",
-        "company_id": "openai",
-        "company_name": "OpenAI",
-        "region": "海外",
-        "category": "最新动态",
-        "category_en": "Latest Release",
-        "title": "OpenAI称GPT-6.3 Astra现已原生支持理解视频和音频",
-        "title_en": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
-        "what_it_does": "OpenAI正在推出其全新、更高效的旗舰AI模型GPT-6.3 Astra，该公司称该模型首次能够原生感知音频和视频。",
-        "what_it_does_en": "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time.",
-        "who_cares": "",
-        "limitations": "",
-        "limitations_en": "",
-        "source_id": "theverge-rss",
-        "source_name": "The Verge",
-        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
-        "is_first_hand": false,
-        "source_tier": "wire_media",
-        "is_open_source": false,
-        "milestone_dim": "api_agent_eng",
-        "milestone_dim_label": "API 与 Agent 工程",
-        "milestone_dim_label_en": "API & Agent Eng",
-        "is_recent_72h": true,
-        "related_sources": [
-          {
-            "source_name": "The Verge",
-            "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "The Decoder (AI前沿)",
-            "url": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "VentureBeat",
-            "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSUVmSlFiZHF1SS1UaWxDZlBBOGY2X2dUb244ZHRpajFQQ1pwMDlGMEpuMFB3M1dLTDZxVzVCRFVGcmpoemNXZjZhZ1ZMaFhtYURNUEtTSkFjY3l4RXNrbFdQMzNtSV9uQVpBLUxELWJtbUVtNk0xbUdEeDZuSGdrYlhUVG1ZLU9wa254WVExWXQta3B0MzlNbld3MDNlOFpVekxJclhPRDhwVHhCM0JZNnM5Tmpvd0Z6ay1fUlB1VGFiUHh4cnc?oc=5",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "Nacionale",
-            "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPU2JFTVI2ZUNhUGU3czlSN2VSUDJCVkJnLS0xSlFBNE1hcTdNYXNJRmtydlZDblhvSHJnMGluTlZaMkRqM0MwY3ZZXzdObTFBMi1ONTZnUzNMMXdHT0hNZVRkLVNrNlBwQk5GcnBpYU0xd1Ywc0F0b3V4S2lVVjk1SHhtdlF0QjhwV01OSjFZaHY2S0V0SGFvdFIwYmNqTlJvX21F?oc=5",
+            "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo",
             "is_first_hand": false
           }
         ]
       },
       {
-        "id": "ai_ev_evt_b33d35d82517",
-        "date": "2026-12-12T04:23:00+08:00",
-        "company_id": "openai",
-        "company_name": "OpenAI",
+        "id": "ai_raw_ithome_c07a283975d5",
+        "date": "2026-12-12T18:56:31+08:00",
+        "company_id": "microsoft",
+        "company_name": "微软 (Microsoft)",
         "region": "海外",
-        "category": "模型与产品",
-        "category_en": "Model & Product",
-        "title": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用",
-        "title_en": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用",
+        "category": "开源突破",
+        "category_en": "Open Source",
+        "title": "Docker 首席产品官、纳德拉前顾问维洛索指责微软借 AI 安全计划打压开放权重模型",
+        "title_en": "Docker 首席产品官、纳德拉前顾问维洛索指责微软借 AI 安全计划打压开放权重模型",
         "what_it_does": "",
-        "what_it_does_en": "OpenAI于2026年12月12日发布GPT-6.3 Astra，并宣布OpenClaw已可试用，支持持久模式长达24小时。",
+        "what_it_does_en": "",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
-        "source_id": "rss-gnews-ai-models-zh",
-        "source_name": "英为财情 Investing.com",
-        "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OdWJYX0RKcWJKWVdjUmJpZHQ1UElVSDZqaHBCLXgwa2M2SHRhSkFFTS15a2NwT1c0YVdRNVRqS1h6NldXbGpockRjM3pHTk1BOFZ2LVFlODk3MEtMY2o2RHNVS3RkMWJMMkczX2lYMkw?oc=5",
+        "source_id": "",
+        "source_name": "IT之家",
+        "source_url": "https://www.ithome.com/1/041/022.htm",
         "is_first_hand": false,
         "source_tier": "wire_media",
-        "event_id": "evt_b33d35d82517",
+        "is_open_source": true,
+        "milestone_dim": "open_source_eco",
+        "milestone_dim_label": "开源权重与生态",
+        "milestone_dim_label_en": "Open Source",
+        "is_recent_72h": true,
+        "related_sources": [
+          {
+            "source_name": "IT之家",
+            "url": "https://www.ithome.com/1/041/022.htm",
+            "is_first_hand": false
+          }
+        ]
+      },
+      {
+        "id": "ai_ev_evt_85cd1b2d0975",
+        "date": "2026-12-12T18:36:53+08:00",
+        "company_id": "anthropic",
+        "company_name": "Anthropic",
+        "region": "海外",
+        "category": "模型与产品",
+        "category_en": "Model & Product",
+        "title": "OpenAI 和 Anthropic 表示，人工智能发现了互联网某些锁具中存在的陈年缺陷",
+        "title_en": "OpenAI and Anthropic say AI found old flaws in some of the internet's locks",
+        "what_it_does": "",
+        "what_it_does_en": "",
+        "who_cares": "",
+        "limitations": "",
+        "limitations_en": "",
+        "source_id": "rss-gnews-ai-models-en",
+        "source_name": "PPC Land",
+        "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcnZTSW5oM19tVWpfZnZDTDdSYkhESmpNeW1GNGktS1QyTVM0Rk52d25pcUlZTzBHMGZHVVk3RlJWdkVHY3lJX1V0X0kyY3NqeVJ3MlRFa0hDNWZrM2FTNllDQ2xLNmpsSGlUaWVleFR4THNOWTJFUDJBX1lpcnFWWm9tZnpSMUtCZmd4YUd4WnZEX3FOeENz?oc=5",
+        "is_first_hand": false,
+        "source_tier": "wire_media",
+        "event_id": "evt_85cd1b2d0975",
         "is_open_source": false,
         "related_sources": [
           {
-            "source_name": "英为财情 Investing.com",
-            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OdWJYX0RKcWJKWVdjUmJpZHQ1UElVSDZqaHBCLXgwa2M2SHRhSkFFTS15a2NwT1c0YVdRNVRqS1h6NldXbGpockRjM3pHTk1BOFZ2LVFlODk3MEtMY2o2RHNVS3RkMWJMMkczX2lYMkw?oc=5",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "cnBeta.COM",
-            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0wUkZRekx4ZGJKTXBlWWVlaHgtdk5BY3dqcURkRlNvbm1Cbkp0bGRSbHZ6dUdXdUN4UzVudF96ZWdJaGtBZXdJUG5rYzlDQ3hwZUZOa0NhcUg5VENsNEJjSA?oc=5",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "AIHOT 前沿",
-            "url": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "AIHOT 前沿",
-            "url": "https://aihot.news/items/mnypfsrt66aj617to4qwafaxz",
+            "source_name": "PPC Land",
+            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcnZTSW5oM19tVWpfZnZDTDdSYkhESmpNeW1GNGktS1QyTVM0Rk52d25pcUlZTzBHMGZHVVk3RlJWdkVHY3lJX1V0X0kyY3NqeVJ3MlRFa0hDNWZrM2FTNllDQ2xLNmpsSGlUaWVleFR4THNOWTJFUDJBX1lpcnFWWm9tZnpSMUtCZmd4YUd4WnZEX3FOeENz?oc=5",
             "is_first_hand": false
           }
         ],
@@ -854,13 +802,13 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 34,
-      "latest_date": "2026-12-12T04:53:14+08:00",
+      "archive_count": 29,
+      "latest_date": "2026-12-12T19:06:25+08:00",
       "latest_headline": "Anthropic未公开模型，已经排到Model 7了",
       "items": [
         {
           "id": "ai_ev_evt_fcb74cb7eefc",
-          "date": "2026-12-12T04:53:14+08:00",
+          "date": "2026-12-12T19:06:25+08:00",
           "company_id": "anthropic",
           "company_name": "Anthropic",
           "region": "海外",
@@ -869,7 +817,7 @@
           "title": "Anthropic未公开模型，已经排到Model 7了",
           "title_en": "Anthropic未公开模型，已经排到Model 7了",
           "what_it_does": "Anthropic发布新报告，首次披露内部模型Model 5、Model 6和Model 7的能力数据。20天内，AECI能力指数从179.99提升至186.32。报告称，Model 7能处理的任务时长约为Opus 5.5的3.5倍。",
-          "what_it_does_en": "Anthropic发布新报告，首次披露内部模型Model 5、Model 6和Model 7的能力数据。20天内，AECI能力指数从179.99提升至186.32。报告称，Model 7能处理的任务时长约为Opus 5.5的3.5倍。",
+          "what_it_does_en": "Anthropic 发布新报告首次披露内部模型 Model 5、6、7 的能力数据，20天内 AECI 能力指数从 179.99 升至 186.32，Model 7 处理时长约为 Opus 5.5 的 3.5 倍。",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
@@ -891,6 +839,112 @@
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
           "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_85cd1b2d0975",
+          "date": "2026-12-12T18:36:53+08:00",
+          "company_id": "anthropic",
+          "company_name": "Anthropic",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "OpenAI 和 Anthropic 表示，人工智能发现了互联网某些锁具中存在的陈年缺陷",
+          "title_en": "OpenAI and Anthropic say AI found old flaws in some of the internet's locks",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "PPC Land",
+          "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcnZTSW5oM19tVWpfZnZDTDdSYkhESmpNeW1GNGktS1QyTVM0Rk52d25pcUlZTzBHMGZHVVk3RlJWdkVHY3lJX1V0X0kyY3NqeVJ3MlRFa0hDNWZrM2FTNllDQ2xLNmpsSGlUaWVleFR4THNOWTJFUDJBX1lpcnFWWm9tZnpSMUtCZmd4YUd4WnZEX3FOeENz?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_85cd1b2d0975",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "PPC Land",
+              "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcnZTSW5oM19tVWpfZnZDTDdSYkhESmpNeW1GNGktS1QyTVM0Rk52d25pcUlZTzBHMGZHVVk3RlJWdkVHY3lJX1V0X0kyY3NqeVJ3MlRFa0hDNWZrM2FTNllDQ2xLNmpsSGlUaWVleFR4THNOWTJFUDJBX1lpcnFWWm9tZnpSMUtCZmd4YUd4WnZEX3FOeENz?oc=5",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_2eb9ea072722",
+          "date": "2026-12-12T15:25:00+08:00",
+          "company_id": "anthropic",
+          "company_name": "Anthropic",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "GPT-6.3 Astra 比 Claude Fable 5.2 落后 1 分，而每个任务的成本大约低 4 倍",
+          "title_en": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+          "what_it_does": "OpenAI 发布 GPT-6.3 Astra：单任务成本降至 Claude 的十一分之一，使用额度翻了两番 BigGo Finance",
+          "what_it_does_en": "OpenAI Releases GPT-6.3 Astra: Per-Task Cost Cut to One-Eleventh of Claude, Usage Allowance Tripled BigGo Finance",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "BigGo Finance",
+          "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5BMXM0VEVEMjlNaE1Ya1Ntd3RfOGY0SUtOdDZocmlfYlhua1k2ZzhnQV9hV1hwSmZjSGJzaEI1dk1fR2kyVVR6ODdqRW1rLXRkNHBWYVk0bGRnUmVvRFc0WG82blNXc2Fpd0hUeUJsYk5lckpRbWc?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_2eb9ea072722",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5BMXM0VEVEMjlNaE1Ya1Ntd3RfOGY0SUtOdDZocmlfYlhua1k2ZzhnQV9hV1hwSmZjSGJzaEI1dk1fR2kyVVR6ODdqRW1rLXRkNHBWYVk0bGRnUmVvRFc0WG82blNXc2Fpd0hUeUJsYk5lckpRbWc?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50859326",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_rss-gnews-ai-models-en_ba6256b89380",
+          "date": "2026-12-12T09:44:57+08:00",
+          "company_id": "anthropic",
+          "company_name": "Anthropic",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "OpenAI GPT-6.3 Astra 的发布将迫使 Anthropic 推出其内部模型",
+          "title_en": "OpenAI GPT 6.3 Astra Will Force Anthropic to Release an Internal Model",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "NextBigFuture.com",
+          "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSkt1VUdsblpCYUVTUTU5d2EzQ09ncXN0V052N2Zrc3ZXZk5CLU9GQXZjak85NkEwY1lqQ0NTUFJMV2w3WmVRR1dvOVB4MTVDUzhSeWFRaGZvM2p3T2Z6N0NmdE92QkkwT2dBWGpaai1QdlYxck1DdTRXcWctWTQyOTZqWVFzSVMwbnlwVFhQRlRyNVoya01QTnpYMURiblRpUUdZUk9DX2lTekpPTUZkLUtnTQ?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "NextBigFuture.com",
+              "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSkt1VUdsblpCYUVTUTU5d2EzQ09ncXN0V052N2Zrc3ZXZk5CLU9GQXZjak85NkEwY1lqQ0NTUFJMV2w3WmVRR1dvOVB4MTVDUzhSeWFRaGZvM2p3T2Z6N0NmdE92QkkwT2dBWGpaai1QdlYxck1DdTRXcWctWTQyOTZqWVFzSVMwbnlwVFhQRlRyNVoya01QTnpYMURiblRpUUdZUk9DX2lTekpPTUZkLUtnTQ?oc=5",
+              "is_first_hand": false
+            }
+          ]
         },
         {
           "id": "ai_raw_github-releases_d9c3cdb9933f",
@@ -1051,107 +1105,6 @@
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
           "is_recent_72h": true
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-en_9f413db8257b",
-          "date": "2026-12-12T00:52:23+08:00",
-          "company_id": "anthropic",
-          "company_name": "Anthropic",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "TrackingTime 在 Claude 和 ChatGPT 中推出针对工时表、薪资和账单的免费 AI 代理",
-          "title_en": "TrackingTime Launches Free AI Agents for Timesheets, Payroll and Billing in Claude and ChatGPT",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-en",
-          "source_name": "El Paso Times",
-          "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOUS16TVlKV3ZjdVpaeTQ2Z21IVXlValhTZFJVUjZ4V0R4aS1vNEhIWFd6N3NlWVlTSGxyNHR4ZjN5eDlhV3lPYlBhM1BJQ0l2bU5Obkp2cDZ4YmJyeDl3bGJjNHVOVUR0WURWTVF0d3d4VWpsQVdPNmxQQ1NWMXR2el91dVFySU8wZjRYakZ4cVpZZVZXb2hpeDYwR21CblY5a3U2LV9maGY3RV9vT25mdWFUT2k2UUlyOHlpeDA1SGJXQ2o3dlN6dURnTjBsb0drNWJRRGRvRnpmSWpITTRNRUhFRQ?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "api_agent_eng",
-          "milestone_dim_label": "API 与 Agent 工程",
-          "milestone_dim_label_en": "API & Agent Eng",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "El Paso Times",
-              "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOUS16TVlKV3ZjdVpaeTQ2Z21IVXlValhTZFJVUjZ4V0R4aS1vNEhIWFd6N3NlWVlTSGxyNHR4ZjN5eDlhV3lPYlBhM1BJQ0l2bU5Obkp2cDZ4YmJyeDl3bGJjNHVOVUR0WURWTVF0d3d4VWpsQVdPNmxQQ1NWMXR2el91dVFySU8wZjRYakZ4cVpZZVZXb2hpeDYwR21CblY5a3U2LV9maGY3RV9vT25mdWFUT2k2UUlyOHlpeDA1SGJXQ2o3dlN6dURnTjBsb0drNWJRRGRvRnpmSWpITTRNRUhFRQ?oc=5",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_ev_evt_c16b9467915a",
-          "date": "2026-12-12T00:22:02+08:00",
-          "company_id": "anthropic",
-          "company_name": "Anthropic",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "AI开发者能从美国联邦贸易委员会对OpenAI和Anthropic的调查中学到什么",
-          "title_en": "What AI Builders Can Learn From the FTC's Investigation Into OpenAI and Anthropic",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-opensource-ai",
-          "source_name": "HackerNoon",
-          "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRHhtdDBpYlo5SEc4TUMtV0VvN05Yc0N1SmVRSFg5cWNSUk90RFRxZURBQ1hWMENsb1ZobFMzQlkyWnRPTWZUWi1hWUhrdkl5bzJPbHNNR3MxQy1Ib2VKMFhkcXNJak83QzQ1OG1UMVY3QWFwS0FYNzQyNkxub09GU3pBczFsUTkyU1NPbG1JLXNUUlgtS0QxS281UzBUZ1hhVzVHcVp3?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_c16b9467915a",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "HackerNoon",
-              "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRHhtdDBpYlo5SEc4TUMtV0VvN05Yc0N1SmVRSFg5cWNSUk90RFRxZURBQ1hWMENsb1ZobFMzQlkyWnRPTWZUWi1hWUhrdkl5bzJPbHNNR3MxQy1Ib2VKMFhkcXNJak83QzQ1OG1UMVY3QWFwS0FYNzQyNkxub09GU3pBczFsUTkyU1NPbG1JLXNUUlgtS0QxS281UzBUZ1hhVzVHcVp3?oc=5",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
-        },
-        {
-          "id": "ai_ev_evt_20c92ad42a5e",
-          "date": "2026-12-11T21:29:06+08:00",
-          "company_id": "anthropic",
-          "company_name": "Anthropic",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "大幅砍仓英伟达、逢低加码Anthropic！175亿美元科技基金看好模型公司接棒AI行情",
-          "title_en": "大幅砍仓英伟达、逢低加码Anthropic！175亿美元科技基金看好模型公司接棒AI行情",
-          "what_it_does": "管理175亿美元科技基金的Polar Capital基金经理Nick Evans于2026年12月11日表示，AI交易将由芯片股切换至前沿模型公司，并在股价回落时继续加仓Anthropic PBC与SpaceX。",
-          "what_it_does_en": "管理175亿美元科技基金的Polar Capital基金经理Nick Evans于2026年12月11日表示，AI交易将由芯片股切换至前沿模型公司，并在股价回落时继续加仓Anthropic PBC与SpaceX。",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "wallstreetcn-news",
-          "source_name": "华尔街见闻 · 资讯",
-          "source_url": "https://wallstreetcn.com/articles/3787918",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_20c92ad42a5e",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "华尔街见闻 · 资讯",
-              "url": "https://wallstreetcn.com/articles/3787918",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "api_agent_eng",
-          "milestone_dim_label": "API 与 Agent 工程",
-          "milestone_dim_label_en": "API & Agent Eng",
-          "is_recent_72h": true
         }
       ]
     },
@@ -1249,13 +1202,13 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 41,
-      "latest_date": "2026-12-12T04:53:14+08:00",
+      "archive_count": 46,
+      "latest_date": "2026-12-12T19:06:25+08:00",
       "latest_headline": "OpenAI在中国开公司了，瞄准苹果供应链",
       "items": [
         {
           "id": "ai_ev_evt_775c188aee48",
-          "date": "2026-12-12T04:53:14+08:00",
+          "date": "2026-12-12T19:06:25+08:00",
           "company_id": "openai",
           "company_name": "OpenAI",
           "region": "海外",
@@ -1264,7 +1217,7 @@
           "title": "OpenAI在中国开公司了，瞄准苹果供应链",
           "title_en": "OpenAI在中国开公司了，瞄准苹果供应链",
           "what_it_does": "OpenAI通过全资子公司“奥链（上海）供应链管理有限公司”进入中国，瞄准消费电子硬件供应链。该公司涉及供应链管理、采购等业务，旨在借助苹果供应商立讯精密等中国产业链资源，开发便携式无屏智能音箱等设备。",
-          "what_it_does_en": "OpenAI通过全资子公司“奥链（上海）供应链管理有限公司”进入中国，瞄准消费电子硬件供应链。该公司涉及供应链管理、采购等业务，旨在借助苹果供应商立讯精密等中国产业链资源，开发便携式无屏智能音箱等设备。",
+          "what_it_does_en": "OpenAI 通过全资子公司“奥链（上海）供应链管理有限公司”正式进入中国，瞄准消费电子硬件供应链。",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
@@ -1288,8 +1241,181 @@
           "is_recent_72h": true
         },
         {
+          "id": "ai_live_rss-the-decoder_494ae1d7c8ff",
+          "date": "2026-12-12T19:01:38+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "资本与商业",
+          "category_en": "Funding & Strategy",
+          "title": "据报道，OpenAI 几乎未达成所有 11 月目标，但仍瞄准 2027 年 IPO",
+          "title_en": "OpenAI reportedly misses nearly all November targets while still eyeing a 2027 IPO",
+          "what_it_does": "据《华尔街日报》报道，OpenAI 在 11 月几乎未能实现所有季度目标，其中企业业务缺口达 42%。",
+          "what_it_does_en": "OpenAI missed nearly all its quarterly targets in November, falling 42 percent short in its enterprise business, according to The Wall Street Journal.",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_name": "The Decoder (AI前沿)",
+          "source_url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo",
+          "event_id": null,
+          "is_open_source": false,
+          "is_first_hand": false,
+          "source_tier": "realtime_wire",
+          "milestone_dim": "commercial_governance",
+          "milestone_dim_label": "商业化与安全治理",
+          "milestone_dim_label_en": "Governance & Commercial",
+          "related_sources": [
+            {
+              "source_name": "The Decoder (AI前沿)",
+              "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_ev_evt_95b293861ca3",
+          "date": "2026-12-12T16:59:46+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "OpenAI 推出 GPT-6.3 Astra，力求紧跟 Anthropic 的步伐",
+          "title_en": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
+          "what_it_does": "OpenAI 正式推出 GPT-6.3 Astra，此举旨在紧跟 Anthropic 的竞争步伐。",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "Reuters",
+          "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ0l3WVFGajh6ZTVmYzdkd19Mcy1jVDg3ZXJVMUtuSjNBRm9YM01Pd0tOaW85YXkxNTlIaGtELVZ3c1dJVTlqZ296Q1NHWEFGTXhjV0E3SEFqTENiQm5nM2VVZ1VFV3J0U1daZEhVWS1xMkgyWGpEX1AtNXdnZjdqNEFtTHJvRjI5LXJ3QndKYzh2Rk80NXNfMUExd0hDUEtHd1U5azBTeFlJdw?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_95b293861ca3",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "Reuters",
+              "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ0l3WVFGajh6ZTVmYzdkd19Mcy1jVDg3ZXJVMUtuSjNBRm9YM01Pd0tOaW85YXkxNTlIaGtELVZ3c1dJVTlqZ296Q1NHWEFGTXhjV0E3SEFqTENiQm5nM2VVZ1VFV3J0U1daZEhVWS1xMkgyWGpEX1AtNXdnZjdqNEFtTHJvRjI5LXJ3QndKYzh2Rk80NXNfMUExd0hDUEtHd1U5azBTeFlJdw?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "华尔街日报中文",
+              "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPTEtpanZsRTdHMHlad0NGUm1yWjJmRXdlbkk4RFYwSGdZNllWRVg3TXdzeFI4dXN6UkdYSFdOVlRkWkpkMkoxalA3d0xFdXR4NlUzX2hyXzZ3b0NyWDlUX2cwQVFlN1k0UTVyS0NacHY1LW9Jck9DdEpJaUM5VFZOd0ZYaXhNamNjU0RQLXJ3Nk5EYUhYamlnNmdfNWFXWkdReTYzS1FXUlZtbndBMUcxVGJHMGZJUVRwek5ac3pMWHRCeW1VVlU2Q1pibEFQZXppd0RlV3liZHg2blVOME5WRktaei1wSkg5RHN3U0RUOGZaQk9YcklSWQ?oc=5",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_aaf0e062ddb9",
+          "date": "2026-12-12T16:32:33+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "OpenAI 高管演示 GPT-6.3 Astra 可按时间要求调整回答节奏",
+          "title_en": "OpenAI 高管演示 GPT-6.3 Astra 可按时间要求调整回答节奏",
+          "what_it_does": "IT之家 12 月 12 日消息，今日，OpenAI 核心产品与平台负责人蒂博・索蒂奥（Thibault Sottiaux）发文称，GPT-6.3 Astra 能够较好地响应用户提出的时间限制。索蒂奥表示，用户可以通过“我需要在两分钟内…",
+          "what_it_does_en": "GPT-6.3 Astra Presumably OpenAI's last flagship model of 2026? It looks like it's a really good one.",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-simonwillison",
+          "source_name": "Simon Willison AI 追踪",
+          "source_url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_aaf0e062ddb9",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "Simon Willison AI 追踪",
+              "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/040/972.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/poebb6bm0hcue3hgggn2th2b8",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "维度",
+              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBhaGR1ejdoWkdsZlBlZWUzVmZ0WEZOX1FSajA0dXZ4QVVDbldXendPSV9CNnllNFdWaEV6Mi1TYXBaNTV5TWtWZTRWb1FZZW5ZdGZIRU1MLWo?oc=5",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_rss-gnews-ai-models-zh_32f42ce45864",
+          "date": "2026-12-12T15:21:32+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "OpenAI发布GPT 6.3 Astra|GPT-6|Agent|大模型|Hugging Face|ChatGPT",
+          "title_en": "OpenAI发布GPT 6.3 Astra|GPT-6|Agent|大模型|Hugging Face|ChatGPT",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-zh",
+          "source_name": "新浪",
+          "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPbUJEbmwtVWdwc0Z4T1dZbzVlQ1FGV3Z4cUxUeWQyc0NTMVE5aHFPOS1tdDZOcWFTTGpZdUFRVmtyR1VOMjFIYlZFVGF0cGZVa2dtTVo4WTdlNi1SQXNjZUltWHI5N2dUUVlwVUdhdWhaZ1pwNG5SWVNpUVZJR1czSA?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "新浪",
+              "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPbUJEbmwtVWdwc0Z4T1dZbzVlQ1FGV3Z4cUxUeWQyc0NTMVE5aHFPOS1tdDZOcWFTTGpZdUFRVmtyR1VOMjFIYlZFVGF0cGZVa2dtTVo4WTdlNi1SQXNjZUltWHI5N2dUUVlwVUdhdWhaZ1pwNG5SWVNpUVZJR1czSA?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "光通信Pro",
+              "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFA2WVRZaU9qZXlvcWxnR1JSckNjNGgzQnhnQlp3ckU5cUJSWURzQlJlWEcySUl1MEdTbnhQS002Q0d0ZDNickJGOV9tZU1EXzEyNHVRUmNoYw?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "手机新浪",
+              "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE52a2l4MjJtMWs3TGw3dXZvcFBJai1Ea21PTVJ4WE1JVElVcGxlYjQyQzY3ZWFFek52NTJmZFF6ZHI3WTE1WlZXQ1d2N0dpN1JOTnB4bkRVNHBCUHo2dHFLRmJ4dUZzeDNxdDdsQ21EeU1ZUmRJdE9Rb3F3?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "驱动之家",
+              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE04TGRKdFRLLXFjT01OV2VwQ0F5YU5VZWpLTVNvT2RDTHlGdERMcU9HMU95YlEzU3FhRHBLQ2d3WDFFMklxZzJRSlp4enNxQWpLb0F0aEVmTl8?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "cnBeta.COM",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0wUkZRekx4ZGJKTXBlWWVlaHgtdk5BY3dqcURkRlNvbm1Cbkp0bGRSbHZ6dUdXdUN4UzVudF96ZWdJaGtBZXdJUG5rYzlDQ3hwZUZOa0NhcUg5VENsNEJjSA?oc=5",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
           "id": "ai_ev_evt_3ffa32cefc62",
-          "date": "2026-12-12T04:45:53+08:00",
+          "date": "2026-12-12T15:09:52+08:00",
           "company_id": "openai",
           "company_name": "OpenAI",
           "region": "海外",
@@ -1321,8 +1447,18 @@
               "is_first_hand": false
             },
             {
+              "source_name": "UkrMedia News",
+              "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9IeDgwV282Q3NtMUFqemUtX3JYVnZaTUk4SjR2NzJkbU9TeUxsdVlWX2tHZmZBaHBzcmI0RE9MbzN6ZGplaEYzZF9tRGdPWlcxNzgyZVBycUs2Umk2em9RSERQRHhRRHRlN3NjOFRVQnpLcGg1UUtTVWRn?oc=5",
+              "is_first_hand": false
+            },
+            {
               "source_name": "VentureBeat",
               "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSUVmSlFiZHF1SS1UaWxDZlBBOGY2X2dUb244ZHRpajFQQ1pwMDlGMEpuMFB3M1dLTDZxVzVCRFVGcmpoemNXZjZhZ1ZMaFhtYURNUEtTSkFjY3l4RXNrbFdQMzNtSV9uQVpBLUxELWJtbUVtNk0xbUdEeDZuSGdrYlhUVG1ZLU9wa254WVExWXQta3B0MzlNbld3MDNlOFpVekxJclhPRDhwVHhCM0JZNnM5Tmpvd0Z6ay1fUlB1VGFiUHh4cnc?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "Nacionale",
+              "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPU2JFTVI2ZUNhUGU3czlSN2VSUDJCVkJnLS0xSlFBNE1hcTdNYXNJRmtydlZDblhvSHJnMGluTlZaMkRqM0MwY3ZZXzdObTFBMi1ONTZnUzNMMXdHT0hNZVRkLVNrNlBwQk5GcnBpYU0xd1Ywc0F0b3V4S2lVVjk1SHhtdlF0QjhwV01OSjFZaHY2S0V0SGFvdFIwYmNqTlJvX21F?oc=5",
               "is_first_hand": false
             }
           ],
@@ -1333,7 +1469,7 @@
         },
         {
           "id": "ai_raw_theverge-rss_25441fb3a000",
-          "date": "2026-12-12T04:45:53+08:00",
+          "date": "2026-12-12T15:09:52+08:00",
           "company_id": "openai",
           "company_name": "OpenAI",
           "region": "海外",
@@ -1363,6 +1499,11 @@
               "is_first_hand": false
             },
             {
+              "source_name": "UkrMedia News",
+              "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9IeDgwV282Q3NtMUFqemUtX3JYVnZaTUk4SjR2NzJkbU9TeUxsdVlWX2tHZmZBaHBzcmI0RE9MbzN6ZGplaEYzZF9tRGdPWlcxNzgyZVBycUs2Umk2em9RSERQRHhRRHRlN3NjOFRVQnpLcGg1UUtTVWRn?oc=5",
+              "is_first_hand": false
+            },
+            {
               "source_name": "The Decoder (AI前沿)",
               "url": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode",
               "is_first_hand": false
@@ -1380,28 +1521,43 @@
           ]
         },
         {
-          "id": "ai_ev_evt_b33d35d82517",
-          "date": "2026-12-12T04:23:00+08:00",
+          "id": "ai_ev_evt_626249d8eefb",
+          "date": "2026-12-12T14:28:00+08:00",
           "company_id": "openai",
           "company_name": "OpenAI",
           "region": "海外",
           "category": "模型与产品",
           "category_en": "Model & Product",
-          "title": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用",
-          "title_en": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用",
+          "title": "OpenAI发布GPT-6.3！奥特曼致歉",
+          "title_en": "OpenAI发布GPT-6.3！奥特曼致歉",
           "what_it_does": "",
-          "what_it_does_en": "OpenAI于2026年12月12日发布GPT-6.3 Astra，并宣布OpenClaw已可试用，支持持久模式长达24小时。",
+          "what_it_does_en": "OpenAI时隔24天发布GPT-6.3，奥特曼为上一代模型致歉 ThePaper.cn",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
           "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "英为财情 Investing.com",
-          "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OdWJYX0RKcWJKWVdjUmJpZHQ1UElVSDZqaHBCLXgwa2M2SHRhSkFFTS15a2NwT1c0YVdRNVRqS1h6NldXbGpockRjM3pHTk1BOFZ2LVFlODk3MEtMY2o2RHNVS3RkMWJMMkczX2lYMkw?oc=5",
+          "source_name": "驱动之家",
+          "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE15d0VwQURzeGZVd2xUMUxwVGJRX1BiVVBDTHRJUWxLcjYzQTZ6Mno4eG5jZ2FiT3NrU3NLOHl2anFTVWU5bkVXNFlMb0NvMDRpaDE1SFAtbzg?oc=5",
           "is_first_hand": false,
           "source_tier": "wire_media",
-          "event_id": "evt_b33d35d82517",
+          "event_id": "evt_626249d8eefb",
           "is_open_source": false,
           "related_sources": [
+            {
+              "source_name": "驱动之家",
+              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE15d0VwQURzeGZVd2xUMUxwVGJRX1BiVVBDTHRJUWxLcjYzQTZ6Mno4eG5jZ2FiT3NrU3NLOHl2anFTVWU5bkVXNFlMb0NvMDRpaDE1SFAtbzg?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "ThePaper.cn",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE93VS1DUmZKMXM0bVpJbnBUZDFMUEhHSEpHanVMV29GTHBYTS1qRnRmaHB6UlMxSEFoZXIwNHgtdk82bkMtaVd0NXFOSjRhZVhkOXdIVVQ2amMtQ0ZGRmdYSA?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "东方财富",
+              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51amh4SGZwRGs1U1Atc2hqUkdtR05jdkZYek10RnFkcURuZ0F0M2JTV1Zodno2WDR5Sk1DYUVjV2ZCcEtMVHp3S1YtcFd5Xzl0bFZKeDFjdlpyV3dJMmNlbTQ3b0VxUQ?oc=5",
+              "is_first_hand": false
+            },
             {
               "source_name": "英为财情 Investing.com",
               "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OdWJYX0RKcWJKWVdjUmJpZHQ1UElVSDZqaHBCLXgwa2M2SHRhSkFFTS15a2NwT1c0YVdRNVRqS1h6NldXbGpockRjM3pHTk1BOFZ2LVFlODk3MEtMY2o2RHNVS3RkMWJMMkczX2lYMkw?oc=5",
@@ -1427,189 +1583,6 @@
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
           "is_recent_72h": true
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-en_03240dd11f08",
-          "date": "2026-12-12T04:20:00+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "OpenAI在年终营收冲刺之际发布全新GPT-6.3 Astra人工智能模型",
-          "title_en": "OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Revenue Push",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-en",
-          "source_name": "WSJ",
-          "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWHpCdHJIRm0yYUFtRDF1OHpnUFg0R2xvU2xtYjQwT25UWWxBN3ptNGR3amp5YkpHdVBoLUIzRUk4aDJ3Y2c2UmN4ZTZueXFkMzBnNU1GdlRfU1p1ZjIwN0RUOHp3emFxcURENUxwMDlMeWpsUnIyTzBKbW1xbkp2WmRuSF9jbWZ4VGxsbTBuTnFTM1lJSzNlOHFHQzhEY1doSnYxUXJsTlZPZw?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "WSJ",
-              "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWHpCdHJIRm0yYUFtRDF1OHpnUFg0R2xvU2xtYjQwT25UWWxBN3ptNGR3amp5YkpHdVBoLUIzRUk4aDJ3Y2c2UmN4ZTZueXFkMzBnNU1GdlRfU1p1ZjIwN0RUOHp3emFxcURENUxwMDlMeWpsUnIyTzBKbW1xbkp2WmRuSF9jbWZ4VGxsbTBuTnFTM1lJSzNlOHFHQzhEY1doSnYxUXJsTlZPZw?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "Ticker News",
-              "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbnB5ZGxYNUVwajhJcEZIRk9sSEFHSnNvRFpFUVVYVUZneGlMamZiTTBNUEtzRmU3bkRiTmNyb01fRHQyNGVSSnloSEpsZTVoVWNETjNxOGY1bVg2ZExFcmZGWlByVGxpbmtSMl9vNjJGMkZud28wbFlLVFRoUGJQeFEzMnVDRXAzQ2VZUw?oc=5",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_ev_evt_86de45502bd0",
-          "date": "2026-12-12T04:14:35+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "OpenAI 员工提醒 GPT-6.3 Astra 用量为 6.2 的 3 倍",
-          "title_en": "OpenAI launches a new flagship model, GPT-6.3 Astra— 'Clearly, there was stuff people didn't like about 6.2,' CEO Sam Altman says",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-en",
-          "source_name": "Fortune",
-          "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ1BHMWVqeE1SQmJWUXRXM2FsaGJnQ3h5cjRUallEOUpEQmhFS0ljaFp4ZF8wRmtrMlU1YWQ1QmV1ZkE0V3BJc1QtSV91T2dxRDlEdmphdVBNbFA3cjZuRV9XZWRBYjBKOE40WklTX2wzakN2dy1MQkk2b2VITVNXUC05Q09yOXUzYzRJaXA0YUZGREdrQkxzUjZRWHRzY3ZMN3hvdkxNYw?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_86de45502bd0",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "Fortune",
-              "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ1BHMWVqeE1SQmJWUXRXM2FsaGJnQ3h5cjRUallEOUpEQmhFS0ljaFp4ZF8wRmtrMlU1YWQ1QmV1ZkE0V3BJc1QtSV91T2dxRDlEdmphdVBNbFA3cjZuRV9XZWRBYjBKOE40WklTX2wzakN2dy1MQkk2b2VITVNXUC05Q09yOXUzYzRJaXA0YUZGREdrQkxzUjZRWHRzY3ZMN3hvdkxNYw?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "AIHOT 前沿",
-              "url": "https://aihot.news/items/c9uxxrv6ia3ebpaak8wv05vk0",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "AIHOT 前沿",
-              "url": "https://aihot.news/items/i1ptzghri3v738d6rybb34tvr",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
-        },
-        {
-          "id": "ai_raw_rss-cnbc-world_7a01a81261e0",
-          "date": "2026-12-12T03:47:02+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "在上一代模型反响平平后，OpenAI 宣布推出 GPT-6.3 Astra",
-          "title_en": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
-          "what_it_does": "OpenAI 的最新发布距离令用户失望的 GPT-6.2 Astra 发布大约过去了一个月",
-          "what_it_does_en": "OpenAI's latest release lands roughly a month after the launch of GPT-6.2 Astra, which disappointed users.",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-cnbc-world",
-          "source_name": "CNBC Top News",
-          "source_url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "CNBC Top News",
-              "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "CNBC",
-              "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXBnVTFOSndtWnBhc2doWTNNelIzUy1COXRyd1lEeUdONk1kQjY4UzZ3SVdFSENOSVUtbUxDeXNndGhvVUlGSnVaQzRGWmJhQThKcXp6WjBnU1ExYVlDQmtQX1Z6X1JoVHFrRjVrWDkwMmkwdi12RS0tYjk1cG8wWHdKOWdqZjdvZHoxSXF0QXdueE5VVVHSAZsBQVVfeXFMT25oTVdpUW5lR0tlMlFpZ1BVeEZfNXNmN1RlV05ENjNpWDFSVHUzbXVJWjBMWXdyYS1wYWp2T1hwZlRaeVg5VjhUUzd3MFhjclVXQTYtWll0aW5BMjhCczVnWXBFQTllVzR5ajFiMkUzOFJDbEdDMDIySzV5SU1tTXY4SjlOZ2xCM2lManB0MmtVVjRxTHpTdUxhdG8?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "Quartz",
-              "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5yWXBhdzNvaUxQNWtTNFpUX1QwWG96Ql80RTdwTnk0SmlPcUNFc1BaQzNWVkFPbmNRZGEwMDFJSVJuTlh4MzhJMHprMzV2Z2M2eklVa2t2WDZUMm9JNVpnMjBVa2xIb2NfbEE?oc=5",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_tool_tool_gh_openai_openai-python",
-          "date": "2026-12-12T03:46:27+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "开源工具/仓库",
-          "category_en": "Open-Source Repo",
-          "title": "开源工具更新：OpenAI SDK v3.67.0",
-          "title_en": "Open-source release: OpenAI SDK v3.67.0",
-          "what_it_does": "新增 GPT-6.3 Astra 响应与聊天补全支持；引入服务端与客户端视频读取、文本水印设置及持久化推理工具。",
-          "what_it_does_en": "新增 GPT-6.3 Astra 响应与聊天补全支持；引入服务端与客户端视频读取、文本水印设置及持久化推理工具。",
-          "who_cares": "",
-          "limitations": "许可证：Apache-2.0",
-          "limitations_en": "License: Apache-2.0",
-          "source_id": "github-releases",
-          "source_name": "GitHub Releases API",
-          "source_url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
-          "is_first_hand": true,
-          "source_tier": "first_party",
-          "is_open_source": true,
-          "milestone_dim": "api_agent_eng",
-          "milestone_dim_label": "API 与 Agent 工程",
-          "milestone_dim_label_en": "API & Agent Eng",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/openai/openai-python/releases/tag/v3.66.0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/openai/openai-python/releases/tag/v3.63.0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/openai/openai-python/releases/tag/v3.62.2",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/openai/openai-python/releases/tag/v3.61.0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/openai/openai-python/releases/tag/v3.60.0",
-              "is_first_hand": true
-            }
-          ]
         }
       ]
     },
@@ -1680,10 +1653,78 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 26,
-      "latest_date": "2026-12-11T14:50:00+08:00",
-      "latest_headline": "海南控股携手千问办公发布自研国企管理数智化平台“万澎·千问办公”",
+      "archive_count": 25,
+      "latest_date": "2026-12-12T14:04:53+08:00",
+      "latest_headline": "阿里发布新一代视频生成大模型HappyWan 传媒应用有望持续受益",
       "items": [
+        {
+          "id": "ai_raw_rss-gnews-ai-models-zh_ad94fca255d6",
+          "date": "2026-12-12T14:04:53+08:00",
+          "company_id": "qwen",
+          "company_name": "阿里千问 (Qwen)",
+          "region": "国内",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "阿里发布新一代视频生成大模型HappyWan 传媒应用有望持续受益",
+          "title_en": "阿里发布新一代视频生成大模型HappyWan 传媒应用有望持续受益",
+          "what_it_does": "12月8日，阿里巴巴发布新一代视频生成大模型HappyWan，在生成时长、全能参考、画面质感、多语言适配以及精准编辑等维度全面升级：全球首个可一次性生成 45 秒视频的生成模型；支持70个全模态参考，为业内最多；力求准确还原真实世界，皮…",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-zh",
+          "source_name": "财联社",
+          "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA2WDR5eUFKcTU5YnVpaGw2aXRNM0YtOXJ6VGlmcmdsZ0NoT2MtUTk2dFRmTUJfMWQ3UHVPSlBRRjc1QVhsSjhXZw?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "财联社",
+              "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA2WDR5eUFKcTU5YnVpaGw2aXRNM0YtOXJ6VGlmcmdsZ0NoT2MtUTk2dFRmTUJfMWQ3UHVPSlBRRjc1QVhsSjhXZw?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "新浪",
+              "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9INlpIOHhjSVEtdmxqLXF2ekxmMG9UTmt1UjM3NXJxdERaVEFsZWtabjZXT2J5OG12ckNsZ1o0b2xyVG1POGh6cnBVN2RNMjhYLUVHTEQ2cHYzWWc3U0pJdnR1WS1HQXhvd190blduUWN1ZlV2ZnFqXw?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "中国经营",
+              "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8tSmdISmdXWlkwN0JjTFNBNjllaWtXbkpGT0NSNGZnMkZLV2VRWGhQWnYyZDZvT25CVEJOQ3k3OWNhZHJKbXlTcFU4Mm84RE9oZFQ5M3pvRHJUT2RtdjhKcmN3?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "证券之星",
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5kSmVWaElLdWJfNHVINW1kNHZ4al9qckZnTjRwVlV1ME9oMkZaMnFPaXNSN2wxNDZrMk10SjRBTVRXNFpTTUlkOVpMdFZQOXd3T3UtWnV1bVgxRDBJMTlPSg?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "新京",
+              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9UQnlMbzVsbzB6ZXlJWUlHQ3FsU0pBOHpiSlI0NUpNWmlZNVJhVTZMNzE0NVB6MUNTeDNLbjE0OXZxRWNna3lIUFFGTDZQbWIxbFlmYXVEaFJQRkViNVl4TXpwanI?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "中广互",
+              "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBpeC05V3RpYUdoTmdkYXU5VEZ3c1gzczNnLWFrSXJiSEVRVkg4NC1oRy16U1pPQ1E1cVRKQUxsOG9jRDBmaGxHTGF1cw?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "华尔街见闻 美股快讯",
+              "url": "https://wallstreetcn.com/livenews/3211772",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "TradingView",
+              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9TdFJWMldFWXBNc3BibXNMQzhsZ3FnVWNsTHdDYVA3WmZuVk5uN2RfaVJHd1pKNHpsdTZwd0o3eUl6V1JuV0NvSE5hOUNuT2tPY2N0UENzTkVYeEttSFIwWVoxalEyQQ?oc=5",
+              "is_first_hand": false
+            }
+          ]
+        },
         {
           "id": "ai_raw_rss-gnews-ai-models-zh_1dfa43c81ae9",
           "date": "2026-12-11T14:50:00+08:00",
@@ -1779,74 +1820,6 @@
             {
               "source_name": "IT之家 实时快讯",
               "url": "https://www.ithome.com/1/040/335.htm",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_1afa68b7fa6b",
-          "date": "2026-12-11T10:22:14+08:00",
-          "company_id": "qwen",
-          "company_name": "阿里千问 (Qwen)",
-          "region": "国内",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "阿里发布视频生成大模型HappyWan（附图片）",
-          "title_en": "阿里发布视频生成大模型HappyWan（附图片）",
-          "what_it_does": "12月8日，阿里巴巴发布新一代视频生成大模型HappyWan，在生成时长、全能参考、画面质感、多语言适配以及精准编辑等维度全面升级：全球首个可一次性生成 45 秒视频的生成模型；支持70个全模态参考，为业内最多；力求准确还原真实世界，皮…",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "新浪",
-          "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9INlpIOHhjSVEtdmxqLXF2ekxmMG9UTmt1UjM3NXJxdERaVEFsZWtabjZXT2J5OG12ckNsZ1o0b2xyVG1POGh6cnBVN2RNMjhYLUVHTEQ2cHYzWWc3U0pJdnR1WS1HQXhvd190blduUWN1ZlV2ZnFqXw?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "新浪",
-              "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9INlpIOHhjSVEtdmxqLXF2ekxmMG9UTmt1UjM3NXJxdERaVEFsZWtabjZXT2J5OG12ckNsZ1o0b2xyVG1POGh6cnBVN2RNMjhYLUVHTEQ2cHYzWWc3U0pJdnR1WS1HQXhvd190blduUWN1ZlV2ZnFqXw?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "财联社",
-              "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA2WDR5eUFKcTU5YnVpaGw2aXRNM0YtOXJ6VGlmcmdsZ0NoT2MtUTk2dFRmTUJfMWQ3UHVPSlBRRjc1QVhsSjhXZw?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "中国经营",
-              "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8tSmdISmdXWlkwN0JjTFNBNjllaWtXbkpGT0NSNGZnMkZLV2VRWGhQWnYyZDZvT25CVEJOQ3k3OWNhZHJKbXlTcFU4Mm84RE9oZFQ5M3pvRHJUT2RtdjhKcmN3?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "证券之星",
-              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5kSmVWaElLdWJfNHVINW1kNHZ4al9qckZnTjRwVlV1ME9oMkZaMnFPaXNSN2wxNDZrMk10SjRBTVRXNFpTTUlkOVpMdFZQOXd3T3UtWnV1bVgxRDBJMTlPSg?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "新京",
-              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9UQnlMbzVsbzB6ZXlJWUlHQ3FsU0pBOHpiSlI0NUpNWmlZNVJhVTZMNzE0NVB6MUNTeDNLbjE0OXZxRWNna3lIUFFGTDZQbWIxbFlmYXVEaFJQRkViNVl4TXpwanI?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "中广互",
-              "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBpeC05V3RpYUdoTmdkYXU5VEZ3c1gzczNnLWFrSXJiSEVRVkg4NC1oRy16U1pPQ1E1cVRKQUxsOG9jRDBmaGxHTGF1cw?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "华尔街见闻 美股快讯",
-              "url": "https://wallstreetcn.com/livenews/3211772",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "TradingView",
-              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9TdFJWMldFWXBNc3BibXNMQzhsZ3FnVWNsTHdDYVA3WmZuVk5uN2RfaVJHd1pKNHpsdTZwd0o3eUl6V1JuV0NvSE5hOUNuT2tPY2N0UENzTkVYeEttSFIwWVoxalEyQQ?oc=5",
               "is_first_hand": false
             }
           ]
@@ -1952,7 +1925,7 @@
           "milestone_dim": "flagship_release",
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
+          "is_recent_72h": false,
           "related_sources": [
             {
               "source_name": "Pasquale Pillitteri",
@@ -2013,7 +1986,7 @@
           "milestone_dim": "flagship_release",
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
+          "is_recent_72h": false
         }
       ]
     },
@@ -2522,7 +2495,7 @@
           "milestone_dim": "flagship_release",
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
+          "is_recent_72h": false,
           "related_sources": [
             {
               "source_name": "驱动之家",
@@ -2555,7 +2528,7 @@
           "milestone_dim": "flagship_release",
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
+          "is_recent_72h": false,
           "related_sources": [
             {
               "source_name": "凤凰网科技",
@@ -2596,7 +2569,7 @@
           "milestone_dim": "flagship_release",
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
+          "is_recent_72h": false
         },
         {
           "id": "ai_ev_evt_b0daf8e62775",
@@ -2840,13 +2813,13 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 28,
-      "latest_date": "2026-12-12T04:53:14+08:00",
+      "archive_count": 26,
+      "latest_date": "2026-12-12T19:06:25+08:00",
       "latest_headline": "2500亿美元，DeepSeek值这么多钱吗？",
       "items": [
         {
           "id": "ai_ev_evt_02183191c70b",
-          "date": "2026-12-12T04:53:14+08:00",
+          "date": "2026-12-12T19:06:25+08:00",
           "company_id": "deepseek",
           "company_name": "DeepSeek",
           "region": "国内",
@@ -3067,7 +3040,7 @@
           "milestone_dim": "flagship_release",
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
+          "is_recent_72h": false,
           "related_sources": [
             {
               "source_name": "OrcaRouter",
@@ -3204,10 +3177,43 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 13,
-      "latest_date": "2026-12-10T05:24:47+08:00",
-      "latest_headline": "【全球 AI 动态】Microsoft Proposes Giving Government Power to Block Risky AI Releases - 조선일보",
+      "archive_count": 14,
+      "latest_date": "2026-12-12T18:56:31+08:00",
+      "latest_headline": "Docker 首席产品官、纳德拉前顾问维洛索指责微软借 AI 安全计划打压开放权重模型",
       "items": [
+        {
+          "id": "ai_raw_ithome_c07a283975d5",
+          "date": "2026-12-12T18:56:31+08:00",
+          "company_id": "microsoft",
+          "company_name": "微软 (Microsoft)",
+          "region": "海外",
+          "category": "开源突破",
+          "category_en": "Open Source",
+          "title": "Docker 首席产品官、纳德拉前顾问维洛索指责微软借 AI 安全计划打压开放权重模型",
+          "title_en": "Docker 首席产品官、纳德拉前顾问维洛索指责微软借 AI 安全计划打压开放权重模型",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "",
+          "source_name": "IT之家",
+          "source_url": "https://www.ithome.com/1/041/022.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": true,
+          "milestone_dim": "open_source_eco",
+          "milestone_dim_label": "开源权重与生态",
+          "milestone_dim_label_en": "Open Source",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "IT之家",
+              "url": "https://www.ithome.com/1/041/022.htm",
+              "is_first_hand": false
+            }
+          ]
+        },
         {
           "id": "ai_raw_rss-gnews-ai-models-en_74df7ee50439",
           "date": "2026-12-10T05:24:47+08:00",
@@ -3316,7 +3322,7 @@
           "milestone_dim": "api_agent_eng",
           "milestone_dim_label": "API 与 Agent 工程",
           "milestone_dim_label_en": "API & Agent Eng",
-          "is_recent_72h": true
+          "is_recent_72h": false
         },
         {
           "id": "ai_raw_rss-gnews-ai-models-en_accedb6028b0",
@@ -3448,40 +3454,6 @@
               "is_first_hand": false
             }
           ],
-          "is_recent_72h": false
-        },
-        {
-          "id": "ai_ev_evt_c2556f7fea80",
-          "date": "2026-11-28T10:16:13+08:00",
-          "company_id": "microsoft",
-          "company_name": "微软 (Microsoft)",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "Edge 浏览器右键菜单不加新 AI 了，微软对搁置可能造成的不便深表歉意",
-          "title_en": "Edge 浏览器右键菜单不加新 AI 了，微软对搁置可能造成的不便深表歉意",
-          "what_it_does": "微软已搁置为Edge浏览器扩展AI功能的计划，不再为右键菜单加入摘要、引用和翻译功能。",
-          "what_it_does_en": "微软已搁置为Edge浏览器扩展AI功能的计划，不再为右键菜单加入摘要、引用和翻译功能。",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "ithome-rss",
-          "source_name": "IT之家 实时快讯",
-          "source_url": "https://www.ithome.com/1/033/810.htm",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_c2556f7fea80",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "IT之家 实时快讯",
-              "url": "https://www.ithome.com/1/033/810.htm",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
           "is_recent_72h": false
         }
       ]
@@ -4321,7 +4293,7 @@
           "milestone_dim": "flagship_release",
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
+          "is_recent_72h": false
         },
         {
           "id": "ai_ev_evt_c700e8ab3ed7",
@@ -5009,7 +4981,7 @@
           "milestone_dim": "flagship_release",
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
+          "is_recent_72h": false,
           "related_sources": [
             {
               "source_name": "证券之星",
@@ -5334,7 +5306,7 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 28,
+      "archive_count": 25,
       "latest_date": "2026-12-11T18:20:43+08:00",
       "latest_headline": "【外媒快讯】MiniMax Holds M4 Weights as 2 Chinese Labs Rethink Open",
       "items": [
@@ -5595,7 +5567,7 @@
           "milestone_dim": "research_breakthrough",
           "milestone_dim_label": "算法与科研突破",
           "milestone_dim_label_en": "Research & Math",
-          "is_recent_72h": true,
+          "is_recent_72h": false,
           "related_sources": [
             {
               "source_name": "央广",
@@ -5628,7 +5600,7 @@
           "milestone_dim": "api_agent_eng",
           "milestone_dim_label": "API 与 Agent 工程",
           "milestone_dim_label_en": "API & Agent Eng",
-          "is_recent_72h": true,
+          "is_recent_72h": false,
           "related_sources": [
             {
               "source_name": "Pandaily",
@@ -6004,7 +5976,7 @@
               "is_first_hand": false
             }
           ],
-          "is_recent_72h": true
+          "is_recent_72h": false
         },
         {
           "id": "ai_ev_evt_2afb00dc308c",
@@ -6259,7 +6231,7 @@
       "recent_count": 8,
       "archive_count": 10,
       "latest_date": "2026-12-11T23:17:19+08:00",
-      "latest_headline": "【外媒快讯】[GitHub Release] LangChain 发布 langchain-mistralai==1.2.1",
+      "latest_headline": "LangChain 发布 langchain-mistralai==1.2.1",
       "items": [
         {
           "id": "ai_raw_github-releases_37da5421cfc1",
@@ -6271,7 +6243,7 @@
           "category_en": "Open Source",
           "title": "LangChain 发布 langchain-mistralai==1.2.1",
           "title_en": "[GitHub Release] LangChain 发布 langchain-mistralai==1.2.1",
-          "what_it_does": "发布 langchain-mistralai 的 1.2.1 版本更新；配套完成 standard-tests 的 1.2.0 版本升级。",
+          "what_it_does": "",
           "what_it_does_en": "版本 langchain-mistralai==1.2.1（正式版 | 许可: MIT）。Changes since langchain-mistralai==1.2.0；release(mistralai): 1.2.1；release(standard-tests): 1.2.0",
           "who_cares": "",
           "limitations": "",
@@ -6281,10 +6253,10 @@
           "source_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-mistralai%3D%3D1.2.1",
           "is_first_hand": true,
           "source_tier": "first_party",
-          "is_open_source": true,
-          "milestone_dim": "open_source_eco",
-          "milestone_dim_label": "开源权重与生态",
-          "milestone_dim_label_en": "Open Source",
+          "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
           "is_recent_72h": true,
           "related_sources": [
             {
@@ -7606,10 +7578,168 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 44,
-      "latest_date": "2026-12-12T04:13:10+08:00",
-      "latest_headline": "【全球 AI 动态】GPT 6.3 Astra Is Good. That’s Still Not Enough.｜Every (AI & I)",
+      "archive_count": 41,
+      "latest_date": "2026-12-12T08:30:23+08:00",
+      "latest_headline": "开源工具更新：LangGraph 1.3.3",
       "items": [
+        {
+          "id": "ai_tool_tool_gh_langchain-ai_langgraph",
+          "date": "2026-12-12T08:30:23+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "开源工具/仓库",
+          "category_en": "Open-Source Repo",
+          "title": "开源工具更新：LangGraph 1.3.3",
+          "title_en": "Open-source release: LangGraph 1.3.3",
+          "what_it_does": "LangGraph CLI 0.5.1 版本更新，针对命令行工具进行了性能优化与问题修复；提升了开发者的工作流执行效率。",
+          "what_it_does_en": "修复了 TranscriptChannel 线程中时间回溯功能的测试覆盖，提升了状态管理的稳定性。",
+          "who_cares": "",
+          "limitations": "许可证：MIT",
+          "limitations_en": "License: MIT",
+          "source_id": "github-releases",
+          "source_name": "GitHub Releases API",
+          "source_url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3",
+          "is_first_hand": true,
+          "source_tier": "first_party",
+          "is_open_source": true,
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.1",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.1",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+              "is_first_hand": true
+            }
+          ]
+        },
+        {
+          "id": "ai_raw_rss-gnews-opensource-ai_8d4e2ce6df48",
+          "date": "2026-12-12T08:21:04+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "开源突破",
+          "category_en": "Open Source",
+          "title": "紧急播客：开源 AI 即将面临禁令！｜本周创业资讯",
+          "title_en": "EMERGENCY POD: They’re BANNING Open Source AI!!｜This Week in Startups",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-opensource-ai",
+          "source_name": "finance.biggo.com",
+          "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE93SUR3S00ySE1YNmJjaVhsb1ZXU29iQWZybWM5aUdSWVhVS3g1NDJhSWgyQVE0a1E5OTl6SVl2d2FtdE1BRzBhNlFsZ3B0SW1zSjdnSm9vbnRQbjFZQ1dV?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": true,
+          "milestone_dim": "open_source_eco",
+          "milestone_dim_label": "开源权重与生态",
+          "milestone_dim_label_en": "Open Source",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "finance.biggo.com",
+              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE93SUR3S00ySE1YNmJjaVhsb1ZXU29iQWZybWM5aUdSWVhVS3g1NDJhSWgyQVE0a1E5OTl6SVl2d2FtdE1BRzBhNlFsZ3B0SW1zSjdnSm9vbnRQbjFZQ1dV?oc=5",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_ev_evt_d38dc218cfbc",
+          "date": "2026-12-12T05:50:19+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "马斯克：未来两至三年AI智能体Token消耗量将达人类1000倍",
+          "title_en": "马斯克：未来两至三年AI智能体Token消耗量将达人类1000倍",
+          "what_it_does": "马斯克于 12 月 11 日在社交平台 X 转发数据并表示，未来两至三年智能体使用的 Token 将是人类的 1000 倍。",
+          "what_it_does_en": "马斯克于 12 月 11 日在社交平台 X 转发数据并表示，未来两至三年智能体使用的 Token 将是人类的 1000 倍。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "wallstreetcn-news",
+          "source_name": "华尔街见闻 · 资讯",
+          "source_url": "https://wallstreetcn.com/articles/3787938",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_d38dc218cfbc",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "华尔街见闻 · 资讯",
+              "url": "https://wallstreetcn.com/articles/3787938",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "财联社 · 热门",
+              "url": "https://www.cls.cn/detail/2560376",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "财联社 · 热门",
+              "url": "https://www.cls.cn/detail/2560364",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_rss-gnews-ai-models-en_435b7c830211",
+          "date": "2026-12-12T05:26:31+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "开源突破",
+          "category_en": "Open Source",
+          "title": "五款中国 AI 旗舰模型发布，均未采用开源权重",
+          "title_en": "Five Chinese AI Flagships Debut Without Open Weights",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "The Defiant",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeXk3ajBwX05sbE1SZ1YtQTN2MXRpVnV4QnFDeGZITlVNVmRxc3dkZWY2Q3JyZi0teU5WMmZ4OGRxRVJ1WjBmbUotR25oU1hlV1ZfbHN4RTNLQlhHUVJ1ZXRxWDA2dkE0RkQ2VFNDbnMwYk13eEVpV2J1WWdkalVGZkkwXzZvM1lqWmgxUjBNcw?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": true,
+          "milestone_dim": "open_source_eco",
+          "milestone_dim_label": "开源权重与生态",
+          "milestone_dim_label_en": "Open Source",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "The Defiant",
+              "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeXk3ajBwX05sbE1SZ1YtQTN2MXRpVnV4QnFDeGZITlVNVmRxc3dkZWY2Q3JyZi0teU5WMmZ4OGRxRVJ1WjBmbUotR25oU1hlV1ZfbHN4RTNLQlhHUVJ1ZXRxWDA2dkE0RkQ2VFNDbnMwYk13eEVpV2J1WWdkalVGZkkwXzZvM1lqWmgxUjBNcw?oc=5",
+              "is_first_hand": false
+            }
+          ]
+        },
         {
           "id": "ai_raw_rss-gnews-ai-models-en_68a722fce424",
           "date": "2026-12-12T04:13:10+08:00",
@@ -7663,14 +7793,48 @@
           "event_id": null,
           "is_open_source": false,
           "is_first_hand": false,
-          "source_tier": "realtime_wire",
-          "milestone_dim": "commercial_governance",
-          "milestone_dim_label": "商业化与安全治理",
-          "milestone_dim_label_en": "Governance & Commercial",
+          "source_tier": "wire_media",
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
           "related_sources": [
             {
               "source_name": "华尔街见闻 7×24 全球",
               "url": "https://wallstreetcn.com/livenews/3214288",
+              "is_first_hand": false
+            }
+          ],
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_rss-gnews-opensource-ai_3b75e649c359",
+          "date": "2026-12-12T00:00:44+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "开源突破",
+          "category_en": "Open Source",
+          "title": "开源 AI 进展：新增 138 款模型，安全性仍显滞后",
+          "title_en": "Open-Source AI Gains: 138 Open Models, Safety Lags",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-opensource-ai",
+          "source_name": "shattered.io",
+          "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZVYyaUpZQVRMWFJMdERlRlB2dEh1ZWxNMjJXSkVNOEIzNk5ydDhsREdwei1CTHFMVTdmbnh5VnNiOG15YzlkUm5PcGpzVnFmSFdta3h5c2ktMXo3aXJicEFnYm5zRU10M1NOMGRlMzU3RXJ5TC0wLW1SemVoVF80MjNnTXVrOFMzVERhQlRiS01XZk1BQWpYcFJtdHZNZk1IakE?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": true,
+          "milestone_dim": "open_source_eco",
+          "milestone_dim_label": "开源权重与生态",
+          "milestone_dim_label_en": "Open Source",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "shattered.io",
+              "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZVYyaUpZQVRMWFJMdERlRlB2dEh1ZWxNMjJXSkVNOEIzNk5ydDhsREdwei1CTHFMVTdmbnh5VnNiOG15YzlkUm5PcGpzVnFmSFdta3h5c2ktMXo3aXJicEFnYm5zRU10M1NOMGRlMzU3RXJ5TC0wLW1SemVoVF80MjNnTXVrOFMzVERhQlRiS01XZk1BQWpYcFJtdHZNZk1IakE?oc=5",
               "is_first_hand": false
             }
           ]
@@ -7707,170 +7871,6 @@
               "is_first_hand": true
             }
           ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-opensource-ai_36a060a9ff36",
-          "date": "2026-12-11T23:07:31+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "Cloudflare 开源其 Rust 语言大模型推理引擎 Infire",
-          "title_en": "Cloudflare open-sources Infire, its Rust LLM inference engine",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-opensource-ai",
-          "source_name": "MLQ.ai",
-          "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbTZiZDdqX3MwenVjM0JoeG1veU5JSmg2QUZjanBwTGVwY2RaWTh2TkJUXy1vZ0p6eGNtWHo4OFNJb0lGb0Uybm1tV2lCLVpCLXU2MVM3T2hiOHpnUmpJdnh5YUdSOE1BMlpyNERvQ1dNcVcyS3ozNlZrSjY2YVNfNWN6MDVNTTBaSDQyN3RUbjhJQWIwY0hoc0hQcDhlQVNCZU1HOVRMWng1YkZrLUQzQUpkTnJpSmF0Z05n?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "open_source_eco",
-          "milestone_dim_label": "开源权重与生态",
-          "milestone_dim_label_en": "Open Source",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "MLQ.ai",
-              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbTZiZDdqX3MwenVjM0JoeG1veU5JSmg2QUZjanBwTGVwY2RaWTh2TkJUXy1vZ0p6eGNtWHo4OFNJb0lGb0Uybm1tV2lCLVpCLXU2MVM3T2hiOHpnUmpJdnh5YUdSOE1BMlpyNERvQ1dNcVcyS3ozNlZrSjY2YVNfNWN6MDVNTTBaSDQyN3RUbjhJQWIwY0hoc0hQcDhlQVNCZU1HOVRMWng1YkZrLUQzQUpkTnJpSmF0Z05n?oc=5",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-opensource-ai_f40ff0ffa5cf",
-          "date": "2026-12-11T22:00:00+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "开源突破",
-          "category_en": "Open Source",
-          "title": "开源人工智能正在迅速普及，但安全防护工作远远落后",
-          "title_en": "Open-Source AI Is Quickly Gaining Ground. Safety Efforts Are Far Behind",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-opensource-ai",
-          "source_name": "The Information",
-          "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSlIzSEpOVXBkNktJQWhvVThlMklGcHF2SUxiTUFrdnk3S0dOMzZ1N0xzN3VRUkRRR3F2WFZ1dHdWUVVMbS1JeHZFaVVVZ1NTaTlZTldBTFQ5WFdXa3FWRDUxMFlPVnRxYnhIalBqQmZBZnBqdTNoOTlNU0VycVJzbUNscThlYVk2MzlvcEFRRHVVcmpqd2lvSGd2ZGlQSkVETUdkM3Vn?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": true,
-          "milestone_dim": "open_source_eco",
-          "milestone_dim_label": "开源权重与生态",
-          "milestone_dim_label_en": "Open Source",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "The Information",
-              "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSlIzSEpOVXBkNktJQWhvVThlMklGcHF2SUxiTUFrdnk3S0dOMzZ1N0xzN3VRUkRRR3F2WFZ1dHdWUVVMbS1JeHZFaVVVZ1NTaTlZTldBTFQ5WFdXa3FWRDUxMFlPVnRxYnhIalBqQmZBZnBqdTNoOTlNU0VycVJzbUNscThlYVk2MzlvcEFRRHVVcmpqd2lvSGd2ZGlQSkVETUdkM3Vn?oc=5",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_live_ithome-rss_7a39f6160d93",
-          "date": "2026-12-11T21:42:02+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "闲鱼社区规范 AI 商品及服务：禁止境外大模型账号、Token 与 API 中转交易",
-          "title_en": "",
-          "what_it_does": "IT之家 12 月 11 日消息，闲鱼官方今日发布关于规范 AI 相关商品及服务的治理公告，明确了重点治理范围、发布与交易要求及处理方式。公告依据《生成式人工智能服务管理暂行办法》等法规制定，旨在维护平台交易秩序。闲鱼公告列出六类重点治…",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_name": "IT之家 实时快讯",
-          "source_url": "https://www.ithome.com/1/040/761.htm",
-          "event_id": null,
-          "is_open_source": false,
-          "is_first_hand": false,
-          "source_tier": "realtime_wire",
-          "milestone_dim": "api_agent_eng",
-          "milestone_dim_label": "API 与 Agent 工程",
-          "milestone_dim_label_en": "API & Agent Eng",
-          "related_sources": [
-            {
-              "source_name": "IT之家 实时快讯",
-              "url": "https://www.ithome.com/1/040/761.htm",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-marktechpost_9adabed11867",
-          "date": "2026-12-11T20:02:45+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "开源突破",
-          "category_en": "Open Source",
-          "title": "Zyphra 发布 ZAYA1.5-8B-Diffusion：一款自推测式 MoE 扩散大模型，拥有 13 亿活跃参数，解码速度提升达 2.1 倍",
-          "title_en": "Zyphra Releases ZAYA1.5-8B-Diffusion: A Self-Speculative MoE Diffusion LLM With 1.3B Active Parameters and Up to 2.1x Faster Decoding",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-marktechpost",
-          "source_name": "MarkTechPost (AI论文/模型)",
-          "source_url": "https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "MarkTechPost (AI论文/模型)",
-              "url": "https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_64b2a00e0b39",
-          "date": "2026-12-11T17:33:33+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "观心大模型CardioMind 2.0发布，复旦大学附属中山医院联合讯飞医疗打造会思考的专科AI",
-          "title_en": "观心大模型CardioMind 2.0发布，复旦大学附属中山医院联合讯飞医疗打造会思考的专科AI",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "光明",
-          "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9YeFRIeWxKUEdQWEVvbF9kczI4cUIyQ3E5WmdPZU96YmRrUkVyUm5RVVFtUkRVWGJwQm45OVRUVlRkT3RqMEdTLVJWQXhyaXRoSU1SZENPdHFWdjJuODNnYXc3Yw?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "光明",
-              "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9YeFRIeWxKUEdQWEVvbF9kczI4cUIyQ3E5WmdPZU96YmRrUkVyUm5RVVFtUkRVWGJwQm45OVRUVlRkT3RqMEdTLVJWQXhyaXRoSU1SZENPdHFWdjJuODNnYXc3Yw?oc=5",
-              "is_first_hand": false
-            }
-          ]
         }
       ]
     }
@@ -7878,7 +7878,7 @@
   "timeline": [
     {
       "id": "ai_ev_evt_fcb74cb7eefc",
-      "date": "2026-12-12T04:53:14+08:00",
+      "date": "2026-12-12T19:06:25+08:00",
       "company_id": "anthropic",
       "company_name": "Anthropic",
       "region": "海外",
@@ -7887,7 +7887,7 @@
       "title": "Anthropic未公开模型，已经排到Model 7了",
       "title_en": "Anthropic未公开模型，已经排到Model 7了",
       "what_it_does": "Anthropic发布新报告，首次披露内部模型Model 5、Model 6和Model 7的能力数据。20天内，AECI能力指数从179.99提升至186.32。报告称，Model 7能处理的任务时长约为Opus 5.5的3.5倍。",
-      "what_it_does_en": "Anthropic发布新报告，首次披露内部模型Model 5、Model 6和Model 7的能力数据。20天内，AECI能力指数从179.99提升至186.32。报告称，Model 7能处理的任务时长约为Opus 5.5的3.5倍。",
+      "what_it_does_en": "Anthropic 发布新报告首次披露内部模型 Model 5、6、7 的能力数据，20天内 AECI 能力指数从 179.99 升至 186.32，Model 7 处理时长约为 Opus 5.5 的 3.5 倍。",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
@@ -7912,7 +7912,7 @@
     },
     {
       "id": "ai_ev_evt_775c188aee48",
-      "date": "2026-12-12T04:53:14+08:00",
+      "date": "2026-12-12T19:06:25+08:00",
       "company_id": "openai",
       "company_name": "OpenAI",
       "region": "海外",
@@ -7921,7 +7921,7 @@
       "title": "OpenAI在中国开公司了，瞄准苹果供应链",
       "title_en": "OpenAI在中国开公司了，瞄准苹果供应链",
       "what_it_does": "OpenAI通过全资子公司“奥链（上海）供应链管理有限公司”进入中国，瞄准消费电子硬件供应链。该公司涉及供应链管理、采购等业务，旨在借助苹果供应商立讯精密等中国产业链资源，开发便携式无屏智能音箱等设备。",
-      "what_it_does_en": "OpenAI通过全资子公司“奥链（上海）供应链管理有限公司”进入中国，瞄准消费电子硬件供应链。该公司涉及供应链管理、采购等业务，旨在借助苹果供应商立讯精密等中国产业链资源，开发便携式无屏智能音箱等设备。",
+      "what_it_does_en": "OpenAI 通过全资子公司“奥链（上海）供应链管理有限公司”正式进入中国，瞄准消费电子硬件供应链。",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
@@ -7946,7 +7946,7 @@
     },
     {
       "id": "ai_ev_evt_02183191c70b",
-      "date": "2026-12-12T04:53:14+08:00",
+      "date": "2026-12-12T19:06:25+08:00",
       "company_id": "deepseek",
       "company_name": "DeepSeek",
       "region": "国内",
@@ -7979,8 +7979,287 @@
       "is_recent_72h": true
     },
     {
+      "id": "ai_live_rss-the-decoder_494ae1d7c8ff",
+      "date": "2026-12-12T19:01:38+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "资本与商业",
+      "category_en": "Funding & Strategy",
+      "title": "据报道，OpenAI 几乎未达成所有 11 月目标，但仍瞄准 2027 年 IPO",
+      "title_en": "OpenAI reportedly misses nearly all November targets while still eyeing a 2027 IPO",
+      "what_it_does": "据《华尔街日报》报道，OpenAI 在 11 月几乎未能实现所有季度目标，其中企业业务缺口达 42%。",
+      "what_it_does_en": "OpenAI missed nearly all its quarterly targets in November, falling 42 percent short in its enterprise business, according to The Wall Street Journal.",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_name": "The Decoder (AI前沿)",
+      "source_url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo",
+      "event_id": null,
+      "is_open_source": false,
+      "is_first_hand": false,
+      "source_tier": "realtime_wire",
+      "milestone_dim": "commercial_governance",
+      "milestone_dim_label": "商业化与安全治理",
+      "milestone_dim_label_en": "Governance & Commercial",
+      "related_sources": [
+        {
+          "source_name": "The Decoder (AI前沿)",
+          "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_ithome_c07a283975d5",
+      "date": "2026-12-12T18:56:31+08:00",
+      "company_id": "microsoft",
+      "company_name": "微软 (Microsoft)",
+      "region": "海外",
+      "category": "开源突破",
+      "category_en": "Open Source",
+      "title": "Docker 首席产品官、纳德拉前顾问维洛索指责微软借 AI 安全计划打压开放权重模型",
+      "title_en": "Docker 首席产品官、纳德拉前顾问维洛索指责微软借 AI 安全计划打压开放权重模型",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "",
+      "source_name": "IT之家",
+      "source_url": "https://www.ithome.com/1/041/022.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": true,
+      "milestone_dim": "open_source_eco",
+      "milestone_dim_label": "开源权重与生态",
+      "milestone_dim_label_en": "Open Source",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "IT之家",
+          "url": "https://www.ithome.com/1/041/022.htm",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_ev_evt_85cd1b2d0975",
+      "date": "2026-12-12T18:36:53+08:00",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "OpenAI 和 Anthropic 表示，人工智能发现了互联网某些锁具中存在的陈年缺陷",
+      "title_en": "OpenAI and Anthropic say AI found old flaws in some of the internet's locks",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-en",
+      "source_name": "PPC Land",
+      "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcnZTSW5oM19tVWpfZnZDTDdSYkhESmpNeW1GNGktS1QyTVM0Rk52d25pcUlZTzBHMGZHVVk3RlJWdkVHY3lJX1V0X0kyY3NqeVJ3MlRFa0hDNWZrM2FTNllDQ2xLNmpsSGlUaWVleFR4THNOWTJFUDJBX1lpcnFWWm9tZnpSMUtCZmd4YUd4WnZEX3FOeENz?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_85cd1b2d0975",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "PPC Land",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcnZTSW5oM19tVWpfZnZDTDdSYkhESmpNeW1GNGktS1QyTVM0Rk52d25pcUlZTzBHMGZHVVk3RlJWdkVHY3lJX1V0X0kyY3NqeVJ3MlRFa0hDNWZrM2FTNllDQ2xLNmpsSGlUaWVleFR4THNOWTJFUDJBX1lpcnFWWm9tZnpSMUtCZmd4YUd4WnZEX3FOeENz?oc=5",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_95b293861ca3",
+      "date": "2026-12-12T16:59:46+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "OpenAI 推出 GPT-6.3 Astra，力求紧跟 Anthropic 的步伐",
+      "title_en": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
+      "what_it_does": "OpenAI 正式推出 GPT-6.3 Astra，此举旨在紧跟 Anthropic 的竞争步伐。",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-en",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ0l3WVFGajh6ZTVmYzdkd19Mcy1jVDg3ZXJVMUtuSjNBRm9YM01Pd0tOaW85YXkxNTlIaGtELVZ3c1dJVTlqZ296Q1NHWEFGTXhjV0E3SEFqTENiQm5nM2VVZ1VFV3J0U1daZEhVWS1xMkgyWGpEX1AtNXdnZjdqNEFtTHJvRjI5LXJ3QndKYzh2Rk80NXNfMUExd0hDUEtHd1U5azBTeFlJdw?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_95b293861ca3",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ0l3WVFGajh6ZTVmYzdkd19Mcy1jVDg3ZXJVMUtuSjNBRm9YM01Pd0tOaW85YXkxNTlIaGtELVZ3c1dJVTlqZ296Q1NHWEFGTXhjV0E3SEFqTENiQm5nM2VVZ1VFV3J0U1daZEhVWS1xMkgyWGpEX1AtNXdnZjdqNEFtTHJvRjI5LXJ3QndKYzh2Rk80NXNfMUExd0hDUEtHd1U5azBTeFlJdw?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "华尔街日报中文",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPTEtpanZsRTdHMHlad0NGUm1yWjJmRXdlbkk4RFYwSGdZNllWRVg3TXdzeFI4dXN6UkdYSFdOVlRkWkpkMkoxalA3d0xFdXR4NlUzX2hyXzZ3b0NyWDlUX2cwQVFlN1k0UTVyS0NacHY1LW9Jck9DdEpJaUM5VFZOd0ZYaXhNamNjU0RQLXJ3Nk5EYUhYamlnNmdfNWFXWkdReTYzS1FXUlZtbndBMUcxVGJHMGZJUVRwek5ac3pMWHRCeW1VVlU2Q1pibEFQZXppd0RlV3liZHg2blVOME5WRktaei1wSkg5RHN3U0RUOGZaQk9YcklSWQ?oc=5",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_aaf0e062ddb9",
+      "date": "2026-12-12T16:32:33+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "OpenAI 高管演示 GPT-6.3 Astra 可按时间要求调整回答节奏",
+      "title_en": "OpenAI 高管演示 GPT-6.3 Astra 可按时间要求调整回答节奏",
+      "what_it_does": "IT之家 12 月 12 日消息，今日，OpenAI 核心产品与平台负责人蒂博・索蒂奥（Thibault Sottiaux）发文称，GPT-6.3 Astra 能够较好地响应用户提出的时间限制。索蒂奥表示，用户可以通过“我需要在两分钟内…",
+      "what_it_does_en": "GPT-6.3 Astra Presumably OpenAI's last flagship model of 2026? It looks like it's a really good one.",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-simonwillison",
+      "source_name": "Simon Willison AI 追踪",
+      "source_url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_aaf0e062ddb9",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "Simon Willison AI 追踪",
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/040/972.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/poebb6bm0hcue3hgggn2th2b8",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "维度",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBhaGR1ejdoWkdsZlBlZWUzVmZ0WEZOX1FSajA0dXZ4QVVDbldXendPSV9CNnllNFdWaEV6Mi1TYXBaNTV5TWtWZTRWb1FZZW5ZdGZIRU1MLWo?oc=5",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_2eb9ea072722",
+      "date": "2026-12-12T15:25:00+08:00",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "GPT-6.3 Astra 比 Claude Fable 5.2 落后 1 分，而每个任务的成本大约低 4 倍",
+      "title_en": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+      "what_it_does": "OpenAI 发布 GPT-6.3 Astra：单任务成本降至 Claude 的十一分之一，使用额度翻了两番 BigGo Finance",
+      "what_it_does_en": "OpenAI Releases GPT-6.3 Astra: Per-Task Cost Cut to One-Eleventh of Claude, Usage Allowance Tripled BigGo Finance",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-en",
+      "source_name": "BigGo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5BMXM0VEVEMjlNaE1Ya1Ntd3RfOGY0SUtOdDZocmlfYlhua1k2ZzhnQV9hV1hwSmZjSGJzaEI1dk1fR2kyVVR6ODdqRW1rLXRkNHBWYVk0bGRnUmVvRFc0WG82blNXc2Fpd0hUeUJsYk5lckpRbWc?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_2eb9ea072722",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5BMXM0VEVEMjlNaE1Ya1Ntd3RfOGY0SUtOdDZocmlfYlhua1k2ZzhnQV9hV1hwSmZjSGJzaEI1dk1fR2kyVVR6ODdqRW1rLXRkNHBWYVk0bGRnUmVvRFc0WG82blNXc2Fpd0hUeUJsYk5lckpRbWc?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50859326",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_raw_rss-gnews-ai-models-zh_32f42ce45864",
+      "date": "2026-12-12T15:21:32+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "OpenAI发布GPT 6.3 Astra|GPT-6|Agent|大模型|Hugging Face|ChatGPT",
+      "title_en": "OpenAI发布GPT 6.3 Astra|GPT-6|Agent|大模型|Hugging Face|ChatGPT",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-zh",
+      "source_name": "新浪",
+      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPbUJEbmwtVWdwc0Z4T1dZbzVlQ1FGV3Z4cUxUeWQyc0NTMVE5aHFPOS1tdDZOcWFTTGpZdUFRVmtyR1VOMjFIYlZFVGF0cGZVa2dtTVo4WTdlNi1SQXNjZUltWHI5N2dUUVlwVUdhdWhaZ1pwNG5SWVNpUVZJR1czSA?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "新浪",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPbUJEbmwtVWdwc0Z4T1dZbzVlQ1FGV3Z4cUxUeWQyc0NTMVE5aHFPOS1tdDZOcWFTTGpZdUFRVmtyR1VOMjFIYlZFVGF0cGZVa2dtTVo4WTdlNi1SQXNjZUltWHI5N2dUUVlwVUdhdWhaZ1pwNG5SWVNpUVZJR1czSA?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "光通信Pro",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFA2WVRZaU9qZXlvcWxnR1JSckNjNGgzQnhnQlp3ckU5cUJSWURzQlJlWEcySUl1MEdTbnhQS002Q0d0ZDNickJGOV9tZU1EXzEyNHVRUmNoYw?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "手机新浪",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE52a2l4MjJtMWs3TGw3dXZvcFBJai1Ea21PTVJ4WE1JVElVcGxlYjQyQzY3ZWFFek52NTJmZFF6ZHI3WTE1WlZXQ1d2N0dpN1JOTnB4bkRVNHBCUHo2dHFLRmJ4dUZzeDNxdDdsQ21EeU1ZUmRJdE9Rb3F3?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "驱动之家",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE04TGRKdFRLLXFjT01OV2VwQ0F5YU5VZWpLTVNvT2RDTHlGdERMcU9HMU95YlEzU3FhRHBLQ2d3WDFFMklxZzJRSlp4enNxQWpLb0F0aEVmTl8?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "cnBeta.COM",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0wUkZRekx4ZGJKTXBlWWVlaHgtdk5BY3dqcURkRlNvbm1Cbkp0bGRSbHZ6dUdXdUN4UzVudF96ZWdJaGtBZXdJUG5rYzlDQ3hwZUZOa0NhcUg5VENsNEJjSA?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
       "id": "ai_ev_evt_3ffa32cefc62",
-      "date": "2026-12-12T04:45:53+08:00",
+      "date": "2026-12-12T15:09:52+08:00",
       "company_id": "openai",
       "company_name": "OpenAI",
       "region": "海外",
@@ -8012,8 +8291,18 @@
           "is_first_hand": false
         },
         {
+          "source_name": "UkrMedia News",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9IeDgwV282Q3NtMUFqemUtX3JYVnZaTUk4SjR2NzJkbU9TeUxsdVlWX2tHZmZBaHBzcmI0RE9MbzN6ZGplaEYzZF9tRGdPWlcxNzgyZVBycUs2Umk2em9RSERQRHhRRHRlN3NjOFRVQnpLcGg1UUtTVWRn?oc=5",
+          "is_first_hand": false
+        },
+        {
           "source_name": "VentureBeat",
           "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSUVmSlFiZHF1SS1UaWxDZlBBOGY2X2dUb244ZHRpajFQQ1pwMDlGMEpuMFB3M1dLTDZxVzVCRFVGcmpoemNXZjZhZ1ZMaFhtYURNUEtTSkFjY3l4RXNrbFdQMzNtSV9uQVpBLUxELWJtbUVtNk0xbUdEeDZuSGdrYlhUVG1ZLU9wa254WVExWXQta3B0MzlNbld3MDNlOFpVekxJclhPRDhwVHhCM0JZNnM5Tmpvd0Z6ay1fUlB1VGFiUHh4cnc?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "Nacionale",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPU2JFTVI2ZUNhUGU3czlSN2VSUDJCVkJnLS0xSlFBNE1hcTdNYXNJRmtydlZDblhvSHJnMGluTlZaMkRqM0MwY3ZZXzdObTFBMi1ONTZnUzNMMXdHT0hNZVRkLVNrNlBwQk5GcnBpYU0xd1Ywc0F0b3V4S2lVVjk1SHhtdlF0QjhwV01OSjFZaHY2S0V0SGFvdFIwYmNqTlJvX21F?oc=5",
           "is_first_hand": false
         }
       ],
@@ -8024,7 +8313,7 @@
     },
     {
       "id": "ai_raw_theverge-rss_25441fb3a000",
-      "date": "2026-12-12T04:45:53+08:00",
+      "date": "2026-12-12T15:09:52+08:00",
       "company_id": "openai",
       "company_name": "OpenAI",
       "region": "海外",
@@ -8054,6 +8343,11 @@
           "is_first_hand": false
         },
         {
+          "source_name": "UkrMedia News",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9IeDgwV282Q3NtMUFqemUtX3JYVnZaTUk4SjR2NzJkbU9TeUxsdVlWX2tHZmZBaHBzcmI0RE9MbzN6ZGplaEYzZF9tRGdPWlcxNzgyZVBycUs2Umk2em9RSERQRHhRRHRlN3NjOFRVQnpLcGg1UUtTVWRn?oc=5",
+          "is_first_hand": false
+        },
+        {
           "source_name": "The Decoder (AI前沿)",
           "url": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode",
           "is_first_hand": false
@@ -8071,28 +8365,43 @@
       ]
     },
     {
-      "id": "ai_ev_evt_b33d35d82517",
-      "date": "2026-12-12T04:23:00+08:00",
+      "id": "ai_ev_evt_626249d8eefb",
+      "date": "2026-12-12T14:28:00+08:00",
       "company_id": "openai",
       "company_name": "OpenAI",
       "region": "海外",
       "category": "模型与产品",
       "category_en": "Model & Product",
-      "title": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用",
-      "title_en": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用",
+      "title": "OpenAI发布GPT-6.3！奥特曼致歉",
+      "title_en": "OpenAI发布GPT-6.3！奥特曼致歉",
       "what_it_does": "",
-      "what_it_does_en": "OpenAI于2026年12月12日发布GPT-6.3 Astra，并宣布OpenClaw已可试用，支持持久模式长达24小时。",
+      "what_it_does_en": "OpenAI时隔24天发布GPT-6.3，奥特曼为上一代模型致歉 ThePaper.cn",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
       "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "英为财情 Investing.com",
-      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OdWJYX0RKcWJKWVdjUmJpZHQ1UElVSDZqaHBCLXgwa2M2SHRhSkFFTS15a2NwT1c0YVdRNVRqS1h6NldXbGpockRjM3pHTk1BOFZ2LVFlODk3MEtMY2o2RHNVS3RkMWJMMkczX2lYMkw?oc=5",
+      "source_name": "驱动之家",
+      "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE15d0VwQURzeGZVd2xUMUxwVGJRX1BiVVBDTHRJUWxLcjYzQTZ6Mno4eG5jZ2FiT3NrU3NLOHl2anFTVWU5bkVXNFlMb0NvMDRpaDE1SFAtbzg?oc=5",
       "is_first_hand": false,
       "source_tier": "wire_media",
-      "event_id": "evt_b33d35d82517",
+      "event_id": "evt_626249d8eefb",
       "is_open_source": false,
       "related_sources": [
+        {
+          "source_name": "驱动之家",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE15d0VwQURzeGZVd2xUMUxwVGJRX1BiVVBDTHRJUWxLcjYzQTZ6Mno4eG5jZ2FiT3NrU3NLOHl2anFTVWU5bkVXNFlMb0NvMDRpaDE1SFAtbzg?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "ThePaper.cn",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE93VS1DUmZKMXM0bVpJbnBUZDFMUEhHSEpHanVMV29GTHBYTS1qRnRmaHB6UlMxSEFoZXIwNHgtdk82bkMtaVd0NXFOSjRhZVhkOXdIVVQ2amMtQ0ZGRmdYSA?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "东方财富",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51amh4SGZwRGs1U1Atc2hqUkdtR05jdkZYek10RnFkcURuZ0F0M2JTV1Zodno2WDR5Sk1DYUVjV2ZCcEtMVHp3S1YtcFd5Xzl0bFZKeDFjdlpyV3dJMmNlbTQ3b0VxUQ?oc=5",
+          "is_first_hand": false
+        },
         {
           "source_name": "英为财情 Investing.com",
           "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OdWJYX0RKcWJKWVdjUmJpZHQ1UElVSDZqaHBCLXgwa2M2SHRhSkFFTS15a2NwT1c0YVdRNVRqS1h6NldXbGpockRjM3pHTk1BOFZ2LVFlODk3MEtMY2o2RHNVS3RkMWJMMkczX2lYMkw?oc=5",
@@ -8120,23 +8429,23 @@
       "is_recent_72h": true
     },
     {
-      "id": "ai_raw_rss-gnews-ai-models-en_03240dd11f08",
-      "date": "2026-12-12T04:20:00+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
+      "id": "ai_raw_rss-gnews-ai-models-zh_ad94fca255d6",
+      "date": "2026-12-12T14:04:53+08:00",
+      "company_id": "qwen",
+      "company_name": "阿里千问 (Qwen)",
+      "region": "国内",
       "category": "最新动态",
       "category_en": "Latest Release",
-      "title": "OpenAI在年终营收冲刺之际发布全新GPT-6.3 Astra人工智能模型",
-      "title_en": "OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Revenue Push",
-      "what_it_does": "",
+      "title": "阿里发布新一代视频生成大模型HappyWan 传媒应用有望持续受益",
+      "title_en": "阿里发布新一代视频生成大模型HappyWan 传媒应用有望持续受益",
+      "what_it_does": "12月8日，阿里巴巴发布新一代视频生成大模型HappyWan，在生成时长、全能参考、画面质感、多语言适配以及精准编辑等维度全面升级：全球首个可一次性生成 45 秒视频的生成模型；支持70个全模态参考，为业内最多；力求准确还原真实世界，皮…",
       "what_it_does_en": "",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-en",
-      "source_name": "WSJ",
-      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWHpCdHJIRm0yYUFtRDF1OHpnUFg0R2xvU2xtYjQwT25UWWxBN3ptNGR3amp5YkpHdVBoLUIzRUk4aDJ3Y2c2UmN4ZTZueXFkMzBnNU1GdlRfU1p1ZjIwN0RUOHp3emFxcURENUxwMDlMeWpsUnIyTzBKbW1xbkp2WmRuSF9jbWZ4VGxsbTBuTnFTM1lJSzNlOHFHQzhEY1doSnYxUXJsTlZPZw?oc=5",
+      "source_id": "rss-gnews-ai-models-zh",
+      "source_name": "财联社",
+      "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA2WDR5eUFKcTU5YnVpaGw2aXRNM0YtOXJ6VGlmcmdsZ0NoT2MtUTk2dFRmTUJfMWQ3UHVPSlBRRjc1QVhsSjhXZw?oc=5",
       "is_first_hand": false,
       "source_tier": "wire_media",
       "is_open_source": false,
@@ -8146,60 +8455,237 @@
       "is_recent_72h": true,
       "related_sources": [
         {
-          "source_name": "WSJ",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWHpCdHJIRm0yYUFtRDF1OHpnUFg0R2xvU2xtYjQwT25UWWxBN3ptNGR3amp5YkpHdVBoLUIzRUk4aDJ3Y2c2UmN4ZTZueXFkMzBnNU1GdlRfU1p1ZjIwN0RUOHp3emFxcURENUxwMDlMeWpsUnIyTzBKbW1xbkp2WmRuSF9jbWZ4VGxsbTBuTnFTM1lJSzNlOHFHQzhEY1doSnYxUXJsTlZPZw?oc=5",
+          "source_name": "财联社",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA2WDR5eUFKcTU5YnVpaGw2aXRNM0YtOXJ6VGlmcmdsZ0NoT2MtUTk2dFRmTUJfMWQ3UHVPSlBRRjc1QVhsSjhXZw?oc=5",
           "is_first_hand": false
         },
         {
-          "source_name": "Ticker News",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbnB5ZGxYNUVwajhJcEZIRk9sSEFHSnNvRFpFUVVYVUZneGlMamZiTTBNUEtzRmU3bkRiTmNyb01fRHQyNGVSSnloSEpsZTVoVWNETjNxOGY1bVg2ZExFcmZGWlByVGxpbmtSMl9vNjJGMkZud28wbFlLVFRoUGJQeFEzMnVDRXAzQ2VZUw?oc=5",
+          "source_name": "新浪",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9INlpIOHhjSVEtdmxqLXF2ekxmMG9UTmt1UjM3NXJxdERaVEFsZWtabjZXT2J5OG12ckNsZ1o0b2xyVG1POGh6cnBVN2RNMjhYLUVHTEQ2cHYzWWc3U0pJdnR1WS1HQXhvd190blduUWN1ZlV2ZnFqXw?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "中国经营",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8tSmdISmdXWlkwN0JjTFNBNjllaWtXbkpGT0NSNGZnMkZLV2VRWGhQWnYyZDZvT25CVEJOQ3k3OWNhZHJKbXlTcFU4Mm84RE9oZFQ5M3pvRHJUT2RtdjhKcmN3?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "证券之星",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5kSmVWaElLdWJfNHVINW1kNHZ4al9qckZnTjRwVlV1ME9oMkZaMnFPaXNSN2wxNDZrMk10SjRBTVRXNFpTTUlkOVpMdFZQOXd3T3UtWnV1bVgxRDBJMTlPSg?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "新京",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9UQnlMbzVsbzB6ZXlJWUlHQ3FsU0pBOHpiSlI0NUpNWmlZNVJhVTZMNzE0NVB6MUNTeDNLbjE0OXZxRWNna3lIUFFGTDZQbWIxbFlmYXVEaFJQRkViNVl4TXpwanI?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "中广互",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBpeC05V3RpYUdoTmdkYXU5VEZ3c1gzczNnLWFrSXJiSEVRVkg4NC1oRy16U1pPQ1E1cVRKQUxsOG9jRDBmaGxHTGF1cw?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "华尔街见闻 美股快讯",
+          "url": "https://wallstreetcn.com/livenews/3211772",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9TdFJWMldFWXBNc3BibXNMQzhsZ3FnVWNsTHdDYVA3WmZuVk5uN2RfaVJHd1pKNHpsdTZwd0o3eUl6V1JuV0NvSE5hOUNuT2tPY2N0UENzTkVYeEttSFIwWVoxalEyQQ?oc=5",
           "is_first_hand": false
         }
       ]
     },
     {
-      "id": "ai_ev_evt_86de45502bd0",
-      "date": "2026-12-12T04:14:35+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
+      "id": "ai_raw_rss-gnews-ai-models-en_ba6256b89380",
+      "date": "2026-12-12T09:44:57+08:00",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
       "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "OpenAI 员工提醒 GPT-6.3 Astra 用量为 6.2 的 3 倍",
-      "title_en": "OpenAI launches a new flagship model, GPT-6.3 Astra— 'Clearly, there was stuff people didn't like about 6.2,' CEO Sam Altman says",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "OpenAI GPT-6.3 Astra 的发布将迫使 Anthropic 推出其内部模型",
+      "title_en": "OpenAI GPT 6.3 Astra Will Force Anthropic to Release an Internal Model",
       "what_it_does": "",
       "what_it_does_en": "",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
       "source_id": "rss-gnews-ai-models-en",
-      "source_name": "Fortune",
-      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ1BHMWVqeE1SQmJWUXRXM2FsaGJnQ3h5cjRUallEOUpEQmhFS0ljaFp4ZF8wRmtrMlU1YWQ1QmV1ZkE0V3BJc1QtSV91T2dxRDlEdmphdVBNbFA3cjZuRV9XZWRBYjBKOE40WklTX2wzakN2dy1MQkk2b2VITVNXUC05Q09yOXUzYzRJaXA0YUZGREdrQkxzUjZRWHRzY3ZMN3hvdkxNYw?oc=5",
+      "source_name": "NextBigFuture.com",
+      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSkt1VUdsblpCYUVTUTU5d2EzQ09ncXN0V052N2Zrc3ZXZk5CLU9GQXZjak85NkEwY1lqQ0NTUFJMV2w3WmVRR1dvOVB4MTVDUzhSeWFRaGZvM2p3T2Z6N0NmdE92QkkwT2dBWGpaai1QdlYxck1DdTRXcWctWTQyOTZqWVFzSVMwbnlwVFhQRlRyNVoya01QTnpYMURiblRpUUdZUk9DX2lTekpPTUZkLUtnTQ?oc=5",
       "is_first_hand": false,
       "source_tier": "wire_media",
-      "event_id": "evt_86de45502bd0",
       "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "Fortune",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ1BHMWVqeE1SQmJWUXRXM2FsaGJnQ3h5cjRUallEOUpEQmhFS0ljaFp4ZF8wRmtrMlU1YWQ1QmV1ZkE0V3BJc1QtSV91T2dxRDlEdmphdVBNbFA3cjZuRV9XZWRBYjBKOE40WklTX2wzakN2dy1MQkk2b2VITVNXUC05Q09yOXUzYzRJaXA0YUZGREdrQkxzUjZRWHRzY3ZMN3hvdkxNYw?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "AIHOT 前沿",
-          "url": "https://aihot.news/items/c9uxxrv6ia3ebpaak8wv05vk0",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "AIHOT 前沿",
-          "url": "https://aihot.news/items/i1ptzghri3v738d6rybb34tvr",
-          "is_first_hand": false
-        }
-      ],
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "NextBigFuture.com",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSkt1VUdsblpCYUVTUTU5d2EzQ09ncXN0V052N2Zrc3ZXZk5CLU9GQXZjak85NkEwY1lqQ0NTUFJMV2w3WmVRR1dvOVB4MTVDUzhSeWFRaGZvM2p3T2Z6N0NmdE92QkkwT2dBWGpaai1QdlYxck1DdTRXcWctWTQyOTZqWVFzSVMwbnlwVFhQRlRyNVoya01QTnpYMURiblRpUUdZUk9DX2lTekpPTUZkLUtnTQ?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_tool_tool_gh_langchain-ai_langgraph",
+      "date": "2026-12-12T08:30:23+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "开源工具/仓库",
+      "category_en": "Open-Source Repo",
+      "title": "开源工具更新：LangGraph 1.3.3",
+      "title_en": "Open-source release: LangGraph 1.3.3",
+      "what_it_does": "LangGraph CLI 0.5.1 版本更新，针对命令行工具进行了性能优化与问题修复；提升了开发者的工作流执行效率。",
+      "what_it_does_en": "修复了 TranscriptChannel 线程中时间回溯功能的测试覆盖，提升了状态管理的稳定性。",
+      "who_cares": "",
+      "limitations": "许可证：MIT",
+      "limitations_en": "License: MIT",
+      "source_id": "github-releases",
+      "source_name": "GitHub Releases API",
+      "source_url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3",
+      "is_first_hand": true,
+      "source_tier": "first_party",
+      "is_open_source": true,
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.1",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.1",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+          "is_first_hand": true
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_rss-gnews-opensource-ai_8d4e2ce6df48",
+      "date": "2026-12-12T08:21:04+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "开源突破",
+      "category_en": "Open Source",
+      "title": "紧急播客：开源 AI 即将面临禁令！｜本周创业资讯",
+      "title_en": "EMERGENCY POD: They’re BANNING Open Source AI!!｜This Week in Startups",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-opensource-ai",
+      "source_name": "finance.biggo.com",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE93SUR3S00ySE1YNmJjaVhsb1ZXU29iQWZybWM5aUdSWVhVS3g1NDJhSWgyQVE0a1E5OTl6SVl2d2FtdE1BRzBhNlFsZ3B0SW1zSjdnSm9vbnRQbjFZQ1dV?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": true,
+      "milestone_dim": "open_source_eco",
+      "milestone_dim_label": "开源权重与生态",
+      "milestone_dim_label_en": "Open Source",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "finance.biggo.com",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE93SUR3S00ySE1YNmJjaVhsb1ZXU29iQWZybWM5aUdSWVhVS3g1NDJhSWgyQVE0a1E5OTl6SVl2d2FtdE1BRzBhNlFsZ3B0SW1zSjdnSm9vbnRQbjFZQ1dV?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_ev_evt_d38dc218cfbc",
+      "date": "2026-12-12T05:50:19+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "马斯克：未来两至三年AI智能体Token消耗量将达人类1000倍",
+      "title_en": "马斯克：未来两至三年AI智能体Token消耗量将达人类1000倍",
+      "what_it_does": "马斯克于 12 月 11 日在社交平台 X 转发数据并表示，未来两至三年智能体使用的 Token 将是人类的 1000 倍。",
+      "what_it_does_en": "马斯克于 12 月 11 日在社交平台 X 转发数据并表示，未来两至三年智能体使用的 Token 将是人类的 1000 倍。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "wallstreetcn-news",
+      "source_name": "华尔街见闻 · 资讯",
+      "source_url": "https://wallstreetcn.com/articles/3787938",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_d38dc218cfbc",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "华尔街见闻 · 资讯",
+          "url": "https://wallstreetcn.com/articles/3787938",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "财联社 · 热门",
+          "url": "https://www.cls.cn/detail/2560376",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "财联社 · 热门",
+          "url": "https://www.cls.cn/detail/2560364",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
       "is_recent_72h": true
+    },
+    {
+      "id": "ai_raw_rss-gnews-ai-models-en_435b7c830211",
+      "date": "2026-12-12T05:26:31+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "开源突破",
+      "category_en": "Open Source",
+      "title": "五款中国 AI 旗舰模型发布，均未采用开源权重",
+      "title_en": "Five Chinese AI Flagships Debut Without Open Weights",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-en",
+      "source_name": "The Defiant",
+      "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeXk3ajBwX05sbE1SZ1YtQTN2MXRpVnV4QnFDeGZITlVNVmRxc3dkZWY2Q3JyZi0teU5WMmZ4OGRxRVJ1WjBmbUotR25oU1hlV1ZfbHN4RTNLQlhHUVJ1ZXRxWDA2dkE0RkQ2VFNDbnMwYk13eEVpV2J1WWdkalVGZkkwXzZvM1lqWmgxUjBNcw?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": true,
+      "milestone_dim": "open_source_eco",
+      "milestone_dim_label": "开源权重与生态",
+      "milestone_dim_label_en": "Open Source",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "The Defiant",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeXk3ajBwX05sbE1SZ1YtQTN2MXRpVnV4QnFDeGZITlVNVmRxc3dkZWY2Q3JyZi0teU5WMmZ4OGRxRVJ1WjBmbUotR25oU1hlV1ZfbHN4RTNLQlhHUVJ1ZXRxWDA2dkE0RkQ2VFNDbnMwYk13eEVpV2J1WWdkalVGZkkwXzZvM1lqWmgxUjBNcw?oc=5",
+          "is_first_hand": false
+        }
+      ]
     },
     {
       "id": "ai_raw_rss-gnews-ai-models-en_68a722fce424",
@@ -8230,49 +8716,6 @@
         {
           "source_name": "finance.biggo.com",
           "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4zNjUyR0lDcWU2eTBxdVVFSUlkaEEzVmx0MlZNZWxIN29SajNraUgzVFNWcnBSNWNuVjFLRUZFT0l3TDNSSUNuQnZpTURWM0o5V051VG0wV2dZQkQxN3RV?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_rss-cnbc-world_7a01a81261e0",
-      "date": "2026-12-12T03:47:02+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "在上一代模型反响平平后，OpenAI 宣布推出 GPT-6.3 Astra",
-      "title_en": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
-      "what_it_does": "OpenAI 的最新发布距离令用户失望的 GPT-6.2 Astra 发布大约过去了一个月",
-      "what_it_does_en": "OpenAI's latest release lands roughly a month after the launch of GPT-6.2 Astra, which disappointed users.",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-cnbc-world",
-      "source_name": "CNBC Top News",
-      "source_url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "CNBC Top News",
-          "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXBnVTFOSndtWnBhc2doWTNNelIzUy1COXRyd1lEeUdONk1kQjY4UzZ3SVdFSENOSVUtbUxDeXNndGhvVUlGSnVaQzRGWmJhQThKcXp6WjBnU1ExYVlDQmtQX1Z6X1JoVHFrRjVrWDkwMmkwdi12RS0tYjk1cG8wWHdKOWdqZjdvZHoxSXF0QXdueE5VVVHSAZsBQVVfeXFMT25oTVdpUW5lR0tlMlFpZ1BVeEZfNXNmN1RlV05ENjNpWDFSVHUzbXVJWjBMWXdyYS1wYWp2T1hwZlRaeVg5VjhUUzd3MFhjclVXQTYtWll0aW5BMjhCczVnWXBFQTllVzR5ajFiMkUzOFJDbEdDMDIySzV5SU1tTXY4SjlOZ2xCM2lManB0MmtVVjRxTHpTdUxhdG8?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "Quartz",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5yWXBhdzNvaUxQNWtTNFpUX1QwWG96Ql80RTdwTnk0SmlPcUNFc1BaQzNWVkFPbmNRZGEwMDFJSVJuTlh4MzhJMHprMzV2Z2M2eklVa2t2WDZUMm9JNVpnMjBVa2xIb2NfbEE?oc=5",
           "is_first_hand": false
         }
       ]
@@ -8331,64 +8774,6 @@
       ]
     },
     {
-      "id": "ai_tool_tool_gh_openai_openai-python",
-      "date": "2026-12-12T03:46:27+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "开源工具/仓库",
-      "category_en": "Open-Source Repo",
-      "title": "开源工具更新：OpenAI SDK v3.67.0",
-      "title_en": "Open-source release: OpenAI SDK v3.67.0",
-      "what_it_does": "新增 GPT-6.3 Astra 响应与聊天补全支持；引入服务端与客户端视频读取、文本水印设置及持久化推理工具。",
-      "what_it_does_en": "新增 GPT-6.3 Astra 响应与聊天补全支持；引入服务端与客户端视频读取、文本水印设置及持久化推理工具。",
-      "who_cares": "",
-      "limitations": "许可证：Apache-2.0",
-      "limitations_en": "License: Apache-2.0",
-      "source_id": "github-releases",
-      "source_name": "GitHub Releases API",
-      "source_url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
-      "is_first_hand": true,
-      "source_tier": "first_party",
-      "is_open_source": true,
-      "milestone_dim": "api_agent_eng",
-      "milestone_dim_label": "API 与 Agent 工程",
-      "milestone_dim_label_en": "API & Agent Eng",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.66.0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.63.0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.62.2",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.61.0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.60.0",
-          "is_first_hand": true
-        }
-      ]
-    },
-    {
       "id": "ai_live_wscn-global-channel_9eca1177355e",
       "date": "2026-12-12T03:23:08+08:00",
       "company_id": "indie_opensource",
@@ -8408,17 +8793,18 @@
       "event_id": null,
       "is_open_source": false,
       "is_first_hand": false,
-      "source_tier": "realtime_wire",
-      "milestone_dim": "commercial_governance",
-      "milestone_dim_label": "商业化与安全治理",
-      "milestone_dim_label_en": "Governance & Commercial",
+      "source_tier": "wire_media",
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
       "related_sources": [
         {
           "source_name": "华尔街见闻 7×24 全球",
           "url": "https://wallstreetcn.com/livenews/3214288",
           "is_first_hand": false
         }
-      ]
+      ],
+      "is_recent_72h": true
     },
     {
       "id": "ai_ev_evt_d55fc84cc2ab",
@@ -8528,73 +8914,6 @@
       "is_recent_72h": true
     },
     {
-      "id": "ai_raw_rss-gnews-ai-models-en_9f413db8257b",
-      "date": "2026-12-12T00:52:23+08:00",
-      "company_id": "anthropic",
-      "company_name": "Anthropic",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "TrackingTime 在 Claude 和 ChatGPT 中推出针对工时表、薪资和账单的免费 AI 代理",
-      "title_en": "TrackingTime Launches Free AI Agents for Timesheets, Payroll and Billing in Claude and ChatGPT",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-en",
-      "source_name": "El Paso Times",
-      "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOUS16TVlKV3ZjdVpaeTQ2Z21IVXlValhTZFJVUjZ4V0R4aS1vNEhIWFd6N3NlWVlTSGxyNHR4ZjN5eDlhV3lPYlBhM1BJQ0l2bU5Obkp2cDZ4YmJyeDl3bGJjNHVOVUR0WURWTVF0d3d4VWpsQVdPNmxQQ1NWMXR2el91dVFySU8wZjRYakZ4cVpZZVZXb2hpeDYwR21CblY5a3U2LV9maGY3RV9vT25mdWFUT2k2UUlyOHlpeDA1SGJXQ2o3dlN6dURnTjBsb0drNWJRRGRvRnpmSWpITTRNRUhFRQ?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "api_agent_eng",
-      "milestone_dim_label": "API 与 Agent 工程",
-      "milestone_dim_label_en": "API & Agent Eng",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "El Paso Times",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOUS16TVlKV3ZjdVpaeTQ2Z21IVXlValhTZFJVUjZ4V0R4aS1vNEhIWFd6N3NlWVlTSGxyNHR4ZjN5eDlhV3lPYlBhM1BJQ0l2bU5Obkp2cDZ4YmJyeDl3bGJjNHVOVUR0WURWTVF0d3d4VWpsQVdPNmxQQ1NWMXR2el91dVFySU8wZjRYakZ4cVpZZVZXb2hpeDYwR21CblY5a3U2LV9maGY3RV9vT25mdWFUT2k2UUlyOHlpeDA1SGJXQ2o3dlN6dURnTjBsb0drNWJRRGRvRnpmSWpITTRNRUhFRQ?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_ev_evt_c16b9467915a",
-      "date": "2026-12-12T00:22:02+08:00",
-      "company_id": "anthropic",
-      "company_name": "Anthropic",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "AI开发者能从美国联邦贸易委员会对OpenAI和Anthropic的调查中学到什么",
-      "title_en": "What AI Builders Can Learn From the FTC's Investigation Into OpenAI and Anthropic",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-opensource-ai",
-      "source_name": "HackerNoon",
-      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRHhtdDBpYlo5SEc4TUMtV0VvN05Yc0N1SmVRSFg5cWNSUk90RFRxZURBQ1hWMENsb1ZobFMzQlkyWnRPTWZUWi1hWUhrdkl5bzJPbHNNR3MxQy1Ib2VKMFhkcXNJak83QzQ1OG1UMVY3QWFwS0FYNzQyNkxub09GU3pBczFsUTkyU1NPbG1JLXNUUlgtS0QxS281UzBUZ1hhVzVHcVp3?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_c16b9467915a",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "HackerNoon",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRHhtdDBpYlo5SEc4TUMtV0VvN05Yc0N1SmVRSFg5cWNSUk90RFRxZURBQ1hWMENsb1ZobFMzQlkyWnRPTWZUWi1hWUhrdkl5bzJPbHNNR3MxQy1Ib2VKMFhkcXNJak83QzQ1OG1UMVY3QWFwS0FYNzQyNkxub09GU3pBczFsUTkyU1NPbG1JLXNUUlgtS0QxS281UzBUZ1hhVzVHcVp3?oc=5",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
-    },
-    {
       "id": "ai_raw_rss-gnews-ai-models-en_7c0544b03f97",
       "date": "2026-12-12T00:07:56+08:00",
       "company_id": "xai",
@@ -8623,6 +8942,39 @@
         {
           "source_name": "MacDailyNews",
           "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQc3pBOHVTVW5sLVBQYTRQREhUVzVCclBNRDdtWGVaeDJibW0zU29vU2I0bHRkQ001dWFwVzdGWnkzaTVQY1JzU0ptaUNvMW04R2FteFl0bldKbnZWb2dNTHlpOFAtbkZsYkk2XzVaZG14elE1ZnBzY3ZsVW0ybW5fY0NhS0JfSm1qTDQya2M5ZHhXV2NHczgyTWF2N25YVkIxc3hVS1FNUlVvR0dkX2xLUklmLXg1UUFFTGVZbDRNek9JSFZtNWpOUERlbTdSX1hpaGxr0gHYAUFVX3lxTE85aDkySUFPb1ZQV3I5OXo2eDI4NlFDR3Fyd2NLblRCS2g4Nk15VjhGZnR0SVp1dmpIQ3hOcVVXYzRkOHd0UWJiOGQ0d0tpbm1ES3VUQWhNQWdZTFRQY1pLYS01czB3R3VSWWQyVC1kVUx3dDgxZENtXzF6Z2pCNTVLV09TdFV5RUpXUVdPU1pZcTAzS3dkenotMFhhel83UkJwMDg1M1RHY0ZsakhBclk2aVhzTzFidk9nMnJGcGNwNWpvRXFrNEJlUnNVY0dCOFllMWNQSWVlZQ?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_rss-gnews-opensource-ai_3b75e649c359",
+      "date": "2026-12-12T00:00:44+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "开源突破",
+      "category_en": "Open Source",
+      "title": "开源 AI 进展：新增 138 款模型，安全性仍显滞后",
+      "title_en": "Open-Source AI Gains: 138 Open Models, Safety Lags",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-opensource-ai",
+      "source_name": "shattered.io",
+      "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZVYyaUpZQVRMWFJMdERlRlB2dEh1ZWxNMjJXSkVNOEIzNk5ydDhsREdwei1CTHFMVTdmbnh5VnNiOG15YzlkUm5PcGpzVnFmSFdta3h5c2ktMXo3aXJicEFnYm5zRU10M1NOMGRlMzU3RXJ5TC0wLW1SemVoVF80MjNnTXVrOFMzVERhQlRiS01XZk1BQWpYcFJtdHZNZk1IakE?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": true,
+      "milestone_dim": "open_source_eco",
+      "milestone_dim_label": "开源权重与生态",
+      "milestone_dim_label_en": "Open Source",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "shattered.io",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZVYyaUpZQVRMWFJMdERlRlB2dEh1ZWxNMjJXSkVNOEIzNk5ydDhsREdwei1CTHFMVTdmbnh5VnNiOG15YzlkUm5PcGpzVnFmSFdta3h5c2ktMXo3aXJicEFnYm5zRU10M1NOMGRlMzU3RXJ5TC0wLW1SemVoVF80MjNnTXVrOFMzVERhQlRiS01XZk1BQWpYcFJtdHZNZk1IakE?oc=5",
           "is_first_hand": false
         }
       ]
@@ -8670,7 +9022,7 @@
       "category_en": "Open Source",
       "title": "LangChain 发布 langchain-mistralai==1.2.1",
       "title_en": "[GitHub Release] LangChain 发布 langchain-mistralai==1.2.1",
-      "what_it_does": "发布 langchain-mistralai 的 1.2.1 版本更新；配套完成 standard-tests 的 1.2.0 版本升级。",
+      "what_it_does": "",
       "what_it_does_en": "版本 langchain-mistralai==1.2.1（正式版 | 许可: MIT）。Changes since langchain-mistralai==1.2.0；release(mistralai): 1.2.1；release(standard-tests): 1.2.0",
       "who_cares": "",
       "limitations": "",
@@ -8680,10 +9032,10 @@
       "source_url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-mistralai%3D%3D1.2.1",
       "is_first_hand": true,
       "source_tier": "first_party",
-      "is_open_source": true,
-      "milestone_dim": "open_source_eco",
-      "milestone_dim_label": "开源权重与生态",
-      "milestone_dim_label_en": "Open Source",
+      "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
       "is_recent_72h": true,
       "related_sources": [
         {
@@ -8719,171 +9071,6 @@
       ]
     },
     {
-      "id": "ai_raw_rss-gnews-opensource-ai_36a060a9ff36",
-      "date": "2026-12-11T23:07:31+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "Cloudflare 开源其 Rust 语言大模型推理引擎 Infire",
-      "title_en": "Cloudflare open-sources Infire, its Rust LLM inference engine",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-opensource-ai",
-      "source_name": "MLQ.ai",
-      "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbTZiZDdqX3MwenVjM0JoeG1veU5JSmg2QUZjanBwTGVwY2RaWTh2TkJUXy1vZ0p6eGNtWHo4OFNJb0lGb0Uybm1tV2lCLVpCLXU2MVM3T2hiOHpnUmpJdnh5YUdSOE1BMlpyNERvQ1dNcVcyS3ozNlZrSjY2YVNfNWN6MDVNTTBaSDQyN3RUbjhJQWIwY0hoc0hQcDhlQVNCZU1HOVRMWng1YkZrLUQzQUpkTnJpSmF0Z05n?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "open_source_eco",
-      "milestone_dim_label": "开源权重与生态",
-      "milestone_dim_label_en": "Open Source",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "MLQ.ai",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbTZiZDdqX3MwenVjM0JoeG1veU5JSmg2QUZjanBwTGVwY2RaWTh2TkJUXy1vZ0p6eGNtWHo4OFNJb0lGb0Uybm1tV2lCLVpCLXU2MVM3T2hiOHpnUmpJdnh5YUdSOE1BMlpyNERvQ1dNcVcyS3ozNlZrSjY2YVNfNWN6MDVNTTBaSDQyN3RUbjhJQWIwY0hoc0hQcDhlQVNCZU1HOVRMWng1YkZrLUQzQUpkTnJpSmF0Z05n?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_rss-gnews-opensource-ai_f40ff0ffa5cf",
-      "date": "2026-12-11T22:00:00+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "开源突破",
-      "category_en": "Open Source",
-      "title": "开源人工智能正在迅速普及，但安全防护工作远远落后",
-      "title_en": "Open-Source AI Is Quickly Gaining Ground. Safety Efforts Are Far Behind",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-opensource-ai",
-      "source_name": "The Information",
-      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSlIzSEpOVXBkNktJQWhvVThlMklGcHF2SUxiTUFrdnk3S0dOMzZ1N0xzN3VRUkRRR3F2WFZ1dHdWUVVMbS1JeHZFaVVVZ1NTaTlZTldBTFQ5WFdXa3FWRDUxMFlPVnRxYnhIalBqQmZBZnBqdTNoOTlNU0VycVJzbUNscThlYVk2MzlvcEFRRHVVcmpqd2lvSGd2ZGlQSkVETUdkM3Vn?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": true,
-      "milestone_dim": "open_source_eco",
-      "milestone_dim_label": "开源权重与生态",
-      "milestone_dim_label_en": "Open Source",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "The Information",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSlIzSEpOVXBkNktJQWhvVThlMklGcHF2SUxiTUFrdnk3S0dOMzZ1N0xzN3VRUkRRR3F2WFZ1dHdWUVVMbS1JeHZFaVVVZ1NTaTlZTldBTFQ5WFdXa3FWRDUxMFlPVnRxYnhIalBqQmZBZnBqdTNoOTlNU0VycVJzbUNscThlYVk2MzlvcEFRRHVVcmpqd2lvSGd2ZGlQSkVETUdkM3Vn?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_live_ithome-rss_7a39f6160d93",
-      "date": "2026-12-11T21:42:02+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "闲鱼社区规范 AI 商品及服务：禁止境外大模型账号、Token 与 API 中转交易",
-      "title_en": "",
-      "what_it_does": "IT之家 12 月 11 日消息，闲鱼官方今日发布关于规范 AI 相关商品及服务的治理公告，明确了重点治理范围、发布与交易要求及处理方式。公告依据《生成式人工智能服务管理暂行办法》等法规制定，旨在维护平台交易秩序。闲鱼公告列出六类重点治…",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_name": "IT之家 实时快讯",
-      "source_url": "https://www.ithome.com/1/040/761.htm",
-      "event_id": null,
-      "is_open_source": false,
-      "is_first_hand": false,
-      "source_tier": "realtime_wire",
-      "milestone_dim": "api_agent_eng",
-      "milestone_dim_label": "API 与 Agent 工程",
-      "milestone_dim_label_en": "API & Agent Eng",
-      "related_sources": [
-        {
-          "source_name": "IT之家 实时快讯",
-          "url": "https://www.ithome.com/1/040/761.htm",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_ev_evt_20c92ad42a5e",
-      "date": "2026-12-11T21:29:06+08:00",
-      "company_id": "anthropic",
-      "company_name": "Anthropic",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "大幅砍仓英伟达、逢低加码Anthropic！175亿美元科技基金看好模型公司接棒AI行情",
-      "title_en": "大幅砍仓英伟达、逢低加码Anthropic！175亿美元科技基金看好模型公司接棒AI行情",
-      "what_it_does": "管理175亿美元科技基金的Polar Capital基金经理Nick Evans于2026年12月11日表示，AI交易将由芯片股切换至前沿模型公司，并在股价回落时继续加仓Anthropic PBC与SpaceX。",
-      "what_it_does_en": "管理175亿美元科技基金的Polar Capital基金经理Nick Evans于2026年12月11日表示，AI交易将由芯片股切换至前沿模型公司，并在股价回落时继续加仓Anthropic PBC与SpaceX。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "wallstreetcn-news",
-      "source_name": "华尔街见闻 · 资讯",
-      "source_url": "https://wallstreetcn.com/articles/3787918",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_20c92ad42a5e",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "华尔街见闻 · 资讯",
-          "url": "https://wallstreetcn.com/articles/3787918",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "api_agent_eng",
-      "milestone_dim_label": "API 与 Agent 工程",
-      "milestone_dim_label_en": "API & Agent Eng",
-      "is_recent_72h": true
-    },
-    {
-      "id": "ai_raw_rss-marktechpost_9adabed11867",
-      "date": "2026-12-11T20:02:45+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "开源突破",
-      "category_en": "Open Source",
-      "title": "Zyphra 发布 ZAYA1.5-8B-Diffusion：一款自推测式 MoE 扩散大模型，拥有 13 亿活跃参数，解码速度提升达 2.1 倍",
-      "title_en": "Zyphra Releases ZAYA1.5-8B-Diffusion: A Self-Speculative MoE Diffusion LLM With 1.3B Active Parameters and Up to 2.1x Faster Decoding",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-marktechpost",
-      "source_name": "MarkTechPost (AI论文/模型)",
-      "source_url": "https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "MarkTechPost (AI论文/模型)",
-          "url": "https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
       "id": "ai_raw_rss-gnews-ai-models-en_1a2513ff1a2a",
       "date": "2026-12-11T18:20:43+08:00",
       "company_id": "minimax",
@@ -8912,39 +9099,6 @@
         {
           "source_name": "shattered.io",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOR2FYMU9iM1RERWhRR0FxRVJWSkZCLWNiNGhlcVZBa0Fzcjh1aVNjYzJic25vOTRrenUxVDl4VjBuWjJoX2ltQk9XZzVCc3dtQTNvR1lRMzZpbUlYZFFyajBqTGN6eThuUW1qU0dNM1lfQWxwUHgxVU5WUDdrTUF2R0lVX0JlWFZOb3RMYzRHak5vZ2RQNGpv?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_rss-gnews-ai-models-zh_64b2a00e0b39",
-      "date": "2026-12-11T17:33:33+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "观心大模型CardioMind 2.0发布，复旦大学附属中山医院联合讯飞医疗打造会思考的专科AI",
-      "title_en": "观心大模型CardioMind 2.0发布，复旦大学附属中山医院联合讯飞医疗打造会思考的专科AI",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "光明",
-      "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9YeFRIeWxKUEdQWEVvbF9kczI4cUIyQ3E5WmdPZU96YmRrUkVyUm5RVVFtUkRVWGJwQm45OVRUVlRkT3RqMEdTLVJWQXhyaXRoSU1SZENPdHFWdjJuODNnYXc3Yw?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "光明",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9YeFRIeWxKUEdQWEVvbF9kczI4cUIyQ3E5WmdPZU96YmRrUkVyUm5RVVFtUkRVWGJwQm45OVRUVlRkT3RqMEdTLVJWQXhyaXRoSU1SZENPdHFWdjJuODNnYXc3Yw?oc=5",
           "is_first_hand": false
         }
       ]
@@ -9144,74 +9298,6 @@
         {
           "source_name": "IT之家 实时快讯",
           "url": "https://www.ithome.com/1/040/335.htm",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_rss-gnews-ai-models-zh_1afa68b7fa6b",
-      "date": "2026-12-11T10:22:14+08:00",
-      "company_id": "qwen",
-      "company_name": "阿里千问 (Qwen)",
-      "region": "国内",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "阿里发布视频生成大模型HappyWan（附图片）",
-      "title_en": "阿里发布视频生成大模型HappyWan（附图片）",
-      "what_it_does": "12月8日，阿里巴巴发布新一代视频生成大模型HappyWan，在生成时长、全能参考、画面质感、多语言适配以及精准编辑等维度全面升级：全球首个可一次性生成 45 秒视频的生成模型；支持70个全模态参考，为业内最多；力求准确还原真实世界，皮…",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "新浪",
-      "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9INlpIOHhjSVEtdmxqLXF2ekxmMG9UTmt1UjM3NXJxdERaVEFsZWtabjZXT2J5OG12ckNsZ1o0b2xyVG1POGh6cnBVN2RNMjhYLUVHTEQ2cHYzWWc3U0pJdnR1WS1HQXhvd190blduUWN1ZlV2ZnFqXw?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "新浪",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9INlpIOHhjSVEtdmxqLXF2ekxmMG9UTmt1UjM3NXJxdERaVEFsZWtabjZXT2J5OG12ckNsZ1o0b2xyVG1POGh6cnBVN2RNMjhYLUVHTEQ2cHYzWWc3U0pJdnR1WS1HQXhvd190blduUWN1ZlV2ZnFqXw?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "财联社",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA2WDR5eUFKcTU5YnVpaGw2aXRNM0YtOXJ6VGlmcmdsZ0NoT2MtUTk2dFRmTUJfMWQ3UHVPSlBRRjc1QVhsSjhXZw?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "中国经营",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8tSmdISmdXWlkwN0JjTFNBNjllaWtXbkpGT0NSNGZnMkZLV2VRWGhQWnYyZDZvT25CVEJOQ3k3OWNhZHJKbXlTcFU4Mm84RE9oZFQ5M3pvRHJUT2RtdjhKcmN3?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "证券之星",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5kSmVWaElLdWJfNHVINW1kNHZ4al9qckZnTjRwVlV1ME9oMkZaMnFPaXNSN2wxNDZrMk10SjRBTVRXNFpTTUlkOVpMdFZQOXd3T3UtWnV1bVgxRDBJMTlPSg?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "新京",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9UQnlMbzVsbzB6ZXlJWUlHQ3FsU0pBOHpiSlI0NUpNWmlZNVJhVTZMNzE0NVB6MUNTeDNLbjE0OXZxRWNna3lIUFFGTDZQbWIxbFlmYXVEaFJQRkViNVl4TXpwanI?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "中广互",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBpeC05V3RpYUdoTmdkYXU5VEZ3c1gzczNnLWFrSXJiSEVRVkg4NC1oRy16U1pPQ1E1cVRKQUxsOG9jRDBmaGxHTGF1cw?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "华尔街见闻 美股快讯",
-          "url": "https://wallstreetcn.com/livenews/3211772",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "TradingView",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9TdFJWMldFWXBNc3BibXNMQzhsZ3FnVWNsTHdDYVA3WmZuVk5uN2RfaVJHd1pKNHpsdTZwd0o3eUl6V1JuV0NvSE5hOUNuT2tPY2N0UENzTkVYeEttSFIwWVoxalEyQQ?oc=5",
           "is_first_hand": false
         }
       ]
@@ -10272,7 +10358,7 @@
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
+      "is_recent_72h": false,
       "related_sources": [
         {
           "source_name": "证券之星",
@@ -10305,7 +10391,7 @@
       "milestone_dim": "research_breakthrough",
       "milestone_dim_label": "算法与科研突破",
       "milestone_dim_label_en": "Research & Math",
-      "is_recent_72h": true,
+      "is_recent_72h": false,
       "related_sources": [
         {
           "source_name": "央广",
@@ -10338,7 +10424,7 @@
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
+      "is_recent_72h": false,
       "related_sources": [
         {
           "source_name": "Pasquale Pillitteri",
@@ -10371,7 +10457,7 @@
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
+      "is_recent_72h": false,
       "related_sources": [
         {
           "source_name": "驱动之家",
@@ -10404,7 +10490,7 @@
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
+      "is_recent_72h": false,
       "related_sources": [
         {
           "source_name": "凤凰网科技",
@@ -10445,7 +10531,7 @@
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
+      "is_recent_72h": false
     },
     {
       "id": "ai_ev_evt_15edca9fa2c2",
@@ -10499,7 +10585,7 @@
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
+      "is_recent_72h": false
     },
     {
       "id": "ai_ev_evt_55fd217e5d2a",
@@ -10538,7 +10624,7 @@
       "milestone_dim": "api_agent_eng",
       "milestone_dim_label": "API 与 Agent 工程",
       "milestone_dim_label_en": "API & Agent Eng",
-      "is_recent_72h": true
+      "is_recent_72h": false
     },
     {
       "id": "ai_raw_rss-gnews-ai-models-zh_3d0f510a32ae",
@@ -10564,7 +10650,7 @@
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
+      "is_recent_72h": false,
       "related_sources": [
         {
           "source_name": "OrcaRouter",
@@ -10604,7 +10690,7 @@
           "is_first_hand": false
         }
       ],
-      "is_recent_72h": true
+      "is_recent_72h": false
     },
     {
       "id": "ai_ev_evt_463384b93521",
@@ -10643,7 +10729,7 @@
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
+      "is_recent_72h": false
     },
     {
       "id": "ai_raw_rss-gnews-ai-models-en_941bfa74bcbd",
@@ -10669,7 +10755,7 @@
       "milestone_dim": "api_agent_eng",
       "milestone_dim_label": "API 与 Agent 工程",
       "milestone_dim_label_en": "API & Agent Eng",
-      "is_recent_72h": true,
+      "is_recent_72h": false,
       "related_sources": [
         {
           "source_name": "Pandaily",
@@ -12392,39 +12478,6 @@
           "is_first_hand": false
         }
       ]
-    },
-    {
-      "id": "ai_raw_rss-the-decoder_d82850283b4a",
-      "date": "2026-12-02T20:43:38+08:00",
-      "company_id": "meta",
-      "company_name": "Meta AI",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "Meta 将其 Muse AI 代理装入售价 299 美元的袖珍小工具面向美国买家，而欧盟用户在英国推出后仍在等待",
-      "title_en": "Meta puts its Muse AI agent into a $299 pocket gadget for US buyers as EU users wait beyond the UK rollout",
-      "what_it_does": "Meta 于 12 月开始销售售价 299 美元的 Muse Charm，这是一款手掌大小的 AI 小工具，配有 OLED 显示屏和 5G 功能，依托其 Muse AI 代理。在一篇评测中，它...",
-      "what_it_does_en": "Meta started selling the $299 Muse Charm in December, a palm-sized AI gadget with an OLED display and 5G that relies on its Muse AI agent. In a review, it order",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-the-decoder",
-      "source_name": "The Decoder (AI前沿)",
-      "source_url": "https://the-decoder.com/meta-puts-its-muse-ai-agent-into-a-299-pocket-gadget-for-us-buyers-as-eu-users-wait-beyond-the-uk-rollout",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "api_agent_eng",
-      "milestone_dim_label": "API 与 Agent 工程",
-      "milestone_dim_label_en": "API & Agent Eng",
-      "is_recent_72h": false,
-      "related_sources": [
-        {
-          "source_name": "The Decoder (AI前沿)",
-          "url": "https://the-decoder.com/meta-puts-its-muse-ai-agent-into-a-299-pocket-gadget-for-us-buyers-as-eu-users-wait-beyond-the-uk-rollout",
-          "is_first_hand": false
-        }
-      ]
     }
   ],
   "model_comparison_matrix": [
@@ -12611,5 +12664,5 @@
       "weaknesses": "核心旗舰文本底座尚未全面开放原始权重"
     }
   ],
-  "live_updated_at": "2026-12-12T04:53:14+08:00"
+  "live_updated_at": "2026-12-12T19:06:25+08:00"
 }

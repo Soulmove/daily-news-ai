@@ -1,16 +1,21 @@
 {
   "schema_version": "4.1",
-  "generated_at": "2026-12-12T04:53:14+08:00",
-  "batch_id": "smart-20261212-045314",
+  "generated_at": "2026-12-12T19:06:25+08:00",
+  "batch_id": "smart-20261212-190625",
   "entities": [
     {
-      "entity_id": "ent_anthropic",
-      "canonical_name": "Anthropic / Claude",
+      "entity_id": "ent_openai",
+      "canonical_name": "OpenAI",
       "entity_type": "company",
-      "sector": "AI 模型与安全",
+      "sector": "AI 模型与应用",
       "aliases": [
-        "anthropic",
-        "claude"
+        "openai",
+        "chatgpt",
+        "gpt-5",
+        "gpt-4",
+        "sora",
+        "o3",
+        "o4"
       ],
       "tickers": [],
       "cik": null,
@@ -19,107 +24,157 @@
       "github_repos": [],
       "hf_orgs": [],
       "operating_variables": [
-        "Claude 模型能力与企业 API 份额",
-        "融资/上市监管文件与亚马逊/谷歌云合作"
+        "模型发布状态 (宣布/候补/GA)",
+        "API 定价与企业席位营收",
+        "与微软云算力合约及监管合规"
       ],
       "supply_chain_upstream": [],
       "supply_chain_downstream": [],
       "validation_milestones": [
-        "Anthropic 官方公告 / S-1 注册文件"
+        "OpenAI 官方发布日志",
+        "API 文档与状态页"
       ],
-      "default_watched": false,
+      "default_watched": true,
       "financial_actuals": [],
       "recent_filings": [],
       "model_updates": [],
       "recent_events": [
         {
-          "event_id": "evt_20c92ad42a5e",
-          "storyline_id": "st_85282f375de5",
-          "title": "大幅砍仓英伟达、逢低加码Anthropic！175亿美元科技基金看好模型公司接棒AI行情",
+          "event_id": "evt_e37e6b542240",
+          "storyline_id": "st_c7baafaf9289",
+          "title": "报道：OpenAI着眼于明年初IPO",
           "title_en": "",
           "category": "finance",
           "evidence_status": "single_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-11T21:29:06+08:00",
-          "primary_url": "https://wallstreetcn.com/articles/3787918"
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T06:04:39+08:00",
+          "primary_url": "https://wallstreetcn.com/livenews/3214335"
         },
         {
-          "event_id": "evt_10797d10b87a",
-          "storyline_id": "st_b04311b5fd39",
-          "title": "Anthropic内部的“Model 7”突破警告阈值后，Anthropic将自动化AI研究风险提升至“不确定”",
-          "title_en": "Anthropic raises automated AI research risk to \"uncertain\" after internal \"Model 7\" crosses warning threshold",
+          "event_id": "evt_cf0c24796c50",
+          "storyline_id": "st_5c6b0a824391",
+          "title": "OpenAI据传冲刺2027年上半年上市 万亿美元估值IPO在望",
+          "title_en": "",
+          "category": "finance",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T10:02:28+08:00",
+          "primary_url": "https://www.cls.cn/detail/2560404"
+        },
+        {
+          "event_id": "evt_aaf0e062ddb9",
+          "storyline_id": "st_748ce07e2d23",
+          "title": "OpenAI 高管演示 GPT-6.3 Astra 可按时间要求调整回答节奏",
+          "title_en": "",
+          "category": "tech",
+          "evidence_status": "multi_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T16:32:33+08:00",
+          "primary_url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra"
+        },
+        {
+          "event_id": "evt_e55c858eb3c6",
+          "storyline_id": "st_d5756efced88",
+          "title": "OpenAI 发布 GPT-6.3 Astra，Plus 等套餐额度提升至 3 倍",
+          "title_en": "",
           "category": "tech",
           "evidence_status": "multi_source",
           "update_kind": "new_discovery",
           "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T01:34:29+08:00",
-          "primary_url": "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold"
+          "latest_reported_at": "2026-12-12T11:30:14+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPTEtpanZsRTdHMHlad0NGUm1yWjJmRXdlbkk4RFYwSGdZNllWRVg3TXdzeFI4dXN6UkdYSFdOVlRkWkpkMkoxalA3d0xFdXR4NlUzX2hyXzZ3b0NyWDlUX2cwQVFlN1k0UTVyS0NacHY1LW9Jck9DdEpJaUM5VFZOd0ZYaXhNamNjU0RQLXJ3Nk5EYUhYamlnNmdfNWFXWkdReTYzS1FXUlZtbndBMUcxVGJHMGZJUVRwek5ac3pMWHRCeW1VVlU2Q1pibEFQZXppd0RlV3liZHg2blVOME5WRktaei1wSkg5RHN3U0RUOGZaQk9YcklSWQ?oc=5"
         },
         {
-          "event_id": "evt_d55fc84cc2ab",
-          "storyline_id": "st_0c83366646b8",
-          "title": "Anthropic联合创始人汤姆·布朗正让孩子们分一杯AI热潮的羹",
-          "title_en": "Anthropic co-founder Tom Brown is giving kids a piece of the AI boom",
+          "event_id": "evt_3ffa32cefc62",
+          "storyline_id": "st_42665cc8e0d4",
+          "title": "OpenAI称GPT-6.3 Astra现已原生支持理解视频和音频",
+          "title_en": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
           "category": "tech",
-          "evidence_status": "single_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T02:35:40+08:00",
-          "primary_url": "https://techcrunch.com/2026/12/11/anthropic-co-founder-tom-brown-is-giving-kids-a-piece-of-the-ai-boom"
-        },
-        {
-          "event_id": "evt_00905de3a099",
-          "storyline_id": "st_f8a91106725c",
-          "title": "Anthropic终于取消了其主动式Claude Duet AI代理的候补名单——但部分用户对它作为独立应用推出感到不满",
-          "title_en": "Anthropic finally ends the wait-list for its proactive Claude Duet AI agent — but some users aren't happy it comes as a separate app",
-          "category": "tech",
-          "evidence_status": "single_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T01:24:29+08:00",
-          "primary_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQRGp2VHQ0eFlRUkYxSFpMTjBySDZvTExaanlzekFNWF9Ua2ZvaFF4UlpzOGVieThPQVMxWi1GbzIwZGU2ZDJEZDdrNDliS1dMNlBHVmJBRjZWaWJsNGJwZVR0dXNXNzd2c2JWWXV4Q3ZqVkswS2JTOFZuYS1mbC1HUEcyOFE5REs3M3lvdnlWNWxqOFRVMXdxU3ZBcTdrVHk5WnpWaGZPWGtKRXFkZzRZQm5hVURYdmpxV2s2TFp6WUF3YjNNTVlhY1RfOThHcUdnQ3ZKTGdVR3U0cUNXR3AxSURUUWJEYUtxYUYwVWNIT0tCMk9VWDdYVzJ4UTVWMVk2aWF1UEpFaHlreVk?oc=5"
-        },
-        {
-          "event_id": "evt_c16b9467915a",
-          "storyline_id": "st_be0fa5d4a89b",
-          "title": "AI开发者能从美国联邦贸易委员会对OpenAI和Anthropic的调查中学到什么",
-          "title_en": "What AI Builders Can Learn From the FTC's Investigation Into OpenAI and Anthropic",
-          "category": "tech",
-          "evidence_status": "single_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T00:22:02+08:00",
-          "primary_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRHhtdDBpYlo5SEc4TUMtV0VvN05Yc0N1SmVRSFg5cWNSUk90RFRxZURBQ1hWMENsb1ZobFMzQlkyWnRPTWZUWi1hWUhrdkl5bzJPbHNNR3MxQy1Ib2VKMFhkcXNJak83QzQ1OG1UMVY3QWFwS0FYNzQyNkxub09GU3pBczFsUTkyU1NPbG1JLXNUUlgtS0QxS281UzBUZ1hhVzVHcVp3?oc=5"
-        },
-        {
-          "event_id": "evt_4bec4d2842c0",
-          "storyline_id": "st_f4ca10486eda",
-          "title": "马斯克建20米巨墙隔绝数据中心噪音",
-          "title_en": "",
-          "category": "general",
           "evidence_status": "multi_source",
           "update_kind": "new_discovery",
           "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": null,
-          "primary_url": "https://tech.ifeng.com/c/8ym3dBPhL35"
+          "latest_reported_at": "2026-12-12T15:09:52+08:00",
+          "primary_url": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode"
         },
         {
-          "event_id": "evt_fcb74cb7eefc",
-          "storyline_id": "st_e7f5f12ac59f",
-          "title": "Anthropic未公开模型，已经排到Model 7了",
+          "event_id": "evt_92b9ae8da8ba",
+          "storyline_id": "st_cc8a7d2959a8",
+          "title": "据报道，OpenAI 几乎未达成所有 11 月目标，但仍瞄准 2027 年 IPO",
+          "title_en": "OpenAI reportedly misses nearly all November targets while still eyeing a 2027 IPO",
+          "category": "tech",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T19:01:38+08:00",
+          "primary_url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo"
+        },
+        {
+          "event_id": "evt_2eb9ea072722",
+          "storyline_id": "st_984f2b6d36e3",
+          "title": "GPT-6.3 Astra 比 Claude Fable 5.2 落后 1 分，而每个任务的成本大约低 4 倍",
+          "title_en": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+          "category": "tech",
+          "evidence_status": "multi_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T15:25:00+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5BMXM0VEVEMjlNaE1Ya1Ntd3RfOGY0SUtOdDZocmlfYlhua1k2ZzhnQV9hV1hwSmZjSGJzaEI1dk1fR2kyVVR6ODdqRW1rLXRkNHBWYVk0bGRnUmVvRFc0WG82blNXc2Fpd0hUeUJsYk5lckpRbWc?oc=5"
+        },
+        {
+          "event_id": "evt_85cd1b2d0975",
+          "storyline_id": "st_c1824862248b",
+          "title": "OpenAI 和 Anthropic 表示，人工智能发现了互联网某些锁具中存在的陈年缺陷",
+          "title_en": "OpenAI and Anthropic say AI found old flaws in some of the internet's locks",
+          "category": "tech",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T18:36:53+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcnZTSW5oM19tVWpfZnZDTDdSYkhESmpNeW1GNGktS1QyTVM0Rk52d25pcUlZTzBHMGZHVVk3RlJWdkVHY3lJX1V0X0kyY3NqeVJ3MlRFa0hDNWZrM2FTNllDQ2xLNmpsSGlUaWVleFR4THNOWTJFUDJBX1lpcnFWWm9tZnpSMUtCZmd4YUd4WnZEX3FOeENz?oc=5"
+        },
+        {
+          "event_id": "evt_95b293861ca3",
+          "storyline_id": "st_e1d8afce825d",
+          "title": "OpenAI 推出 GPT-6.3 Astra，力求紧跟 Anthropic 的步伐",
+          "title_en": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
+          "category": "tech",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T16:59:46+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ0l3WVFGajh6ZTVmYzdkd19Mcy1jVDg3ZXJVMUtuSjNBRm9YM01Pd0tOaW85YXkxNTlIaGtELVZ3c1dJVTlqZ296Q1NHWEFGTXhjV0E3SEFqTENiQm5nM2VVZ1VFV3J0U1daZEhVWS1xMkgyWGpEX1AtNXdnZjdqNEFtTHJvRjI5LXJ3QndKYzh2Rk80NXNfMUExd0hDUEtHd1U5azBTeFlJdw?oc=5"
+        },
+        {
+          "event_id": "evt_626249d8eefb",
+          "storyline_id": "st_d5756efced88",
+          "title": "OpenAI发布GPT-6.3！奥特曼致歉",
+          "title_en": "",
+          "category": "tech",
+          "evidence_status": "multi_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T14:28:00+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE15d0VwQURzeGZVd2xUMUxwVGJRX1BiVVBDTHRJUWxLcjYzQTZ6Mno4eG5jZ2FiT3NrU3NLOHl2anFTVWU5bkVXNFlMb0NvMDRpaDE1SFAtbzg?oc=5"
+        },
+        {
+          "event_id": "evt_775c188aee48",
+          "storyline_id": "st_a68526ee85bb",
+          "title": "OpenAI在中国开公司了，瞄准苹果供应链",
           "title_en": "",
           "category": "general",
           "evidence_status": "single_source",
           "update_kind": "new_discovery",
           "first_discovered_at": "2026-12-12T04:52:20+08:00",
           "latest_reported_at": null,
-          "primary_url": "https://view.inews.qq.com/a/20261211A0CE6E00"
+          "primary_url": "https://view.inews.qq.com/a/20261211A0D7GF00"
         }
       ],
-      "change_count_30d": 7,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 7
+      "change_count_30d": 11,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 11
     },
     {
       "entity_id": "ent_geopolitics_energy",
@@ -161,69 +216,81 @@
       "model_updates": [],
       "recent_events": [
         {
-          "event_id": "evt_337e8abfacd3",
-          "storyline_id": "st_a1746f1a7903",
-          "title": "国际原油期货结算价大幅收跌约6%",
+          "event_id": "evt_d15008b309de",
+          "storyline_id": "st_8f329dc485fa",
+          "title": "以色列外长与塞尔维亚外长进行了通话，了解塞尔维亚爆炸事件的详情，并表示以色列将随时准备提供一切所需的帮助。",
           "title_en": "",
           "category": "finance",
           "evidence_status": "multi_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T03:53:17+08:00",
-          "primary_url": "https://www.cls.cn/detail/2560329"
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T18:19:41+08:00",
+          "primary_url": "https://finance.sina.cn/7x24/2026-12-12/detail-inkcwkwc2890980.d.html"
         },
         {
-          "event_id": "evt_9d49877a8e7a",
-          "storyline_id": "st_98ff55fe800a",
-          "title": "乌克兰总统助手：总统泽连斯基与美国总统特朗普的通话已经结束。",
+          "event_id": "evt_e8b716400be1",
+          "storyline_id": "st_e94f224739f6",
+          "title": "伊朗革命卫队称俘获美军3架“红龙”无人机",
           "title_en": "",
           "category": "finance",
           "evidence_status": "multi_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T04:33:32+08:00",
-          "primary_url": "https://finance.sina.cn/7x24/2026-12-12/detail-inkcvcaz4728882.d.html"
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T17:59:01+08:00",
+          "primary_url": "https://wallstreetcn.com/livenews/3214373"
         },
         {
-          "event_id": "evt_01a7979b85a8",
-          "storyline_id": "st_22f3dd7a03aa",
-          "title": "特朗普：俄罗斯同意在节日期间实施停火",
-          "title_en": "",
-          "category": "global",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T04:34:07+08:00",
-          "primary_url": "https://finance.sina.cn/7x24/2026-12-12/detail-inkcvcaz4729063.d.html"
-        },
-        {
-          "event_id": "evt_d89570befb3c",
-          "storyline_id": "st_48d8d271221e",
-          "title": "普京通电话向特朗普提议俄乌前线停火",
+          "event_id": "evt_2d47a5df283f",
+          "storyline_id": "st_6686ad0e198f",
+          "title": "普京赞赏中方主办俄中美元首会晤，专家：人类前途和命运需要大国领袖的担当",
           "title_en": "",
           "category": "global",
           "evidence_status": "single_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T02:37:05+08:00",
-          "primary_url": "https://kaopu.news/story/2026-12-11/putin-trump-call-holiday-truce-proposal-9444e4"
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T13:45:13+08:00",
+          "primary_url": "https://sputniknews.cn/20261212/1074621608.html"
         },
         {
-          "event_id": "evt_66f403a7355d",
-          "storyline_id": "st_9a0ec92d2887",
-          "title": "从以色列军方总长到总理 艾森科特是何方神圣？",
+          "event_id": "evt_4c0c08765d86",
+          "storyline_id": "st_2c0241f09749",
+          "title": "乌克兰同意与俄罗斯节日停火",
           "title_en": "",
           "category": "global",
           "evidence_status": "multi_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T01:37:00+08:00",
-          "primary_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBXYzA5WFlYQkdYVzdKNjRFVXNlcV9sMlIyOURfYnIwS01aOTVhLWIyVXZneGFTOEdXTWZ1TTdBWVdOR2d0c1dvd3AzaGdzOHNSLUR2T2RrS3JEQzlpNDZ4dDU4X3I5ZDNSTHJZ?oc=5"
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T12:51:11+08:00",
+          "primary_url": "https://wallstreetcn.com/livenews/3214332"
         },
         {
-          "event_id": "evt_44e1f59ea0d8",
+          "event_id": "evt_5f768bb58cdf",
+          "storyline_id": "st_3105d9461734",
+          "title": "报道称：新政府上台后，以色列驻美大使宣布辞职",
+          "title_en": "",
+          "category": "global",
+          "evidence_status": "multi_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T17:55:48+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZmUtaEdqUjVmVFN0b0ptbWt2NFVoSU1NMDJtZW5kdE1ZbTdHdl9OUWs4S2YyV3VmVkc0Ry1WNWxNNVBzcThWbWlzWnFWQlpJbWpYNVBZMEpjTl82Y3NGdnNGZmRfMWNQZ01mRjlndlZ1UzA1Z2p3elh6ei1yMUV0YWc1Q1lfdElKTHZtTjEybkRoalM0bXVkRE93?oc=5"
+        },
+        {
+          "event_id": "evt_cbda26be8911",
+          "storyline_id": "st_3a68535c8e8e",
+          "title": "塞尔维亚军工厂连环爆炸致700人受伤多人死亡",
+          "title_en": "",
+          "category": "global",
+          "evidence_status": "multi_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T17:07:00+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9aRmg2NDdtRWdWOFc4RzRJd2FqZDM5Z000T0tGcEhpSVRpNDFHakoyaHJXWTJrSGo0a1VIT2QwRnZUVkZ0UzhDUkMybkpjSjRYZEUxdXFlUU1mbFYtb3VDT2tHbFpKa2Yta0tIV0xla1ZiZw?oc=5"
+        },
+        {
+          "event_id": "evt_7f4337d13d3f",
           "storyline_id": "st_e1472a13e6b6",
-          "title": "内塔尼亚胡下台，特朗普：也该是时候了",
+          "title": "内塔尼亚胡被赶下台，特朗普火速“补刀”：他早该下台了",
           "title_en": "",
           "category": "general",
           "evidence_status": "multi_source",
@@ -233,23 +300,26 @@
           "primary_url": "https://view.inews.qq.com/a/20261211A0F7E300"
         }
       ],
-      "change_count_30d": 6,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 6
+      "change_count_30d": 7,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 7
     },
     {
-      "entity_id": "ent_openai",
-      "canonical_name": "OpenAI",
-      "entity_type": "company",
-      "sector": "AI 模型与应用",
+      "entity_id": "ent_apec_g20_summits",
+      "canonical_name": "APEC / 重大国际峰会与经贸协定",
+      "entity_type": "macro",
+      "sector": "全球治理与多边经贸",
       "aliases": [
-        "openai",
-        "chatgpt",
-        "gpt-5",
-        "gpt-4",
-        "sora",
-        "o3",
-        "o4"
+        "apec",
+        "亚太经合组织",
+        "深圳峰会",
+        "领导人非正式会议",
+        "三边会晤",
+        "g20",
+        "g7",
+        "达沃斯",
+        "自贸协定",
+        "联合公报"
       ],
       "tickers": [],
       "cik": null,
@@ -258,15 +328,13 @@
       "github_repos": [],
       "hf_orgs": [],
       "operating_variables": [
-        "模型发布状态 (宣布/候补/GA)",
-        "API 定价与企业席位营收",
-        "与微软云算力合约及监管合规"
+        "多边经贸协定与关税削减落地",
+        "亚太供应链与AI安全治理框架"
       ],
       "supply_chain_upstream": [],
       "supply_chain_downstream": [],
       "validation_milestones": [
-        "OpenAI 官方发布日志",
-        "API 文档与状态页"
+        "峰会东道主宣言与双边经贸协议原文"
       ],
       "default_watched": true,
       "financial_actuals": [],
@@ -274,69 +342,498 @@
       "model_updates": [],
       "recent_events": [
         {
-          "event_id": "evt_86de45502bd0",
-          "storyline_id": "st_1214ea9e3493",
-          "title": "OpenAI 员工提醒 GPT-6.3 Astra 用量为 6.2 的 3 倍",
-          "title_en": "OpenAI launches a new flagship model, GPT-6.3 Astra— 'Clearly, there was stuff people didn't like about 6.2,' CEO Sam Altman says",
-          "category": "tech",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T04:14:35+08:00",
-          "primary_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ1BHMWVqeE1SQmJWUXRXM2FsaGJnQ3h5cjRUallEOUpEQmhFS0ljaFp4ZF8wRmtrMlU1YWQ1QmV1ZkE0V3BJc1QtSV91T2dxRDlEdmphdVBNbFA3cjZuRV9XZWRBYjBKOE40WklTX2wzakN2dy1MQkk2b2VITVNXUC05Q09yOXUzYzRJaXA0YUZGREdrQkxzUjZRWHRzY3ZMN3hvdkxNYw?oc=5"
-        },
-        {
-          "event_id": "evt_3ffa32cefc62",
-          "storyline_id": "st_42665cc8e0d4",
-          "title": "OpenAI称GPT-6.3 Astra现已原生支持理解视频和音频",
-          "title_en": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
-          "category": "tech",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T04:45:53+08:00",
-          "primary_url": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode"
-        },
-        {
-          "event_id": "evt_b33d35d82517",
-          "storyline_id": "st_d5756efced88",
-          "title": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用",
+          "event_id": "evt_c524a04c5dbf",
+          "storyline_id": "st_8d5ddc35f1f4",
+          "title": "特朗普私人俱乐部举行G20峰会 学者料形式大于实质",
           "title_en": "",
-          "category": "tech",
+          "category": "global",
           "evidence_status": "multi_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T04:23:00+08:00",
-          "primary_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OdWJYX0RKcWJKWVdjUmJpZHQ1UElVSDZqaHBCLXgwa2M2SHRhSkFFTS15a2NwT1c0YVdRNVRqS1h6NldXbGpockRjM3pHTk1BOFZ2LVFlODk3MEtMY2o2RHNVS3RkMWJMMkczX2lYMkw?oc=5"
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T14:30:01+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBGanlkYVgwd2YtOGVydEh5eXhkb2NBcWlZQWtOY01uVWw1TkJCZ1JYXzJ1dTIzWUFEUUhhdkJMY184cFR4cHVhOWlTVjFWelZFS1RhZ24yY0NkRTFReEJPanVILVUyakdO?oc=5"
         },
         {
-          "event_id": "evt_c16b9467915a",
-          "storyline_id": "st_be0fa5d4a89b",
-          "title": "AI开发者能从美国联邦贸易委员会对OpenAI和Anthropic的调查中学到什么",
-          "title_en": "What AI Builders Can Learn From the FTC's Investigation Into OpenAI and Anthropic",
-          "category": "tech",
+          "event_id": "evt_20b291206177",
+          "storyline_id": "st_88564604d473",
+          "title": "为什么唐纳德·特朗普在迈阿密接待领导人之际，欧洲面临高风险的G20考验",
+          "title_en": "Why Europe faces a high-stakes G20 test as Donald Trump hosts leaders in Miami",
+          "category": "global",
           "evidence_status": "single_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T00:22:02+08:00",
-          "primary_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPRHhtdDBpYlo5SEc4TUMtV0VvN05Yc0N1SmVRSFg5cWNSUk90RFRxZURBQ1hWMENsb1ZobFMzQlkyWnRPTWZUWi1hWUhrdkl5bzJPbHNNR3MxQy1Ib2VKMFhkcXNJak83QzQ1OG1UMVY3QWFwS0FYNzQyNkxub09GU3pBczFsUTkyU1NPbG1JLXNUUlgtS0QxS281UzBUZ1hhVzVHcVp3?oc=5"
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T18:00:09+08:00",
+          "primary_url": "https://www.scmp.com/news/china/diplomacy/article/3377791/why-europe-faces-high-stakes-g20-test-donald-trump-hosts-leaders-miami"
         },
         {
-          "event_id": "evt_775c188aee48",
-          "storyline_id": "st_a68526ee85bb",
-          "title": "OpenAI在中国开公司了，瞄准苹果供应链",
+          "event_id": "evt_f5b54832bc5e",
+          "storyline_id": "st_76954ce47cd8",
+          "title": "中英在G20前夕关系回暖之际举行外交与军事会谈",
+          "title_en": "China and Britain hold diplomatic and military talks as ties thaw ahead of G20",
+          "category": "global",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T17:02:01+08:00",
+          "primary_url": "https://www.scmp.com/news/china/diplomacy/article/3377832/china-and-britain-hold-diplomatic-and-military-talks-ties-thaw-ahead-g20"
+        },
+        {
+          "event_id": "evt_bb064424c5d8",
+          "storyline_id": "st_1da975231a4f",
+          "title": "美国贸易主管在G20峰会前指责中国及盟友扭曲贸易",
+          "title_en": "US trade chief accuses China, allies of distorting trade ahead of G20 summit",
+          "category": "global",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T02:59:20+08:00",
+          "primary_url": "https://www.scmp.com/news/china/diplomacy/article/3377807/us-trade-chief-accuses-china-allies-distorting-trade-ahead-g20-summit"
+        },
+        {
+          "event_id": "evt_1ad78820bcfb",
+          "storyline_id": "st_2338c8790fd1",
+          "title": "特朗普的“私人度假村”，何以成为G20峰会主会场？",
+          "title_en": "",
+          "category": "general",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": null,
+          "primary_url": "https://www.thepaper.cn/newsDetail_forward_34680757"
+        },
+        {
+          "event_id": "evt_cf4063d2b70e",
+          "storyline_id": "st_c84d1ea6693d",
+          "title": "一图世界｜G20@迈阿密：要划的重点都在这里",
           "title_en": "",
           "category": "general",
           "evidence_status": "single_source",
           "update_kind": "new_discovery",
           "first_discovered_at": "2026-12-12T04:52:20+08:00",
           "latest_reported_at": null,
-          "primary_url": "https://view.inews.qq.com/a/20261211A0D7GF00"
+          "primary_url": "https://www.thepaper.cn/newsDetail_forward_34676590"
         }
       ],
-      "change_count_30d": 5,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 5
+      "change_count_30d": 6,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 6
+    },
+    {
+      "entity_id": "ent_us_china_diplomacy",
+      "canonical_name": "中美外交与元首峰会",
+      "entity_type": "macro",
+      "sector": "国际关系与地缘宏观",
+      "aliases": [
+        "特朗普",
+        "川普",
+        "trump",
+        "习近平",
+        "白宫",
+        "外交部",
+        "中美",
+        "中美元首",
+        "中美俄",
+        "访华",
+        "鲁比奥"
+      ],
+      "tickers": [],
+      "cik": null,
+      "hkex_code": null,
+      "cninfo_code": null,
+      "github_repos": [],
+      "hf_orgs": [],
+      "operating_variables": [
+        "中美元首双边/多边会晤成果",
+        "双边经贸关税与科技治理共识",
+        "地缘政治风险溢价"
+      ],
+      "supply_chain_upstream": [],
+      "supply_chain_downstream": [],
+      "validation_milestones": [
+        "中美官方联合声明 / 外交部与白宫新闻发布会"
+      ],
+      "default_watched": true,
+      "financial_actuals": [],
+      "recent_filings": [],
+      "model_updates": [],
+      "recent_events": [
+        {
+          "event_id": "evt_c524a04c5dbf",
+          "storyline_id": "st_8d5ddc35f1f4",
+          "title": "特朗普私人俱乐部举行G20峰会 学者料形式大于实质",
+          "title_en": "",
+          "category": "global",
+          "evidence_status": "multi_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T14:30:01+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBGanlkYVgwd2YtOGVydEh5eXhkb2NBcWlZQWtOY01uVWw1TkJCZ1JYXzJ1dTIzWUFEUUhhdkJMY184cFR4cHVhOWlTVjFWelZFS1RhZ24yY0NkRTFReEJPanVILVUyakdO?oc=5"
+        },
+        {
+          "event_id": "evt_2d47a5df283f",
+          "storyline_id": "st_6686ad0e198f",
+          "title": "普京赞赏中方主办俄中美元首会晤，专家：人类前途和命运需要大国领袖的担当",
+          "title_en": "",
+          "category": "global",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T13:45:13+08:00",
+          "primary_url": "https://sputniknews.cn/20261212/1074621608.html"
+        },
+        {
+          "event_id": "evt_6f98e02d886f",
+          "storyline_id": "st_0893f6d516b4",
+          "title": "梅德韦杰夫：俄中美元首会晤是形成新世界秩序的开端",
+          "title_en": "",
+          "category": "global",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T04:52:20+08:00",
+          "latest_reported_at": "2026-12-12T03:53:24+08:00",
+          "primary_url": "https://sputniknews.cn/20261212/1074619930.html"
+        },
+        {
+          "event_id": "evt_1ad78820bcfb",
+          "storyline_id": "st_2338c8790fd1",
+          "title": "特朗普的“私人度假村”，何以成为G20峰会主会场？",
+          "title_en": "",
+          "category": "general",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": null,
+          "primary_url": "https://www.thepaper.cn/newsDetail_forward_34680757"
+        }
+      ],
+      "change_count_30d": 4,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 4
+    },
+    {
+      "entity_id": "ent_anthropic",
+      "canonical_name": "Anthropic / Claude",
+      "entity_type": "company",
+      "sector": "AI 模型与安全",
+      "aliases": [
+        "anthropic",
+        "claude"
+      ],
+      "tickers": [],
+      "cik": null,
+      "hkex_code": null,
+      "cninfo_code": null,
+      "github_repos": [],
+      "hf_orgs": [],
+      "operating_variables": [
+        "Claude 模型能力与企业 API 份额",
+        "融资/上市监管文件与亚马逊/谷歌云合作"
+      ],
+      "supply_chain_upstream": [],
+      "supply_chain_downstream": [],
+      "validation_milestones": [
+        "Anthropic 官方公告 / S-1 注册文件"
+      ],
+      "default_watched": false,
+      "financial_actuals": [],
+      "recent_filings": [],
+      "model_updates": [],
+      "recent_events": [
+        {
+          "event_id": "evt_2eb9ea072722",
+          "storyline_id": "st_984f2b6d36e3",
+          "title": "GPT-6.3 Astra 比 Claude Fable 5.2 落后 1 分，而每个任务的成本大约低 4 倍",
+          "title_en": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+          "category": "tech",
+          "evidence_status": "multi_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T15:25:00+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5BMXM0VEVEMjlNaE1Ya1Ntd3RfOGY0SUtOdDZocmlfYlhua1k2ZzhnQV9hV1hwSmZjSGJzaEI1dk1fR2kyVVR6ODdqRW1rLXRkNHBWYVk0bGRnUmVvRFc0WG82blNXc2Fpd0hUeUJsYk5lckpRbWc?oc=5"
+        },
+        {
+          "event_id": "evt_85cd1b2d0975",
+          "storyline_id": "st_c1824862248b",
+          "title": "OpenAI 和 Anthropic 表示，人工智能发现了互联网某些锁具中存在的陈年缺陷",
+          "title_en": "OpenAI and Anthropic say AI found old flaws in some of the internet's locks",
+          "category": "tech",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T18:36:53+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcnZTSW5oM19tVWpfZnZDTDdSYkhESmpNeW1GNGktS1QyTVM0Rk52d25pcUlZTzBHMGZHVVk3RlJWdkVHY3lJX1V0X0kyY3NqeVJ3MlRFa0hDNWZrM2FTNllDQ2xLNmpsSGlUaWVleFR4THNOWTJFUDJBX1lpcnFWWm9tZnpSMUtCZmd4YUd4WnZEX3FOeENz?oc=5"
+        },
+        {
+          "event_id": "evt_95b293861ca3",
+          "storyline_id": "st_e1d8afce825d",
+          "title": "OpenAI 推出 GPT-6.3 Astra，力求紧跟 Anthropic 的步伐",
+          "title_en": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
+          "category": "tech",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T16:59:46+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ0l3WVFGajh6ZTVmYzdkd19Mcy1jVDg3ZXJVMUtuSjNBRm9YM01Pd0tOaW85YXkxNTlIaGtELVZ3c1dJVTlqZ296Q1NHWEFGTXhjV0E3SEFqTENiQm5nM2VVZ1VFV3J0U1daZEhVWS1xMkgyWGpEX1AtNXdnZjdqNEFtTHJvRjI5LXJ3QndKYzh2Rk80NXNfMUExd0hDUEtHd1U5azBTeFlJdw?oc=5"
+        },
+        {
+          "event_id": "evt_fcb74cb7eefc",
+          "storyline_id": "st_e7f5f12ac59f",
+          "title": "Anthropic未公开模型，已经排到Model 7了",
+          "title_en": "",
+          "category": "general",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T04:52:20+08:00",
+          "latest_reported_at": null,
+          "primary_url": "https://view.inews.qq.com/a/20261211A0CE6E00"
+        }
+      ],
+      "change_count_30d": 4,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 4
+    },
+    {
+      "entity_id": "ent_google",
+      "canonical_name": "Google / DeepMind / Gemini",
+      "entity_type": "company",
+      "sector": "AI 模型与云基础设施",
+      "aliases": [
+        "google",
+        "谷歌",
+        "gemini",
+        "deepmind",
+        "tpu",
+        "project zero",
+        "alphabet"
+      ],
+      "tickers": [
+        {
+          "symbol": "GOOGL",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "currency": "USD",
+          "label": "GOOGL.US (NASDAQ)"
+        }
+      ],
+      "cik": "0001652044",
+      "hkex_code": null,
+      "cninfo_code": null,
+      "github_repos": [],
+      "hf_orgs": [
+        "google"
+      ],
+      "operating_variables": [
+        "Gemini 模型调用量与产品集成",
+        "Google Cloud 运营利润率",
+        "TPU 资本开支"
+      ],
+      "supply_chain_upstream": [],
+      "supply_chain_downstream": [],
+      "validation_milestones": [
+        "SEC 10-Q/8-K",
+        "Hugging Face google 模型卡"
+      ],
+      "default_watched": false,
+      "financial_actuals": [
+        {
+          "metric": "营业收入 (USD)",
+          "concept": "Revenues",
+          "value": 127.58,
+          "unit": "十亿美元",
+          "period_end": "2026-09-30",
+          "frame": "CY2026Q3",
+          "form": "10-Q",
+          "filed": "2026-10-29",
+          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+        },
+        {
+          "metric": "营业收入 (USD)",
+          "concept": "Revenues",
+          "value": 119.8,
+          "unit": "十亿美元",
+          "period_end": "2026-06-30",
+          "frame": "CY2026Q2",
+          "form": "10-Q",
+          "filed": "2026-07-23",
+          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+        },
+        {
+          "metric": "营业收入 (USD)",
+          "concept": "Revenues",
+          "value": 109.9,
+          "unit": "十亿美元",
+          "period_end": "2026-03-31",
+          "frame": "CY2026Q1",
+          "form": "10-Q",
+          "filed": "2026-04-30",
+          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+        },
+        {
+          "metric": "营业收入 (USD)",
+          "concept": "Revenues",
+          "value": 402.84,
+          "unit": "十亿美元",
+          "period_end": "2025-12-31",
+          "frame": "CY2025",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+        }
+      ],
+      "recent_filings": [
+        {
+          "form": "8-K",
+          "filing_date": "2026-11-24",
+          "report_date": "2026-11-24",
+          "items": [
+            "8.01,9.01"
+          ],
+          "description": "重大事件临时公告 (Form 8-K)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm"
+        },
+        {
+          "form": "8-K",
+          "filing_date": "2026-11-05",
+          "report_date": "2026-11-05",
+          "items": [
+            "8.01,9.01"
+          ],
+          "description": "重大事件临时公告 (Form 8-K)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526449835/d174184d8k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filing_date": "2026-10-29",
+          "report_date": "2026-09-30",
+          "items": [],
+          "description": "美国上市公司季度财务报告 (Form 10-Q)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+        },
+        {
+          "form": "8-K",
+          "filing_date": "2026-10-28",
+          "report_date": "2026-10-28",
+          "items": [
+            "2.02,9.01"
+          ],
+          "description": "重大事件临时公告 (Form 8-K)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/goog-20261028.htm"
+        }
+      ],
+      "model_updates": [],
+      "recent_events": [
+        {
+          "event_id": "evt_c524a04c5dbf",
+          "storyline_id": "st_8d5ddc35f1f4",
+          "title": "特朗普私人俱乐部举行G20峰会 学者料形式大于实质",
+          "title_en": "",
+          "category": "global",
+          "evidence_status": "multi_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T14:30:01+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBGanlkYVgwd2YtOGVydEh5eXhkb2NBcWlZQWtOY01uVWw1TkJCZ1JYXzJ1dTIzWUFEUUhhdkJMY184cFR4cHVhOWlTVjFWelZFS1RhZ24yY0NkRTFReEJPanVILVUyakdO?oc=5"
+        },
+        {
+          "event_id": "evt_5f768bb58cdf",
+          "storyline_id": "st_3105d9461734",
+          "title": "报道称：新政府上台后，以色列驻美大使宣布辞职",
+          "title_en": "",
+          "category": "global",
+          "evidence_status": "multi_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T17:55:48+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZmUtaEdqUjVmVFN0b0ptbWt2NFVoSU1NMDJtZW5kdE1ZbTdHdl9OUWs4S2YyV3VmVkc0Ry1WNWxNNVBzcThWbWlzWnFWQlpJbWpYNVBZMEpjTl82Y3NGdnNGZmRfMWNQZ01mRjlndlZ1UzA1Z2p3elh6ei1yMUV0YWc1Q1lfdElKTHZtTjEybkRoalM0bXVkRE93?oc=5"
+        },
+        {
+          "event_id": "evt_51852a578a88",
+          "storyline_id": "st_2da57510a7dc",
+          "title": "谷歌的 SynthID Detector 现在正检查 C2PA 元数据",
+          "title_en": "Google's SynthID Detector is checking for C2PA metadata now",
+          "category": "tech",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T07:13:05+08:00",
+          "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video"
+        }
+      ],
+      "change_count_30d": 3,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 3
+    },
+    {
+      "entity_id": "ent_ai_infra_tools",
+      "canonical_name": "AI 推理与框架生态 (vLLM / llama.cpp / Transformers)",
+      "entity_type": "tech",
+      "sector": "AI 开源基础设施",
+      "aliases": [
+        "vllm",
+        "llama.cpp",
+        "transformers",
+        "pytorch",
+        "sglang",
+        "ai agent",
+        "coding agent",
+        "agentic",
+        "智能体",
+        "mcp"
+      ],
+      "tickers": [],
+      "cik": null,
+      "hkex_code": null,
+      "cninfo_code": null,
+      "github_repos": [
+        "vllm-project/vllm",
+        "ggml-org/llama.cpp",
+        "huggingface/transformers",
+        "pytorch/pytorch",
+        "sgl-project/sglang"
+      ],
+      "hf_orgs": [],
+      "operating_variables": [
+        "版本更新与新硬件架构支持 (Blackwell/FP8/ROCm)",
+        "吞吐优化与依赖兼容变动"
+      ],
+      "supply_chain_upstream": [],
+      "supply_chain_downstream": [],
+      "validation_milestones": [
+        "GitHub Releases 官方版本说明"
+      ],
+      "default_watched": true,
+      "financial_actuals": [],
+      "recent_filings": [],
+      "model_updates": [],
+      "recent_events": [
+        {
+          "event_id": "evt_d38dc218cfbc",
+          "storyline_id": "st_9b96966a9398",
+          "title": "马斯克：未来两至三年AI智能体Token消耗量将达人类1000倍",
+          "title_en": "",
+          "category": "finance",
+          "evidence_status": "multi_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T05:50:19+08:00",
+          "primary_url": "https://wallstreetcn.com/articles/3787938"
+        },
+        {
+          "event_id": "evt_97cb172bb666",
+          "storyline_id": "st_ffd1a4fa44bd",
+          "title": "Meta 与英伟达把 Muse Spark Open 模型预训练提速 4 倍，其中一半来自软件优化",
+          "title_en": "",
+          "category": "tech",
+          "evidence_status": "single_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T17:53:33+08:00",
+          "primary_url": "https://www.ithome.com/1/040/991.htm"
+        }
+      ],
+      "change_count_30d": 2,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 2
     },
     {
       "entity_id": "ent_macro_fomc",
@@ -382,263 +879,33 @@
       "model_updates": [],
       "recent_events": [
         {
-          "event_id": "evt_e65def784c12",
-          "storyline_id": "st_2831eced5419",
-          "title": "美联储理事库克：FOMC迄今的加息“还不够”。 至少还需加息2-3次。",
+          "event_id": "evt_07226253f244",
+          "storyline_id": "st_7053e65c7c1c",
+          "title": "美联储理事沃勒：特朗普要求降息的邮件\"读完就删了\"，鹰派点阵图促其同意仅加息25基点",
           "title_en": "",
           "category": "finance",
           "evidence_status": "multi_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T04:10:25+08:00",
-          "primary_url": "https://wallstreetcn.com/livenews/3214285"
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T16:39:00+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9GVldnTFpoYmRDdWZSZS0wN0t6SmhFVkJiWVd3c3lRTmd1RXdOclVtalp2V014WXExcFBDbDNVVU83UVVuWXRUY0FqbFZxdkI3anRlTjEzUXVGRERTdGpzMWV3WGlKamFsNHkxX1ZNdzZuNVE?oc=5"
         },
         {
-          "event_id": "evt_b0c396e5a003",
-          "storyline_id": "st_140d2c777b6b",
-          "title": "美联储公布12月至1月国库券购买计划。 将出于“抵押贷款支持证券（MBS）再投资”目的购买124亿美元国库券。 重启准备金管理购买。 将购买100亿美元国库券用于准备金管理。",
+          "event_id": "evt_56b2d0c501af",
+          "storyline_id": "st_f8a101ab0aff",
+          "title": "随着美联储收紧政策，华尔街的超级印钞机出现裂痕",
           "title_en": "",
           "category": "finance",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T04:04:16+08:00",
-          "primary_url": "https://wallstreetcn.com/livenews/3214298"
-        },
-        {
-          "event_id": "evt_33dadf785ee1",
-          "storyline_id": "st_25969a14bbbd",
-          "title": "美联储理事沃勒：网络安全风险是所有人最关注的问题。 如果人工智能（AI）领域通过股票或企业债券出现回调，这并无大碍，且由此产生的损失是资本主义的一部分。 最大的担忧在于受监管银行在人工智能热潮及融资方面的风险敞口。",
-          "title_en": "",
-          "category": "finance",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T03:59:07+08:00",
-          "primary_url": "https://wallstreetcn.com/livenews/3214288"
-        },
-        {
-          "event_id": "evt_aeb548801f1f",
-          "storyline_id": "st_b6ad8efd685f",
-          "title": "美联储理事沃勒：已经阅读、并删除了总统特朗普发送给美联储理事会的邮件。",
-          "title_en": "",
-          "category": "finance",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T03:18:27+08:00",
-          "primary_url": "https://wallstreetcn.com/livenews/3214287"
-        },
-        {
-          "event_id": "evt_9997ca43e70a",
-          "storyline_id": "st_3e7ae0812109",
-          "title": "欧洲股市连续第二日走低，油价下跌拖累能源股重挫",
-          "title_en": "",
-          "category": "tech",
           "evidence_status": "single_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T02:06:57+08:00",
-          "primary_url": "https://wallstreetcn.com/livenews/3214264"
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T05:30:01+08:00",
+          "primary_url": "https://wallstreetcn.com/livenews/3214325"
         }
       ],
-      "change_count_30d": 5,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 5
-    },
-    {
-      "entity_id": "ent_us_china_diplomacy",
-      "canonical_name": "中美外交与元首峰会",
-      "entity_type": "macro",
-      "sector": "国际关系与地缘宏观",
-      "aliases": [
-        "特朗普",
-        "川普",
-        "trump",
-        "习近平",
-        "白宫",
-        "外交部",
-        "中美",
-        "中美元首",
-        "中美俄",
-        "访华",
-        "鲁比奥"
-      ],
-      "tickers": [],
-      "cik": null,
-      "hkex_code": null,
-      "cninfo_code": null,
-      "github_repos": [],
-      "hf_orgs": [],
-      "operating_variables": [
-        "中美元首双边/多边会晤成果",
-        "双边经贸关税与科技治理共识",
-        "地缘政治风险溢价"
-      ],
-      "supply_chain_upstream": [],
-      "supply_chain_downstream": [],
-      "validation_milestones": [
-        "中美官方联合声明 / 外交部与白宫新闻发布会"
-      ],
-      "default_watched": true,
-      "financial_actuals": [],
-      "recent_filings": [],
-      "model_updates": [],
-      "recent_events": [
-        {
-          "event_id": "evt_e0cb80feea5a",
-          "storyline_id": "st_552ab8896483",
-          "title": "G20峰会前欧洲政要密集访华 力求增强谈判筹码避免被边缘化",
-          "title_en": "",
-          "category": "global",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-11T22:41:46+08:00",
-          "primary_url": "https://www.zaochenbao.com/news/china/202612/1187103.html"
-        },
-        {
-          "event_id": "evt_b6818a81f2ac",
-          "storyline_id": "st_26d63cac0213",
-          "title": "习特四会前中美再举行国防部工作会晤",
-          "title_en": "",
-          "category": "global",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-11T16:46:34+08:00",
-          "primary_url": "https://www.zaochenbao.com/news/china/202612/1187097.html"
-        },
-        {
-          "event_id": "evt_6f98e02d886f",
-          "storyline_id": "st_0893f6d516b4",
-          "title": "梅德韦杰夫：俄中美元首会晤是形成新世界秩序的开端",
-          "title_en": "",
-          "category": "global",
-          "evidence_status": "single_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T03:53:24+08:00",
-          "primary_url": "https://sputniknews.cn/20261212/1074619930.html"
-        },
-        {
-          "event_id": "evt_22e3a423f6b1",
-          "storyline_id": "st_d4e435b50b6c",
-          "title": "日本在北海道部署远程导弹 北京批以防卫为名行军事扩张之实",
-          "title_en": "",
-          "category": "global",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-11T22:58:57+08:00",
-          "primary_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAyYVZkLTNRZmttREx1WVVOeU9CNGNieXdqWkd1ZWNzTHZfS2J0dUNncXlRZW1Ta2hlX0hqdjE2NUx1Mk5sOWdEaDkxQnlydElmbU9mbWowZlBTcnR6N0E1dE43cUcyVGFxMGlsWTNEcEwtLVlzS0J0bw?oc=5"
-        },
-        {
-          "event_id": "evt_343ae083c1eb",
-          "storyline_id": "st_7078ab4c2273",
-          "title": "黄仁勋承诺将加强监管，防止芯片流入中国，外交部回应",
-          "title_en": "",
-          "category": "general",
-          "evidence_status": "single_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-11T15:20:47+08:00",
-          "primary_url": "https://view.inews.qq.com/a/20261211A0C7QU00"
-        }
-      ],
-      "change_count_30d": 5,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 5
-    },
-    {
-      "entity_id": "ent_apec_g20_summits",
-      "canonical_name": "APEC / 重大国际峰会与经贸协定",
-      "entity_type": "macro",
-      "sector": "全球治理与多边经贸",
-      "aliases": [
-        "apec",
-        "亚太经合组织",
-        "深圳峰会",
-        "领导人非正式会议",
-        "三边会晤",
-        "g20",
-        "g7",
-        "达沃斯",
-        "自贸协定",
-        "联合公报"
-      ],
-      "tickers": [],
-      "cik": null,
-      "hkex_code": null,
-      "cninfo_code": null,
-      "github_repos": [],
-      "hf_orgs": [],
-      "operating_variables": [
-        "多边经贸协定与关税削减落地",
-        "亚太供应链与AI安全治理框架"
-      ],
-      "supply_chain_upstream": [],
-      "supply_chain_downstream": [],
-      "validation_milestones": [
-        "峰会东道主宣言与双边经贸协议原文"
-      ],
-      "default_watched": true,
-      "financial_actuals": [],
-      "recent_filings": [],
-      "model_updates": [],
-      "recent_events": [
-        {
-          "event_id": "evt_e0cb80feea5a",
-          "storyline_id": "st_552ab8896483",
-          "title": "G20峰会前欧洲政要密集访华 力求增强谈判筹码避免被边缘化",
-          "title_en": "",
-          "category": "global",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-11T22:41:46+08:00",
-          "primary_url": "https://www.zaochenbao.com/news/china/202612/1187103.html"
-        },
-        {
-          "event_id": "evt_b6818a81f2ac",
-          "storyline_id": "st_26d63cac0213",
-          "title": "习特四会前中美再举行国防部工作会晤",
-          "title_en": "",
-          "category": "global",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-11T16:46:34+08:00",
-          "primary_url": "https://www.zaochenbao.com/news/china/202612/1187097.html"
-        },
-        {
-          "event_id": "evt_bb064424c5d8",
-          "storyline_id": "st_1da975231a4f",
-          "title": "美国贸易主管在G20峰会前指责中国及盟友扭曲贸易",
-          "title_en": "US trade chief accuses China, allies of distorting trade ahead of G20 summit",
-          "category": "global",
-          "evidence_status": "single_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T02:59:20+08:00",
-          "primary_url": "https://www.scmp.com/news/china/diplomacy/article/3377807/us-trade-chief-accuses-china-allies-distorting-trade-ahead-g20-summit"
-        },
-        {
-          "event_id": "evt_cf4063d2b70e",
-          "storyline_id": "st_c84d1ea6693d",
-          "title": "一图世界｜G20@迈阿密：要划的重点都在这里",
-          "title_en": "",
-          "category": "general",
-          "evidence_status": "single_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": null,
-          "primary_url": "https://www.thepaper.cn/newsDetail_forward_34676590"
-        }
-      ],
-      "change_count_30d": 4,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 4
+      "change_count_30d": 2,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 2
     },
     {
       "entity_id": "ent_nvidia",
@@ -786,60 +1053,154 @@
           ],
           "description": "重大事件临时公告 (Form 8-K)",
           "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-09-03",
-          "report_date": "2026-09-02",
-          "items": [
-            "8.01"
-          ],
-          "description": "重大事件公告 (Form 8-K · 其他重大事项公告)",
-          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/nvda-20260902.htm"
         }
       ],
       "model_updates": [],
       "recent_events": [
         {
-          "event_id": "evt_20c92ad42a5e",
-          "storyline_id": "st_85282f375de5",
-          "title": "大幅砍仓英伟达、逢低加码Anthropic！175亿美元科技基金看好模型公司接棒AI行情",
+          "event_id": "evt_97cb172bb666",
+          "storyline_id": "st_ffd1a4fa44bd",
+          "title": "Meta 与英伟达把 Muse Spark Open 模型预训练提速 4 倍，其中一半来自软件优化",
           "title_en": "",
-          "category": "finance",
+          "category": "tech",
           "evidence_status": "single_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-11T21:29:06+08:00",
-          "primary_url": "https://wallstreetcn.com/articles/3787918"
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T17:53:33+08:00",
+          "primary_url": "https://www.ithome.com/1/040/991.htm"
+        }
+      ],
+      "change_count_30d": 1,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 1
+    },
+    {
+      "entity_id": "ent_qwen_alibaba",
+      "canonical_name": "阿里巴巴 / 通义千问 (Qwen)",
+      "entity_type": "tech",
+      "sector": "AI 模型与云平台",
+      "aliases": [
+        "qwen",
+        "qwen3",
+        "qwen4",
+        "通义千问",
+        "阿里云",
+        "alibaba",
+        "阿里巴巴",
+        "阿里芯片"
+      ],
+      "tickers": [
+        {
+          "symbol": "09988",
+          "market": "HK",
+          "exchange": "HKEX",
+          "currency": "HKD",
+          "label": "09988.HK (HKEX)"
         },
         {
-          "event_id": "evt_5f1986191574",
-          "storyline_id": "st_360b1164df87",
-          "title": "英伟达股价回吐了此前因黄仁勋言论带来的全部涨幅",
-          "title_en": "Nvidia's stock gives back its Huang bump entirely",
+          "symbol": "BABA",
+          "market": "US",
+          "exchange": "NYSE",
+          "currency": "USD",
+          "label": "BABA.US (NYSE)"
+        }
+      ],
+      "cik": null,
+      "hkex_code": "09988",
+      "cninfo_code": null,
+      "github_repos": [
+        "QwenLM/Qwen3"
+      ],
+      "hf_orgs": [
+        "Qwen"
+      ],
+      "operating_variables": [
+        "Qwen 开源模型权重许可与下载活跃度",
+        "阿里云 AI 相关收入增速",
+        "平头哥芯片独立资本化进展"
+      ],
+      "supply_chain_upstream": [],
+      "supply_chain_downstream": [],
+      "validation_milestones": [
+        "Hugging Face Qwen 仓库更新",
+        "港交所 09988 公告与季度财报"
+      ],
+      "default_watched": true,
+      "financial_actuals": [],
+      "recent_filings": [],
+      "model_updates": [],
+      "recent_events": [
+        {
+          "event_id": "evt_9c4c49091744",
+          "storyline_id": "st_732716e0011d",
+          "title": "ACE Music v1 Flash 开源：8GB 显存可跑，最长生成 10 分钟歌曲",
+          "title_en": "",
           "category": "tech",
           "evidence_status": "multi_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-11T19:15:53+08:00",
-          "primary_url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely"
-        },
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T17:16:35+08:00",
+          "primary_url": "https://www.ithome.com/1/040/982.htm"
+        }
+      ],
+      "change_count_30d": 1,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 1
+    },
+    {
+      "entity_id": "ent_deepseek",
+      "canonical_name": "DeepSeek (深度求索)",
+      "entity_type": "tech",
+      "sector": "AI 模型与开源推理",
+      "aliases": [
+        "deepseek",
+        "深度求索",
+        "deepseek-r1",
+        "deepseek-v3",
+        "deepseek-v4"
+      ],
+      "tickers": [],
+      "cik": null,
+      "hkex_code": null,
+      "cninfo_code": null,
+      "github_repos": [
+        "deepseek-ai/DeepSeek-V3"
+      ],
+      "hf_orgs": [
+        "deepseek-ai"
+      ],
+      "operating_variables": [
+        "模型权重开源许可与推理成本定价",
+        "API 吞吐与上下文限制变更",
+        "官方仓库与arXiv技术报告"
+      ],
+      "supply_chain_upstream": [],
+      "supply_chain_downstream": [],
+      "validation_milestones": [
+        "Hugging Face deepseek-ai 模型卡",
+        "arXiv 技术论文更新"
+      ],
+      "default_watched": true,
+      "financial_actuals": [],
+      "recent_filings": [],
+      "model_updates": [],
+      "recent_events": [
         {
-          "event_id": "evt_343ae083c1eb",
-          "storyline_id": "st_7078ab4c2273",
-          "title": "黄仁勋承诺将加强监管，防止芯片流入中国，外交部回应",
+          "event_id": "evt_02183191c70b",
+          "storyline_id": "st_c0a06d99afa0",
+          "title": "2500亿美元，DeepSeek值这么多钱吗？",
           "title_en": "",
           "category": "general",
           "evidence_status": "single_source",
           "update_kind": "new_discovery",
           "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-11T15:20:47+08:00",
-          "primary_url": "https://view.inews.qq.com/a/20261211A0C7QU00"
+          "latest_reported_at": null,
+          "primary_url": "https://view.inews.qq.com/a/20261211A0DH7S00"
         }
       ],
-      "change_count_30d": 3,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 3
+      "change_count_30d": 1,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 1
     },
     {
       "entity_id": "ent_spacex_tesla",
@@ -892,77 +1253,45 @@
       "model_updates": [],
       "recent_events": [
         {
-          "event_id": "evt_a85f625d5db7",
-          "storyline_id": "st_38bb3ff3c491",
-          "title": "受SpaceX启发的热泵初创公司融资3.2亿美元用于冷却数据中心",
-          "title_en": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
-          "category": "tech",
-          "evidence_status": "single_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T00:10:27+08:00",
-          "primary_url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers"
-        },
-        {
-          "event_id": "evt_d04c8f48f3e1",
-          "storyline_id": "st_ad90d2954d20",
-          "title": "特斯拉 Cybercab 无人驾驶出租车登陆迈阿密，5 美元即可乘坐",
+          "event_id": "evt_d38dc218cfbc",
+          "storyline_id": "st_9b96966a9398",
+          "title": "马斯克：未来两至三年AI智能体Token消耗量将达人类1000倍",
           "title_en": "",
-          "category": "tech",
-          "evidence_status": "single_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-11T23:19:33+08:00",
-          "primary_url": "https://www.ithome.com/1/040/779.htm"
-        },
-        {
-          "event_id": "evt_4bec4d2842c0",
-          "storyline_id": "st_f4ca10486eda",
-          "title": "马斯克建20米巨墙隔绝数据中心噪音",
-          "title_en": "",
-          "category": "general",
+          "category": "finance",
           "evidence_status": "multi_source",
           "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": null,
-          "primary_url": "https://tech.ifeng.com/c/8ym3dBPhL35"
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T05:50:19+08:00",
+          "primary_url": "https://wallstreetcn.com/articles/3787938"
         }
       ],
-      "change_count_30d": 3,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 3
+      "change_count_30d": 1,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 1
     },
     {
-      "entity_id": "ent_gold_metals",
-      "canonical_name": "黄金 / 贵金属与避险资产",
-      "entity_type": "industry",
-      "sector": "贵金属 / 大宗商品",
+      "entity_id": "ent_cn_brokers",
+      "canonical_name": "中信证券 / A股券商与资本市场",
+      "entity_type": "company",
+      "sector": "金融基础设施 / 券商",
       "aliases": [
-        "黄金",
-        "现货黄金",
-        "国际金价",
-        "金价",
-        "金条",
-        "贵金属",
-        "黄金etf",
-        "紫金矿业",
-        "菜百",
-        "518880"
+        "中信证券",
+        "券商",
+        "融资保证金",
+        "两融",
+        "沪深北交易所",
+        "主动etf",
+        "华泰证券",
+        "东方财富",
+        "600030"
       ],
       "tickers": [
         {
-          "symbol": "518880",
+          "symbol": "600030",
           "market": "SH",
           "exchange": "SSE",
           "currency": "CNY",
-          "label": "518880.SH (SSE)"
-        },
-        {
-          "symbol": "GLD",
-          "market": "US",
-          "exchange": "NYSE",
-          "currency": "USD",
-          "label": "GLD.US (NYSE)"
+          "label": "600030.SH (SSE)"
         }
       ],
       "cik": null,
@@ -971,15 +1300,15 @@
       "github_repos": [],
       "hf_orgs": [],
       "operating_variables": [
-        "COMEX 期金与伦敦现货黄金价格锚",
-        "实际利率与全球央行购金节奏",
-        "零售投资金条溢价与库存"
+        "两融保证金比例与两市日均成交额",
+        "公募主动 ETF 做市与托管规模",
+        "交易所降费让利落地节奏"
       ],
       "supply_chain_upstream": [],
       "supply_chain_downstream": [],
       "validation_milestones": [
-        "世界黄金协会季度买金统计",
-        "美联储实际利率与美元指数路径"
+        "证监会与沪深北交易所官方公告",
+        "月度证券行业经营数据"
       ],
       "default_watched": true,
       "financial_actuals": [],
@@ -987,39 +1316,73 @@
       "model_updates": [],
       "recent_events": [
         {
-          "event_id": "evt_773bcdc33ade",
-          "storyline_id": "st_b77a2dc3a575",
-          "title": "财联社12月11日电，现货黄金日内下跌1%，现报3646.24美元/盎司。",
-          "title_en": null,
+          "event_id": "evt_bb7f15fcf8cf",
+          "storyline_id": "st_226dde0ee75c",
+          "title": "中国央行：发挥支持资本市场的两项货币政策工具作用，支持中央汇金公司发挥“类平准基金”功能",
+          "title_en": "",
           "category": "finance",
           "evidence_status": "multi_source",
-          "latest_reported_at": "2026-12-11T10:50:55+08:00",
-          "primary_url": "https://www.cls.cn/detail/2559406"
-        },
-        {
-          "event_id": "evt_fb61a0eea886",
-          "storyline_id": "st_28b4a8c2b991",
-          "title": "国际金价在美国CPI发布日跌3.9%，白银跌8.1%",
-          "title_en": null,
-          "category": "finance",
-          "evidence_status": "single_source",
-          "latest_reported_at": "2026-12-11T06:00:40+08:00",
-          "primary_url": "https://wallstreetcn.com/livenews/3213670"
-        },
-        {
-          "event_id": "evt_9ffcb469c753",
-          "storyline_id": "st_a21cceccf176",
-          "title": "整点回顾：市场早间低开震荡，创业板指、科创50盘中均跌超3%，贵金属、算力硬件、半导体芯片等方向跌幅居前，农业、电力、旅游等板块逆势走强，个股跌多涨少…",
-          "title_en": null,
-          "category": "tech",
-          "evidence_status": "single_source",
-          "latest_reported_at": "2026-12-11T10:01:34+08:00",
-          "primary_url": "https://wallstreetcn.com/livenews/3213760"
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T10:54:45+08:00",
+          "primary_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9pWW5FR1h6VGxueXhmbjRWS0Yyb241eVdDZm1FTTl2OTBUa0lacXBQN2Q1cVhqOEZyN2Q4SHNrZkZTOFhnTEJ4dXNXM0J1RkVqWGs5NEVQYk5kdzBQR3Y3Yw?oc=5"
         }
       ],
-      "change_count_30d": 3,
-      "last_event_at": null,
-      "recent_event_count": 3
+      "change_count_30d": 1,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 1
+    },
+    {
+      "entity_id": "ent_tariffs_trade",
+      "canonical_name": "全球关税、制裁与出口管制",
+      "entity_type": "macro",
+      "sector": "贸易政策与供应链安全",
+      "aliases": [
+        "关税",
+        "tariff",
+        "出口管制",
+        "实体清单",
+        "芯片禁令",
+        "制裁",
+        "贸易战",
+        "碳关税"
+      ],
+      "tickers": [],
+      "cik": null,
+      "hkex_code": null,
+      "cninfo_code": null,
+      "github_repos": [],
+      "hf_orgs": [],
+      "operating_variables": [
+        "美欧对华关税税率与豁免清单",
+        "高端芯片/光刻设备出口限制边界"
+      ],
+      "supply_chain_upstream": [],
+      "supply_chain_downstream": [],
+      "validation_milestones": [
+        "美国商务部 BIS / USTR 与中方商务部正式公告"
+      ],
+      "default_watched": false,
+      "financial_actuals": [],
+      "recent_filings": [],
+      "model_updates": [],
+      "recent_events": [
+        {
+          "event_id": "evt_14ffbbb31c80",
+          "storyline_id": "st_8d18e1e50921",
+          "title": "美商务部启动进口电池关税调查",
+          "title_en": "",
+          "category": "global",
+          "evidence_status": "multi_source",
+          "update_kind": "new_discovery",
+          "first_discovered_at": "2026-12-12T19:05:32+08:00",
+          "latest_reported_at": "2026-12-12T14:35:06+08:00",
+          "primary_url": "https://sputniknews.cn/20261212/1074621791.html"
+        }
+      ],
+      "change_count_30d": 1,
+      "last_event_at": "2026-12-12T19:05:32+08:00",
+      "recent_event_count": 1
     },
     {
       "entity_id": "ent_tsmc",
@@ -1171,672 +1534,10 @@
         }
       ],
       "model_updates": [],
-      "recent_events": [
-        {
-          "event_id": "evt_0764706d8752",
-          "storyline_id": "st_16deedbcf546",
-          "title": "集邦科技：台积电进一步扩大晶圆代工领先优势 第三季度市占率升至74%",
-          "title_en": null,
-          "category": "finance",
-          "evidence_status": "single_source",
-          "latest_reported_at": "2026-12-11T09:58:04+08:00",
-          "primary_url": "https://wallstreetcn.com/livenews/3213759"
-        },
-        {
-          "event_id": "evt_123e177acac3",
-          "storyline_id": "st_cdf4399ca36c",
-          "title": "台积电11月营收同比增63.5% 首11个月突破5万亿新台币",
-          "title_en": null,
-          "category": "global",
-          "evidence_status": "multi_source",
-          "latest_reported_at": "2026-12-10T21:36:20+08:00",
-          "primary_url": "https://www.zaochenbao.com/news/taiwan/202612/1087039.html"
-        }
-      ],
-      "change_count_30d": 2,
-      "last_event_at": null,
-      "recent_event_count": 2
-    },
-    {
-      "entity_id": "ent_google",
-      "canonical_name": "Google / DeepMind / Gemini",
-      "entity_type": "company",
-      "sector": "AI 模型与云基础设施",
-      "aliases": [
-        "google",
-        "谷歌",
-        "gemini",
-        "deepmind",
-        "tpu",
-        "project zero",
-        "alphabet"
-      ],
-      "tickers": [
-        {
-          "symbol": "GOOGL",
-          "market": "US",
-          "exchange": "NASDAQ",
-          "currency": "USD",
-          "label": "GOOGL.US (NASDAQ)"
-        }
-      ],
-      "cik": "0001652044",
-      "hkex_code": null,
-      "cninfo_code": null,
-      "github_repos": [],
-      "hf_orgs": [
-        "google"
-      ],
-      "operating_variables": [
-        "Gemini 模型调用量与产品集成",
-        "Google Cloud 运营利润率",
-        "TPU 资本开支"
-      ],
-      "supply_chain_upstream": [],
-      "supply_chain_downstream": [],
-      "validation_milestones": [
-        "SEC 10-Q/8-K",
-        "Hugging Face google 模型卡"
-      ],
-      "default_watched": false,
-      "financial_actuals": [
-        {
-          "metric": "营业收入 (USD)",
-          "concept": "Revenues",
-          "value": 127.58,
-          "unit": "十亿美元",
-          "period_end": "2026-09-30",
-          "frame": "CY2026Q3",
-          "form": "10-Q",
-          "filed": "2026-10-29",
-          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
-        },
-        {
-          "metric": "营业收入 (USD)",
-          "concept": "Revenues",
-          "value": 119.8,
-          "unit": "十亿美元",
-          "period_end": "2026-06-30",
-          "frame": "CY2026Q2",
-          "form": "10-Q",
-          "filed": "2026-07-23",
-          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
-        },
-        {
-          "metric": "营业收入 (USD)",
-          "concept": "Revenues",
-          "value": 109.9,
-          "unit": "十亿美元",
-          "period_end": "2026-03-31",
-          "frame": "CY2026Q1",
-          "form": "10-Q",
-          "filed": "2026-04-30",
-          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
-        },
-        {
-          "metric": "营业收入 (USD)",
-          "concept": "Revenues",
-          "value": 402.84,
-          "unit": "十亿美元",
-          "period_end": "2025-12-31",
-          "frame": "CY2025",
-          "form": "10-K",
-          "filed": "2026-02-05",
-          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
-        }
-      ],
-      "recent_filings": [
-        {
-          "form": "8-K",
-          "filing_date": "2026-11-24",
-          "report_date": "2026-11-24",
-          "items": [
-            "8.01,9.01"
-          ],
-          "description": "重大事件临时公告 (Form 8-K)",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-11-05",
-          "report_date": "2026-11-05",
-          "items": [
-            "8.01,9.01"
-          ],
-          "description": "重大事件临时公告 (Form 8-K)",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526449835/d174184d8k.htm"
-        },
-        {
-          "form": "10-Q",
-          "filing_date": "2026-10-29",
-          "report_date": "2026-09-30",
-          "items": [],
-          "description": "美国上市公司季度财务报告 (Form 10-Q)",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-10-28",
-          "report_date": "2026-10-28",
-          "items": [
-            "2.02,9.01"
-          ],
-          "description": "重大事件临时公告 (Form 8-K)",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/goog-20261028.htm"
-        }
-      ],
-      "model_updates": [],
-      "recent_events": [
-        {
-          "event_id": "evt_cc111e403080",
-          "storyline_id": "st_a0b8f29c7360",
-          "title": "谷歌发布Gemini Transcribe 1。",
-          "title_en": null,
-          "category": "tech",
-          "evidence_status": "multi_source",
-          "latest_reported_at": "2026-12-11T04:55:33+08:00",
-          "primary_url": "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors"
-        },
-        {
-          "event_id": "evt_c8ae342e7fac",
-          "storyline_id": "st_3c97324d31b6",
-          "title": "Instinct将其AI代理引入支持RCS的谷歌信息应用。",
-          "title_en": null,
-          "category": "tech",
-          "evidence_status": "single_source",
-          "latest_reported_at": "2026-12-11T00:39:55+08:00",
-          "primary_url": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support"
-        }
-      ],
-      "change_count_30d": 2,
-      "last_event_at": null,
-      "recent_event_count": 2
-    },
-    {
-      "entity_id": "ent_deepseek",
-      "canonical_name": "DeepSeek (深度求索)",
-      "entity_type": "tech",
-      "sector": "AI 模型与开源推理",
-      "aliases": [
-        "deepseek",
-        "深度求索",
-        "deepseek-r1",
-        "deepseek-v3",
-        "deepseek-v4"
-      ],
-      "tickers": [],
-      "cik": null,
-      "hkex_code": null,
-      "cninfo_code": null,
-      "github_repos": [
-        "deepseek-ai/DeepSeek-V3"
-      ],
-      "hf_orgs": [
-        "deepseek-ai"
-      ],
-      "operating_variables": [
-        "模型权重开源许可与推理成本定价",
-        "API 吞吐与上下文限制变更",
-        "官方仓库与arXiv技术报告"
-      ],
-      "supply_chain_upstream": [],
-      "supply_chain_downstream": [],
-      "validation_milestones": [
-        "Hugging Face deepseek-ai 模型卡",
-        "arXiv 技术论文更新"
-      ],
-      "default_watched": true,
-      "financial_actuals": [],
-      "recent_filings": [],
-      "model_updates": [],
-      "recent_events": [
-        {
-          "event_id": "evt_02183191c70b",
-          "storyline_id": "st_c0a06d99afa0",
-          "title": "2500亿美元，DeepSeek值这么多钱吗？",
-          "title_en": "",
-          "category": "general",
-          "evidence_status": "single_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": null,
-          "primary_url": "https://view.inews.qq.com/a/20261211A0DH7S00"
-        }
-      ],
-      "change_count_30d": 1,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 1
-    },
-    {
-      "entity_id": "ent_ai_infra_tools",
-      "canonical_name": "AI 推理与框架生态 (vLLM / llama.cpp / Transformers)",
-      "entity_type": "tech",
-      "sector": "AI 开源基础设施",
-      "aliases": [
-        "vllm",
-        "llama.cpp",
-        "transformers",
-        "pytorch",
-        "sglang",
-        "ai agent",
-        "coding agent",
-        "agentic",
-        "智能体",
-        "mcp"
-      ],
-      "tickers": [],
-      "cik": null,
-      "hkex_code": null,
-      "cninfo_code": null,
-      "github_repos": [
-        "vllm-project/vllm",
-        "ggml-org/llama.cpp",
-        "huggingface/transformers",
-        "pytorch/pytorch",
-        "sgl-project/sglang"
-      ],
-      "hf_orgs": [],
-      "operating_variables": [
-        "版本更新与新硬件架构支持 (Blackwell/FP8/ROCm)",
-        "吞吐优化与依赖兼容变动"
-      ],
-      "supply_chain_upstream": [],
-      "supply_chain_downstream": [],
-      "validation_milestones": [
-        "GitHub Releases 官方版本说明"
-      ],
-      "default_watched": true,
-      "financial_actuals": [],
-      "recent_filings": [],
-      "model_updates": [],
-      "recent_events": [
-        {
-          "event_id": "evt_00905de3a099",
-          "storyline_id": "st_f8a91106725c",
-          "title": "Anthropic终于取消了其主动式Claude Duet AI代理的候补名单——但部分用户对它作为独立应用推出感到不满",
-          "title_en": "Anthropic finally ends the wait-list for its proactive Claude Duet AI agent — but some users aren't happy it comes as a separate app",
-          "category": "tech",
-          "evidence_status": "single_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T01:24:29+08:00",
-          "primary_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQRGp2VHQ0eFlRUkYxSFpMTjBySDZvTExaanlzekFNWF9Ua2ZvaFF4UlpzOGVieThPQVMxWi1GbzIwZGU2ZDJEZDdrNDliS1dMNlBHVmJBRjZWaWJsNGJwZVR0dXNXNzd2c2JWWXV4Q3ZqVkswS2JTOFZuYS1mbC1HUEcyOFE5REs3M3lvdnlWNWxqOFRVMXdxU3ZBcTdrVHk5WnpWaGZPWGtKRXFkZzRZQm5hVURYdmpxV2s2TFp6WUF3YjNNTVlhY1RfOThHcUdnQ3ZKTGdVR3U0cUNXR3AxSURUUWJEYUtxYUYwVWNIT0tCMk9VWDdYVzJ4UTVWMVk2aWF1UEpFaHlreVk?oc=5"
-        }
-      ],
-      "change_count_30d": 1,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 1
-    },
-    {
-      "entity_id": "ent_cn_brokers",
-      "canonical_name": "中信证券 / A股券商与资本市场",
-      "entity_type": "company",
-      "sector": "金融基础设施 / 券商",
-      "aliases": [
-        "中信证券",
-        "券商",
-        "融资保证金",
-        "两融",
-        "沪深北交易所",
-        "主动etf",
-        "华泰证券",
-        "东方财富",
-        "600030"
-      ],
-      "tickers": [
-        {
-          "symbol": "600030",
-          "market": "SH",
-          "exchange": "SSE",
-          "currency": "CNY",
-          "label": "600030.SH (SSE)"
-        }
-      ],
-      "cik": null,
-      "hkex_code": null,
-      "cninfo_code": null,
-      "github_repos": [],
-      "hf_orgs": [],
-      "operating_variables": [
-        "两融保证金比例与两市日均成交额",
-        "公募主动 ETF 做市与托管规模",
-        "交易所降费让利落地节奏"
-      ],
-      "supply_chain_upstream": [],
-      "supply_chain_downstream": [],
-      "validation_milestones": [
-        "证监会与沪深北交易所官方公告",
-        "月度证券行业经营数据"
-      ],
-      "default_watched": true,
-      "financial_actuals": [],
-      "recent_filings": [],
-      "model_updates": [],
-      "recent_events": [
-        {
-          "event_id": "evt_48a7d9e0c60f",
-          "storyline_id": "st_5f841ca9db69",
-          "title": "算力融资担忧暂缓，纳指上涨，中概指数涨超2%，油价重挫近7%，金银走高",
-          "title_en": "",
-          "category": "finance",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T03:30:00+08:00",
-          "primary_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5rczhYcWhmSVEtMUcwY0RPbzNGVGViRmZ2OXpjdDFaYjRoM3ZnTTNNSGZDMnpsRGM1eHpFSHI3SjdhdGF1ZXVoc3kyd2ZfWVdHRmxBdXRMMXVNSDc5V2lyRg?oc=5"
-        }
-      ],
-      "change_count_30d": 1,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 1
-    },
-    {
-      "entity_id": "ent_tariffs_trade",
-      "canonical_name": "全球关税、制裁与出口管制",
-      "entity_type": "macro",
-      "sector": "贸易政策与供应链安全",
-      "aliases": [
-        "关税",
-        "tariff",
-        "出口管制",
-        "实体清单",
-        "芯片禁令",
-        "制裁",
-        "贸易战",
-        "碳关税"
-      ],
-      "tickers": [],
-      "cik": null,
-      "hkex_code": null,
-      "cninfo_code": null,
-      "github_repos": [],
-      "hf_orgs": [],
-      "operating_variables": [
-        "美欧对华关税税率与豁免清单",
-        "高端芯片/光刻设备出口限制边界"
-      ],
-      "supply_chain_upstream": [],
-      "supply_chain_downstream": [],
-      "validation_milestones": [
-        "美国商务部 BIS / USTR 与中方商务部正式公告"
-      ],
-      "default_watched": false,
-      "financial_actuals": [],
-      "recent_filings": [],
-      "model_updates": [],
-      "recent_events": [
-        {
-          "event_id": "evt_c664caaf5fb1",
-          "storyline_id": "st_f9032f1d4cd2",
-          "title": "消息人士：欧盟各国常驻代表就第22轮对俄制裁方案达成一致",
-          "title_en": "",
-          "category": "global",
-          "evidence_status": "multi_source",
-          "update_kind": "new_discovery",
-          "first_discovered_at": "2026-12-12T04:52:20+08:00",
-          "latest_reported_at": "2026-12-12T03:35:59+08:00",
-          "primary_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSmwtREZoZWt0TTdMX2REYlRaUmN1UExMcDlZQ3FZbkNmNHU5MHEtVXJSTHh5NUFacU5YZ3hma2U1MGVDbGRrdDZTVGw1d1V3TlBOUEhRTElUUk5rV181LUUzeEthcy15NGduUzhGdDBwS0h5Vy03a2hVMGFrV2N5WmNzdldRYzNQVFozTjI0bzhGT0c4V2pyWmxB?oc=5"
-        }
-      ],
-      "change_count_30d": 1,
-      "last_event_at": "2026-12-12T04:52:20+08:00",
-      "recent_event_count": 1
-    },
-    {
-      "entity_id": "ent_intel",
-      "canonical_name": "英特尔 (Intel)",
-      "entity_type": "company",
-      "sector": "半导体",
-      "aliases": [
-        "英特尔",
-        "intel",
-        "18a",
-        "intc"
-      ],
-      "tickers": [
-        {
-          "symbol": "INTC",
-          "market": "US",
-          "exchange": "NASDAQ",
-          "currency": "USD",
-          "label": "INTC.US (NASDAQ)"
-        }
-      ],
-      "cik": "0000050863",
-      "hkex_code": null,
-      "cninfo_code": null,
-      "github_repos": [],
-      "hf_orgs": [],
-      "operating_variables": [
-        "Intel Foundry 代工亏损收敛",
-        "18A 制程良率与外部客户",
-        "PC/数据中心市占"
-      ],
-      "supply_chain_upstream": [],
-      "supply_chain_downstream": [],
-      "validation_milestones": [
-        "SEC 8-K/10-Q 官方披露"
-      ],
-      "default_watched": false,
-      "financial_actuals": [
-        {
-          "metric": "营业收入 (USD)",
-          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
-          "value": 16.51,
-          "unit": "十亿美元",
-          "period_end": "2026-09-26",
-          "frame": "CY2026Q3",
-          "form": "10-Q",
-          "filed": "2026-10-30",
-          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
-        },
-        {
-          "metric": "营业收入 (USD)",
-          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
-          "value": 16.13,
-          "unit": "十亿美元",
-          "period_end": "2026-06-27",
-          "frame": "CY2026Q2",
-          "form": "10-Q",
-          "filed": "2026-07-24",
-          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
-        },
-        {
-          "metric": "营业收入 (USD)",
-          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
-          "value": 13.58,
-          "unit": "十亿美元",
-          "period_end": "2026-03-28",
-          "frame": "CY2026Q1",
-          "form": "10-Q",
-          "filed": "2026-04-24",
-          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
-        },
-        {
-          "metric": "营业收入 (USD)",
-          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
-          "value": 52.85,
-          "unit": "十亿美元",
-          "period_end": "2025-12-27",
-          "frame": "CY2025",
-          "form": "10-K",
-          "filed": "2026-01-23",
-          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
-        }
-      ],
-      "recent_filings": [
-        {
-          "form": "10-Q",
-          "filing_date": "2026-10-30",
-          "report_date": "2026-09-26",
-          "items": [],
-          "description": "美国上市公司季度财务报告 (Form 10-Q)",
-          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-10-29",
-          "report_date": "2026-10-29",
-          "items": [
-            "2.02,9.01"
-          ],
-          "description": "重大事件临时公告 (Form 8-K)",
-          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/intc-20261029.htm"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-08-12",
-          "report_date": "2026-08-10",
-          "items": [
-            "7.01,8.01,9.01"
-          ],
-          "description": "重大事件临时公告 (Form 8-K)",
-          "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312526346806/d117670d8k.htm"
-        },
-        {
-          "form": "10-Q",
-          "filing_date": "2026-07-24",
-          "report_date": "2026-06-27",
-          "items": [],
-          "description": "美国上市公司季度财务报告 (Form 10-Q)",
-          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000157/intc-20260627.htm"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-07-23",
-          "report_date": "2026-07-23",
-          "items": [
-            "2.02,9.01"
-          ],
-          "description": "重大事件临时公告 (Form 8-K)",
-          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000155/intc-20260723.htm"
-        }
-      ],
-      "model_updates": [],
-      "recent_events": [
-        {
-          "event_id": "evt_3255db173730",
-          "storyline_id": "st_1c8e4fa98015",
-          "title": "卢特尼克、英特尔CEO为特朗普政府获取110亿美元股权的交易辩护",
-          "title_en": null,
-          "category": "tech",
-          "evidence_status": "single_source",
-          "latest_reported_at": "2026-12-11T06:38:16+08:00",
-          "primary_url": "https://wallstreetcn.com/livenews/3213678"
-        }
-      ],
-      "change_count_30d": 1,
-      "last_event_at": null,
-      "recent_event_count": 1
-    },
-    {
-      "entity_id": "ent_apple",
-      "canonical_name": "苹果 (Apple)",
-      "entity_type": "company",
-      "sector": "消费电子与端侧AI",
-      "aliases": [
-        "apple",
-        "苹果公司",
-        "iphone",
-        "macbook",
-        "ios",
-        "aapl",
-        "apple intelligence"
-      ],
-      "tickers": [
-        {
-          "symbol": "AAPL",
-          "market": "US",
-          "exchange": "NASDAQ",
-          "currency": "USD",
-          "label": "AAPL.US (NASDAQ)"
-        }
-      ],
-      "cik": "0000320193",
-      "hkex_code": null,
-      "cninfo_code": null,
-      "github_repos": [],
-      "hf_orgs": [],
-      "operating_variables": [
-        "端侧 AI 换机周期",
-        "大中华区出货量",
-        "自研芯片/NPU进展"
-      ],
-      "supply_chain_upstream": [],
-      "supply_chain_downstream": [],
-      "validation_milestones": [
-        "SEC 10-Q/10-K",
-        "苹果开发者文档与发布"
-      ],
-      "default_watched": false,
-      "financial_actuals": [],
-      "recent_filings": [],
-      "model_updates": [],
-      "recent_events": [
-        {
-          "event_id": "evt_0764706d8752",
-          "storyline_id": "st_16deedbcf546",
-          "title": "集邦科技：台积电进一步扩大晶圆代工领先优势 第三季度市占率升至74%",
-          "title_en": null,
-          "category": "finance",
-          "evidence_status": "single_source",
-          "latest_reported_at": "2026-12-11T09:58:04+08:00",
-          "primary_url": "https://wallstreetcn.com/livenews/3213759"
-        }
-      ],
-      "change_count_30d": 1,
-      "last_event_at": null,
-      "recent_event_count": 1
-    },
-    {
-      "entity_id": "ent_zhipu",
-      "canonical_name": "智谱 AI (GLM)",
-      "entity_type": "tech",
-      "sector": "AI 模型与开源推理",
-      "aliases": [
-        "智谱",
-        "zhipu",
-        "glm-4",
-        "glm-5",
-        "chatglm",
-        "bigmodel"
-      ],
-      "tickers": [],
-      "cik": null,
-      "hkex_code": null,
-      "cninfo_code": null,
-      "github_repos": [],
-      "hf_orgs": [
-        "THUDM",
-        "zai-org"
-      ],
-      "operating_variables": [
-        "GLM 系列开源与 API 企业落地进展"
-      ],
-      "supply_chain_upstream": [],
-      "supply_chain_downstream": [],
-      "validation_milestones": [
-        "Zhipu / Z.ai 官方模型卡发布"
-      ],
-      "default_watched": false,
-      "financial_actuals": [],
-      "recent_filings": [],
-      "model_updates": [],
-      "recent_events": [
-        {
-          "event_id": "evt_a1a1b677d970",
-          "storyline_id": "st_0b9fa4b97fb9",
-          "title": "港股“大模型”双雄走强，MINIMAX-W涨超10%，智谱涨超4%。",
-          "title_en": null,
-          "category": "tech",
-          "evidence_status": "single_source",
-          "latest_reported_at": "2026-12-11T11:13:44+08:00",
-          "primary_url": "https://finance.sina.cn/7x24/2026-12-11/detail-inkctqzm3380373.d.html"
-        }
-      ],
-      "change_count_30d": 1,
-      "last_event_at": null,
-      "recent_event_count": 1
+      "recent_events": [],
+      "change_count_30d": 0,
+      "last_event_at": "2026-12-10T09:00:00+08:00",
+      "recent_event_count": 0
     },
     {
       "entity_id": "ent_memory_chips",
@@ -1984,66 +1685,6 @@
       "recent_event_count": 0
     },
     {
-      "entity_id": "ent_qwen_alibaba",
-      "canonical_name": "阿里巴巴 / 通义千问 (Qwen)",
-      "entity_type": "tech",
-      "sector": "AI 模型与云平台",
-      "aliases": [
-        "qwen",
-        "qwen3",
-        "qwen4",
-        "通义千问",
-        "阿里云",
-        "alibaba",
-        "阿里巴巴",
-        "阿里芯片"
-      ],
-      "tickers": [
-        {
-          "symbol": "09988",
-          "market": "HK",
-          "exchange": "HKEX",
-          "currency": "HKD",
-          "label": "09988.HK (HKEX)"
-        },
-        {
-          "symbol": "BABA",
-          "market": "US",
-          "exchange": "NYSE",
-          "currency": "USD",
-          "label": "BABA.US (NYSE)"
-        }
-      ],
-      "cik": null,
-      "hkex_code": "09988",
-      "cninfo_code": null,
-      "github_repos": [
-        "QwenLM/Qwen3"
-      ],
-      "hf_orgs": [
-        "Qwen"
-      ],
-      "operating_variables": [
-        "Qwen 开源模型权重许可与下载活跃度",
-        "阿里云 AI 相关收入增速",
-        "平头哥芯片独立资本化进展"
-      ],
-      "supply_chain_upstream": [],
-      "supply_chain_downstream": [],
-      "validation_milestones": [
-        "Hugging Face Qwen 仓库更新",
-        "港交所 09988 公告与季度财报"
-      ],
-      "default_watched": true,
-      "financial_actuals": [],
-      "recent_filings": [],
-      "model_updates": [],
-      "recent_events": [],
-      "change_count_30d": 0,
-      "last_event_at": null,
-      "recent_event_count": 0
-    },
-    {
       "entity_id": "ent_xai",
       "canonical_name": "xAI / Grok",
       "entity_type": "company",
@@ -2075,6 +1716,64 @@
       "supply_chain_downstream": [],
       "validation_milestones": [
         "xAI 官方博客与 Hugging Face xai-org 更新"
+      ],
+      "default_watched": true,
+      "financial_actuals": [],
+      "recent_filings": [],
+      "model_updates": [],
+      "recent_events": [],
+      "change_count_30d": 0,
+      "last_event_at": null,
+      "recent_event_count": 0
+    },
+    {
+      "entity_id": "ent_gold_metals",
+      "canonical_name": "黄金 / 贵金属与避险资产",
+      "entity_type": "industry",
+      "sector": "贵金属 / 大宗商品",
+      "aliases": [
+        "黄金",
+        "现货黄金",
+        "国际金价",
+        "金价",
+        "金条",
+        "贵金属",
+        "黄金etf",
+        "紫金矿业",
+        "菜百",
+        "518880"
+      ],
+      "tickers": [
+        {
+          "symbol": "518880",
+          "market": "SH",
+          "exchange": "SSE",
+          "currency": "CNY",
+          "label": "518880.SH (SSE)"
+        },
+        {
+          "symbol": "GLD",
+          "market": "US",
+          "exchange": "NYSE",
+          "currency": "USD",
+          "label": "GLD.US (NYSE)"
+        }
+      ],
+      "cik": null,
+      "hkex_code": null,
+      "cninfo_code": null,
+      "github_repos": [],
+      "hf_orgs": [],
+      "operating_variables": [
+        "COMEX 期金与伦敦现货黄金价格锚",
+        "实际利率与全球央行购金节奏",
+        "零售投资金条溢价与库存"
+      ],
+      "supply_chain_upstream": [],
+      "supply_chain_downstream": [],
+      "validation_milestones": [
+        "世界黄金协会季度买金统计",
+        "美联储实际利率与美元指数路径"
       ],
       "default_watched": true,
       "financial_actuals": [],
@@ -2197,34 +1896,6 @@
           ],
           "description": "重大事件临时公告 (Form 8-K)",
           "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-10-28",
-          "report_date": "2026-10-28",
-          "items": [
-            "8.01,9.01"
-          ],
-          "description": "重大事件临时公告 (Form 8-K)",
-          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-20261028.htm"
-        },
-        {
-          "form": "10-Q",
-          "filing_date": "2026-10-28",
-          "report_date": "2026-09-30",
-          "items": [],
-          "description": "美国上市公司季度财务报告 (Form 10-Q)",
-          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-10-28",
-          "report_date": "2026-10-28",
-          "items": [
-            "2.02,9.01"
-          ],
-          "description": "重大事件临时公告 (Form 8-K)",
-          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-20261028.htm"
         }
       ],
       "model_updates": [],
@@ -2380,6 +2051,142 @@
       "recent_events": [],
       "change_count_30d": 0,
       "last_event_at": "2026-12-08T09:00:00+08:00",
+      "recent_event_count": 0
+    },
+    {
+      "entity_id": "ent_intel",
+      "canonical_name": "英特尔 (Intel)",
+      "entity_type": "company",
+      "sector": "半导体",
+      "aliases": [
+        "英特尔",
+        "intel",
+        "18a",
+        "intc"
+      ],
+      "tickers": [
+        {
+          "symbol": "INTC",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "currency": "USD",
+          "label": "INTC.US (NASDAQ)"
+        }
+      ],
+      "cik": "0000050863",
+      "hkex_code": null,
+      "cninfo_code": null,
+      "github_repos": [],
+      "hf_orgs": [],
+      "operating_variables": [
+        "Intel Foundry 代工亏损收敛",
+        "18A 制程良率与外部客户",
+        "PC/数据中心市占"
+      ],
+      "supply_chain_upstream": [],
+      "supply_chain_downstream": [],
+      "validation_milestones": [
+        "SEC 8-K/10-Q 官方披露"
+      ],
+      "default_watched": false,
+      "financial_actuals": [
+        {
+          "metric": "营业收入 (USD)",
+          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "value": 16.51,
+          "unit": "十亿美元",
+          "period_end": "2026-09-26",
+          "frame": "CY2026Q3",
+          "form": "10-Q",
+          "filed": "2026-10-30",
+          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+        },
+        {
+          "metric": "营业收入 (USD)",
+          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "value": 16.13,
+          "unit": "十亿美元",
+          "period_end": "2026-06-27",
+          "frame": "CY2026Q2",
+          "form": "10-Q",
+          "filed": "2026-07-24",
+          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+        },
+        {
+          "metric": "营业收入 (USD)",
+          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "value": 13.58,
+          "unit": "十亿美元",
+          "period_end": "2026-03-28",
+          "frame": "CY2026Q1",
+          "form": "10-Q",
+          "filed": "2026-04-24",
+          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+        },
+        {
+          "metric": "营业收入 (USD)",
+          "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "value": 52.85,
+          "unit": "十亿美元",
+          "period_end": "2025-12-27",
+          "frame": "CY2025",
+          "form": "10-K",
+          "filed": "2026-01-23",
+          "source_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+        }
+      ],
+      "recent_filings": [
+        {
+          "form": "10-Q",
+          "filing_date": "2026-10-30",
+          "report_date": "2026-09-26",
+          "items": [],
+          "description": "美国上市公司季度财务报告 (Form 10-Q)",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
+        },
+        {
+          "form": "8-K",
+          "filing_date": "2026-10-29",
+          "report_date": "2026-10-29",
+          "items": [
+            "2.02,9.01"
+          ],
+          "description": "重大事件临时公告 (Form 8-K)",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/intc-20261029.htm"
+        },
+        {
+          "form": "8-K",
+          "filing_date": "2026-08-12",
+          "report_date": "2026-08-10",
+          "items": [
+            "7.01,8.01,9.01"
+          ],
+          "description": "重大事件临时公告 (Form 8-K)",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312526346806/d117670d8k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filing_date": "2026-07-24",
+          "report_date": "2026-06-27",
+          "items": [],
+          "description": "美国上市公司季度财务报告 (Form 10-Q)",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000157/intc-20260627.htm"
+        },
+        {
+          "form": "8-K",
+          "filing_date": "2026-07-23",
+          "report_date": "2026-07-23",
+          "items": [
+            "2.02,9.01"
+          ],
+          "description": "重大事件临时公告 (Form 8-K)",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000155/intc-20260723.htm"
+        }
+      ],
+      "model_updates": [],
+      "recent_events": [],
+      "change_count_30d": 0,
+      "last_event_at": "2026-10-30T09:00:00+08:00",
       "recent_event_count": 0
     },
     {
@@ -2608,6 +2415,54 @@
       "recent_event_count": 0
     },
     {
+      "entity_id": "ent_apple",
+      "canonical_name": "苹果 (Apple)",
+      "entity_type": "company",
+      "sector": "消费电子与端侧AI",
+      "aliases": [
+        "apple",
+        "苹果公司",
+        "iphone",
+        "macbook",
+        "ios",
+        "aapl",
+        "apple intelligence"
+      ],
+      "tickers": [
+        {
+          "symbol": "AAPL",
+          "market": "US",
+          "exchange": "NASDAQ",
+          "currency": "USD",
+          "label": "AAPL.US (NASDAQ)"
+        }
+      ],
+      "cik": "0000320193",
+      "hkex_code": null,
+      "cninfo_code": null,
+      "github_repos": [],
+      "hf_orgs": [],
+      "operating_variables": [
+        "端侧 AI 换机周期",
+        "大中华区出货量",
+        "自研芯片/NPU进展"
+      ],
+      "supply_chain_upstream": [],
+      "supply_chain_downstream": [],
+      "validation_milestones": [
+        "SEC 10-Q/10-K",
+        "苹果开发者文档与发布"
+      ],
+      "default_watched": false,
+      "financial_actuals": [],
+      "recent_filings": [],
+      "model_updates": [],
+      "recent_events": [],
+      "change_count_30d": 0,
+      "last_event_at": null,
+      "recent_event_count": 0
+    },
+    {
       "entity_id": "ent_bytedance",
       "canonical_name": "字节跳动 / 豆包 (Seed)",
       "entity_type": "tech",
@@ -2638,6 +2493,45 @@
       "supply_chain_downstream": [],
       "validation_milestones": [
         "ByteDance Seed 官方技术报告与 Hugging Face 更新"
+      ],
+      "default_watched": false,
+      "financial_actuals": [],
+      "recent_filings": [],
+      "model_updates": [],
+      "recent_events": [],
+      "change_count_30d": 0,
+      "last_event_at": null,
+      "recent_event_count": 0
+    },
+    {
+      "entity_id": "ent_zhipu",
+      "canonical_name": "智谱 AI (GLM)",
+      "entity_type": "tech",
+      "sector": "AI 模型与开源推理",
+      "aliases": [
+        "智谱",
+        "zhipu",
+        "glm-4",
+        "glm-5",
+        "chatglm",
+        "bigmodel"
+      ],
+      "tickers": [],
+      "cik": null,
+      "hkex_code": null,
+      "cninfo_code": null,
+      "github_repos": [],
+      "hf_orgs": [
+        "THUDM",
+        "zai-org"
+      ],
+      "operating_variables": [
+        "GLM 系列开源与 API 企业落地进展"
+      ],
+      "supply_chain_upstream": [],
+      "supply_chain_downstream": [],
+      "validation_milestones": [
+        "Zhipu / Z.ai 官方模型卡发布"
       ],
       "default_watched": false,
       "financial_actuals": [],
