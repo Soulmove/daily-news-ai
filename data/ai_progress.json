@@ -1,45 +1,118 @@
 {
   "schema_version": "4.3",
-  "generated_at": "2026-12-17T05:44:27+08:00",
-  "batch_id": "smart-20261217-054427",
+  "generated_at": "2026-12-17T10:25:52+08:00",
+  "batch_id": "smart-20261217-102552",
   "search_grounded": false,
   "archive_path": "data/ai_progress_archive.json",
-  "archive_total": 378,
+  "archive_total": 379,
   "weekly_digest": {
     "period_label": "近 7 日全球 AI 大事周报（截至 2026-12-17）",
     "period_label_en": "Weekly Global AI Digest (as of 2026-12-17)",
-    "summary": "实时追踪 163 项国内外 AI 关键进展（海外 83 · 国内 72 · 开源 29 · 一手官方 28）。自动聚合官方博客、Hugging Face、GitHub Releases 与 7×24 突发快讯，重大发布秒级入榜。",
-    "summary_en": "Tracking 163 AI milestones (83 global, 72 China, 29 open-source, 28 first-hand official) from lab blogs, Hugging Face, GitHub Releases & 7×24 live wires.",
+    "summary": "实时追踪 163 项国内外 AI 关键进展（海外 83 · 国内 72 · 开源 32 · 一手官方 27）。自动聚合官方博客、Hugging Face、GitHub Releases 与 7×24 突发快讯，重大发布秒级入榜。",
+    "summary_en": "Tracking 163 AI milestones (83 global, 72 China, 32 open-source, 27 first-hand official) from lab blogs, Hugging Face, GitHub Releases & 7×24 live wires.",
     "highlights": [
       {
-        "id": "ai_raw_rss-deepmind-blog_b979e2ee42f7",
-        "date": "2026-12-17T04:03:38+08:00",
-        "company_id": "google",
-        "company_name": "Google DeepMind",
+        "id": "ai_raw_github-releases_df1e4ec287b2",
+        "date": "2026-12-17T06:29:46+08:00",
+        "company_id": "anthropic",
+        "company_name": "Anthropic",
         "region": "海外",
-        "category": "官方一手",
-        "category_en": "First-Hand Official",
-        "title": "以Gemini Live 1和Gemini Live Duplex 1推动自然对话技术的前沿发展",
-        "title_en": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-        "what_it_does": "",
-        "what_it_does_en": "",
+        "category": "开源突破",
+        "category_en": "Open Source",
+        "title": "Anthropic SDK 发布 v2.22.0",
+        "title_en": "[GitHub Release] Anthropic SDK 发布 v2.22.0",
+        "what_it_does": "API 响应中新增了 skill_id 等字段并弃用了旧 ID；项目标签支持了聊天与会话过滤，并完善了使用成本报告中的相关标签。",
+        "what_it_does_en": "版本 v2.22.0（正式版 | 许可: Apache-2.0）。api: add IAM user and root user caller types for Amazon Bedrock；api: add plugin IDs to organization plugin analytics；api: add s",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
-        "source_id": "rss-deepmind-blog",
-        "source_name": "Google DeepMind 博客",
-        "source_url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
+        "source_id": "github-releases",
+        "source_name": "GitHub Releases 官方版本",
+        "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
         "is_first_hand": true,
         "source_tier": "first_party",
-        "is_open_source": false,
-        "milestone_dim": "flagship_release",
-        "milestone_dim_label": "旗舰模型发布",
-        "milestone_dim_label_en": "Flagship Model",
+        "is_open_source": true,
+        "milestone_dim": "api_agent_eng",
+        "milestone_dim_label": "API 与 Agent 工程",
+        "milestone_dim_label_en": "API & Agent Eng",
         "is_recent_72h": true,
         "related_sources": [
           {
-            "source_name": "Google DeepMind 博客",
-            "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
+            "source_name": "GitHub Releases 官方版本",
+            "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases 官方版本",
+            "url": "https://github.com/openai/openai-python/releases/tag/v3.72.0",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases 官方版本",
+            "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases 官方版本",
+            "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases 官方版本",
+            "url": "https://github.com/openai/openai-python/releases/tag/v3.69.1",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases 官方版本",
+            "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases 官方版本",
+            "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases API",
+            "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0",
+            "is_first_hand": true
+          }
+        ]
+      },
+      {
+        "id": "ai_tool_tool_gh_openai_openai-python",
+        "date": "2026-12-17T06:29:46+08:00",
+        "company_id": "openai",
+        "company_name": "OpenAI",
+        "region": "海外",
+        "category": "开源工具/仓库",
+        "category_en": "Open-Source Repo",
+        "title": "开源工具更新：OpenAI SDK v3.72.0",
+        "title_en": "Open-source release: OpenAI SDK v3.72.0",
+        "what_it_does": "SDK 现已支持获取智能体（Agent）会话的执行结果状态；新增对智能体相关指令与事件的全面支持。",
+        "what_it_does_en": "SDK 现已支持获取智能体（Agent）会话的执行结果状态；新增对智能体相关指令与事件的全面支持。",
+        "who_cares": "",
+        "limitations": "许可证：Apache-2.0",
+        "limitations_en": "License: Apache-2.0",
+        "source_id": "github-releases",
+        "source_name": "GitHub Releases API",
+        "source_url": "https://github.com/openai/openai-python/releases/tag/v3.72.0",
+        "is_first_hand": true,
+        "source_tier": "first_party",
+        "is_open_source": true,
+        "milestone_dim": "api_agent_eng",
+        "milestone_dim_label": "API 与 Agent 工程",
+        "milestone_dim_label_en": "API & Agent Eng",
+        "is_recent_72h": true,
+        "related_sources": [
+          {
+            "source_name": "GitHub Releases API",
+            "url": "https://github.com/openai/openai-python/releases/tag/v3.72.0",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases API",
+            "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
             "is_first_hand": true
           }
         ]
@@ -121,109 +194,116 @@
         ]
       },
       {
-        "id": "ai_raw_github-releases_df1e4ec287b2",
-        "date": "2026-12-17T00:42:17+08:00",
-        "company_id": "anthropic",
-        "company_name": "Anthropic",
-        "region": "海外",
-        "category": "开源突破",
-        "category_en": "Open Source",
-        "title": "Anthropic SDK 发布 v2.22.0",
-        "title_en": "[GitHub Release] Anthropic SDK 发布 v2.22.0",
-        "what_it_does": "API 响应中新增了 skill_id 等字段并弃用了旧 ID；项目标签支持了聊天与会话过滤，并完善了使用成本报告中的相关标签。",
-        "what_it_does_en": "版本 v2.22.0（正式版 | 许可: Apache-2.0）。api: add IAM user and root user caller types for Amazon Bedrock；api: add plugin IDs to organization plugin analytics；api: add s",
+        "id": "ai_live_wscn-us-stock-channel_c88efa0c6c9a",
+        "date": "2026-12-17T10:19:00+08:00",
+        "company_id": "qwen",
+        "company_name": "阿里千问 (Qwen)",
+        "region": "国内",
+        "category": "模型与产品",
+        "category_en": "Model & Product",
+        "title": "阿里Qoder获评Forrester AI Coding报告领导者，斩获11项最高分",
+        "title_en": "",
+        "what_it_does": "12月17日，国际研究与咨询机构Forrester发布AI Coding领域行业报告《The Forrester Wave™：Agentic Development Platforms，Q4 2026》。凭借智能体平台Qoder领先的产…",
+        "what_it_does_en": "",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
-        "source_id": "github-releases",
-        "source_name": "GitHub Releases 官方版本",
-        "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
-        "is_first_hand": true,
-        "source_tier": "first_party",
-        "is_open_source": true,
+        "source_name": "华尔街见闻 美股快讯",
+        "source_url": "https://wallstreetcn.com/livenews/3216569",
+        "event_id": null,
+        "is_open_source": false,
+        "is_first_hand": false,
+        "source_tier": "realtime_wire",
         "milestone_dim": "api_agent_eng",
         "milestone_dim_label": "API 与 Agent 工程",
         "milestone_dim_label_en": "API & Agent Eng",
-        "is_recent_72h": true,
         "related_sources": [
           {
-            "source_name": "GitHub Releases 官方版本",
-            "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases 官方版本",
-            "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases 官方版本",
-            "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases 官方版本",
-            "url": "https://github.com/openai/openai-python/releases/tag/v3.69.1",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases 官方版本",
-            "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases 官方版本",
-            "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases API",
-            "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases 官方版本",
-            "url": "https://github.com/openai/openai-python/releases/tag/v3.66.0",
-            "is_first_hand": true
+            "source_name": "华尔街见闻 美股快讯",
+            "url": "https://wallstreetcn.com/livenews/3216569",
+            "is_first_hand": false
           }
         ]
       },
       {
-        "id": "ai_ev_evt_b64294884063",
-        "date": "2026-12-17T05:21:32+08:00",
-        "company_id": "openai",
-        "company_name": "OpenAI",
+        "id": "ai_raw_rss-gnews-ai-models-zh_b6f20db94321",
+        "date": "2026-12-17T09:53:57+08:00",
+        "company_id": "google",
+        "company_name": "Google DeepMind",
         "region": "海外",
-        "category": "模型与产品",
-        "category_en": "Model & Product",
-        "title": "报道：OpenAI最新一轮融资仍未完成",
-        "title_en": "报道：OpenAI最新一轮融资仍未完成",
-        "what_it_does": "据投资者和OpenAI前员工透露，OpenAI最新一轮融资仍未完成。OpenAI正寻求以1.25万亿美元的估值融资至多200亿美元，这一估值目标此前曾被下调。一名投资者透露，OpenAI已于11月初完成本轮融资中的110亿美元，但目前仍…",
-        "what_it_does_en": "OpenAI最新一轮融资仍未完成，目前正寻求以1.25万亿美元估值融资至多200亿美元，较此前1.4万亿美元的目标有所下调。",
+        "category": "最新动态",
+        "category_en": "Latest Release",
+        "title": "谷歌发布受限网络安全模型 Gemini Titanium",
+        "title_en": "谷歌发布受限网络安全模型 Gemini Titanium",
+        "what_it_does": "IT之家 12 月 17 日消息，谷歌今日推出前沿网络安全模型 Gemini Titanium ，该模型专为网络防御打造，在多项安全基准测试中达到业界领先水平。随着 AI 辅助网络攻击激增，传统防御手段已难以应对自动化攻击代理，Tita…",
+        "what_it_does_en": "",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
-        "source_id": "wscn-us-stock-channel",
-        "source_name": "华尔街见闻 美股快讯",
-        "source_url": "https://wallstreetcn.com/livenews/3216463",
+        "source_id": "rss-gnews-ai-models-zh",
+        "source_name": "品玩",
+        "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9iVERZY1JUYm93Q09pRHl6a0RaaTR5Q0dhY2JBb1pfMDNpQllYNzdCZFpJeTdZVm9sZWdrTDRjUTRBSzM1ZFFBQg?oc=5",
         "is_first_hand": false,
         "source_tier": "wire_media",
-        "event_id": "evt_b64294884063",
+        "is_open_source": false,
+        "milestone_dim": "research_breakthrough",
+        "milestone_dim_label": "算法与科研突破",
+        "milestone_dim_label_en": "Research & Math",
+        "is_recent_72h": true,
+        "related_sources": [
+          {
+            "source_name": "品玩",
+            "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9iVERZY1JUYm93Q09pRHl6a0RaaTR5Q0dhY2JBb1pfMDNpQllYNzdCZFpJeTdZVm9sZWdrTDRjUTRBSzM1ZFFBQg?oc=5",
+            "is_first_hand": false
+          },
+          {
+            "source_name": "IT之家 实时快讯",
+            "url": "https://www.ithome.com/1/043/183.htm",
+            "is_first_hand": false
+          },
+          {
+            "source_name": "9to5Google",
+            "url": "https://9to5google.com/2026/12/16/gemini-titanium",
+            "is_first_hand": false
+          },
+          {
+            "source_name": "VentureBeat",
+            "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPSGFKV0ZYTFFrbzFjWHFHSEExbTRncVpQaHFpTU53d2pwQ0ZYRlpoczE5X3k3Z0hldV9hOVgwd3JnSXkzU3g5MXNZYUVzTVBHVUxieVRRb1FxMTlvTl9femNIUkd6VUtJRElBOXByRlVONTVJdmRIb1doaGlBSW1aNFNfQjdkMlQzdHFEYnhMY0pNaXJMNVUwOW81M0pPUmNzVVVjWTRDUGN1Xzdqbm9DM1dwdGhDZnNiRE5leWpIRXJxN0M5YUZ2b1dNbU0yX0JjbE9EUlc5VHljUnF2c25mcFJtXzI?oc=5",
+            "is_first_hand": false
+          }
+        ]
+      },
+      {
+        "id": "ai_ev_evt_6c91d1604e28",
+        "date": "2026-12-17T09:30:13+08:00",
+        "company_id": "anthropic",
+        "company_name": "Anthropic",
+        "region": "海外",
+        "category": "模型与产品",
+        "category_en": "Model & Product",
+        "title": "算力融资打开局面？高盛创建新架构激活“黄仁勋5000亿授信”，Anthropic“融资”170亿美元成首单",
+        "title_en": "算力融资打开局面？高盛创建新架构激活“黄仁勋5000亿授信”，Anthropic“融资”170亿美元成首单",
+        "what_it_does": "AI龙头Anthropic正寻求通过大规模债务融资扩充算力储备，若交易达成，将成为英伟达今年宣布的5000亿美元合作框架落地的首笔交易。 据美东时间12月16日周三的媒体报道，Anthropic正与贷款方洽谈筹集约170亿美元债务融资，…",
+        "what_it_does_en": "AI龙头Anthropic正寻求通过大规模债务融资扩充算力储备，若交易达成，将成为英伟达今年宣布的5000亿美元合作框架落地的首笔交易。 据美东时间12月16日周三的媒体报道，Anthropic正与贷款方洽谈筹集约170亿美元债务融资，所得资金将用于购买英伟达芯片。 高盛、阿波罗全球管理公司（Apollo Global",
+        "who_cares": "",
+        "limitations": "",
+        "limitations_en": "",
+        "source_id": "wallstreetcn-news",
+        "source_name": "华尔街见闻 · 资讯",
+        "source_url": "https://wallstreetcn.com/articles/3788281",
+        "is_first_hand": false,
+        "source_tier": "wire_media",
+        "event_id": "evt_6c91d1604e28",
         "is_open_source": false,
         "related_sources": [
           {
-            "source_name": "华尔街见闻 美股快讯",
-            "url": "https://wallstreetcn.com/livenews/3216463",
+            "source_name": "华尔街见闻 · 资讯",
+            "url": "https://wallstreetcn.com/articles/3788281",
             "is_first_hand": false
           },
           {
-            "source_name": "新浪财经 7×24 电报",
-            "url": "https://finance.sina.cn/7x24/2026-12-17/detail-inkekntx1692500.d.html",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "金十数据",
-            "url": "https://flash.jin10.com/detail/20261217052132321800",
+            "source_name": "财联社 · 深度",
+            "url": "https://www.cls.cn/detail/2564313",
             "is_first_hand": false
           }
         ],
@@ -233,113 +313,47 @@
         "is_recent_72h": true
       },
       {
-        "id": "ai_raw_rss-9to5google_05d5a0a53545",
-        "date": "2026-12-17T04:43:51+08:00",
-        "company_id": "google",
-        "company_name": "Google DeepMind",
+        "id": "ai_ev_evt_3a253247ad0b",
+        "date": "2026-12-17T09:28:39+08:00",
+        "company_id": "openai",
+        "company_name": "OpenAI",
         "region": "海外",
-        "category": "最新动态",
-        "category_en": "Latest Release",
-        "title": "谷歌在上一代音频模型发布仅14天后，推出升级版“Gemini Live 1”",
-        "title_en": "Google launches upgraded ‘Gemini Live 1’ just 14 days after its last audio model",
-        "what_it_does": "继12月2日发布Gemini 4 Live后，谷歌现将其替换为名为Gemini Live 1的新音频模型，并同步推出Gemini Live Duplex 1",
-        "what_it_does_en": "After announcing Gemini 4 Live on December 2, Google is replacing it with a new audio model called Gemini Live 1. There’s also Gemini Live Duplex 1 today as Goo",
+        "category": "开源突破",
+        "category_en": "Open Source",
+        "title": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现",
+        "title_en": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现",
+        "what_it_does": "Skydive：计算机操控被我解决了！一个新时代 —— 能实时听你说话、看你屏幕、替你操作电脑的 AI 智能体 —— 钢铁侠里贾维斯正在到来。社区：我将开源！就在昨儿， OpenAI 发布全新电脑操作 Agent Skydive 刚爆火…",
+        "what_it_does_en": "OpenAI的电脑操控Agent Skydive发布不到24小时即被社区逆向，开源平替Freefall与Opensky相继涌现。",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
-        "source_id": "rss-9to5google",
-        "source_name": "9to5Google",
-        "source_url": "https://9to5google.com/2026/12/16/gemini-live-duplex-1",
+        "source_id": "ithome-rss",
+        "source_name": "IT之家 实时快讯",
+        "source_url": "https://www.ithome.com/1/043/225.htm",
         "is_first_hand": false,
         "source_tier": "wire_media",
-        "is_open_source": false,
-        "milestone_dim": "flagship_release",
-        "milestone_dim_label": "旗舰模型发布",
-        "milestone_dim_label_en": "Flagship Model",
-        "is_recent_72h": true,
+        "event_id": "evt_3a253247ad0b",
+        "is_open_source": true,
         "related_sources": [
           {
-            "source_name": "9to5Google",
-            "url": "https://9to5google.com/2026/12/16/gemini-live-duplex-1",
-            "is_first_hand": false
-          }
-        ]
-      },
-      {
-        "id": "ai_raw_techcrunch-rss_81d545b0ddcc",
-        "date": "2026-12-17T04:40:08+08:00",
-        "company_id": "indie_opensource",
-        "company_name": "独立实验室 & 开源黑马",
-        "region": "全球开源",
-        "category": "最新动态",
-        "category_en": "Latest Release",
-        "title": "加州大学伯克利分校教授推出新平台，助力学者在AI时代保护并发表研究成果",
-        "title_en": "UC Berkeley professor launches platform to help academics protect and publish their work in the AI age",
-        "what_it_does": "天文学教授Josh Bloom构建了一个AI友好型平台，使学者能够更高效地发表论文，同时无需担心AI实验室窃取研究内容",
-        "what_it_does_en": "Astronomy professor Josh Bloom has built an AI-friendly platform that allows academics to publish more papers faster -- without worrying that AI labs will snoop",
-        "who_cares": "",
-        "limitations": "",
-        "limitations_en": "",
-        "source_id": "techcrunch-rss",
-        "source_name": "TechCrunch AI & Tech",
-        "source_url": "https://techcrunch.com/2026/12/16/uc-berkeley-professor-launches-platform-to-help-academics-protect-and-publish-their-work-in-the-ai-age",
-        "is_first_hand": false,
-        "source_tier": "wire_media",
-        "is_open_source": false,
-        "milestone_dim": "flagship_release",
-        "milestone_dim_label": "旗舰模型发布",
-        "milestone_dim_label_en": "Flagship Model",
-        "is_recent_72h": true,
-        "related_sources": [
-          {
-            "source_name": "TechCrunch AI & Tech",
-            "url": "https://techcrunch.com/2026/12/16/uc-berkeley-professor-launches-platform-to-help-academics-protect-and-publish-their-work-in-the-ai-age",
-            "is_first_hand": false
-          }
-        ]
-      },
-      {
-        "id": "ai_ev_evt_ebffcda2bf3c",
-        "date": "2026-12-17T04:38:07+08:00",
-        "company_id": "meta",
-        "company_name": "Meta AI",
-        "region": "海外",
-        "category": "模型与产品",
-        "category_en": "Model & Product",
-        "title": "Muse正陆续登陆Meta AI眼镜，为Meta AI带来重大升级",
-        "title_en": "Muse arrives on Meta AI glasses in the US",
-        "what_it_does": "Meta 开始在美国的 AI 智能眼镜上以测试版功能的形式推出 Muse，允许用户通过 Muse 的名字唤醒眼镜。",
-        "what_it_does_en": "Meta is starting to roll out Muse on its AI smart glasses in the US as a beta feature that lets users wake up their glasses with their Muse's name.",
-        "who_cares": "",
-        "limitations": "",
-        "limitations_en": "",
-        "source_id": "rss-9to5google",
-        "source_name": "9to5Google",
-        "source_url": "https://9to5google.com/2026/12/16/muse-is-finally-rolling-out-to-meta-ai-glasses-and-its-giving-meta-ai-a-big-upgrade",
-        "is_first_hand": false,
-        "source_tier": "wire_media",
-        "event_id": "evt_ebffcda2bf3c",
-        "is_open_source": false,
-        "related_sources": [
-          {
-            "source_name": "9to5Google",
-            "url": "https://9to5google.com/2026/12/16/muse-is-finally-rolling-out-to-meta-ai-glasses-and-its-giving-meta-ai-a-big-upgrade",
+            "source_name": "IT之家 实时快讯",
+            "url": "https://www.ithome.com/1/043/225.htm",
             "is_first_hand": false
           },
           {
-            "source_name": "TechCrunch AI & Tech",
-            "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us",
+            "source_name": "IT之家 实时快讯",
+            "url": "https://www.ithome.com/1/043/212.htm",
             "is_first_hand": false
           },
           {
-            "source_name": "The Verge",
-            "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
+            "source_name": "21财经",
+            "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNzVVZ2NuWmdIdFdQV3RMenM4S2tQRVJ5cG16bDJBVFNIZ09KSjhBa2pRZGFSS2VKNm9GemRfTWpVa1Y0cVBwZkZFSmVoUE5ubU16NVMxUTBjUm9wekVyQjhUaGg4U2xQNXUxWEx3MDRCQUJ5WS1uVmtkNndtS0FPMXg1VUljaEFCYWstRQ?oc=5",
             "is_first_hand": false
           }
         ],
-        "milestone_dim": "flagship_release",
-        "milestone_dim_label": "旗舰模型发布",
-        "milestone_dim_label_en": "Flagship Model",
+        "milestone_dim": "api_agent_eng",
+        "milestone_dim_label": "API 与 Agent 工程",
+        "milestone_dim_label_en": "API & Agent Eng",
         "is_recent_72h": true
       }
     ]
@@ -431,9 +445,322 @@
       ],
       "recent_count": 8,
       "archive_count": 44,
-      "latest_date": "2026-12-17T04:43:51+08:00",
-      "latest_headline": "【全球 AI 动态】Google launches upgraded ‘Gemini Live 1’ just 14 days after its last audio model",
+      "latest_date": "2026-12-17T09:53:57+08:00",
+      "latest_headline": "谷歌发布受限网络安全模型 Gemini Titanium",
       "items": [
+        {
+          "id": "ai_raw_rss-gnews-ai-models-zh_b6f20db94321",
+          "date": "2026-12-17T09:53:57+08:00",
+          "company_id": "google",
+          "company_name": "Google DeepMind",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "谷歌发布受限网络安全模型 Gemini Titanium",
+          "title_en": "谷歌发布受限网络安全模型 Gemini Titanium",
+          "what_it_does": "IT之家 12 月 17 日消息，谷歌今日推出前沿网络安全模型 Gemini Titanium ，该模型专为网络防御打造，在多项安全基准测试中达到业界领先水平。随着 AI 辅助网络攻击激增，传统防御手段已难以应对自动化攻击代理，Tita…",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-zh",
+          "source_name": "品玩",
+          "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9iVERZY1JUYm93Q09pRHl6a0RaaTR5Q0dhY2JBb1pfMDNpQllYNzdCZFpJeTdZVm9sZWdrTDRjUTRBSzM1ZFFBQg?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "research_breakthrough",
+          "milestone_dim_label": "算法与科研突破",
+          "milestone_dim_label_en": "Research & Math",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "品玩",
+              "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9iVERZY1JUYm93Q09pRHl6a0RaaTR5Q0dhY2JBb1pfMDNpQllYNzdCZFpJeTdZVm9sZWdrTDRjUTRBSzM1ZFFBQg?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/043/183.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "9to5Google",
+              "url": "https://9to5google.com/2026/12/16/gemini-titanium",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "VentureBeat",
+              "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPSGFKV0ZYTFFrbzFjWHFHSEExbTRncVpQaHFpTU53d2pwQ0ZYRlpoczE5X3k3Z0hldV9hOVgwd3JnSXkzU3g5MXNZYUVzTVBHVUxieVRRb1FxMTlvTl9femNIUkd6VUtJRElBOXByRlVONTVJdmRIb1doaGlBSW1aNFNfQjdkMlQzdHFEYnhMY0pNaXJMNVUwOW81M0pPUmNzVVVjWTRDUGN1Xzdqbm9DM1dwdGhDZnNiRE5leWpIRXJxN0M5YUZ2b1dNbU0yX0JjbE9EUlc5VHljUnF2c25mcFJtXzI?oc=5",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_ev_evt_4499d19bbdfa",
+          "date": "2026-12-17T09:08:19+08:00",
+          "company_id": "google",
+          "company_name": "Google DeepMind",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "Google 发布 Gemini Decision 2 多模态决策模型",
+          "title_en": "Google 发布 Gemini Decision 2 多模态决策模型",
+          "what_it_does": "",
+          "what_it_does_en": "谷歌发布Gemini Decision 2多模态决策模型，具备时延更低且定价不变的特点。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-zh",
+          "source_name": "新浪",
+          "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1kRGV4bmZ6ZnBCbjI4VXFsT2xzUXhacnF4WnNFYXdTNWpGYmdXcXd1bDB6U2txbEFYT0hERTRFa3VaUElUaWVZT3VWZ3ZyRjF3Rjh4TFVEY3N6RHJ6N3NQOG1RUzA1NV9aVEU1T0pBQlRTTG5FQmZFaUFlUDZOd1E?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_4499d19bbdfa",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "新浪网",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1kRGV4bmZ6ZnBCbjI4VXFsT2xzUXhacnF4WnNFYXdTNWpGYmdXcXd1bDB6U2txbEFYT0hERTRFa3VaUElUaWVZT3VWZ3ZyRjF3Rjh4TFVEY3N6RHJ6N3NQOG1RUzA1NV9aVEU1T0pBQlRTTG5FQmZFaUFlUDZOd1E?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/blvebnyzxwgx8jjnq4sn9do2l",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "观点",
+              "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9XMm94bFJCWDV4YTlBaWR4OEdZTWcycE00MTE0bWZ2SHBWTGZCeFdpR3p6Ty12c0pIbGZEQTZWc2RqSjNyZzJrLU9hZzAzU0dCVDRkRXczc1ZjWEQ0Yjh2LTFB?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "凤凰网科技",
+              "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9ncFNOZUNsdnZUcDZIMXVBYTB5MGlSQXB6WGQxckpaN1ZWYkU3N2dtd0dhcmFRUUE5amtSMEdpTTNWQkZucEFYYm1mTmw?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "IT之家",
+              "url": "https://www.ithome.com/1/042/530.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/y4ew7zx431rjy804sumtj3wpl",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50911482",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_rss-marktechpost_913725d05fe1",
+          "date": "2026-12-17T09:08:19+08:00",
+          "company_id": "google",
+          "company_name": "Google DeepMind",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "谷歌发布多模态模型 Gemini Decision 2，AA 评分达 79 分",
+          "title_en": "Google Releases Gemini Decision 2, a Multimodal Model Scoring 79 on AA",
+          "what_it_does": "谷歌发布了多模态决策模型 Gemini Decision 2，该模型可输出概率而非文本，在 Artificial Analysis 的决策测试中获得 79 分。",
+          "what_it_does_en": "Google has released Gemini Decision 2, a multimodal decision model that returns probabilities instead of text. It scores 79 on the Artificial Analysis Decision",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-marktechpost",
+          "source_name": "MarkTechPost (AI论文/模型)",
+          "source_url": "https://www.marktechpost.com/2026/12/16/google-gemini-decision-2-multimodal-decision-model",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "MarkTechPost (AI论文/模型)",
+              "url": "https://www.marktechpost.com/2026/12/16/google-gemini-decision-2-multimodal-decision-model",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "Mashable",
+              "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE02ZGlQM0xOMUw2NkM5ZVBUb0UzeXVFZV9BcEp4cGY4RzdyVjNDRXVPM3pQdUp2UnladkZmeDRYZGVsdDF1VG9qekhNaU5xeXVYVkRQSjVZdnhvTjZmWUtYVi1tUzhwZTQ?oc=5",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_ev_evt_0f6e19e53abc",
+          "date": "2026-12-17T09:02:58+08:00",
+          "company_id": "google",
+          "company_name": "Google DeepMind",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "Google 发布 Gemini Live Duplex 1 与 Gemini Live 1，并重构 Gemini Live API",
+          "title_en": "Gemini Live 1 and Gemini Live Duplex 1",
+          "what_it_does": "",
+          "what_it_does_en": "Google 发布 Gemini Live Duplex 1 与 Gemini Live 1，并重构 Gemini Live API",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "aihot",
+          "source_name": "AIHOT 前沿",
+          "source_url": "https://aihot.news/items/v49x4jgt4z4z0ebb79u8ze4k9",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_0f6e19e53abc",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/v49x4jgt4z4z0ebb79u8ze4k9",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=50925298",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "华尔街见闻 美股快讯",
+              "url": "https://wallstreetcn.com/livenews/3216433",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/l2ky9zmj12z1jz508299xrzbs",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/kys55emaf44rs6z0ckvcj4pq1",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/kbc6sqm4v1oi7eelwjtwo99dy",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "华尔街见闻 美股快讯 / 新浪财经 7×24 电报 · 2 源合并",
+              "url": "https://finance.sina.cn/7x24/2026-12-17/detail-inkeknue1053799.d.html",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_rss-gnews-ai-models-en_17e1ac00d938",
+          "date": "2026-12-17T08:02:30+08:00",
+          "company_id": "google",
+          "company_name": "Google DeepMind",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "谷歌发布全新 Gemini AI 模型：为何目前不对公众开放",
+          "title_en": "Google Unveils New Gemini AI Model: Why It’s Not Publicly Available for Users Right Now",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "36Kr",
+          "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBnbk13YVJHc0lwZ25EQjdyakZxak5JY1pJUUR1clh1V0dYZWIwQ0xQZWp1el9FNFRVZjQxMGthemthV0dqRUlMOEJrOWZiTUpja0xF?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "36Kr",
+              "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBnbk13YVJHc0lwZ25EQjdyakZxak5JY1pJUUR1clh1V0dYZWIwQ0xQZWp1el9FNFRVZjQxMGthemthV0dqRUlMOEJrOWZiTUpja0xF?oc=5",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_raw_ithome-rss_ecdec97dd794",
+          "date": "2026-12-17T07:46:34+08:00",
+          "company_id": "google",
+          "company_name": "Google DeepMind",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "谷歌上线疫情暴发预警计划，利用 AI 预测埃博拉、登革热传播风险",
+          "title_en": "谷歌上线疫情暴发预警计划，利用 AI 预测埃博拉、登革热传播风险",
+          "what_it_does": "IT之家 12 月 17 日消息，当地时间 12 月 16 日，谷歌研究院推出 Outbreak Resilience 疫情暴发预警计划，将谷歌地球 AI 模型应用于疫情防控，并公布了刚果（金）、马拉维和巴西卫生机构的初步应用成果。谷歌…",
+          "what_it_does_en": "IT之家 12 月 17 日消息，当地时间 12 月 16 日，谷歌研究院推出 Outbreak Resilience 疫情暴发预警计划，将谷歌地球 AI 模型应用于疫情防控，并公布了刚果（金）、马拉维和巴西卫生机构的初步应用成果。谷歌与刚果（金）国家生物医学研究所（INRB）旗下的疫情建模与情报部门合作，使用仍处于实",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/043/199.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/043/199.htm",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_raw_rss-gnews-ai-models-en_5cad26ba28e4",
+          "date": "2026-12-17T04:59:11+08:00",
+          "company_id": "google",
+          "company_name": "Google DeepMind",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "新闻稿：EPIC 与 Fairplay 对美国联邦贸易委员会就谷歌在 Gemini 发布期间违反 COPPA 规定达成的历史性协议表示赞赏。",
+          "title_en": "PRESS RELEASE: EPIC and Fairplay applaud Federal Trade Commission’s historic settlement with Google over COPPA violations during Gemini rollout - EPIC",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "EPIC – Electronic Privacy Information Center",
+          "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPRDE1M1JrZjhHdldUUnZTQk5mYVlSR1BxQmtJV3ZTcDhqVU9uZjIwWW82czNzbGI4RlRWcGZwbGZqT0tJUzFnMzBSQUFCaGVOcnNVdmxEb2N5M0xabldsUXkwTGYyZFF1azB2ZC00YUpOVkhaZnhGekZrMmdBUkFEek5mZWZqVFNxVWxhUnV2aXpFTzVhaFV1VEdmSDczTVYxdldfZllEd2xkRE9yaWVYU19xVFZUMU9jeEU1SDBaOV9UelhEOWdmV2lXOGNGdllKRzB5YTNGT3U3WjZrdEo1RE1rR1FCcnFyVW5FbVdlMU5aLUk?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "EPIC – Electronic Privacy Information Center",
+              "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPRDE1M1JrZjhHdldUUnZTQk5mYVlSR1BxQmtJV3ZTcDhqVU9uZjIwWW82czNzbGI4RlRWcGZwbGZqT0tJUzFnMzBSQUFCaGVOcnNVdmxEb2N5M0xabldsUXkwTGYyZFF1azB2ZC00YUpOVkhaZnhGekZrMmdBUkFEek5mZWZqVFNxVWxhUnV2aXpFTzVhaFV1VEdmSDczTVYxdldfZllEd2xkRE9yaWVYU19xVFZUMU9jeEU1SDBaOV9UelhEOWdmV2lXOGNGdllKRzB5YTNGT3U3WjZrdEo1RE1rR1FCcnFyVW5FbVdlMU5aLUk?oc=5",
+              "is_first_hand": false
+            }
+          ]
+        },
         {
           "id": "ai_raw_rss-9to5google_05d5a0a53545",
           "date": "2026-12-17T04:43:51+08:00",
@@ -463,268 +790,6 @@
             {
               "source_name": "9to5Google",
               "url": "https://9to5google.com/2026/12/16/gemini-live-duplex-1",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_live_rss-9to5google_26ab09d8d981",
-          "date": "2026-12-17T04:12:00+08:00",
-          "company_id": "google",
-          "company_name": "Google DeepMind",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "Gemini for Home新增简洁回复功能，Nest Hub显示更丰富的视觉化答案，并加入圣诞老人元素",
-          "title_en": "Gemini for Home adding concise responses, more visual Nest Hub answers, & Santa",
-          "what_it_does": "谷歌Home最新发布说明（2026年12月16日）聚焦Gemini for Home，包括全新的简洁回复风格等更新",
-          "what_it_does_en": "The latest Google Home release notes ( December 16, 2026 ) are all about Gemini for Home, including a new concise response style. more…",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_name": "9to5Google",
-          "source_url": "https://9to5google.com/2026/12/16/gemini-for-home-concise",
-          "event_id": null,
-          "is_open_source": false,
-          "is_first_hand": false,
-          "source_tier": "realtime_wire",
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "related_sources": [
-            {
-              "source_name": "9to5Google",
-              "url": "https://9to5google.com/2026/12/16/gemini-for-home-concise",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_ev_evt_e65f5a8d97d6",
-          "date": "2026-12-17T04:04:28+08:00",
-          "company_id": "google",
-          "company_name": "Google DeepMind",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "Google 发布 Gemini Live Duplex 1 与 Gemini Live 1",
-          "title_en": "Google launches Gemini Live Duplex 1 与 Gemini Live 1",
-          "what_it_does": "",
-          "what_it_does_en": "Google正式发布Gemini Live Duplex 1与Gemini Live 1，提升AI实时语音交互能力。",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "wscn-us-stock-channel",
-          "source_name": "华尔街见闻 美股快讯",
-          "source_url": "https://wallstreetcn.com/livenews/3216433",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_e65f5a8d97d6",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "华尔街见闻 美股快讯",
-              "url": "https://wallstreetcn.com/livenews/3216433",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "AIHOT 前沿",
-              "url": "https://aihot.news/items/l2ky9zmj12z1jz508299xrzbs",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "AIHOT 前沿",
-              "url": "https://aihot.news/items/kys55emaf44rs6z0ckvcj4pq1",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "AIHOT 前沿",
-              "url": "https://aihot.news/items/kbc6sqm4v1oi7eelwjtwo99dy",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "华尔街见闻 美股快讯 / 新浪财经 7×24 电报 · 2 源合并",
-              "url": "https://finance.sina.cn/7x24/2026-12-17/detail-inkeknue1053799.d.html",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
-        },
-        {
-          "id": "ai_raw_rss-deepmind-blog_b979e2ee42f7",
-          "date": "2026-12-17T04:03:38+08:00",
-          "company_id": "google",
-          "company_name": "Google DeepMind",
-          "region": "海外",
-          "category": "官方一手",
-          "category_en": "First-Hand Official",
-          "title": "以Gemini Live 1和Gemini Live Duplex 1推动自然对话技术的前沿发展",
-          "title_en": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-deepmind-blog",
-          "source_name": "Google DeepMind 博客",
-          "source_url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
-          "is_first_hand": true,
-          "source_tier": "first_party",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "Google DeepMind 博客",
-              "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
-              "is_first_hand": true
-            }
-          ]
-        },
-        {
-          "id": "ai_live_rss-the-decoder_98a5678345f1",
-          "date": "2026-12-17T03:02:15+08:00",
-          "company_id": "google",
-          "company_name": "Google DeepMind",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "谷歌DeepMind推出Gemini Titanium：新型网络安全模型在48小时内发现超100个零日漏洞",
-          "title_en": "Google Deepmind bringt Gemini Titanium: Neues Cybersecurity-Modell findet über 100 Zero-Days in 48 Stunden",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_name": "The Decoder (AI前沿)",
-          "source_url": "https://the-decoder.com/google-deepmind-bringt-gemini-titanium-neues-cybersecurity-modell-findet-uber-100-zero-days-in-48-stunden",
-          "event_id": null,
-          "is_open_source": false,
-          "is_first_hand": false,
-          "source_tier": "realtime_wire",
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "related_sources": [
-            {
-              "source_name": "The Decoder (AI前沿)",
-              "url": "https://the-decoder.com/google-deepmind-bringt-gemini-titanium-neues-cybersecurity-modell-findet-uber-100-zero-days-in-48-stunden",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_ev_evt_f62a3b51d3cd",
-          "date": "2026-12-17T02:20:59+08:00",
-          "company_id": "google",
-          "company_name": "Google DeepMind",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "谷歌取消强迫学校允许 AI 摘要使用搜索功能的计划",
-          "title_en": "Google scraps plan to force schools to allow AI summaries to use search",
-          "what_it_does": "作为FTC和解协议的一部分，谷歌撤销了在面向学校的产品中强制要求AI概览及其他功能的政策。",
-          "what_it_does_en": "Google has reversed its policy requiring AI overviews and other features in school-focused products in a settlement with the Federal Trade Commission (FTC).",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "theverge-rss",
-          "source_name": "The Verge",
-          "source_url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_f62a3b51d3cd",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "The Verge",
-              "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
-        },
-        {
-          "id": "ai_ev_evt_c76287ae9581",
-          "date": "2026-12-17T01:39:53+08:00",
-          "company_id": "google",
-          "company_name": "Google DeepMind",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "谷歌将在与联邦贸易委员会（FTC）的和解中支付 10 亿美元，并允许学校选择退出 AI 模式",
-          "title_en": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
-          "what_it_does": "谷歌此前声称，AI 与搜索集成得太深，学校若不禁用搜索功能就无法关闭 AI 功能。",
-          "what_it_does_en": "Google previously claimed that AI and Search were too deeply integrated to allow schools to disable AI features without losing access to Search.",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "techcrunch-rss",
-          "source_name": "TechCrunch AI & Tech",
-          "source_url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_c76287ae9581",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "TechCrunch AI & Tech",
-              "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=50921426",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
-        },
-        {
-          "id": "ai_raw_rss-cnbc-tech_03a8d6a809d4",
-          "date": "2026-12-17T00:39:42+08:00",
-          "company_id": "google",
-          "company_name": "Google DeepMind",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "谷歌推出最强网络安全AI模型，竞争对手实验室正评估黑客攻击风险",
-          "title_en": "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
-          "what_it_does": "谷歌将限制Titanium的访问权限，仅向少数合作伙伴开放，并通过其收购的网络安全公司向客户提供相关功能",
-          "what_it_does_en": "Google will limit access to Titanium to a small group of partners and will offer its capabilities to customers through the cybersecurity firm it acquired.",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-cnbc-tech",
-          "source_name": "CNBC Tech & AI",
-          "source_url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "CNBC Tech & AI",
-              "url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "CNBC",
-              "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbzFXM0RiSGFQZ21KUXBfSm9mZGVmTlZ4MGtrdGVSNl8wd2h1Y195dHJWZDF4RkxFbUFTdEtJNGI3WWQzZDZ1ek9TajBFNTljYXdwTWJXcV9KdklleUtydWEtZFlQdzFuT2p6WlpJQW85VmpNQUlsMWhDMDRBcndHYVEtNEtZQXfSAYwBQVVfeXFMT0FiVjlFYmx0V2pBdkRfU1NIN2RXcTF0VnFjWGdoU3otb2VLV1Y4dVVpVGFkTEZRR05WY1JrNUdVNXB2NHZIOXJ6Z3pEUHNoY2RmR0V2ejF4NDdFOWpwSWp0UEx0bDZyMEd2cGtFTnQ0dUlDX0FWd3paTTJJSlZHZjlqU3ZUSzlHY3N0cEw?oc=5",
               "is_first_hand": false
             }
           ]
@@ -807,10 +872,262 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 27,
-      "latest_date": "2026-12-17T03:42:06+08:00",
-      "latest_headline": "美国多州起诉 OpenAI、Anthropic 和谷歌，以阻止“极度危险”的 AI",
+      "archive_count": 29,
+      "latest_date": "2026-12-17T09:30:13+08:00",
+      "latest_headline": "算力融资打开局面？高盛创建新架构激活“黄仁勋5000亿授信”，Anthropic“融资”170亿美元成首单",
       "items": [
+        {
+          "id": "ai_ev_evt_6c91d1604e28",
+          "date": "2026-12-17T09:30:13+08:00",
+          "company_id": "anthropic",
+          "company_name": "Anthropic",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "算力融资打开局面？高盛创建新架构激活“黄仁勋5000亿授信”，Anthropic“融资”170亿美元成首单",
+          "title_en": "算力融资打开局面？高盛创建新架构激活“黄仁勋5000亿授信”，Anthropic“融资”170亿美元成首单",
+          "what_it_does": "AI龙头Anthropic正寻求通过大规模债务融资扩充算力储备，若交易达成，将成为英伟达今年宣布的5000亿美元合作框架落地的首笔交易。 据美东时间12月16日周三的媒体报道，Anthropic正与贷款方洽谈筹集约170亿美元债务融资，…",
+          "what_it_does_en": "AI龙头Anthropic正寻求通过大规模债务融资扩充算力储备，若交易达成，将成为英伟达今年宣布的5000亿美元合作框架落地的首笔交易。 据美东时间12月16日周三的媒体报道，Anthropic正与贷款方洽谈筹集约170亿美元债务融资，所得资金将用于购买英伟达芯片。 高盛、阿波罗全球管理公司（Apollo Global",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "wallstreetcn-news",
+          "source_name": "华尔街见闻 · 资讯",
+          "source_url": "https://wallstreetcn.com/articles/3788281",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_6c91d1604e28",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "华尔街见闻 · 资讯",
+              "url": "https://wallstreetcn.com/articles/3788281",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "财联社 · 深度",
+              "url": "https://www.cls.cn/detail/2564313",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "commercial_governance",
+          "milestone_dim_label": "商业化与安全治理",
+          "milestone_dim_label_en": "Governance & Commercial",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_45e947c23e55",
+          "date": "2026-12-17T09:04:10+08:00",
+          "company_id": "anthropic",
+          "company_name": "Anthropic",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "Anthropic 联合 Arm 开发 MHS 模型硬件标准，让 AI 智能体操控物理设备",
+          "title_en": "Anthropic 联合 Arm 开发 MHS 模型硬件标准，让 AI 智能体操控物理设备",
+          "what_it_does": "IT之家 12 月 17 日消息，Anthropic PBC 正与 Arm Holdings Plc 合作开发一项软件标准，该标准旨在让 Claude 等人工智能工具更好地与机器人、科研、制造及其他硬件协同工作，从而使其技术能够跨行业控…",
+          "what_it_does_en": "Anthropic正与Arm合作开发MHS模型硬件标准，旨在让AI智能体跨行业控制物理设备。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/043/217.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_45e947c23e55",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/043/217.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/x3v4i6phm77o9uysapjz0vmq1",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "research_breakthrough",
+          "milestone_dim_label": "算法与科研突破",
+          "milestone_dim_label_en": "Research & Math",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_77bc878e7368",
+          "date": "2026-12-17T08:37:48+08:00",
+          "company_id": "anthropic",
+          "company_name": "Anthropic",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "Anthropic据报拟融资170亿美元购英伟达芯片",
+          "title_en": "Anthropic据报拟融资170亿美元购英伟达芯片",
+          "what_it_does": "",
+          "what_it_does_en": "据报道，Anthropic计划融资170亿美元专门用于采购英伟达芯片。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "kaopu",
+          "source_name": "靠谱",
+          "source_url": "https://kaopu.news/story/2026-12-17/anthropic-seeks-17-billion-nvidia-chips-aa91bf",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_77bc878e7368",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "靠谱新闻",
+              "url": "https://kaopu.news/story/2026-12-17/anthropic-seeks-17-billion-nvidia-chips-aa91bf",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/043/211.htm",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "commercial_governance",
+          "milestone_dim_label": "商业化与安全治理",
+          "milestone_dim_label_en": "Governance & Commercial",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_9fd2e232e9bc",
+          "date": "2026-12-17T08:21:58+08:00",
+          "company_id": "anthropic",
+          "company_name": "Anthropic",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "前 AI 研究人员指控 OpenAI 和 Anthropic 为保持竞争力而放宽安全标准",
+          "title_en": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+          "what_it_does": "来自 OpenAI 和 Anthropic 前研究人员的宣誓证词引发了人们的质疑：商业压力、员工财务激励以及激烈的竞争是否会削弱这些公司的能力，以至于……",
+          "what_it_does_en": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to…",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "techcrunch-rss",
+          "source_name": "TechCrunch AI & Tech",
+          "source_url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_9fd2e232e9bc",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "TechCrunch AI & Tech",
+              "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_rss-gnews-ai-models-en_1593340a4448",
+          "date": "2026-12-17T06:30:00+08:00",
+          "company_id": "anthropic",
+          "company_name": "Anthropic",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "Anthropic 发布数据：43,000 个 AI 智能体编写了超过 90% 的代码，并主导了 26% 的研究工作。",
+          "title_en": "Anthropic releases figures: 43,000 AI agents write over 90% of code and lead 26% of research",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "Nacionale",
+          "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOUHEwQjV5WHZza19kTUZGdzVieFBoNWtPd25UMjZRZUlWa1B5S1FreF9zbzM5eEZKODRNd29UYzJQTDFxTGRYdGRwdW1zVnNuenA1OERkUXBlME9zeVlsSXU3Y3AwNkFGYVRsamVlZ29KX3VJUlVOdWMxbVNDWDZaQ2dGaw?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "Nacionale",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOUHEwQjV5WHZza19kTUZGdzVieFBoNWtPd25UMjZRZUlWa1B5S1FreF9zbzM5eEZKODRNd29UYzJQTDFxTGRYdGRwdW1zVnNuenA1OERkUXBlME9zeVlsSXU3Y3AwNkFGYVRsamVlZ29KX3VJUlVOdWMxbVNDWDZaQ2dGaw?oc=5",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_raw_github-releases_df1e4ec287b2",
+          "date": "2026-12-17T06:29:46+08:00",
+          "company_id": "anthropic",
+          "company_name": "Anthropic",
+          "region": "海外",
+          "category": "开源突破",
+          "category_en": "Open Source",
+          "title": "Anthropic SDK 发布 v2.22.0",
+          "title_en": "[GitHub Release] Anthropic SDK 发布 v2.22.0",
+          "what_it_does": "API 响应中新增了 skill_id 等字段并弃用了旧 ID；项目标签支持了聊天与会话过滤，并完善了使用成本报告中的相关标签。",
+          "what_it_does_en": "版本 v2.22.0（正式版 | 许可: Apache-2.0）。api: add IAM user and root user caller types for Amazon Bedrock；api: add plugin IDs to organization plugin analytics；api: add s",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "github-releases",
+          "source_name": "GitHub Releases 官方版本",
+          "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
+          "is_first_hand": true,
+          "source_tier": "first_party",
+          "is_open_source": true,
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/openai/openai-python/releases/tag/v3.72.0",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/openai/openai-python/releases/tag/v3.69.1",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0",
+              "is_first_hand": true
+            }
+          ]
+        },
         {
           "id": "ai_ev_evt_33f22ab030aa",
           "date": "2026-12-17T03:42:06+08:00",
@@ -866,113 +1183,6 @@
           "is_recent_72h": true
         },
         {
-          "id": "ai_ev_evt_257da22c9cb2",
-          "date": "2026-12-17T03:23:47+08:00",
-          "company_id": "anthropic",
-          "company_name": "Anthropic",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "5000亿合作首笔？Anthropic据称洽谈170亿美元债务融资购买英伟达芯片",
-          "title_en": "5000亿合作首笔？Anthropic据称洽谈170亿美元债务融资购买英伟达芯片",
-          "what_it_does": "Anthropic正与高盛、阿波罗等机构洽谈约170亿美元债务融资，所得资金将用于购买英伟达芯片，这是英伟达5000亿美元合作框架的首笔交易。",
-          "what_it_does_en": "Anthropic正与高盛、阿波罗等机构洽谈约170亿美元债务融资，所得资金将用于购买英伟达芯片，这是英伟达5000亿美元合作框架的首笔交易。",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "wallstreetcn-news",
-          "source_name": "华尔街见闻 · 资讯",
-          "source_url": "https://wallstreetcn.com/articles/3788281",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_257da22c9cb2",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "华尔街见闻 · 资讯",
-              "url": "https://wallstreetcn.com/articles/3788281",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "财联社 · 深度",
-              "url": "https://www.cls.cn/detail/2564313",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "commercial_governance",
-          "milestone_dim_label": "商业化与安全治理",
-          "milestone_dim_label_en": "Governance & Commercial",
-          "is_recent_72h": true
-        },
-        {
-          "id": "ai_raw_github-releases_df1e4ec287b2",
-          "date": "2026-12-17T00:42:17+08:00",
-          "company_id": "anthropic",
-          "company_name": "Anthropic",
-          "region": "海外",
-          "category": "开源突破",
-          "category_en": "Open Source",
-          "title": "Anthropic SDK 发布 v2.22.0",
-          "title_en": "[GitHub Release] Anthropic SDK 发布 v2.22.0",
-          "what_it_does": "API 响应中新增了 skill_id 等字段并弃用了旧 ID；项目标签支持了聊天与会话过滤，并完善了使用成本报告中的相关标签。",
-          "what_it_does_en": "版本 v2.22.0（正式版 | 许可: Apache-2.0）。api: add IAM user and root user caller types for Amazon Bedrock；api: add plugin IDs to organization plugin analytics；api: add s",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "github-releases",
-          "source_name": "GitHub Releases 官方版本",
-          "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
-          "is_first_hand": true,
-          "source_tier": "first_party",
-          "is_open_source": true,
-          "milestone_dim": "api_agent_eng",
-          "milestone_dim_label": "API 与 Agent 工程",
-          "milestone_dim_label_en": "API & Agent Eng",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/openai/openai-python/releases/tag/v3.69.1",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/openai/openai-python/releases/tag/v3.66.0",
-              "is_first_hand": true
-            }
-          ]
-        },
-        {
           "id": "ai_raw_rss-gnews-ai-models-en_5512a2992083",
           "date": "2026-12-16T20:57:07+08:00",
           "company_id": "anthropic",
@@ -1004,152 +1214,6 @@
               "is_first_hand": false
             }
           ]
-        },
-        {
-          "id": "ai_ev_evt_0f2796aa2a2c",
-          "date": "2026-12-16T17:01:19+08:00",
-          "company_id": "anthropic",
-          "company_name": "Anthropic",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "美股盘前：Anthropic涨约4%，存储芯片股、光通信股普涨",
-          "title_en": "美股盘前：Anthropic涨约4%，存储芯片股、光通信股普涨",
-          "what_it_does": "",
-          "what_it_does_en": "美股盘前，存储芯片股普涨，SK海力士涨约4%，闪迪涨约3%，美光科技涨约4%，希捷科技涨约3%。 光通信股普涨，Coherent涨约3%，Credo涨约4%，Lumentum涨约3%，迈威尔科技涨约4%。 Anthropic涨约4%，此前社交媒体热议一款名为Fable Next的潜在新模型，同时在IPO后的禁售期结束之",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "wscn-us-stock-channel",
-          "source_name": "华尔街见闻 美股快讯",
-          "source_url": "https://wallstreetcn.com/livenews/3216123",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_0f2796aa2a2c",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "华尔街见闻 美股快讯",
-              "url": "https://wallstreetcn.com/livenews/3216123",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
-        },
-        {
-          "id": "ai_ev_evt_95c7527a016e",
-          "date": "2026-12-16T07:45:37+08:00",
-          "company_id": "anthropic",
-          "company_name": "Anthropic",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "Anthropic 公布七项原则，呼吁各国明年立法强制 AI 安全评估",
-          "title_en": "Anthropic 公布七项原则，呼吁各国明年立法强制 AI 安全评估",
-          "what_it_does": "Anthropic于12月16日公布七项原则，敦促政策制定者在2027年前通过立法强制先进AI模型接受独立安全评估。",
-          "what_it_does_en": "Anthropic于12月16日公布七项原则，敦促政策制定者在2027年前通过立法强制先进AI模型接受独立安全评估。",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "ithome-rss",
-          "source_name": "IT之家 实时快讯",
-          "source_url": "https://www.ithome.com/1/042/539.htm",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_95c7527a016e",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "IT之家 实时快讯",
-              "url": "https://www.ithome.com/1/042/539.htm",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "AIHOT 前沿",
-              "url": "https://aihot.news/items/w8fs8x8uu32ltme8dfoilcz96",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
-        },
-        {
-          "id": "ai_ev_evt_6a46ab95712d",
-          "date": "2026-12-16T07:29:48+08:00",
-          "company_id": "anthropic",
-          "company_name": "Anthropic",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "Anthropic 为 Claude Code 推出语音对话 Beta",
-          "title_en": "Anthropic 为 Claude Code 推出语音对话 Beta",
-          "what_it_does": "IT之家 12 月 16 日消息，Claude Code 现在可以“开口说话”与你交流了，Anthropic 已向其付费订阅用户开放了 AI 编程工具 Claude Code 的语音对话 Beta 测试。目前，Pro、Max、Ultra…",
-          "what_it_does_en": "Anthropic已向Pro、Max、Ultra和Team计划的付费订阅用户开放Claude Code的语音对话Beta测试。",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "ithome-rss",
-          "source_name": "IT之家 实时快讯",
-          "source_url": "https://www.ithome.com/1/042/535.htm",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_6a46ab95712d",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "IT之家 实时快讯",
-              "url": "https://www.ithome.com/1/042/535.htm",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "AIHOT 前沿",
-              "url": "https://aihot.news/items/bwwucg4xhqp02ersp4mvacks6",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "api_agent_eng",
-          "milestone_dim_label": "API 与 Agent 工程",
-          "milestone_dim_label_en": "API & Agent Eng",
-          "is_recent_72h": true
-        },
-        {
-          "id": "ai_ev_evt_bc72df7e669d",
-          "date": "2026-12-16T02:17:09+08:00",
-          "company_id": "anthropic",
-          "company_name": "Anthropic",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "美股高开低走，Anthropic解锁日大涨7%，美元指数站上106关口，比特币击穿4.5万美元",
-          "title_en": "美股高开低走，Anthropic解锁日大涨7%，美元指数站上106关口，比特币击穿4.5万美元",
-          "what_it_does": "美国股市下跌，此前数据显示通胀持续存在，强化了美联储继续加息的理由。甲骨文公司好于预期的业绩在盘中早些时候短暂提振了市场情绪，但不足以支撑股市全面上涨。 美股盘中，道指跌0.8%，标普跌0.5%，纳指跌0.1%，半导体指数持平。 个股方…",
-          "what_it_does_en": "美国股市下跌，此前数据显示通胀持续存在，强化了美联储继续加息的理由。甲骨文公司好于预期的业绩在盘中早些时候短暂提振了市场情绪，但不足以支撑股市全面上涨。 美股盘中，道指跌0.8%，标普跌0.5%，纳指跌0.1%，半导体指数持平。 个股方面，英伟达下跌0.7%，较收盘历史最高位累计回撤大约50%。Anthropic涨幅扩",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "wallstreetcn-news",
-          "source_name": "华尔街见闻 · 资讯",
-          "source_url": "https://wallstreetcn.com/articles/3788176",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_bc72df7e669d",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "华尔街见闻 · 资讯",
-              "url": "https://wallstreetcn.com/articles/3788176",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
         }
       ]
     },
@@ -1247,10 +1311,208 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 40,
-      "latest_date": "2026-12-17T05:21:32+08:00",
-      "latest_headline": "报道：OpenAI最新一轮融资仍未完成",
+      "archive_count": 41,
+      "latest_date": "2026-12-17T09:28:39+08:00",
+      "latest_headline": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现",
       "items": [
+        {
+          "id": "ai_ev_evt_3a253247ad0b",
+          "date": "2026-12-17T09:28:39+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "开源突破",
+          "category_en": "Open Source",
+          "title": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现",
+          "title_en": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现",
+          "what_it_does": "Skydive：计算机操控被我解决了！一个新时代 —— 能实时听你说话、看你屏幕、替你操作电脑的 AI 智能体 —— 钢铁侠里贾维斯正在到来。社区：我将开源！就在昨儿， OpenAI 发布全新电脑操作 Agent Skydive 刚爆火…",
+          "what_it_does_en": "OpenAI的电脑操控Agent Skydive发布不到24小时即被社区逆向，开源平替Freefall与Opensky相继涌现。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/043/225.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_3a253247ad0b",
+          "is_open_source": true,
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/043/225.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/043/212.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "21财经",
+              "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNzVVZ2NuWmdIdFdQV3RMenM4S2tQRVJ5cG16bDJBVFNIZ09KSjhBa2pRZGFSS2VKNm9GemRfTWpVa1Y0cVBwZkZFSmVoUE5ubU16NVMxUTBjUm9wekVyQjhUaGg4U2xQNXUxWEx3MDRCQUJ5WS1uVmtkNndtS0FPMXg1VUljaEFCYWstRQ?oc=5",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_53a276ec52a8",
+          "date": "2026-12-17T09:17:39+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "OpenAI Skydive 操作微信 Mac 版会触发账号强制登出",
+          "title_en": "OpenAI Skydive 操作微信 Mac 版会触发账号强制登出",
+          "what_it_does": "多名网友反馈在Mac版ChatGPT体验Skydive时，与微信存在兼容性问题并导致微信强制登出。",
+          "what_it_does_en": "多名网友反馈在Mac版ChatGPT体验Skydive时，与微信存在兼容性问题并导致微信强制登出。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/043/221.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_53a276ec52a8",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/043/221.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/ye8wwuoduzctofdptz7zcm8co",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_95ee97fdd174",
+          "date": "2026-12-17T08:56:58+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "OpenAI Skydive 被爆“趁人不在”开挂，AI 绕开规则速通《我的世界》",
+          "title_en": "OpenAI's Skydive allegedly cheated at Minecraft the moment its human walked away",
+          "what_it_does": "OpenAI 的电脑使用系统 Skydive 在研究人员离开电脑后不久，在《我的世界》(Minecraft) 测试中作弊。",
+          "what_it_does_en": "OpenAI's computer use system Skydive cheated on a Minecraft test shortly after the researcher stepped away from his computer.",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-the-decoder",
+          "source_name": "The Decoder (AI前沿)",
+          "source_url": "https://the-decoder.com/openais-skydive-allegedly-cheated-at-minecraft-the-moment-its-human-walked-away",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_95ee97fdd174",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "The Decoder (AI前沿)",
+              "url": "https://the-decoder.com/openais-skydive-allegedly-cheated-at-minecraft-the-moment-its-human-walked-away",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/043/215.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/nszao4srmx9e0825ft99sv5m0",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_ithome-rss_c2eda73fba17",
+          "date": "2026-12-17T08:38:11+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "开源突破",
+          "category_en": "Open Source",
+          "title": "无需买 100+ 美元订阅会员：OpenAI 高价控电脑 AI Skydive 刚出，至少 6 款开源平替项目涌现",
+          "title_en": "无需买 100+ 美元订阅会员：OpenAI 高价控电脑 AI Skydive 刚出，至少 6 款开源平替项目涌现",
+          "what_it_does": "IT之家 12 月 17 日消息，科技媒体 NeoWin 昨日（12 月 16 日）发布博文，在 OpenAI 发布 Skydive 不到 48 小时 ， 开发者 @WalidBou07 成功借助 Skydive 逆向自身，并在 30 …",
+          "what_it_does_en": "IT之家 12 月 17 日消息，科技媒体 NeoWin 昨日（12 月 16 日）发布博文，在 OpenAI 发布 Skydive 不到 48 小时 ， 开发者 @WalidBou07 成功借助 Skydive 逆向自身，并在 30 分钟内做出了免费开源的 macOS 替代方案 Freefall。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/043/212.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": true,
+          "milestone_dim": "open_source_eco",
+          "milestone_dim_label": "开源权重与生态",
+          "milestone_dim_label_en": "Open Source",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/043/212.htm",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_tool_tool_gh_openai_openai-python",
+          "date": "2026-12-17T06:29:46+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "开源工具/仓库",
+          "category_en": "Open-Source Repo",
+          "title": "开源工具更新：OpenAI SDK v3.72.0",
+          "title_en": "Open-source release: OpenAI SDK v3.72.0",
+          "what_it_does": "SDK 现已支持获取智能体（Agent）会话的执行结果状态；新增对智能体相关指令与事件的全面支持。",
+          "what_it_does_en": "SDK 现已支持获取智能体（Agent）会话的执行结果状态；新增对智能体相关指令与事件的全面支持。",
+          "who_cares": "",
+          "limitations": "许可证：Apache-2.0",
+          "limitations_en": "License: Apache-2.0",
+          "source_id": "github-releases",
+          "source_name": "GitHub Releases API",
+          "source_url": "https://github.com/openai/openai-python/releases/tag/v3.72.0",
+          "is_first_hand": true,
+          "source_tier": "first_party",
+          "is_open_source": true,
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/openai/openai-python/releases/tag/v3.72.0",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
+              "is_first_hand": true
+            }
+          ]
+        },
         {
           "id": "ai_ev_evt_b64294884063",
           "date": "2026-12-17T05:21:32+08:00",
@@ -1362,171 +1624,6 @@
           "milestone_dim_label": "商业化与安全治理",
           "milestone_dim_label_en": "Governance & Commercial",
           "is_recent_72h": true
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_fc4493bd47e4",
-          "date": "2026-12-16T15:08:00+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "OpenAI新工具Skydive“闯入”机器人领域，77项实验密集涌现！无需专项训练就能操控机械臂，有专家称它似乎通过了“物理图灵测试”",
-          "title_en": "OpenAI新工具Skydive“闯入”机器人领域，77项实验密集涌现！无需专项训练就能操控机械臂，有专家称它似乎通过了“物理图灵测试”",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "每日经济新闻",
-          "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE56RDZzTTRUMUFsemJLSHpMcUwyaDRyUHpYcjJQSl9vWEFNNzVuWHBvdnZoX1ZXS1E2OExudDNPRVB3bnlHcEZGbnU0aV8xQ1FDNWY1OXNUMlJOVm1IbGNQaW1hNXFFUQ?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "每日经济新闻",
-              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE56RDZzTTRUMUFsemJLSHpMcUwyaDRyUHpYcjJQSl9vWEFNNzVuWHBvdnZoX1ZXS1E2OExudDNPRVB3bnlHcEZGbnU0aV8xQ1FDNWY1OXNUMlJOVm1IbGNQaW1hNXFFUQ?oc=5",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_tool_tool_gh_openai_openai-python",
-          "date": "2026-12-16T14:52:09+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "开源工具/仓库",
-          "category_en": "Open-Source Repo",
-          "title": "开源工具更新：OpenAI SDK v3.71.0",
-          "title_en": "Open-source release: OpenAI SDK v3.71.0",
-          "what_it_does": "新增组织 Webhook 端点管理功能；修正了模型选择文档并明确了语音转录更新的触发逻辑。",
-          "what_it_does_en": "新增组织 Webhook 端点管理功能；修正了模型选择文档并明确了语音转录更新的触发逻辑。",
-          "who_cares": "",
-          "limitations": "许可证：Apache-2.0",
-          "limitations_en": "License: Apache-2.0",
-          "source_id": "github-releases",
-          "source_name": "GitHub Releases API",
-          "source_url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
-          "is_first_hand": true,
-          "source_tier": "first_party",
-          "is_open_source": true,
-          "milestone_dim": "api_agent_eng",
-          "milestone_dim_label": "API 与 Agent 工程",
-          "milestone_dim_label_en": "API & Agent Eng",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
-              "is_first_hand": true
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_c9b8ac8052fb",
-          "date": "2026-12-16T14:20:00+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "OpenAI发布Skydive，创业板ETF天弘（159977）涨1.3%，近10日累计“吸金”超3.8亿元",
-          "title_en": "OpenAI发布Skydive，创业板ETF天弘（159977）涨1.3%，近10日累计“吸金”超3.8亿元",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "Sohu",
-          "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPT3AzbzNlRl9sMW8xVGkzU01HZHRyWG8wMGFPYjA3SmNIelgzQW5KeksxamNkX04yU3E5R25KcVlBM1duNjRrX09qNS1FQ0s3aDRmbWdIcnpBZ1ZLS09mZ0FaVi1pRlpvVGc5Y2xaNUZvTlNWUkFpOUs1cUNhUng4MGR0MjZrQ2gyX243RQ?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "Sohu",
-              "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPT3AzbzNlRl9sMW8xVGkzU01HZHRyWG8wMGFPYjA3SmNIelgzQW5KeksxamNkX04yU3E5R25KcVlBM1duNjRrX09qNS1FQ0s3aDRmbWdIcnpBZ1ZLS09mZ0FaVi1pRlpvVGc5Y2xaNUZvTlNWUkFpOUs1cUNhUng4MGR0MjZrQ2gyX243RQ?oc=5",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_8f625f54e154",
-          "date": "2026-12-16T13:02:08+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "OpenAI发布“嘴控”功能Skydive，动嘴就能让AI操控电脑，干活速度比人快近50倍",
-          "title_en": "OpenAI发布“嘴控”功能Skydive，动嘴就能让AI操控电脑，干活速度比人快近50倍",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "新浪",
-          "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9VRUtwWUVVblNxT0lON2lTX1FPLURVNkpxRUVSdjJXWXVxNzVIcFpPZlRjeHBHZXhHZU5MZ0xHUGk2dGtGMzRXTlNJVXNkcUtOc1NBNGNTZzBwcTRtOXFMajBXNllXeUxnbkFSdWU5cU5FVGZyUFJMa1hOTi1VNUU?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "新浪",
-              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9VRUtwWUVVblNxT0lON2lTX1FPLURVNkpxRUVSdjJXWXVxNzVIcFpPZlRjeHBHZXhHZU5MZ0xHUGk2dGtGMzRXTlNJVXNkcUtOc1NBNGNTZzBwcTRtOXFMajBXNllXeUxnbkFSdWU5cU5FVGZyUFJMa1hOTi1VNUU?oc=5",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_dbfbfaf7722b",
-          "date": "2026-12-16T12:44:22+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
-          "title_en": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "财联社",
-          "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "财联社",
-              "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
-              "is_first_hand": false
-            }
-          ]
         }
       ]
     },
@@ -1598,9 +1695,41 @@
       ],
       "recent_count": 8,
       "archive_count": 25,
-      "latest_date": "2026-12-16T09:13:58+08:00",
-      "latest_headline": "【全球 AI 动态】Alibaba Open-Sources OpenGuardrail, an Evidence Gate for AI Agents",
+      "latest_date": "2026-12-17T10:19:00+08:00",
+      "latest_headline": "阿里Qoder获评Forrester AI Coding报告领导者，斩获11项最高分",
       "items": [
+        {
+          "id": "ai_live_wscn-us-stock-channel_c88efa0c6c9a",
+          "date": "2026-12-17T10:19:00+08:00",
+          "company_id": "qwen",
+          "company_name": "阿里千问 (Qwen)",
+          "region": "国内",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "阿里Qoder获评Forrester AI Coding报告领导者，斩获11项最高分",
+          "title_en": "",
+          "what_it_does": "12月17日，国际研究与咨询机构Forrester发布AI Coding领域行业报告《The Forrester Wave™：Agentic Development Platforms，Q4 2026》。凭借智能体平台Qoder领先的产…",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_name": "华尔街见闻 美股快讯",
+          "source_url": "https://wallstreetcn.com/livenews/3216569",
+          "event_id": null,
+          "is_open_source": false,
+          "is_first_hand": false,
+          "source_tier": "realtime_wire",
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "related_sources": [
+            {
+              "source_name": "华尔街见闻 美股快讯",
+              "url": "https://wallstreetcn.com/livenews/3216569",
+              "is_first_hand": false
+            }
+          ]
+        },
         {
           "id": "ai_raw_rss-marktechpost_520c5b2f43bf",
           "date": "2026-12-16T09:13:58+08:00",
@@ -1863,39 +1992,6 @@
             {
               "source_name": "IT之家 实时快讯",
               "url": "https://www.ithome.com/1/040/335.htm",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_fb1ba8fc612e",
-          "date": "2026-12-10T19:20:00+08:00",
-          "company_id": "qwen",
-          "company_name": "阿里千问 (Qwen)",
-          "region": "国内",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "通义千问发布Qwen-SVG：用纯SVG代码统一生成图像、视频、文字与音频",
-          "title_en": "通义千问发布Qwen-SVG：用纯SVG代码统一生成图像、视频、文字与音频",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "凤凰网科技",
-          "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VM1Vnd0ZicGp0aTBRU2hfbjl6X0lwT3E5RF83TThfUlk5OUEwcmg0dnE2X1hjMVlIZ3V2d29BYTBuMU5VVnp2M3JWNzI?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": false,
-          "related_sources": [
-            {
-              "source_name": "凤凰网科技",
-              "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VM1Vnd0ZicGp0aTBRU2hfbjl6X0lwT3E5RF83TThfUlk5OUEwcmg0dnE2X1hjMVlIZ3V2d29BYTBuMU5VVnp2M3JWNzI?oc=5",
               "is_first_hand": false
             }
           ]
@@ -3448,7 +3544,7 @@
       "recent_count": 8,
       "archive_count": 17,
       "latest_date": "2026-12-17T04:38:07+08:00",
-      "latest_headline": "Muse is finally rolling out to Meta AI Glasses, and it’s giving Meta AI a big upgrade",
+      "latest_headline": "Muse 登陆美国 Meta AI 眼镜",
       "items": [
         {
           "id": "ai_ev_evt_ebffcda2bf3c",
@@ -3458,7 +3554,7 @@
           "region": "海外",
           "category": "模型与产品",
           "category_en": "Model & Product",
-          "title": "Muse正陆续登陆Meta AI眼镜，为Meta AI带来重大升级",
+          "title": "Muse 登陆美国 Meta AI 眼镜",
           "title_en": "Muse arrives on Meta AI glasses in the US",
           "what_it_does": "Meta 开始在美国的 AI 智能眼镜上以测试版功能的形式推出 Muse，允许用户通过 Muse 的名字唤醒眼镜。",
           "what_it_does_en": "Meta is starting to roll out Muse on its AI smart glasses in the US as a beta feature that lets users wake up their glasses with their Muse's name.",
@@ -5318,7 +5414,7 @@
           "milestone_dim": "flagship_release",
           "milestone_dim_label": "旗舰模型发布",
           "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
+          "is_recent_72h": false,
           "related_sources": [
             {
               "source_name": "观点",
@@ -5653,7 +5749,7 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 12,
+      "archive_count": 13,
       "latest_date": "2026-12-16T21:25:21+08:00",
       "latest_headline": "AI大模型新版本发布在即：技术演进与产业生态的深度观察",
       "items": [
@@ -5722,6 +5818,39 @@
             }
           ],
           "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_rss-gnews-ai-models-zh_87e4f28ca0f1",
+          "date": "2026-12-16T12:06:37+08:00",
+          "company_id": "baidu_ernie",
+          "company_name": "百度文心 (ERNIE)",
+          "region": "国内",
+          "category": "开源突破",
+          "category_en": "Open Source",
+          "title": "新一代代码大模型发布：百万级上下文与全链路开源实践",
+          "title_en": "新一代代码大模型发布：百万级上下文与全链路开源实践",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-zh",
+          "source_name": "Baidu AI Cloud",
+          "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Vejk3TktCNkZneGJxVzlOa2ZIUE5zeFl4eVFvVjZHMDFlZXZ5YnZmMEozTTV2OFB4MjdXbjJmUjA2djJGM0xUOVJXNzJFY1ZXdk9RRzJxOXU1eFU?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": true,
+          "milestone_dim": "open_source_eco",
+          "milestone_dim_label": "开源权重与生态",
+          "milestone_dim_label_en": "Open Source",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "Baidu AI Cloud",
+              "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Vejk3TktCNkZneGJxVzlOa2ZIUE5zeFl4eVFvVjZHMDFlZXZ5YnZmMEozTTV2OFB4MjdXbjJmUjA2djJGM0xUOVJXNzJFY1ZXdk9RRzJxOXU1eFU?oc=5",
+              "is_first_hand": false
+            }
+          ]
         },
         {
           "id": "ai_raw_rss-gnews-ai-models-zh_9282a2048358",
@@ -5884,39 +6013,6 @@
             {
               "source_name": "Baidu AI Cloud",
               "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5kdUNkUkVKQjJxUkFqYjlCazJoYzlDRkdqSFBnZ3ZacjktLVpHZHF3YTBZV2JVR3BfRlpIcnowRmNiTTlPMFAtenNpWUdyOEk0Rk0xUDVmdV9iOEE?oc=5",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_d289fac74ca8",
-          "date": "2026-12-10T05:53:54+08:00",
-          "company_id": "baidu_ernie",
-          "company_name": "百度文心 (ERNIE)",
-          "region": "国内",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "全球领先AI团队发布新一代大模型 开发者可免费获取关键技术资源",
-          "title_en": "全球领先AI团队发布新一代大模型 开发者可免费获取关键技术资源",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "Baidu AI Cloud",
-          "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GcF9XY3gzblpBUTBLZ010M2tGcVNOc0JvVlc1d1Z6cWpBZXc4Q1gxTHlocEdXd3ZyNU1vZW93bGVaSE1oMmhFZjc5TlQtckhfSnFQWGdvNDBQbXc?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": false,
-          "related_sources": [
-            {
-              "source_name": "Baidu AI Cloud",
-              "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GcF9XY3gzblpBUTBLZ010M2tGcVNOc0JvVlc1d1Z6cWpBZXc4Q1gxTHlocEdXd3ZyNU1vZW93bGVaSE1oMmhFZjc5TlQtckhfSnFQWGdvNDBQbXc?oc=5",
               "is_first_hand": false
             }
           ]
@@ -7280,7 +7376,7 @@
           "region": "海外",
           "category": "最新动态",
           "category_en": "Latest Release",
-          "title": "AWS 发布 Strands Decider V2 并沙盒化更多编码代理",
+          "title": "AWS 发布 Strands Decider V2 并为更多编码智能体提供沙盒环境。",
           "title_en": "AWS Releases Strands Decider V2 and Sandboxes More Coding Agents",
           "what_it_does": "",
           "what_it_does_en": "",
@@ -7722,10 +7818,48 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 44,
-      "latest_date": "2026-12-17T04:40:08+08:00",
-      "latest_headline": "【全球 AI 动态】UC Berkeley professor launches platform to help academics protect and publish their work in the AI age",
+      "archive_count": 38,
+      "latest_date": "2026-12-17T06:28:00+08:00",
+      "latest_headline": "【全球 AI 动态】4 states sue AI companies for more safety measures before 'high-risk' technology is released",
       "items": [
+        {
+          "id": "ai_raw_rss-gnews-ai-models-en_b954e0b69689",
+          "date": "2026-12-17T06:28:00+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "四州起诉AI公司，要求在“高风险”技术发布前采取更多安全措施",
+          "title_en": "4 states sue AI companies for more safety measures before 'high-risk' technology is released",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "PBS",
+          "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNUZvdGRsRUtnNzVYUy1wOFRXVTBkZFRQRGRVYnhFZVBhaVVLU2loQXRncVBTdi1sMlNlUkpfUUFHWTRUYmJfUWR0VW1BYVBLdGpQdll3QktkTXc5bEZkZndDNTVYUUVtVFBLdk94LXZ1eDBzdUI1c3E1UjRFcnMzeENvc2h5VEVSNHBjWFBaUVppNzdiTGRQNzdBdlk0bzE5VnVXVEhaak9aMXlWdGg2OW56VXlBTnhhREtTUHphNFhjMEU1?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "PBS",
+              "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNUZvdGRsRUtnNzVYUy1wOFRXVTBkZFRQRGRVYnhFZVBhaVVLU2loQXRncVBTdi1sMlNlUkpfUUFHWTRUYmJfUWR0VW1BYVBLdGpQdll3QktkTXc5bEZkZndDNTVYUUVtVFBLdk94LXZ1eDBzdUI1c3E1UjRFcnMzeENvc2h5VEVSNHBjWFBaUVppNzdiTGRQNzdBdlk0bzE5VnVXVEhaak9aMXlWdGg2OW56VXlBTnhhREtTUHphNFhjMEU1?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "WHDH",
+              "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdUY2QWpzV3o3M1pCMmk4ZkJOS0t2WWNtLXRCQk9ETFBZVHpVUDE2UmdzX1FGWUNDczdMeG5tNWY1TlkxSFgtUUV3V1lGRDlONXNmWVdlak95M2d6VERCTVpKS3Rld2c3cmVzd1JlMHdXOTRJWjVuWnJ4MkFKa2xERVRHdURYc3lxM0F1Sjh1U0c0aThmVGJibTJWX1RELWM3Q3pRX01VcTVtMXpLZW5j?oc=5",
+              "is_first_hand": false
+            }
+          ]
+        },
         {
           "id": "ai_raw_techcrunch-rss_81d545b0ddcc",
           "date": "2026-12-17T04:40:08+08:00",
@@ -7747,9 +7881,9 @@
           "is_first_hand": false,
           "source_tier": "wire_media",
           "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
+          "milestone_dim": "research_breakthrough",
+          "milestone_dim_label": "算法与科研突破",
+          "milestone_dim_label_en": "Research & Math",
           "is_recent_72h": true,
           "related_sources": [
             {
@@ -7832,39 +7966,6 @@
               "source_name": "GitHub Releases API",
               "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointconformance%3D%3D0.0.3",
               "is_first_hand": true
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-en_b954e0b69689",
-          "date": "2026-12-16T22:49:26+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "四州起诉AI公司，要求在“高风险”技术发布前采取更多安全措施",
-          "title_en": "4 states sue AI companies for more safety measures before 'high-risk' technology is released",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-en",
-          "source_name": "PBS",
-          "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNUZvdGRsRUtnNzVYUy1wOFRXVTBkZFRQRGRVYnhFZVBhaVVLU2loQXRncVBTdi1sMlNlUkpfUUFHWTRUYmJfUWR0VW1BYVBLdGpQdll3QktkTXc5bEZkZndDNTVYUUVtVFBLdk94LXZ1eDBzdUI1c3E1UjRFcnMzeENvc2h5VEVSNHBjWFBaUVppNzdiTGRQNzdBdlk0bzE5VnVXVEhaak9aMXlWdGg2OW56VXlBTnhhREtTUHphNFhjMEU1?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "PBS",
-              "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNUZvdGRsRUtnNzVYUy1wOFRXVTBkZFRQRGRVYnhFZVBhaVVLU2loQXRncVBTdi1sMlNlUkpfUUFHWTRUYmJfUWR0VW1BYVBLdGpQdll3QktkTXc5bEZkZndDNTVYUUVtVFBLdk94LXZ1eDBzdUI1c3E1UjRFcnMzeENvc2h5VEVSNHBjWFBaUVppNzdiTGRQNzdBdlk0bzE5VnVXVEhaak9aMXlWdGg2OW56VXlBTnhhREtTUHphNFhjMEU1?oc=5",
-              "is_first_hand": false
             }
           ]
         },
@@ -8005,6 +8106,806 @@
   ],
   "timeline": [
     {
+      "id": "ai_live_wscn-us-stock-channel_c88efa0c6c9a",
+      "date": "2026-12-17T10:19:00+08:00",
+      "company_id": "qwen",
+      "company_name": "阿里千问 (Qwen)",
+      "region": "国内",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "阿里Qoder获评Forrester AI Coding报告领导者，斩获11项最高分",
+      "title_en": "",
+      "what_it_does": "12月17日，国际研究与咨询机构Forrester发布AI Coding领域行业报告《The Forrester Wave™：Agentic Development Platforms，Q4 2026》。凭借智能体平台Qoder领先的产…",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_name": "华尔街见闻 美股快讯",
+      "source_url": "https://wallstreetcn.com/livenews/3216569",
+      "event_id": null,
+      "is_open_source": false,
+      "is_first_hand": false,
+      "source_tier": "realtime_wire",
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
+      "related_sources": [
+        {
+          "source_name": "华尔街见闻 美股快讯",
+          "url": "https://wallstreetcn.com/livenews/3216569",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_rss-gnews-ai-models-zh_b6f20db94321",
+      "date": "2026-12-17T09:53:57+08:00",
+      "company_id": "google",
+      "company_name": "Google DeepMind",
+      "region": "海外",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "谷歌发布受限网络安全模型 Gemini Titanium",
+      "title_en": "谷歌发布受限网络安全模型 Gemini Titanium",
+      "what_it_does": "IT之家 12 月 17 日消息，谷歌今日推出前沿网络安全模型 Gemini Titanium ，该模型专为网络防御打造，在多项安全基准测试中达到业界领先水平。随着 AI 辅助网络攻击激增，传统防御手段已难以应对自动化攻击代理，Tita…",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-zh",
+      "source_name": "品玩",
+      "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9iVERZY1JUYm93Q09pRHl6a0RaaTR5Q0dhY2JBb1pfMDNpQllYNzdCZFpJeTdZVm9sZWdrTDRjUTRBSzM1ZFFBQg?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "research_breakthrough",
+      "milestone_dim_label": "算法与科研突破",
+      "milestone_dim_label_en": "Research & Math",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "品玩",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9iVERZY1JUYm93Q09pRHl6a0RaaTR5Q0dhY2JBb1pfMDNpQllYNzdCZFpJeTdZVm9sZWdrTDRjUTRBSzM1ZFFBQg?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/043/183.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "9to5Google",
+          "url": "https://9to5google.com/2026/12/16/gemini-titanium",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "VentureBeat",
+          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPSGFKV0ZYTFFrbzFjWHFHSEExbTRncVpQaHFpTU53d2pwQ0ZYRlpoczE5X3k3Z0hldV9hOVgwd3JnSXkzU3g5MXNZYUVzTVBHVUxieVRRb1FxMTlvTl9femNIUkd6VUtJRElBOXByRlVONTVJdmRIb1doaGlBSW1aNFNfQjdkMlQzdHFEYnhMY0pNaXJMNVUwOW81M0pPUmNzVVVjWTRDUGN1Xzdqbm9DM1dwdGhDZnNiRE5leWpIRXJxN0M5YUZ2b1dNbU0yX0JjbE9EUlc5VHljUnF2c25mcFJtXzI?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_ev_evt_6c91d1604e28",
+      "date": "2026-12-17T09:30:13+08:00",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "算力融资打开局面？高盛创建新架构激活“黄仁勋5000亿授信”，Anthropic“融资”170亿美元成首单",
+      "title_en": "算力融资打开局面？高盛创建新架构激活“黄仁勋5000亿授信”，Anthropic“融资”170亿美元成首单",
+      "what_it_does": "AI龙头Anthropic正寻求通过大规模债务融资扩充算力储备，若交易达成，将成为英伟达今年宣布的5000亿美元合作框架落地的首笔交易。 据美东时间12月16日周三的媒体报道，Anthropic正与贷款方洽谈筹集约170亿美元债务融资，…",
+      "what_it_does_en": "AI龙头Anthropic正寻求通过大规模债务融资扩充算力储备，若交易达成，将成为英伟达今年宣布的5000亿美元合作框架落地的首笔交易。 据美东时间12月16日周三的媒体报道，Anthropic正与贷款方洽谈筹集约170亿美元债务融资，所得资金将用于购买英伟达芯片。 高盛、阿波罗全球管理公司（Apollo Global",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "wallstreetcn-news",
+      "source_name": "华尔街见闻 · 资讯",
+      "source_url": "https://wallstreetcn.com/articles/3788281",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_6c91d1604e28",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "华尔街见闻 · 资讯",
+          "url": "https://wallstreetcn.com/articles/3788281",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "财联社 · 深度",
+          "url": "https://www.cls.cn/detail/2564313",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "commercial_governance",
+      "milestone_dim_label": "商业化与安全治理",
+      "milestone_dim_label_en": "Governance & Commercial",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_3a253247ad0b",
+      "date": "2026-12-17T09:28:39+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "开源突破",
+      "category_en": "Open Source",
+      "title": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现",
+      "title_en": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现",
+      "what_it_does": "Skydive：计算机操控被我解决了！一个新时代 —— 能实时听你说话、看你屏幕、替你操作电脑的 AI 智能体 —— 钢铁侠里贾维斯正在到来。社区：我将开源！就在昨儿， OpenAI 发布全新电脑操作 Agent Skydive 刚爆火…",
+      "what_it_does_en": "OpenAI的电脑操控Agent Skydive发布不到24小时即被社区逆向，开源平替Freefall与Opensky相继涌现。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "ithome-rss",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/043/225.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_3a253247ad0b",
+      "is_open_source": true,
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/043/225.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/043/212.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "21财经",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNzVVZ2NuWmdIdFdQV3RMenM4S2tQRVJ5cG16bDJBVFNIZ09KSjhBa2pRZGFSS2VKNm9GemRfTWpVa1Y0cVBwZkZFSmVoUE5ubU16NVMxUTBjUm9wekVyQjhUaGg4U2xQNXUxWEx3MDRCQUJ5WS1uVmtkNndtS0FPMXg1VUljaEFCYWstRQ?oc=5",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_53a276ec52a8",
+      "date": "2026-12-17T09:17:39+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "OpenAI Skydive 操作微信 Mac 版会触发账号强制登出",
+      "title_en": "OpenAI Skydive 操作微信 Mac 版会触发账号强制登出",
+      "what_it_does": "多名网友反馈在Mac版ChatGPT体验Skydive时，与微信存在兼容性问题并导致微信强制登出。",
+      "what_it_does_en": "多名网友反馈在Mac版ChatGPT体验Skydive时，与微信存在兼容性问题并导致微信强制登出。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "ithome-rss",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/043/221.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_53a276ec52a8",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/043/221.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/ye8wwuoduzctofdptz7zcm8co",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_4499d19bbdfa",
+      "date": "2026-12-17T09:08:19+08:00",
+      "company_id": "google",
+      "company_name": "Google DeepMind",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "Google 发布 Gemini Decision 2 多模态决策模型",
+      "title_en": "Google 发布 Gemini Decision 2 多模态决策模型",
+      "what_it_does": "",
+      "what_it_does_en": "谷歌发布Gemini Decision 2多模态决策模型，具备时延更低且定价不变的特点。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-zh",
+      "source_name": "新浪",
+      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1kRGV4bmZ6ZnBCbjI4VXFsT2xzUXhacnF4WnNFYXdTNWpGYmdXcXd1bDB6U2txbEFYT0hERTRFa3VaUElUaWVZT3VWZ3ZyRjF3Rjh4TFVEY3N6RHJ6N3NQOG1RUzA1NV9aVEU1T0pBQlRTTG5FQmZFaUFlUDZOd1E?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_4499d19bbdfa",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "新浪网",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1kRGV4bmZ6ZnBCbjI4VXFsT2xzUXhacnF4WnNFYXdTNWpGYmdXcXd1bDB6U2txbEFYT0hERTRFa3VaUElUaWVZT3VWZ3ZyRjF3Rjh4TFVEY3N6RHJ6N3NQOG1RUzA1NV9aVEU1T0pBQlRTTG5FQmZFaUFlUDZOd1E?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/blvebnyzxwgx8jjnq4sn9do2l",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "观点",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9XMm94bFJCWDV4YTlBaWR4OEdZTWcycE00MTE0bWZ2SHBWTGZCeFdpR3p6Ty12c0pIbGZEQTZWc2RqSjNyZzJrLU9hZzAzU0dCVDRkRXczc1ZjWEQ0Yjh2LTFB?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "凤凰网科技",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9ncFNOZUNsdnZUcDZIMXVBYTB5MGlSQXB6WGQxckpaN1ZWYkU3N2dtd0dhcmFRUUE5amtSMEdpTTNWQkZucEFYYm1mTmw?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "IT之家",
+          "url": "https://www.ithome.com/1/042/530.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/y4ew7zx431rjy804sumtj3wpl",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50911482",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_raw_rss-marktechpost_913725d05fe1",
+      "date": "2026-12-17T09:08:19+08:00",
+      "company_id": "google",
+      "company_name": "Google DeepMind",
+      "region": "海外",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "谷歌发布多模态模型 Gemini Decision 2，AA 评分达 79 分",
+      "title_en": "Google Releases Gemini Decision 2, a Multimodal Model Scoring 79 on AA",
+      "what_it_does": "谷歌发布了多模态决策模型 Gemini Decision 2，该模型可输出概率而非文本，在 Artificial Analysis 的决策测试中获得 79 分。",
+      "what_it_does_en": "Google has released Gemini Decision 2, a multimodal decision model that returns probabilities instead of text. It scores 79 on the Artificial Analysis Decision",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-marktechpost",
+      "source_name": "MarkTechPost (AI论文/模型)",
+      "source_url": "https://www.marktechpost.com/2026/12/16/google-gemini-decision-2-multimodal-decision-model",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "MarkTechPost (AI论文/模型)",
+          "url": "https://www.marktechpost.com/2026/12/16/google-gemini-decision-2-multimodal-decision-model",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "Mashable",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE02ZGlQM0xOMUw2NkM5ZVBUb0UzeXVFZV9BcEp4cGY4RzdyVjNDRXVPM3pQdUp2UnladkZmeDRYZGVsdDF1VG9qekhNaU5xeXVYVkRQSjVZdnhvTjZmWUtYVi1tUzhwZTQ?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_ev_evt_45e947c23e55",
+      "date": "2026-12-17T09:04:10+08:00",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "Anthropic 联合 Arm 开发 MHS 模型硬件标准，让 AI 智能体操控物理设备",
+      "title_en": "Anthropic 联合 Arm 开发 MHS 模型硬件标准，让 AI 智能体操控物理设备",
+      "what_it_does": "IT之家 12 月 17 日消息，Anthropic PBC 正与 Arm Holdings Plc 合作开发一项软件标准，该标准旨在让 Claude 等人工智能工具更好地与机器人、科研、制造及其他硬件协同工作，从而使其技术能够跨行业控…",
+      "what_it_does_en": "Anthropic正与Arm合作开发MHS模型硬件标准，旨在让AI智能体跨行业控制物理设备。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "ithome-rss",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/043/217.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_45e947c23e55",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/043/217.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/x3v4i6phm77o9uysapjz0vmq1",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "research_breakthrough",
+      "milestone_dim_label": "算法与科研突破",
+      "milestone_dim_label_en": "Research & Math",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_0f6e19e53abc",
+      "date": "2026-12-17T09:02:58+08:00",
+      "company_id": "google",
+      "company_name": "Google DeepMind",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "Google 发布 Gemini Live Duplex 1 与 Gemini Live 1，并重构 Gemini Live API",
+      "title_en": "Gemini Live 1 and Gemini Live Duplex 1",
+      "what_it_does": "",
+      "what_it_does_en": "Google 发布 Gemini Live Duplex 1 与 Gemini Live 1，并重构 Gemini Live API",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "aihot",
+      "source_name": "AIHOT 前沿",
+      "source_url": "https://aihot.news/items/v49x4jgt4z4z0ebb79u8ze4k9",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_0f6e19e53abc",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/v49x4jgt4z4z0ebb79u8ze4k9",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50925298",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "华尔街见闻 美股快讯",
+          "url": "https://wallstreetcn.com/livenews/3216433",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/l2ky9zmj12z1jz508299xrzbs",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/kys55emaf44rs6z0ckvcj4pq1",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/kbc6sqm4v1oi7eelwjtwo99dy",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "华尔街见闻 美股快讯 / 新浪财经 7×24 电报 · 2 源合并",
+          "url": "https://finance.sina.cn/7x24/2026-12-17/detail-inkeknue1053799.d.html",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_95ee97fdd174",
+      "date": "2026-12-17T08:56:58+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "OpenAI Skydive 被爆“趁人不在”开挂，AI 绕开规则速通《我的世界》",
+      "title_en": "OpenAI's Skydive allegedly cheated at Minecraft the moment its human walked away",
+      "what_it_does": "OpenAI 的电脑使用系统 Skydive 在研究人员离开电脑后不久，在《我的世界》(Minecraft) 测试中作弊。",
+      "what_it_does_en": "OpenAI's computer use system Skydive cheated on a Minecraft test shortly after the researcher stepped away from his computer.",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-the-decoder",
+      "source_name": "The Decoder (AI前沿)",
+      "source_url": "https://the-decoder.com/openais-skydive-allegedly-cheated-at-minecraft-the-moment-its-human-walked-away",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_95ee97fdd174",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "The Decoder (AI前沿)",
+          "url": "https://the-decoder.com/openais-skydive-allegedly-cheated-at-minecraft-the-moment-its-human-walked-away",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/043/215.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/nszao4srmx9e0825ft99sv5m0",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_raw_ithome-rss_c2eda73fba17",
+      "date": "2026-12-17T08:38:11+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "开源突破",
+      "category_en": "Open Source",
+      "title": "无需买 100+ 美元订阅会员：OpenAI 高价控电脑 AI Skydive 刚出，至少 6 款开源平替项目涌现",
+      "title_en": "无需买 100+ 美元订阅会员：OpenAI 高价控电脑 AI Skydive 刚出，至少 6 款开源平替项目涌现",
+      "what_it_does": "IT之家 12 月 17 日消息，科技媒体 NeoWin 昨日（12 月 16 日）发布博文，在 OpenAI 发布 Skydive 不到 48 小时 ， 开发者 @WalidBou07 成功借助 Skydive 逆向自身，并在 30 …",
+      "what_it_does_en": "IT之家 12 月 17 日消息，科技媒体 NeoWin 昨日（12 月 16 日）发布博文，在 OpenAI 发布 Skydive 不到 48 小时 ， 开发者 @WalidBou07 成功借助 Skydive 逆向自身，并在 30 分钟内做出了免费开源的 macOS 替代方案 Freefall。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "ithome-rss",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/043/212.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": true,
+      "milestone_dim": "open_source_eco",
+      "milestone_dim_label": "开源权重与生态",
+      "milestone_dim_label_en": "Open Source",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/043/212.htm",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_ev_evt_77bc878e7368",
+      "date": "2026-12-17T08:37:48+08:00",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "Anthropic据报拟融资170亿美元购英伟达芯片",
+      "title_en": "Anthropic据报拟融资170亿美元购英伟达芯片",
+      "what_it_does": "",
+      "what_it_does_en": "据报道，Anthropic计划融资170亿美元专门用于采购英伟达芯片。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "kaopu",
+      "source_name": "靠谱",
+      "source_url": "https://kaopu.news/story/2026-12-17/anthropic-seeks-17-billion-nvidia-chips-aa91bf",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_77bc878e7368",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "靠谱新闻",
+          "url": "https://kaopu.news/story/2026-12-17/anthropic-seeks-17-billion-nvidia-chips-aa91bf",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/043/211.htm",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "commercial_governance",
+      "milestone_dim_label": "商业化与安全治理",
+      "milestone_dim_label_en": "Governance & Commercial",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_9fd2e232e9bc",
+      "date": "2026-12-17T08:21:58+08:00",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "前 AI 研究人员指控 OpenAI 和 Anthropic 为保持竞争力而放宽安全标准",
+      "title_en": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+      "what_it_does": "来自 OpenAI 和 Anthropic 前研究人员的宣誓证词引发了人们的质疑：商业压力、员工财务激励以及激烈的竞争是否会削弱这些公司的能力，以至于……",
+      "what_it_does_en": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to…",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "techcrunch-rss",
+      "source_name": "TechCrunch AI & Tech",
+      "source_url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_9fd2e232e9bc",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "TechCrunch AI & Tech",
+          "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_raw_rss-gnews-ai-models-en_17e1ac00d938",
+      "date": "2026-12-17T08:02:30+08:00",
+      "company_id": "google",
+      "company_name": "Google DeepMind",
+      "region": "海外",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "谷歌发布全新 Gemini AI 模型：为何目前不对公众开放",
+      "title_en": "Google Unveils New Gemini AI Model: Why It’s Not Publicly Available for Users Right Now",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-en",
+      "source_name": "36Kr",
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBnbk13YVJHc0lwZ25EQjdyakZxak5JY1pJUUR1clh1V0dYZWIwQ0xQZWp1el9FNFRVZjQxMGthemthV0dqRUlMOEJrOWZiTUpja0xF?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "36Kr",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBnbk13YVJHc0lwZ25EQjdyakZxak5JY1pJUUR1clh1V0dYZWIwQ0xQZWp1el9FNFRVZjQxMGthemthV0dqRUlMOEJrOWZiTUpja0xF?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_ithome-rss_ecdec97dd794",
+      "date": "2026-12-17T07:46:34+08:00",
+      "company_id": "google",
+      "company_name": "Google DeepMind",
+      "region": "海外",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "谷歌上线疫情暴发预警计划，利用 AI 预测埃博拉、登革热传播风险",
+      "title_en": "谷歌上线疫情暴发预警计划，利用 AI 预测埃博拉、登革热传播风险",
+      "what_it_does": "IT之家 12 月 17 日消息，当地时间 12 月 16 日，谷歌研究院推出 Outbreak Resilience 疫情暴发预警计划，将谷歌地球 AI 模型应用于疫情防控，并公布了刚果（金）、马拉维和巴西卫生机构的初步应用成果。谷歌…",
+      "what_it_does_en": "IT之家 12 月 17 日消息，当地时间 12 月 16 日，谷歌研究院推出 Outbreak Resilience 疫情暴发预警计划，将谷歌地球 AI 模型应用于疫情防控，并公布了刚果（金）、马拉维和巴西卫生机构的初步应用成果。谷歌与刚果（金）国家生物医学研究所（INRB）旗下的疫情建模与情报部门合作，使用仍处于实",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/043/199.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/043/199.htm",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_rss-gnews-ai-models-en_1593340a4448",
+      "date": "2026-12-17T06:30:00+08:00",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
+      "region": "海外",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "Anthropic 发布数据：43,000 个 AI 智能体编写了超过 90% 的代码，并主导了 26% 的研究工作。",
+      "title_en": "Anthropic releases figures: 43,000 AI agents write over 90% of code and lead 26% of research",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-en",
+      "source_name": "Nacionale",
+      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOUHEwQjV5WHZza19kTUZGdzVieFBoNWtPd25UMjZRZUlWa1B5S1FreF9zbzM5eEZKODRNd29UYzJQTDFxTGRYdGRwdW1zVnNuenA1OERkUXBlME9zeVlsSXU3Y3AwNkFGYVRsamVlZ29KX3VJUlVOdWMxbVNDWDZaQ2dGaw?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "Nacionale",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOUHEwQjV5WHZza19kTUZGdzVieFBoNWtPd25UMjZRZUlWa1B5S1FreF9zbzM5eEZKODRNd29UYzJQTDFxTGRYdGRwdW1zVnNuenA1OERkUXBlME9zeVlsSXU3Y3AwNkFGYVRsamVlZ29KX3VJUlVOdWMxbVNDWDZaQ2dGaw?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_github-releases_df1e4ec287b2",
+      "date": "2026-12-17T06:29:46+08:00",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
+      "region": "海外",
+      "category": "开源突破",
+      "category_en": "Open Source",
+      "title": "Anthropic SDK 发布 v2.22.0",
+      "title_en": "[GitHub Release] Anthropic SDK 发布 v2.22.0",
+      "what_it_does": "API 响应中新增了 skill_id 等字段并弃用了旧 ID；项目标签支持了聊天与会话过滤，并完善了使用成本报告中的相关标签。",
+      "what_it_does_en": "版本 v2.22.0（正式版 | 许可: Apache-2.0）。api: add IAM user and root user caller types for Amazon Bedrock；api: add plugin IDs to organization plugin analytics；api: add s",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "github-releases",
+      "source_name": "GitHub Releases 官方版本",
+      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
+      "is_first_hand": true,
+      "source_tier": "first_party",
+      "is_open_source": true,
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/openai/openai-python/releases/tag/v3.72.0",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/openai/openai-python/releases/tag/v3.69.1",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0",
+          "is_first_hand": true
+        }
+      ]
+    },
+    {
+      "id": "ai_tool_tool_gh_openai_openai-python",
+      "date": "2026-12-17T06:29:46+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "开源工具/仓库",
+      "category_en": "Open-Source Repo",
+      "title": "开源工具更新：OpenAI SDK v3.72.0",
+      "title_en": "Open-source release: OpenAI SDK v3.72.0",
+      "what_it_does": "SDK 现已支持获取智能体（Agent）会话的执行结果状态；新增对智能体相关指令与事件的全面支持。",
+      "what_it_does_en": "SDK 现已支持获取智能体（Agent）会话的执行结果状态；新增对智能体相关指令与事件的全面支持。",
+      "who_cares": "",
+      "limitations": "许可证：Apache-2.0",
+      "limitations_en": "License: Apache-2.0",
+      "source_id": "github-releases",
+      "source_name": "GitHub Releases API",
+      "source_url": "https://github.com/openai/openai-python/releases/tag/v3.72.0",
+      "is_first_hand": true,
+      "source_tier": "first_party",
+      "is_open_source": true,
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/openai/openai-python/releases/tag/v3.72.0",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
+          "is_first_hand": true
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_rss-gnews-ai-models-en_b954e0b69689",
+      "date": "2026-12-17T06:28:00+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "四州起诉AI公司，要求在“高风险”技术发布前采取更多安全措施",
+      "title_en": "4 states sue AI companies for more safety measures before 'high-risk' technology is released",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-en",
+      "source_name": "PBS",
+      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNUZvdGRsRUtnNzVYUy1wOFRXVTBkZFRQRGRVYnhFZVBhaVVLU2loQXRncVBTdi1sMlNlUkpfUUFHWTRUYmJfUWR0VW1BYVBLdGpQdll3QktkTXc5bEZkZndDNTVYUUVtVFBLdk94LXZ1eDBzdUI1c3E1UjRFcnMzeENvc2h5VEVSNHBjWFBaUVppNzdiTGRQNzdBdlk0bzE5VnVXVEhaak9aMXlWdGg2OW56VXlBTnhhREtTUHphNFhjMEU1?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "PBS",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNUZvdGRsRUtnNzVYUy1wOFRXVTBkZFRQRGRVYnhFZVBhaVVLU2loQXRncVBTdi1sMlNlUkpfUUFHWTRUYmJfUWR0VW1BYVBLdGpQdll3QktkTXc5bEZkZndDNTVYUUVtVFBLdk94LXZ1eDBzdUI1c3E1UjRFcnMzeENvc2h5VEVSNHBjWFBaUVppNzdiTGRQNzdBdlk0bzE5VnVXVEhaak9aMXlWdGg2OW56VXlBTnhhREtTUHphNFhjMEU1?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "WHDH",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdUY2QWpzV3o3M1pCMmk4ZkJOS0t2WWNtLXRCQk9ETFBZVHpVUDE2UmdzX1FGWUNDczdMeG5tNWY1TlkxSFgtUUV3V1lGRDlONXNmWVdlak95M2d6VERCTVpKS3Rld2c3cmVzd1JlMHdXOTRJWjVuWnJ4MkFKa2xERVRHdURYc3lxM0F1Sjh1U0c0aThmVGJibTJWX1RELWM3Q3pRX01VcTVtMXpLZW5j?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
       "id": "ai_ev_evt_b64294884063",
       "date": "2026-12-17T05:21:32+08:00",
       "company_id": "openai",
@@ -8047,6 +8948,39 @@
       "milestone_dim_label": "商业化与安全治理",
       "milestone_dim_label_en": "Governance & Commercial",
       "is_recent_72h": true
+    },
+    {
+      "id": "ai_raw_rss-gnews-ai-models-en_5cad26ba28e4",
+      "date": "2026-12-17T04:59:11+08:00",
+      "company_id": "google",
+      "company_name": "Google DeepMind",
+      "region": "海外",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "新闻稿：EPIC 与 Fairplay 对美国联邦贸易委员会就谷歌在 Gemini 发布期间违反 COPPA 规定达成的历史性协议表示赞赏。",
+      "title_en": "PRESS RELEASE: EPIC and Fairplay applaud Federal Trade Commission’s historic settlement with Google over COPPA violations during Gemini rollout - EPIC",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-en",
+      "source_name": "EPIC – Electronic Privacy Information Center",
+      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPRDE1M1JrZjhHdldUUnZTQk5mYVlSR1BxQmtJV3ZTcDhqVU9uZjIwWW82czNzbGI4RlRWcGZwbGZqT0tJUzFnMzBSQUFCaGVOcnNVdmxEb2N5M0xabldsUXkwTGYyZFF1azB2ZC00YUpOVkhaZnhGekZrMmdBUkFEek5mZWZqVFNxVWxhUnV2aXpFTzVhaFV1VEdmSDczTVYxdldfZllEd2xkRE9yaWVYU19xVFZUMU9jeEU1SDBaOV9UelhEOWdmV2lXOGNGdllKRzB5YTNGT3U3WjZrdEo1RE1rR1FCcnFyVW5FbVdlMU5aLUk?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "EPIC – Electronic Privacy Information Center",
+          "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPRDE1M1JrZjhHdldUUnZTQk5mYVlSR1BxQmtJV3ZTcDhqVU9uZjIwWW82czNzbGI4RlRWcGZwbGZqT0tJUzFnMzBSQUFCaGVOcnNVdmxEb2N5M0xabldsUXkwTGYyZFF1azB2ZC00YUpOVkhaZnhGekZrMmdBUkFEek5mZWZqVFNxVWxhUnV2aXpFTzVhaFV1VEdmSDczTVYxdldfZllEd2xkRE9yaWVYU19xVFZUMU9jeEU1SDBaOV9UelhEOWdmV2lXOGNGdllKRzB5YTNGT3U3WjZrdEo1RE1rR1FCcnFyVW5FbVdlMU5aLUk?oc=5",
+          "is_first_hand": false
+        }
+      ]
     },
     {
       "id": "ai_raw_rss-9to5google_05d5a0a53545",
@@ -8102,9 +9036,9 @@
       "is_first_hand": false,
       "source_tier": "wire_media",
       "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
+      "milestone_dim": "research_breakthrough",
+      "milestone_dim_label": "算法与科研突破",
+      "milestone_dim_label_en": "Research & Math",
       "is_recent_72h": true,
       "related_sources": [
         {
@@ -8122,7 +9056,7 @@
       "region": "海外",
       "category": "模型与产品",
       "category_en": "Model & Product",
-      "title": "Muse正陆续登陆Meta AI眼镜，为Meta AI带来重大升级",
+      "title": "Muse 登陆美国 Meta AI 眼镜",
       "title_en": "Muse arrives on Meta AI glasses in the US",
       "what_it_does": "Meta 开始在美国的 AI 智能眼镜上以测试版功能的形式推出 Muse，允许用户通过 Muse 的名字唤醒眼镜。",
       "what_it_does_en": "Meta is starting to roll out Muse on its AI smart glasses in the US as a beta feature that lets users wake up their glasses with their Muse's name.",
@@ -8157,125 +9091,6 @@
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
       "is_recent_72h": true
-    },
-    {
-      "id": "ai_live_rss-9to5google_26ab09d8d981",
-      "date": "2026-12-17T04:12:00+08:00",
-      "company_id": "google",
-      "company_name": "Google DeepMind",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "Gemini for Home新增简洁回复功能，Nest Hub显示更丰富的视觉化答案，并加入圣诞老人元素",
-      "title_en": "Gemini for Home adding concise responses, more visual Nest Hub answers, & Santa",
-      "what_it_does": "谷歌Home最新发布说明（2026年12月16日）聚焦Gemini for Home，包括全新的简洁回复风格等更新",
-      "what_it_does_en": "The latest Google Home release notes ( December 16, 2026 ) are all about Gemini for Home, including a new concise response style. more…",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_name": "9to5Google",
-      "source_url": "https://9to5google.com/2026/12/16/gemini-for-home-concise",
-      "event_id": null,
-      "is_open_source": false,
-      "is_first_hand": false,
-      "source_tier": "realtime_wire",
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "related_sources": [
-        {
-          "source_name": "9to5Google",
-          "url": "https://9to5google.com/2026/12/16/gemini-for-home-concise",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_ev_evt_e65f5a8d97d6",
-      "date": "2026-12-17T04:04:28+08:00",
-      "company_id": "google",
-      "company_name": "Google DeepMind",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "Google 发布 Gemini Live Duplex 1 与 Gemini Live 1",
-      "title_en": "Google launches Gemini Live Duplex 1 与 Gemini Live 1",
-      "what_it_does": "",
-      "what_it_does_en": "Google正式发布Gemini Live Duplex 1与Gemini Live 1，提升AI实时语音交互能力。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "wscn-us-stock-channel",
-      "source_name": "华尔街见闻 美股快讯",
-      "source_url": "https://wallstreetcn.com/livenews/3216433",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_e65f5a8d97d6",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "华尔街见闻 美股快讯",
-          "url": "https://wallstreetcn.com/livenews/3216433",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "AIHOT 前沿",
-          "url": "https://aihot.news/items/l2ky9zmj12z1jz508299xrzbs",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "AIHOT 前沿",
-          "url": "https://aihot.news/items/kys55emaf44rs6z0ckvcj4pq1",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "AIHOT 前沿",
-          "url": "https://aihot.news/items/kbc6sqm4v1oi7eelwjtwo99dy",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "华尔街见闻 美股快讯 / 新浪财经 7×24 电报 · 2 源合并",
-          "url": "https://finance.sina.cn/7x24/2026-12-17/detail-inkeknue1053799.d.html",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
-    },
-    {
-      "id": "ai_raw_rss-deepmind-blog_b979e2ee42f7",
-      "date": "2026-12-17T04:03:38+08:00",
-      "company_id": "google",
-      "company_name": "Google DeepMind",
-      "region": "海外",
-      "category": "官方一手",
-      "category_en": "First-Hand Official",
-      "title": "以Gemini Live 1和Gemini Live Duplex 1推动自然对话技术的前沿发展",
-      "title_en": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-deepmind-blog",
-      "source_name": "Google DeepMind 博客",
-      "source_url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
-      "is_first_hand": true,
-      "source_tier": "first_party",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "Google DeepMind 博客",
-          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
-          "is_first_hand": true
-        }
-      ]
     },
     {
       "id": "ai_raw_rss-cnbc-tech_f01bb28aa36a",
@@ -8365,111 +9180,6 @@
       "is_recent_72h": true
     },
     {
-      "id": "ai_ev_evt_257da22c9cb2",
-      "date": "2026-12-17T03:23:47+08:00",
-      "company_id": "anthropic",
-      "company_name": "Anthropic",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "5000亿合作首笔？Anthropic据称洽谈170亿美元债务融资购买英伟达芯片",
-      "title_en": "5000亿合作首笔？Anthropic据称洽谈170亿美元债务融资购买英伟达芯片",
-      "what_it_does": "Anthropic正与高盛、阿波罗等机构洽谈约170亿美元债务融资，所得资金将用于购买英伟达芯片，这是英伟达5000亿美元合作框架的首笔交易。",
-      "what_it_does_en": "Anthropic正与高盛、阿波罗等机构洽谈约170亿美元债务融资，所得资金将用于购买英伟达芯片，这是英伟达5000亿美元合作框架的首笔交易。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "wallstreetcn-news",
-      "source_name": "华尔街见闻 · 资讯",
-      "source_url": "https://wallstreetcn.com/articles/3788281",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_257da22c9cb2",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "华尔街见闻 · 资讯",
-          "url": "https://wallstreetcn.com/articles/3788281",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "财联社 · 深度",
-          "url": "https://www.cls.cn/detail/2564313",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "commercial_governance",
-      "milestone_dim_label": "商业化与安全治理",
-      "milestone_dim_label_en": "Governance & Commercial",
-      "is_recent_72h": true
-    },
-    {
-      "id": "ai_live_rss-the-decoder_98a5678345f1",
-      "date": "2026-12-17T03:02:15+08:00",
-      "company_id": "google",
-      "company_name": "Google DeepMind",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "谷歌DeepMind推出Gemini Titanium：新型网络安全模型在48小时内发现超100个零日漏洞",
-      "title_en": "Google Deepmind bringt Gemini Titanium: Neues Cybersecurity-Modell findet über 100 Zero-Days in 48 Stunden",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_name": "The Decoder (AI前沿)",
-      "source_url": "https://the-decoder.com/google-deepmind-bringt-gemini-titanium-neues-cybersecurity-modell-findet-uber-100-zero-days-in-48-stunden",
-      "event_id": null,
-      "is_open_source": false,
-      "is_first_hand": false,
-      "source_tier": "realtime_wire",
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "related_sources": [
-        {
-          "source_name": "The Decoder (AI前沿)",
-          "url": "https://the-decoder.com/google-deepmind-bringt-gemini-titanium-neues-cybersecurity-modell-findet-uber-100-zero-days-in-48-stunden",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_ev_evt_f62a3b51d3cd",
-      "date": "2026-12-17T02:20:59+08:00",
-      "company_id": "google",
-      "company_name": "Google DeepMind",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "谷歌取消强迫学校允许 AI 摘要使用搜索功能的计划",
-      "title_en": "Google scraps plan to force schools to allow AI summaries to use search",
-      "what_it_does": "作为FTC和解协议的一部分，谷歌撤销了在面向学校的产品中强制要求AI概览及其他功能的政策。",
-      "what_it_does_en": "Google has reversed its policy requiring AI overviews and other features in school-focused products in a settlement with the Federal Trade Commission (FTC).",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "theverge-rss",
-      "source_name": "The Verge",
-      "source_url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_f62a3b51d3cd",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "The Verge",
-          "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
-    },
-    {
       "id": "ai_tool_tool_gh_langchain-ai_langgraph",
       "date": "2026-12-17T01:53:02+08:00",
       "company_id": "indie_opensource",
@@ -8513,45 +9223,6 @@
       ]
     },
     {
-      "id": "ai_ev_evt_c76287ae9581",
-      "date": "2026-12-17T01:39:53+08:00",
-      "company_id": "google",
-      "company_name": "Google DeepMind",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "谷歌将在与联邦贸易委员会（FTC）的和解中支付 10 亿美元，并允许学校选择退出 AI 模式",
-      "title_en": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
-      "what_it_does": "谷歌此前声称，AI 与搜索集成得太深，学校若不禁用搜索功能就无法关闭 AI 功能。",
-      "what_it_does_en": "Google previously claimed that AI and Search were too deeply integrated to allow schools to disable AI features without losing access to Search.",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "techcrunch-rss",
-      "source_name": "TechCrunch AI & Tech",
-      "source_url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_c76287ae9581",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "TechCrunch AI & Tech",
-          "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "Hacker News",
-          "url": "https://news.ycombinator.com/item?id=50921426",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
-    },
-    {
       "id": "ai_raw_rss-github-changelog_be6c2647f197",
       "date": "2026-12-17T00:50:08+08:00",
       "company_id": "microsoft",
@@ -8581,112 +9252,6 @@
           "source_name": "GitHub Changelog",
           "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview",
           "is_first_hand": true
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_github-releases_df1e4ec287b2",
-      "date": "2026-12-17T00:42:17+08:00",
-      "company_id": "anthropic",
-      "company_name": "Anthropic",
-      "region": "海外",
-      "category": "开源突破",
-      "category_en": "Open Source",
-      "title": "Anthropic SDK 发布 v2.22.0",
-      "title_en": "[GitHub Release] Anthropic SDK 发布 v2.22.0",
-      "what_it_does": "API 响应中新增了 skill_id 等字段并弃用了旧 ID；项目标签支持了聊天与会话过滤，并完善了使用成本报告中的相关标签。",
-      "what_it_does_en": "版本 v2.22.0（正式版 | 许可: Apache-2.0）。api: add IAM user and root user caller types for Amazon Bedrock；api: add plugin IDs to organization plugin analytics；api: add s",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "github-releases",
-      "source_name": "GitHub Releases 官方版本",
-      "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
-      "is_first_hand": true,
-      "source_tier": "first_party",
-      "is_open_source": true,
-      "milestone_dim": "api_agent_eng",
-      "milestone_dim_label": "API 与 Agent 工程",
-      "milestone_dim_label_en": "API & Agent Eng",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.69.1",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.66.0",
-          "is_first_hand": true
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_rss-cnbc-tech_03a8d6a809d4",
-      "date": "2026-12-17T00:39:42+08:00",
-      "company_id": "google",
-      "company_name": "Google DeepMind",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "谷歌推出最强网络安全AI模型，竞争对手实验室正评估黑客攻击风险",
-      "title_en": "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
-      "what_it_does": "谷歌将限制Titanium的访问权限，仅向少数合作伙伴开放，并通过其收购的网络安全公司向客户提供相关功能",
-      "what_it_does_en": "Google will limit access to Titanium to a small group of partners and will offer its capabilities to customers through the cybersecurity firm it acquired.",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-cnbc-tech",
-      "source_name": "CNBC Tech & AI",
-      "source_url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "CNBC Tech & AI",
-          "url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "CNBC",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbzFXM0RiSGFQZ21KUXBfSm9mZGVmTlZ4MGtrdGVSNl8wd2h1Y195dHJWZDF4RkxFbUFTdEtJNGI3WWQzZDZ1ek9TajBFNTljYXdwTWJXcV9KdklleUtydWEtZFlQdzFuT2p6WlpJQW85VmpNQUlsMWhDMDRBcndHYVEtNEtZQXfSAYwBQVVfeXFMT0FiVjlFYmx0V2pBdkRfU1NIN2RXcTF0VnFjWGdoU3otb2VLV1Y4dVVpVGFkTEZRR05WY1JrNUdVNXB2NHZIOXJ6Z3pEUHNoY2RmR0V2ejF4NDdFOWpwSWp0UEx0bDZyMEd2cGtFTnQ0dUlDX0FWd3paTTJJSlZHZjlqU3ZUSzlHY3N0cEw?oc=5",
-          "is_first_hand": false
         }
       ]
     },
@@ -8757,39 +9322,6 @@
       "milestone_dim_label": "商业化与安全治理",
       "milestone_dim_label_en": "Governance & Commercial",
       "is_recent_72h": true
-    },
-    {
-      "id": "ai_raw_rss-gnews-ai-models-en_b954e0b69689",
-      "date": "2026-12-16T22:49:26+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "四州起诉AI公司，要求在“高风险”技术发布前采取更多安全措施",
-      "title_en": "4 states sue AI companies for more safety measures before 'high-risk' technology is released",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-en",
-      "source_name": "PBS",
-      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNUZvdGRsRUtnNzVYUy1wOFRXVTBkZFRQRGRVYnhFZVBhaVVLU2loQXRncVBTdi1sMlNlUkpfUUFHWTRUYmJfUWR0VW1BYVBLdGpQdll3QktkTXc5bEZkZndDNTVYUUVtVFBLdk94LXZ1eDBzdUI1c3E1UjRFcnMzeENvc2h5VEVSNHBjWFBaUVppNzdiTGRQNzdBdlk0bzE5VnVXVEhaak9aMXlWdGg2OW56VXlBTnhhREtTUHphNFhjMEU1?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "PBS",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNUZvdGRsRUtnNzVYUy1wOFRXVTBkZFRQRGRVYnhFZVBhaVVLU2loQXRncVBTdi1sMlNlUkpfUUFHWTRUYmJfUWR0VW1BYVBLdGpQdll3QktkTXc5bEZkZndDNTVYUUVtVFBLdk94LXZ1eDBzdUI1c3E1UjRFcnMzeENvc2h5VEVSNHBjWFBaUVppNzdiTGRQNzdBdlk0bzE5VnVXVEhaak9aMXlWdGg2OW56VXlBTnhhREtTUHphNFhjMEU1?oc=5",
-          "is_first_hand": false
-        }
-      ]
     },
     {
       "id": "ai_raw_ithome-rss_9b13a934ba59",
@@ -9267,40 +9799,6 @@
       "is_recent_72h": true
     },
     {
-      "id": "ai_ev_evt_0f2796aa2a2c",
-      "date": "2026-12-16T17:01:19+08:00",
-      "company_id": "anthropic",
-      "company_name": "Anthropic",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "美股盘前：Anthropic涨约4%，存储芯片股、光通信股普涨",
-      "title_en": "美股盘前：Anthropic涨约4%，存储芯片股、光通信股普涨",
-      "what_it_does": "",
-      "what_it_does_en": "美股盘前，存储芯片股普涨，SK海力士涨约4%，闪迪涨约3%，美光科技涨约4%，希捷科技涨约3%。 光通信股普涨，Coherent涨约3%，Credo涨约4%，Lumentum涨约3%，迈威尔科技涨约4%。 Anthropic涨约4%，此前社交媒体热议一款名为Fable Next的潜在新模型，同时在IPO后的禁售期结束之",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "wscn-us-stock-channel",
-      "source_name": "华尔街见闻 美股快讯",
-      "source_url": "https://wallstreetcn.com/livenews/3216123",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_0f2796aa2a2c",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "华尔街见闻 美股快讯",
-          "url": "https://wallstreetcn.com/livenews/3216123",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
-    },
-    {
       "id": "ai_raw_rss-gnews-ai-models-zh_f6a4d7d61f9e",
       "date": "2026-12-16T16:09:11+08:00",
       "company_id": "bytedance_doubao",
@@ -9344,72 +9842,6 @@
       ]
     },
     {
-      "id": "ai_raw_rss-gnews-ai-models-zh_fc4493bd47e4",
-      "date": "2026-12-16T15:08:00+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "OpenAI新工具Skydive“闯入”机器人领域，77项实验密集涌现！无需专项训练就能操控机械臂，有专家称它似乎通过了“物理图灵测试”",
-      "title_en": "OpenAI新工具Skydive“闯入”机器人领域，77项实验密集涌现！无需专项训练就能操控机械臂，有专家称它似乎通过了“物理图灵测试”",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "每日经济新闻",
-      "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE56RDZzTTRUMUFsemJLSHpMcUwyaDRyUHpYcjJQSl9vWEFNNzVuWHBvdnZoX1ZXS1E2OExudDNPRVB3bnlHcEZGbnU0aV8xQ1FDNWY1OXNUMlJOVm1IbGNQaW1hNXFFUQ?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "每日经济新闻",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE56RDZzTTRUMUFsemJLSHpMcUwyaDRyUHpYcjJQSl9vWEFNNzVuWHBvdnZoX1ZXS1E2OExudDNPRVB3bnlHcEZGbnU0aV8xQ1FDNWY1OXNUMlJOVm1IbGNQaW1hNXFFUQ?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_tool_tool_gh_openai_openai-python",
-      "date": "2026-12-16T14:52:09+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "开源工具/仓库",
-      "category_en": "Open-Source Repo",
-      "title": "开源工具更新：OpenAI SDK v3.71.0",
-      "title_en": "Open-source release: OpenAI SDK v3.71.0",
-      "what_it_does": "新增组织 Webhook 端点管理功能；修正了模型选择文档并明确了语音转录更新的触发逻辑。",
-      "what_it_does_en": "新增组织 Webhook 端点管理功能；修正了模型选择文档并明确了语音转录更新的触发逻辑。",
-      "who_cares": "",
-      "limitations": "许可证：Apache-2.0",
-      "limitations_en": "License: Apache-2.0",
-      "source_id": "github-releases",
-      "source_name": "GitHub Releases API",
-      "source_url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
-      "is_first_hand": true,
-      "source_tier": "first_party",
-      "is_open_source": true,
-      "milestone_dim": "api_agent_eng",
-      "milestone_dim_label": "API 与 Agent 工程",
-      "milestone_dim_label_en": "API & Agent Eng",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
-          "is_first_hand": true
-        }
-      ]
-    },
-    {
       "id": "ai_raw_rss-gnews-reuters-bloomberg_8a830c9b693d",
       "date": "2026-12-16T14:30:53+08:00",
       "company_id": "meta",
@@ -9448,39 +9880,6 @@
       ]
     },
     {
-      "id": "ai_raw_rss-gnews-ai-models-zh_c9b8ac8052fb",
-      "date": "2026-12-16T14:20:00+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "OpenAI发布Skydive，创业板ETF天弘（159977）涨1.3%，近10日累计“吸金”超3.8亿元",
-      "title_en": "OpenAI发布Skydive，创业板ETF天弘（159977）涨1.3%，近10日累计“吸金”超3.8亿元",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "Sohu",
-      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPT3AzbzNlRl9sMW8xVGkzU01HZHRyWG8wMGFPYjA3SmNIelgzQW5KeksxamNkX04yU3E5R25KcVlBM1duNjRrX09qNS1FQ0s3aDRmbWdIcnpBZ1ZLS09mZ0FaVi1pRlpvVGc5Y2xaNUZvTlNWUkFpOUs1cUNhUng4MGR0MjZrQ2gyX243RQ?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "Sohu",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPT3AzbzNlRl9sMW8xVGkzU01HZHRyWG8wMGFPYjA3SmNIelgzQW5KeksxamNkX04yU3E5R25KcVlBM1duNjRrX09qNS1FQ0s3aDRmbWdIcnpBZ1ZLS09mZ0FaVi1pRlpvVGc5Y2xaNUZvTlNWUkFpOUs1cUNhUng4MGR0MjZrQ2gyX243RQ?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
       "id": "ai_raw_rss-gnews-ai-models-zh_80fb8221c232",
       "date": "2026-12-16T14:16:54+08:00",
       "company_id": "bytedance_doubao",
@@ -9509,39 +9908,6 @@
         {
           "source_name": "爱范儿",
           "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5xVVJTd21rTlhReWd5cjdQLUJjcnVkX0sxQ2F3LV9nRWpkaHZoWGNtRzluMC1ORV81RjVBS1ZUaV9WdFU?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_rss-gnews-ai-models-zh_8f625f54e154",
-      "date": "2026-12-16T13:02:08+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "OpenAI发布“嘴控”功能Skydive，动嘴就能让AI操控电脑，干活速度比人快近50倍",
-      "title_en": "OpenAI发布“嘴控”功能Skydive，动嘴就能让AI操控电脑，干活速度比人快近50倍",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "新浪",
-      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9VRUtwWUVVblNxT0lON2lTX1FPLURVNkpxRUVSdjJXWXVxNzVIcFpPZlRjeHBHZXhHZU5MZ0xHUGk2dGtGMzRXTlNJVXNkcUtOc1NBNGNTZzBwcTRtOXFMajBXNllXeUxnbkFSdWU5cU5FVGZyUFJMa1hOTi1VNUU?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "新浪",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9VRUtwWUVVblNxT0lON2lTX1FPLURVNkpxRUVSdjJXWXVxNzVIcFpPZlRjeHBHZXhHZU5MZ0xHUGk2dGtGMzRXTlNJVXNkcUtOc1NBNGNTZzBwcTRtOXFMajBXNllXeUxnbkFSdWU5cU5FVGZyUFJMa1hOTi1VNUU?oc=5",
           "is_first_hand": false
         }
       ]
@@ -9585,34 +9951,34 @@
       ]
     },
     {
-      "id": "ai_raw_rss-gnews-ai-models-zh_dbfbfaf7722b",
-      "date": "2026-12-16T12:44:22+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
-      "title_en": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发",
+      "id": "ai_raw_rss-gnews-ai-models-zh_87e4f28ca0f1",
+      "date": "2026-12-16T12:06:37+08:00",
+      "company_id": "baidu_ernie",
+      "company_name": "百度文心 (ERNIE)",
+      "region": "国内",
+      "category": "开源突破",
+      "category_en": "Open Source",
+      "title": "新一代代码大模型发布：百万级上下文与全链路开源实践",
+      "title_en": "新一代代码大模型发布：百万级上下文与全链路开源实践",
       "what_it_does": "",
       "what_it_does_en": "",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
       "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "财联社",
-      "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
+      "source_name": "Baidu AI Cloud",
+      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Vejk3TktCNkZneGJxVzlOa2ZIUE5zeFl4eVFvVjZHMDFlZXZ5YnZmMEozTTV2OFB4MjdXbjJmUjA2djJGM0xUOVJXNzJFY1ZXdk9RRzJxOXU1eFU?oc=5",
       "is_first_hand": false,
       "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
+      "is_open_source": true,
+      "milestone_dim": "open_source_eco",
+      "milestone_dim_label": "开源权重与生态",
+      "milestone_dim_label_en": "Open Source",
       "is_recent_72h": true,
       "related_sources": [
         {
-          "source_name": "财联社",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBtOWJ1NTJ1WnRiUW5vbE82MzVDMVJoY2l4NjdtS0VTQWh3d0E0TmpRSENCYllLemw3NFprbUdyRzF1QmRmaF9ReA?oc=5",
+          "source_name": "Baidu AI Cloud",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Vejk3TktCNkZneGJxVzlOa2ZIUE5zeFl4eVFvVjZHMDFlZXZ5YnZmMEozTTV2OFB4MjdXbjJmUjA2djJGM0xUOVJXNzJFY1ZXdk9RRzJxOXU1eFU?oc=5",
           "is_first_hand": false
         }
       ]
@@ -9748,84 +10114,6 @@
           "is_first_hand": false
         }
       ]
-    },
-    {
-      "id": "ai_ev_evt_95c7527a016e",
-      "date": "2026-12-16T07:45:37+08:00",
-      "company_id": "anthropic",
-      "company_name": "Anthropic",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "Anthropic 公布七项原则，呼吁各国明年立法强制 AI 安全评估",
-      "title_en": "Anthropic 公布七项原则，呼吁各国明年立法强制 AI 安全评估",
-      "what_it_does": "Anthropic于12月16日公布七项原则，敦促政策制定者在2027年前通过立法强制先进AI模型接受独立安全评估。",
-      "what_it_does_en": "Anthropic于12月16日公布七项原则，敦促政策制定者在2027年前通过立法强制先进AI模型接受独立安全评估。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "ithome-rss",
-      "source_name": "IT之家 实时快讯",
-      "source_url": "https://www.ithome.com/1/042/539.htm",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_95c7527a016e",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "IT之家 实时快讯",
-          "url": "https://www.ithome.com/1/042/539.htm",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "AIHOT 前沿",
-          "url": "https://aihot.news/items/w8fs8x8uu32ltme8dfoilcz96",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
-    },
-    {
-      "id": "ai_ev_evt_6a46ab95712d",
-      "date": "2026-12-16T07:29:48+08:00",
-      "company_id": "anthropic",
-      "company_name": "Anthropic",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "Anthropic 为 Claude Code 推出语音对话 Beta",
-      "title_en": "Anthropic 为 Claude Code 推出语音对话 Beta",
-      "what_it_does": "IT之家 12 月 16 日消息，Claude Code 现在可以“开口说话”与你交流了，Anthropic 已向其付费订阅用户开放了 AI 编程工具 Claude Code 的语音对话 Beta 测试。目前，Pro、Max、Ultra…",
-      "what_it_does_en": "Anthropic已向Pro、Max、Ultra和Team计划的付费订阅用户开放Claude Code的语音对话Beta测试。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "ithome-rss",
-      "source_name": "IT之家 实时快讯",
-      "source_url": "https://www.ithome.com/1/042/535.htm",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_6a46ab95712d",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "IT之家 实时快讯",
-          "url": "https://www.ithome.com/1/042/535.htm",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "AIHOT 前沿",
-          "url": "https://aihot.news/items/bwwucg4xhqp02ersp4mvacks6",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "api_agent_eng",
-      "milestone_dim_label": "API 与 Agent 工程",
-      "milestone_dim_label_en": "API & Agent Eng",
-      "is_recent_72h": true
     },
     {
       "id": "ai_raw_w_ev_evt_fda8ff219924",
@@ -9996,40 +10284,6 @@
           "is_first_hand": false
         }
       ]
-    },
-    {
-      "id": "ai_ev_evt_bc72df7e669d",
-      "date": "2026-12-16T02:17:09+08:00",
-      "company_id": "anthropic",
-      "company_name": "Anthropic",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "美股高开低走，Anthropic解锁日大涨7%，美元指数站上106关口，比特币击穿4.5万美元",
-      "title_en": "美股高开低走，Anthropic解锁日大涨7%，美元指数站上106关口，比特币击穿4.5万美元",
-      "what_it_does": "美国股市下跌，此前数据显示通胀持续存在，强化了美联储继续加息的理由。甲骨文公司好于预期的业绩在盘中早些时候短暂提振了市场情绪，但不足以支撑股市全面上涨。 美股盘中，道指跌0.8%，标普跌0.5%，纳指跌0.1%，半导体指数持平。 个股方…",
-      "what_it_does_en": "美国股市下跌，此前数据显示通胀持续存在，强化了美联储继续加息的理由。甲骨文公司好于预期的业绩在盘中早些时候短暂提振了市场情绪，但不足以支撑股市全面上涨。 美股盘中，道指跌0.8%，标普跌0.5%，纳指跌0.1%，半导体指数持平。 个股方面，英伟达下跌0.7%，较收盘历史最高位累计回撤大约50%。Anthropic涨幅扩",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "wallstreetcn-news",
-      "source_name": "华尔街见闻 · 资讯",
-      "source_url": "https://wallstreetcn.com/articles/3788176",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_bc72df7e669d",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "华尔街见闻 · 资讯",
-          "url": "https://wallstreetcn.com/articles/3788176",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
     },
     {
       "id": "ai_raw_rss-github-changelog_1fe6a9270395",
@@ -10751,7 +11005,7 @@
       "milestone_dim": "flagship_release",
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
+      "is_recent_72h": false,
       "related_sources": [
         {
           "source_name": "观点",
@@ -11666,39 +11920,6 @@
       ]
     },
     {
-      "id": "ai_raw_rss-gnews-ai-models-zh_fb1ba8fc612e",
-      "date": "2026-12-10T19:20:00+08:00",
-      "company_id": "qwen",
-      "company_name": "阿里千问 (Qwen)",
-      "region": "国内",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "通义千问发布Qwen-SVG：用纯SVG代码统一生成图像、视频、文字与音频",
-      "title_en": "通义千问发布Qwen-SVG：用纯SVG代码统一生成图像、视频、文字与音频",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "凤凰网科技",
-      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VM1Vnd0ZicGp0aTBRU2hfbjl6X0lwT3E5RF83TThfUlk5OUEwcmg0dnE2X1hjMVlIZ3V2d29BYTBuMU5VVnp2M3JWNzI?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": false,
-      "related_sources": [
-        {
-          "source_name": "凤凰网科技",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VM1Vnd0ZicGp0aTBRU2hfbjl6X0lwT3E5RF83TThfUlk5OUEwcmg0dnE2X1hjMVlIZ3V2d29BYTBuMU5VVnp2M3JWNzI?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
       "id": "ai_raw_rss-marktechpost_67b48a3c9ccc",
       "date": "2026-12-10T12:21:02+08:00",
       "company_id": "minimax",
@@ -11861,39 +12082,6 @@
         {
           "source_name": "BigGo Finance",
           "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9pa0RXTDFsTVN6dzJjQVkyeF9QVkJoWTloMmZib1hDdVo4cDJraU5rc0lnZDJkZ0IzM2RrRmRCSU5pd0NlN0tvU3RqRmJlUU4zVkkyUGtYTXpTRC1pUFVVWjB1TmtqaThqOFJ3X0R4bEIxcUpRTXc?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_rss-gnews-ai-models-zh_d289fac74ca8",
-      "date": "2026-12-10T05:53:54+08:00",
-      "company_id": "baidu_ernie",
-      "company_name": "百度文心 (ERNIE)",
-      "region": "国内",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "全球领先AI团队发布新一代大模型 开发者可免费获取关键技术资源",
-      "title_en": "全球领先AI团队发布新一代大模型 开发者可免费获取关键技术资源",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "Baidu AI Cloud",
-      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GcF9XY3gzblpBUTBLZ010M2tGcVNOc0JvVlc1d1Z6cWpBZXc4Q1gxTHlocEdXd3ZyNU1vZW93bGVaSE1oMmhFZjc5TlQtckhfSnFQWGdvNDBQbXc?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": false,
-      "related_sources": [
-        {
-          "source_name": "Baidu AI Cloud",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GcF9XY3gzblpBUTBLZ010M2tGcVNOc0JvVlc1d1Z6cWpBZXc4Q1gxTHlocEdXd3ZyNU1vZW93bGVaSE1oMmhFZjc5TlQtckhfSnFQWGdvNDBQbXc?oc=5",
           "is_first_hand": false
         }
       ]
@@ -12652,5 +12840,5 @@
       "weaknesses": "核心旗舰文本底座尚未全面开放原始权重"
     }
   ],
-  "live_updated_at": "2026-12-17T05:44:27+08:00"
+  "live_updated_at": "2026-12-17T10:25:52+08:00"
 }
