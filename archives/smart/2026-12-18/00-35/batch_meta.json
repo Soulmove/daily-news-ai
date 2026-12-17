@@ -1,0 +1,269 @@
+{
+  "schema_version": "4.2",
+  "batch_id": "smart-20261218-003517",
+  "input_batch_id": "raw-20261218-003436",
+  "input_raw_path": "archives/raw/2026-12-18/00-34/",
+  "input_cutoff_at": "2026-12-18T00:34:36+08:00",
+  "generated_at": "2026-12-18T00:35:17+08:00",
+  "published_at": "2026-12-18T00:39:28+08:00",
+  "status": "complete",
+  "mode": "ai",
+  "generation_mode": "ai_v3_mega_overlay",
+  "quality_flags": [],
+  "model_name": "gemini-3.5-flash-lite",
+  "has_comments": true,
+  "gemini_quota": {
+    "total_configured_keys": 12,
+    "healthy_keys": 11,
+    "cooled_down_keys": 1,
+    "exhausted_keys": 0,
+    "daily_calls_total": 54,
+    "daily_tokens_total": 90201,
+    "date_utc": "2026-12-17",
+    "updated_at": "2026-12-17T16:42:38Z",
+    "duplicate_env_aliases": {
+      "GOOGLE_API_KEY": "KEY_TECH"
+    },
+    "active_model_breakers": {
+      "gemini-3.8-flash": {
+        "kind": "transient",
+        "until": "2026-12-17T17:00:39Z",
+        "consecutive": 2,
+        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+      },
+      "gemini-3.6-flash": {
+        "kind": "transient",
+        "until": "2026-12-17T17:01:04Z",
+        "consecutive": 2,
+        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+      },
+      "gemini-2.5-flash": {
+        "kind": "transient",
+        "until": "2026-12-17T16:53:37Z",
+        "consecutive": 1,
+        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      "gemini-3.5-flash-lite": {
+        "kind": "transient",
+        "until": "2026-12-17T16:53:51Z",
+        "consecutive": 1,
+        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      "gemini-2.5-flash-lite": {
+        "kind": "missing",
+        "until": "2026-12-18T16:39:28Z",
+        "consecutive": 1,
+        "reason": "ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new"
+      },
+      "gemini-3.1-flash-lite": {
+        "kind": "transient",
+        "until": "2026-12-17T16:47:32Z",
+        "consecutive": 1,
+        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+      }
+    },
+    "active_tool_breakers": {
+      "google_search": {
+        "until": "2026-12-17T20:41:21Z",
+        "consecutive": 1,
+        "reason": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
+      }
+    },
+    "keys": [
+      {
+        "slot": "KEY_TECH",
+        "status": "healthy",
+        "daily_calls": 5,
+        "daily_tokens": 5427,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-17T16:42:05Z"
+      },
+      {
+        "slot": "KEY_GLOBAL",
+        "status": "healthy",
+        "daily_calls": 4,
+        "daily_tokens": 8644,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-17T16:38:50Z"
+      },
+      {
+        "slot": "KEY_FINANCE",
+        "status": "healthy",
+        "daily_calls": 4,
+        "daily_tokens": 10248,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
+        "last_success_at": "2026-12-17T09:54:01Z"
+      },
+      {
+        "slot": "KEY_GENERAL",
+        "status": "healthy",
+        "daily_calls": 5,
+        "daily_tokens": 6361,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Cancelled while waiting for stream data;  Failed to run infer",
+        "last_success_at": "2026-12-17T09:54:15Z"
+      },
+      {
+        "slot": "KEY_1",
+        "status": "healthy",
+        "daily_calls": 5,
+        "daily_tokens": 13097,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-17T16:42:02Z"
+      },
+      {
+        "slot": "KEY_2",
+        "status": "healthy",
+        "daily_calls": 4,
+        "daily_tokens": 2882,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-17T16:41:17Z"
+      },
+      {
+        "slot": "KEY_3",
+        "status": "cooldown",
+        "daily_calls": 5,
+        "daily_tokens": 23916,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
+        "last_success_at": "2026-12-17T09:54:14Z"
+      },
+      {
+        "slot": "KEY_4",
+        "status": "healthy",
+        "daily_calls": 5,
+        "daily_tokens": 1751,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-17T16:42:07Z"
+      },
+      {
+        "slot": "KEY_5",
+        "status": "healthy",
+        "daily_calls": 5,
+        "daily_tokens": 9460,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-17T16:42:38Z"
+      },
+      {
+        "slot": "KEY_6",
+        "status": "healthy",
+        "daily_calls": 4,
+        "daily_tokens": 207,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
+        "last_success_at": "2026-12-17T09:51:52Z"
+      },
+      {
+        "slot": "KEY_7",
+        "status": "healthy",
+        "daily_calls": 4,
+        "daily_tokens": 7362,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-17T16:41:11Z"
+      },
+      {
+        "slot": "KEY_8",
+        "status": "healthy",
+        "daily_calls": 4,
+        "daily_tokens": 846,
+        "cooldown_until": null,
+        "exhausted_until": null,
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
+        "last_success_at": "2026-12-17T09:53:37Z"
+      }
+    ]
+  },
+  "categories": {
+    "finance": {
+      "batch_id": "smart-20261218-003517",
+      "path": "archives/smart/2026-12-18/00-35/analysis_finance.json",
+      "comments_path": "archives/smart/2026-12-18/00-35/comments_finance.json",
+      "input_batch_id": "raw-20261218-003436",
+      "input_cutoff_at": "2026-12-18T00:34:36+08:00",
+      "generated_at": "2026-12-18T00:35:17+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 12,
+      "verified_count": 12,
+      "needs_verification_count": 0,
+      "has_comments": true
+    },
+    "global": {
+      "batch_id": "smart-20261218-003517",
+      "path": "archives/smart/2026-12-18/00-35/analysis_global.json",
+      "comments_path": "archives/smart/2026-12-18/00-35/comments_global.json",
+      "input_batch_id": "raw-20261218-003436",
+      "input_cutoff_at": "2026-12-18T00:34:36+08:00",
+      "generated_at": "2026-12-18T00:35:17+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 9,
+      "verified_count": 9,
+      "needs_verification_count": 0,
+      "has_comments": true
+    },
+    "tech": {
+      "batch_id": "smart-20261218-003517",
+      "path": "archives/smart/2026-12-18/00-35/analysis_tech.json",
+      "comments_path": "archives/smart/2026-12-18/00-35/comments_tech.json",
+      "input_batch_id": "raw-20261218-003436",
+      "input_cutoff_at": "2026-12-18T00:34:36+08:00",
+      "generated_at": "2026-12-18T00:35:17+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 12,
+      "verified_count": 12,
+      "needs_verification_count": 0,
+      "has_comments": true
+    },
+    "general": {
+      "batch_id": "smart-20261218-003517",
+      "path": "archives/smart/2026-12-18/00-35/analysis_general.json",
+      "comments_path": "archives/smart/2026-12-18/00-35/comments_general.json",
+      "input_batch_id": "raw-20261218-003436",
+      "input_cutoff_at": "2026-12-18T00:34:36+08:00",
+      "generated_at": "2026-12-18T00:35:17+08:00",
+      "status": "ok",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "item_count": 12,
+      "verified_count": 12,
+      "needs_verification_count": 0,
+      "has_comments": true
+    }
+  }
+}
