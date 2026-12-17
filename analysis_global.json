@@ -1,41 +1,46 @@
 {
   "schema_version": "4.2",
-  "batch_id": "smart-20261218-003517",
-  "input_batch_id": "raw-20261218-003436",
-  "input_cutoff_at": "2026-12-18T00:34:36+08:00",
-  "generated_at": "2026-12-18T00:35:17+08:00",
-  "published_at": "2026-12-18T00:39:28+08:00",
+  "batch_id": "smart-20261218-051352",
+  "input_batch_id": "raw-20261218-051303",
+  "input_cutoff_at": "2026-12-18T05:13:03+08:00",
+  "generated_at": "2026-12-18T05:13:52+08:00",
+  "published_at": "2026-12-18T05:17:09+08:00",
   "category": "global",
   "category_label": "国际/宏观",
   "generation_mode": "ai_v3_mega_overlay",
-  "model_name": "gemini-3.5-flash-lite",
+  "model_name": "gemini-2.5-flash",
   "quality_flags": [
     "deterministic_fresh_base"
   ],
   "key_changes": [
     {
-      "headline": "上月全球海运原油进口量创下历史新高",
-      "detail": "Vortexa与Kpler数据显示，受中东原油运量持续回升等因素推动，上月全球海运原油及凝析油到货量超过每日4500万桶，创下至少十年统计数据中的历史峰值。",
-      "event_id": "evt_8c509120b67f",
-      "storyline_id": "st_2c8ea271e903"
+      "headline": "泽连斯基指特朗普立场偏向俄罗斯",
+      "detail": "乌克兰总统泽连斯基公开反驳特朗普声称“乌克兰不想结束战争”的言论，并表示若能结束冲突愿辞职并不再参选。",
+      "event_id": "evt_634505823b0d",
+      "storyline_id": "st_73943f7544bd"
     },
     {
-      "headline": "习近平与特朗普在二十国集团（G20）峰会上提出截然不同的繁荣愿景。",
-      "detail": "中国国家主席习近平与美国总统特朗普在二十国集团峰会上提出截然不同的繁荣愿景。",
-      "event_id": "evt_787d97958a56"
+      "headline": "欧盟欲禁止俄运动员参赛遭批",
+      "detail": "欧盟通过对俄第22轮制裁方案，限制与64家俄金融机构交易、将74艘船列入影子船队，并限制俄运动员在欧盟境内赛事中代表俄参赛。",
+      "event_id": "evt_6adbf66b6941"
     },
     {
-      "headline": "泽连斯基称愿辞职换停火，专家解读背后三层考量",
-      "detail": "针对泽连斯基称愿辞职换停火的言论，专家从多个维度解读了其背后的政治考量。",
-      "event_id": "evt_37a6ee0b90c1"
+      "headline": "英伟达股价因对华芯片供应调查上涨近9%",
+      "detail": "英伟达股价因对华芯片供应调查相关消息上涨近9%。",
+      "event_id": "evt_8b3edfef487b",
+      "storyline_id": "st_57b4f35c3165"
     }
   ],
   "overview_sections": [
     {
-      "title": "大国地缘博弈与全球大宗商品供应链",
+      "title": "国际地缘政治脉络",
       "points": [
         {
-          "text": "迈阿密G20峰会凸显全球主要经济体在科技、地缘及发展愿景上的结构性差异，海运原油贸易则创下历史新高。",
+          "text": "乌克兰危机及美欧对俄制裁持续深化，大国博弈在地缘外交与体育经济领域不断延伸。",
+          "source_refs": []
+        },
+        {
+          "text": "美国涉华芯片供应政策的不确定性与地缘传闻持续对跨国科技企业的资本市场表现产生交织影响。",
           "source_refs": []
         }
       ]
@@ -44,8 +49,204 @@
   "events": [
     {
       "schema_version": "4.1",
+      "event_id": "evt_b62b13538abd",
+      "storyline_id": "st_70d354a00bbf",
+      "article_ids": [
+        "rss-gnews-world-zh_c4d7344421e1"
+      ],
+      "legacy_event_ids": [],
+      "title": "马克龙：希望俄乌节日停火转化为持久休战",
+      "category": "global",
+      "entities": [
+        "地缘冲突、能源与大宗商品",
+        "中信证券 / A股券商与资本市场"
+      ],
+      "entity_ids": [
+        "ent_geopolitics_energy",
+        "ent_cn_brokers",
+        "ent_google"
+      ],
+      "entity_confidences": {
+        "地缘冲突、能源与大宗商品": 0.86,
+        "中信证券 / A股券商与资本市场": 0.86,
+        "Google / DeepMind / Gemini": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_geopolitics_energy",
+          "canonical_name": "地缘冲突、能源与大宗商品",
+          "entity_type": "macro",
+          "sector": "能源安全与避险资产",
+          "matched_aliases": [
+            "俄乌"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「俄乌」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_cn_brokers",
+          "canonical_name": "中信证券 / A股券商与资本市场",
+          "entity_type": "company",
+          "sector": "金融基础设施 / 券商",
+          "matched_aliases": [
+            "东方财富"
+          ],
+          "tickers": [
+            {
+              "symbol": "600030",
+              "market": "SH",
+              "exchange": "SSE",
+              "currency": "CNY",
+              "label": "600030.SH (SSE)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「东方财富」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_google",
+          "canonical_name": "Google / DeepMind / Gemini",
+          "entity_type": "company",
+          "sector": "AI 模型与云基础设施",
+          "matched_aliases": [
+            "google"
+          ],
+          "tickers": [
+            {
+              "symbol": "GOOGL",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "GOOGL.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「google」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "high",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "东方财富",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2026-12-18T03:02:03+08:00",
+      "event_date": "2026-12-18",
+      "event_time": "2026-12-18T03:02:03+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
+      "first_reported_at": "2026-12-18T03:02:03+08:00",
+      "latest_fact_update_at": "2026-12-18T03:02:03+08:00",
+      "latest_reported_at": "2026-12-18T03:02:03+08:00",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
+      "fact_summary": "法国总统马克龙在巴黎与泽连斯基会晤后表示，希望俄乌节日停火能转化为持久休战，并讨论了新的防空计划。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_81573479",
+          "subject": "地缘冲突、能源与大宗商品",
+          "metric_or_action": "马克龙：希望俄乌节日停火转化为持久休战",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "东方财富",
+          "source_ref": "rss-gnews-world-zh_c4d7344421e1",
+          "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9vQWR1TmFTdG9QSHN2NlNFcjF4VVlpQXhyVy1NU0tDc292OXBXNWhUZnFBbF8tRjRXWkNuaE9LbHRhZl9JMUdGeGRvRkJMYUJKOGtSNC1aTWpQcF9qdXF1ag?oc=5",
+          "source_excerpt_or_locator": "马克龙：希望俄乌节日停火转化为持久休战 东方财富 在Google 新闻上查看更多头条新闻和观点",
+          "published_at": "2026-12-18T03:02:03+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "欧洲外交重心正从单纯的军事援助转向寻求政治解决方案，试图在特朗普可能的政策转向前占据外交主动权。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-gnews-world-zh_c4d7344421e1",
+          "article_id": "rss-gnews-world-zh_c4d7344421e1",
+          "source_id": "rss-gnews-world-zh",
+          "source_name": "东方财富",
+          "publisher_name": "东方财富",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wap",
+          "is_reprint_copy": false,
+          "title": "马克龙：希望俄乌节日停火转化为持久休战",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9vQWR1TmFTdG9QSHN2NlNFcjF4VVlpQXhyVy1NU0tDc292OXBXNWhUZnFBbF8tRjRXWkNuaE9LbHRhZl9JMUdGeGRvRkJMYUJKOGtSNC1aTWpQcF9qdXF1ag?oc=5",
+          "published_at": "2026-12-18T03:02:03+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2026-12-18T05:13:12+08:00",
+          "excerpt": "马克龙：希望俄乌节日停火转化为持久休战 东方财富 在Google 新闻上查看更多头条新闻和观点",
+          "thumbnail_url": null,
+          "deep_fetch_status": "empty_or_js_rendered"
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 50.6,
+      "radar_score": 76,
+      "severity_tier": "S",
+      "severity_label": "S级重磅",
+      "heavy_reason_tag": "地缘与军事突发",
+      "summary": "法国总统马克龙在巴黎与泽连斯基会晤后表示，希望俄乌节日停火能转化为持久休战，并讨论了新的防空计划。",
+      "summary_zh": "法国总统马克龙在巴黎与泽连斯基会晤后表示，希望俄乌节日停火能转化为持久休战，并讨论了新的防空计划。",
+      "deep_qa": [
+        {
+          "question": "马克龙此时推动“持久休战”的真实意图是什么？",
+          "answer": "旨在缓解欧洲内部因长期战争带来的经济与社会压力，并防止美国在特朗普领导下单方面达成不利于欧洲利益的协议。",
+          "historical_parallel": "1973年越战期间，欧洲盟友在巴黎协定签署前夕积极斡旋以确保自身地缘利益。"
+        },
+        {
+          "question": "乌克兰对“节日停火”转化为“持久休战”的接受度如何？",
+          "answer": "乌方态度依然谨慎，坚持休战必须以领土完整和安全保障为前提，防止俄军利用停火期重新集结。",
+          "historical_parallel": "一战期间的“圣诞节停火”虽有温情，但未能阻止后续更惨烈的消耗战。"
+        }
+      ],
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "马克龙：希望俄乌节日停火转化为持久休战",
+      "translation_status": "native_zh",
+      "title_en": "",
+      "summary_en": "",
+      "ai_analysis_en": ""
+    },
+    {
+      "schema_version": "4.1",
       "event_id": "evt_5460779fa13e",
-      "storyline_id": "st_d08120f3e81c",
+      "storyline_id": "st_70d354a00bbf",
       "article_ids": [
         "bbc-world-rss_7f9f007ecd3f",
         "rss-gnews-world-en_7d9efb35dd8f",
@@ -88,16 +289,16 @@
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-18T00:34:36+08:00",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
       "first_reported_at": "2026-12-17T09:57:00+08:00",
       "latest_fact_update_at": "2026-12-17T22:55:05+08:00",
       "latest_reported_at": "2026-12-17T22:55:05+08:00",
-      "fetched_at": "2026-12-18T00:34:36+08:00",
-      "input_batch_id": "raw-20261218-003436",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
       "fact_summary": "泽连斯基公开表示，特朗普称乌克兰不想要和平协议的说法是无稽之谈。",
       "fact_atoms": [
         {
-          "atom_id": "fa_661383",
+          "atom_id": "fa_94394261",
           "subject": "相关主体",
           "metric_or_action": "Trump saying Ukraine doesn't want peace deal is 'nonsense', Zelensky says",
           "value": null,
@@ -110,7 +311,7 @@
           "source_url": "https://www.bbc.co.uk/news/articles/ckj0552m0816o?at_medium=RSS&at_campaign=rss",
           "source_excerpt_or_locator": "The Ukrainian president said Trump's remarks at the G20 summit in Miami showed he was \"taking Russia's side\".",
           "published_at": "2026-12-17T22:55:05+08:00",
-          "discovered_at": "2026-12-18T00:34:36+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
           "revision": 1
         }
       ],
@@ -133,7 +334,7 @@
           "url": "https://www.bbc.co.uk/news/articles/ckj0552m0816o?at_medium=RSS&at_campaign=rss",
           "published_at": "2026-12-17T22:55:05+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-18T00:34:37+08:00",
+          "fetched_at": "2026-12-18T05:13:04+08:00",
           "excerpt": "The Ukrainian president said Trump's remarks at the G20 summit in Miami showed he was \"taking Russia's side\".",
           "thumbnail_url": null,
           "deep_fetch_status": null,
@@ -154,10 +355,11 @@
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNldmaUN4NTBxUkU0WjlteE12a2hZamFXSFVISkVvMXk5Z3M4ZmUwYmF2RGVxNnFoa0VZQ3M5MzBIRmNWRWNQdF9aeW41Wl9yX3BoUHc3UmVlMTFNYmg2X1d3UGM3WUY5OGYxa1VOaGNGV0kyb2NyZS1TVjZzVjhFaXF3dW4xYWtzSUZ3akZMb2cwNVhFTjFN0gGcAUFVX3lxTE54Umt1VzMteUtuOEtuMUxIRlpWa2M2UXB5bWlkWkU0TXJ3ekRRaEtibHNsSmtkM0VfN0dsdFZMNDlJUTlidmxiMjE5M0VKbGpSanFFQzF6S1Z2V3djTllvUWU5WUJvOWhWd2VUUjhYZ19wQ1hvdUdtMzNQcjJoS0ZTNUhQVjRraWJiczkzZmpPbHBfbW5mcmR3N09sSA?oc=5",
           "published_at": "2026-12-17T09:57:00+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-18T00:34:39+08:00",
-          "excerpt": "Trump thanks Putin, Zelensky, envoys for largest prisoner swap of Ukraine war The Hill US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap BBC 'They treat us like dogs': Ukrainian POWs recount Russian captivity after historic prisoner ex…",
+          "fetched_at": "2026-12-18T05:13:12+08:00",
+          "excerpt": "Trump thanks Putin, Zelensky, envoys for largest prisoner swap of Ukraine war The Hill Russia and Ukraine say they've exchanged 500 prisoners from each side in the first stage of a swap AP News US envoys Kushner and Witkoff attend largest Ukraine-Russia priso…",
           "thumbnail_url": null,
-          "deep_fetch_status": null
+          "deep_fetch_status": null,
+          "title_zh": "特朗普就乌克兰战争最大规模换囚感谢普京、泽连斯基及特使"
         },
         {
           "item_id": "rss-gnews-world-en_38faab9f9117",
@@ -174,10 +376,11 @@
           "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUTZtZnowaE9NTE52c2ZTTWFHSnhKdUJEWlJ4YXJZODJMcDJQZFl3SHdSYVZXQ21LX0h2eXFDZnNVQ1FCb0VSTnZNRkNFNU5FeVR0dklzWXdEWFlWOWI0Y1QwLUQxT1pUZDY2azVBRVVCd3FmeFV2ZEhhazY0SE1zZWl5RHZha2ZGWXRJWm85WUZ0OGFJNGRsQjhoQVE3dHNSZU9yTVA5X2djR3JlM0ZObHM1Tno?oc=5",
           "published_at": "2026-12-17T18:46:00+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-18T00:34:39+08:00",
-          "excerpt": "PM Modi, Zelensky Discuss India's 3-Part Russia-Ukraine Peace Proposal: Sources NDTV Zelenskyy calls out Russia over stalled Black Sea food exports after talks with Modi Yahoo PM Modi Holds 'Great Meeting' with Zelenskyy in Brussels; Reaffirms Commitment to U…",
+          "fetched_at": "2026-12-18T05:13:12+08:00",
+          "excerpt": "PM Modi, Zelensky Discuss India's 3-Part Russia-Ukraine Peace Proposal: Sources NDTV India PM Modi meets Ukraine's Zelenskiy in Brussels Reuters European Council Chief Says India Can Help Push Russia To End Ukraine War NDTV Russia blocking grain corridor prop…",
           "thumbnail_url": null,
-          "deep_fetch_status": null
+          "deep_fetch_status": null,
+          "title_zh": "消息称莫迪总理与泽连斯基讨论印度三阶段俄乌和平倡议"
         }
       ],
       "verification": {
@@ -189,12 +392,12 @@
       "followup": null,
       "is_new_in_batch": true,
       "update_kind": "new_discovery",
-      "heavy_score": 62.1,
+      "heavy_score": 54.0,
       "radar_score": 58,
       "severity_tier": "B",
       "severity_label": "B级常规",
       "title_en": "Trump saying Ukraine doesn't want peace deal is 'nonsense', Zelensky says",
-      "summary_en": "Trump thanks Putin, Zelensky, envoys for largest prisoner swap of Ukraine war The Hill US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap BBC 'They treat us like dogs': Ukrainian POWs…",
+      "summary_en": "Trump thanks Putin, Zelensky, envoys for largest prisoner swap of Ukraine war The Hill Russia and Ukraine say they've exchanged 500 prisoners from each side in the first stage of a swap AP News US envoys…",
       "summary": "泽连斯基公开表示，特朗普称乌克兰不想要和平协议的说法是无稽之谈。",
       "summary_zh": "泽连斯基公开表示，特朗普称乌克兰不想要和平协议的说法是无稽之谈。",
       "ai_overlaid": true,
@@ -205,154 +408,11 @@
       "ai_analysis_en": "",
       "deep_qa": [
         {
-          "question": "事件对大宗物价、出行或外贸订单有何影响？",
-          "answer": "重点关注相关产业链引发的跨区域供应链、汇率与大宗品风险溢价变动：泽连斯基公开表示，特朗普称乌克兰不想要和平协议的说法是无稽之谈。",
-          "historical_parallel": "历次跨区域地缘与贸易规则博弈多呈“首轮情绪脉冲，随后看实际封锁或关税文本落地决定持续性”轨迹。"
-        },
-        {
-          "question": "下一步决定走向的关键观测点是什么？",
-          "answer": "盯紧涉事官方下一轮正式公报与约束性细则落地。",
-          "historical_parallel": "若各方在后续窗口重回务实谈判，避险溢价与航运附加费通常较快收敛。"
+          "question": "泽连斯基为何公开反驳特朗普关于乌克兰不想要和平协议的言论？",
+          "answer": "乌克兰试图通过公开澄清来反击外界关于基辅阻碍和平进程的指责，维护其国际道义形象并争取持续的军事与外交支持。特朗普的言论对乌克兰争取有利停战条件构成了直接政治压力。",
+          "historical_parallel": "20世纪70年代巴黎和平会谈期间，越南共和国政府曾多次公开反驳美方关于其拖延停协议的指控。"
         }
       ]
-    },
-    {
-      "schema_version": "4.1",
-      "event_id": "evt_80555d0d37d1",
-      "storyline_id": "st_66277b37fa93",
-      "article_ids": [
-        "wscn-global-channel_2f1332129b11"
-      ],
-      "legacy_event_ids": [],
-      "title": "欧元区蓝筹股指在欧洲央行加息日初步收涨超1.6%",
-      "category": "global",
-      "entities": [
-        "美联储 FOMC 与全球流动性"
-      ],
-      "entity_ids": [
-        "ent_macro_fomc"
-      ],
-      "entity_confidences": {
-        "美联储 FOMC 与全球流动性": 0.86
-      },
-      "matched_entities": [
-        {
-          "entity_id": "ent_macro_fomc",
-          "canonical_name": "美联储 FOMC 与全球流动性",
-          "entity_type": "macro",
-          "sector": "宏观利率与汇率",
-          "matched_aliases": [
-            "加息"
-          ],
-          "tickers": [],
-          "reason": "正文/实体匹配关键词「加息」",
-          "confidence": 0.86
-        }
-      ],
-      "importance": "medium",
-      "sentiment": "Mixed",
-      "special_note": null,
-      "material_stage": null,
-      "material_stage_label": null,
-      "material_stage_confidence": null,
-      "thumbnail_url": null,
-      "publisher_name": "华尔街见闻 7×24 全球",
-      "source_status": "ok",
-      "evidence_status": "single_source",
-      "evidence_label": "单一独立来源线索",
-      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
-      "attribution_warning": null,
-      "regulatory_note": null,
-      "contradictions": [],
-      "downweight_reasons": [],
-      "quality_flags": [],
-      "material_depth": "title_and_excerpt",
-      "source_count": 1,
-      "platform_count": 1,
-      "independent_publisher_count": 1,
-      "reprint_count": 0,
-      "published_at": "2026-12-18T00:30:31+08:00",
-      "event_date": "2026-12-18",
-      "event_time": "2026-12-18T00:30:31+08:00",
-      "stale": false,
-      "event_date_source": "llm_extracted",
-      "is_stale_rehash": false,
-      "time_trust_level": "article_timestamp",
-      "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-18T00:34:36+08:00",
-      "first_reported_at": "2026-12-18T00:30:31+08:00",
-      "latest_fact_update_at": "2026-12-18T00:30:31+08:00",
-      "latest_reported_at": "2026-12-18T00:30:31+08:00",
-      "fetched_at": "2026-12-18T00:34:36+08:00",
-      "input_batch_id": "raw-20261218-003436",
-      "fact_summary": "在欧洲央行宣布加息当日，欧元区蓝筹股指初步收涨超过1.6%。",
-      "fact_atoms": [
-        {
-          "atom_id": "fa_28362548",
-          "subject": "美联储 FOMC 与全球流动性",
-          "metric_or_action": "欧元区蓝筹股指在欧洲央行加息日初步收涨超1.6%",
-          "value": "1.6",
-          "unit": "%",
-          "period": "单次披露/未注明周期",
-          "scope": "新闻事件陈述",
-          "fact_status": "reported_unconfirmed_by_filing",
-          "attribution": "华尔街见闻 7×24 全球",
-          "source_ref": "wscn-global-channel_2f1332129b11",
-          "source_url": "https://wallstreetcn.com/livenews/3217027",
-          "source_excerpt_or_locator": "欧洲STOXX 600指数初步收涨1.15%，报636.26点。欧元区STOXX 50指数初步收涨1.64%，报6046.68点。富时泛欧绩优300指数初步收涨1.14%，报2531.76点。",
-          "published_at": "2026-12-18T00:30:31+08:00",
-          "discovered_at": "2026-12-18T00:34:36+08:00",
-          "revision": 1
-        }
-      ],
-      "ai_analysis": "权益市场对央行紧缩动作作出利空出尽或宏观韧性超预期的正面解读，表现出较强的风险偏好。",
-      "unverified_claims": [],
-      "speculation_or_outlook": null,
-      "sources": [
-        {
-          "item_id": "wscn-global-channel_2f1332129b11",
-          "article_id": "wscn-global-channel_2f1332129b11",
-          "source_id": "wscn-global-channel",
-          "source_name": "华尔街见闻 7×24 全球",
-          "publisher_name": "华尔街见闻 7×24 全球",
-          "source_status": "ok",
-          "source_kind": "news",
-          "source_tier": "direct_media",
-          "publisher_family": "wallstreetcn",
-          "is_reprint_copy": false,
-          "title": "欧元区蓝筹股指在欧洲央行加息日初步收涨超1.6%",
-          "url": "https://wallstreetcn.com/livenews/3217027",
-          "published_at": "2026-12-18T00:30:31+08:00",
-          "published_at_source": "upstream_api",
-          "fetched_at": "2026-12-18T00:34:37+08:00",
-          "excerpt": "欧洲STOXX 600指数初步收涨1.15%，报636.26点。欧元区STOXX 50指数初步收涨1.64%，报6046.68点。富时泛欧绩优300指数初步收涨1.14%，报2531.76点。",
-          "thumbnail_url": null,
-          "deep_fetch_status": null
-        }
-      ],
-      "verification": {
-        "all_refs_valid": true,
-        "has_primary_url": true,
-        "rejected_refs": [],
-        "has_first_party": false
-      },
-      "followup": null,
-      "is_new_in_batch": true,
-      "update_kind": "new_discovery",
-      "heavy_score": 36.8,
-      "radar_score": 76,
-      "severity_tier": "B",
-      "severity_label": "B级常规",
-      "summary": "在欧洲央行宣布加息当日，欧元区蓝筹股指初步收涨超过1.6%。",
-      "summary_zh": "在欧洲央行宣布加息当日，欧元区蓝筹股指初步收涨超过1.6%。",
-      "ai_overlaid": true,
-      "translation_attempts": 0,
-      "translation_error": null,
-      "title_zh": "欧元区蓝筹股指在欧洲央行加息日初步收涨超1.6%",
-      "translation_status": "native_zh",
-      "title_en": "",
-      "summary_en": "",
-      "ai_analysis_en": ""
     },
     {
       "schema_version": "4.1",
@@ -417,16 +477,16 @@
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-18T00:34:36+08:00",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
       "first_reported_at": "2026-12-17T20:30:07+08:00",
       "latest_fact_update_at": "2026-12-17T20:30:07+08:00",
       "latest_reported_at": "2026-12-17T20:30:07+08:00",
-      "fetched_at": "2026-12-18T00:34:36+08:00",
-      "input_batch_id": "raw-20261218-003436",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
       "fact_summary": "中国国家主席习近平与美国总统特朗普在二十国集团峰会上提出截然不同的繁荣愿景。",
       "fact_atoms": [
         {
-          "atom_id": "fa_91722267",
+          "atom_id": "fa_64548285",
           "subject": "APEC / 重大国际峰会与经贸协定",
           "metric_or_action": "Xi and Trump offer contrasting visions of prosperity at G20",
           "value": null,
@@ -439,7 +499,7 @@
           "source_url": "https://www.scmp.com/opinion/china-opinion/article/3378197/xi-and-trump-offer-contrasting-visions-prosperity-g20",
           "source_excerpt_or_locator": "When US President Donald Trump took his seat at the opening of the Group of 20 summit in Miami on Monday, he was flanked by Chinese President Xi Jinping and Turkish President Recep",
           "published_at": "2026-12-17T20:30:07+08:00",
-          "discovered_at": "2026-12-18T00:34:36+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
           "revision": 1
         }
       ],
@@ -462,7 +522,7 @@
           "url": "https://www.scmp.com/opinion/china-opinion/article/3378197/xi-and-trump-offer-contrasting-visions-prosperity-g20",
           "published_at": "2026-12-17T20:30:07+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-18T00:34:37+08:00",
+          "fetched_at": "2026-12-18T05:13:04+08:00",
           "excerpt": "When US President Donald Trump took his seat at the opening of the Group of 20 summit in Miami on Monday, he was flanked by Chinese President Xi Jinping and Turkish President Recep Tayyip Erdogan.",
           "thumbnail_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/17/454fc215-a9d1-418d-a1ab-432b5a05fe72_73f7b72d.jpg?itok=FVlhExZu&v=1797485618",
           "deep_fetch_status": null,
@@ -478,7 +538,7 @@
       "followup": null,
       "is_new_in_batch": true,
       "update_kind": "new_discovery",
-      "heavy_score": 20.7,
+      "heavy_score": 18.0,
       "radar_score": 76,
       "severity_tier": "B",
       "severity_label": "B级常规",
@@ -491,7 +551,494 @@
       "translation_error": null,
       "title_zh": "习近平与特朗普在二十国集团（G20）峰会上提出截然不同的繁荣愿景。",
       "translation_status": "native_zh",
+      "ai_analysis_en": "",
+      "deep_qa": [
+        {
+          "question": "G20峰会上中美领导人提出截然不同的繁荣愿景反映了什么深层矛盾？",
+          "answer": "这反映出全球多边主义经济治理与美国单边保护主义路线的结构性分歧，双方在国际秩序主导权和规则制定权上存在根本性张力。",
+          "historical_parallel": "1980年代西方国家与发展中国家在国际经济新秩序辩论中的理念碰撞。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_8b3edfef487b",
+      "storyline_id": "st_57b4f35c3165",
+      "article_ids": [
+        "sputniknewscn_81e72bc3ae03"
+      ],
+      "legacy_event_ids": [],
+      "title": "英伟达股价因对华芯片供应调查上涨近9%",
+      "category": "global",
+      "entities": [
+        "英伟达 (NVIDIA)"
+      ],
+      "entity_ids": [
+        "ent_nvidia"
+      ],
+      "entity_confidences": {
+        "英伟达 (NVIDIA)": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_nvidia",
+          "canonical_name": "英伟达 (NVIDIA)",
+          "entity_type": "company",
+          "sector": "半导体 / AI算力",
+          "matched_aliases": [
+            "英伟达"
+          ],
+          "tickers": [
+            {
+              "symbol": "NVDA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "NVDA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「英伟达」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "卫星通讯社",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，仅基于标题素材），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [
+        "仅含标题素材 (-8)"
+      ],
+      "quality_flags": [],
+      "material_depth": "title_only",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2026-12-18T02:15:00+08:00",
+      "event_date": "2026-12-18",
+      "event_time": "2026-12-18T02:15:00+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
+      "first_reported_at": "2026-12-18T02:15:00+08:00",
+      "latest_fact_update_at": "2026-12-18T02:15:00+08:00",
+      "latest_reported_at": "2026-12-18T02:15:00+08:00",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
+      "fact_summary": "英伟达股价因对华芯片供应调查相关消息上涨近9%。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_15320522",
+          "subject": "英伟达 (NVIDIA)",
+          "metric_or_action": "英伟达股价因对华芯片供应调查上涨近9%",
+          "value": "9",
+          "unit": "%",
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "卫星通讯社",
+          "source_ref": "sputniknewscn_81e72bc3ae03",
+          "source_url": "https://sputniknews.cn/20261218/1074707910.html",
+          "source_excerpt_or_locator": "英伟达股价因对华芯片供应调查上涨近9%",
+          "published_at": "2026-12-18T02:15:00+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "市场将监管调查解读为合规路径渐趋明朗的信号，前期压制估值的政策不确定性阶段性消退。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "sputniknewscn_81e72bc3ae03",
+          "article_id": "sputniknewscn_81e72bc3ae03",
+          "source_id": "sputniknewscn",
+          "source_name": "卫星通讯社",
+          "publisher_name": "卫星通讯社",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "sputniknewscn",
+          "is_reprint_copy": false,
+          "title": "英伟达股价因对华芯片供应调查上涨近9%",
+          "url": "https://sputniknews.cn/20261218/1074707910.html",
+          "published_at": "2026-12-18T02:15:00+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-18T05:13:03+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 62.1,
+      "radar_score": 53,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "summary": "英伟达股价因对华芯片供应调查相关消息上涨近9%。",
+      "summary_zh": "英伟达股价因对华芯片供应调查相关消息上涨近9%。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "英伟达股价因对华芯片供应调查上涨近9%",
+      "translation_status": "native_zh",
+      "title_en": "",
+      "summary_en": "",
       "ai_analysis_en": ""
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_634505823b0d",
+      "storyline_id": "st_73943f7544bd",
+      "article_ids": [
+        "rss-gnews-world-zh_82c57e43556a",
+        "kaopu_b6612f7ab3b9"
+      ],
+      "legacy_event_ids": [],
+      "title": "泽连斯基指特朗普立场偏向俄罗斯",
+      "category": "global",
+      "entities": [
+        "地缘冲突、能源与大宗商品"
+      ],
+      "entity_ids": [
+        "ent_geopolitics_energy"
+      ],
+      "entity_confidences": {
+        "地缘冲突、能源与大宗商品": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_geopolitics_energy",
+          "canonical_name": "地缘冲突、能源与大宗商品",
+          "entity_type": "macro",
+          "sector": "能源安全与避险资产",
+          "matched_aliases": [
+            "泽连斯基"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「泽连斯基」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "凤凰网",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2026-12-17T20:42:47+08:00",
+      "event_date": "2026-12-17",
+      "event_time": "2026-12-17T20:42:47+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
+      "first_reported_at": "2026-12-17T20:42:47+08:00",
+      "latest_fact_update_at": "2026-12-17T23:16:14+08:00",
+      "latest_reported_at": "2026-12-17T23:16:14+08:00",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
+      "fact_summary": "乌克兰总统泽连斯基公开反驳特朗普声称“乌克兰不想结束战争”的言论，并表示若能结束冲突愿辞职并不再参选。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_20692415",
+          "subject": "地缘冲突、能源与大宗商品",
+          "metric_or_action": "泽连斯基指特朗普立场偏向俄罗斯",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "凤凰网",
+          "source_ref": "rss-gnews-world-zh_82c57e43556a",
+          "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5rNVZvT1luSjhiM09GYV8tSDBkRVJ5MTRIc3pDYlYxU0JZbjhTdlp4bFNYdU5KMkpVTTVDejRRRG5RZFRZYnl5bTBuMmk?oc=5",
+          "source_excerpt_or_locator": "泽连斯基要和特朗普撕破脸？怒批美站在了俄一方，对乌克兰不公平 凤凰网 泽连斯基驳斥特朗普：无稽之谈 观察者网 泽连斯基：特朗普声称“乌克兰不想结束战争”是无稽之谈 ThePaper.cn 泽连斯基：若能结束冲突，愿辞职并不再参选 中国青年网 新浪网· 手机新浪网",
+          "published_at": "2026-12-17T23:16:14+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "美乌领导人在冲突解决路径上的公开摩擦，凸显未来美国政权更迭后对乌援助及和平谈判走向的巨大变数。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-gnews-world-zh_82c57e43556a",
+          "article_id": "rss-gnews-world-zh_82c57e43556a",
+          "source_id": "rss-gnews-world-zh",
+          "source_name": "凤凰网",
+          "publisher_name": "凤凰网",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "news",
+          "is_reprint_copy": false,
+          "title": "泽连斯基要和特朗普撕破脸？怒批美站在了俄一方，对乌克兰不公平",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5rNVZvT1luSjhiM09GYV8tSDBkRVJ5MTRIc3pDYlYxU0JZbjhTdlp4bFNYdU5KMkpVTTVDejRRRG5RZFRZYnl5bTBuMmk?oc=5",
+          "published_at": "2026-12-17T23:16:14+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2026-12-18T05:13:12+08:00",
+          "excerpt": "泽连斯基要和特朗普撕破脸？怒批美站在了俄一方，对乌克兰不公平 凤凰网 泽连斯基驳斥特朗普：无稽之谈 观察者网 泽连斯基：特朗普声称“乌克兰不想结束战争”是无稽之谈 ThePaper.cn 泽连斯基：若能结束冲突，愿辞职并不再参选 中国青年网 新浪网· 手机新浪网",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "kaopu_b6612f7ab3b9",
+          "article_id": "kaopu_b6612f7ab3b9",
+          "source_id": "kaopu",
+          "source_name": "靠谱新闻",
+          "publisher_name": "靠谱新闻",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "kaopu",
+          "is_reprint_copy": false,
+          "title": "泽连斯基指特朗普立场偏向俄罗斯",
+          "url": "https://kaopu.news/story/2026-12-17/zelenskyy-accuses-trump-backing-russia-56882e",
+          "published_at": "2026-12-17T20:42:47+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2026-12-18T05:13:03+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 36.0,
+      "radar_score": 82,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "summary": "乌克兰总统泽连斯基公开反驳特朗普声称“乌克兰不想结束战争”的言论，并表示若能结束冲突愿辞职并不再参选。",
+      "summary_zh": "乌克兰总统泽连斯基公开反驳特朗普声称“乌克兰不想结束战争”的言论，并表示若能结束冲突愿辞职并不再参选。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "泽连斯基指特朗普立场偏向俄罗斯",
+      "translation_status": "native_zh",
+      "title_en": "",
+      "summary_en": "",
+      "ai_analysis_en": "",
+      "deep_qa": [
+        {
+          "question": "泽连斯基表态若结束冲突愿辞职并不再参选释放了什么信号？",
+          "answer": "此举意在以个人政治前途为筹码，打破西方质疑其恋栈权力的借口，同时将外交与安全抉择的焦点重新压回国际调停方身上，凸显乌克兰承受的巨大战争代价。",
+          "historical_parallel": "1952年韩国总统李承晚在停战谈判外部压力下曾多次以政治去留表达对特定和平条款的抗争。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_6adbf66b6941",
+      "storyline_id": "st_69b5e713ca54",
+      "article_ids": [
+        "rss-gnews-world-zh_6c2dcf5811be",
+        "cankaoxiaoxi_23262b8b979f"
+      ],
+      "legacy_event_ids": [],
+      "title": "欧盟欲禁止俄运动员参赛遭批",
+      "category": "global",
+      "entities": [
+        "全球关税、制裁与出口管制"
+      ],
+      "entity_ids": [
+        "ent_tariffs_trade"
+      ],
+      "entity_confidences": {
+        "全球关税、制裁与出口管制": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_tariffs_trade",
+          "canonical_name": "全球关税、制裁与出口管制",
+          "entity_type": "macro",
+          "sector": "贸易政策与供应链安全",
+          "matched_aliases": [
+            "制裁"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「制裁」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "ThePaper.cn",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2026-12-17T15:07:17+08:00",
+      "event_date": "2026-12-17",
+      "event_time": "2026-12-17T15:07:17+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
+      "first_reported_at": "2026-12-17T15:07:17+08:00",
+      "latest_fact_update_at": "2026-12-17T22:17:26+08:00",
+      "latest_reported_at": "2026-12-17T22:17:26+08:00",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
+      "fact_summary": "欧盟通过对俄第22轮制裁方案，限制与64家俄金融机构交易、将74艘船列入影子船队，并限制俄运动员在欧盟境内赛事中代表俄参赛。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_58729699",
+          "subject": "全球关税、制裁与出口管制",
+          "metric_or_action": "欧盟欲禁止俄运动员参赛遭批",
+          "value": null,
+          "unit": null,
+          "period": "季度口径",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "ThePaper.cn",
+          "source_ref": "rss-gnews-world-zh_6c2dcf5811be",
+          "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1BNTlRR2VoOGJQdUxGZmFvem1LTWpsdEdjcGxfZ0pYWWMxclZqSlVwNHJqNTNucHM1S2g3ZnZIZUkzUExBMlVwS1BxQTU1VWJKbTJpcUViN0Y4emdta2ZSaw?oc=5",
+          "source_excerpt_or_locator": "欧盟通过对俄第22轮制裁方案：限制与64家俄金融机构交易、将74艘船列入影子船队制裁名单，限制俄运动员和队伍在欧盟境内赛事中代表俄参赛 ThePaper.cn 欧盟第22 轮制裁：俄罗斯运动员能否入场，取决于是否中立|俄罗斯|欧盟|制裁措施_新浪新闻 手机新浪网 欧盟就第22轮对俄制裁达成政治协议 丹麦要求全面禁止向俄公民发放旅游签证 QQ News 欧盟在",
+          "published_at": "2026-12-17T22:17:26+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "欧盟持续加码金融与航运制裁，旨在进一步压缩俄罗斯能源出口的灰色通道与经济抗风险空间。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-gnews-world-zh_6c2dcf5811be",
+          "article_id": "rss-gnews-world-zh_6c2dcf5811be",
+          "source_id": "rss-gnews-world-zh",
+          "source_name": "ThePaper.cn",
+          "publisher_name": "ThePaper.cn",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "thepaper",
+          "is_reprint_copy": false,
+          "title": "欧盟通过对俄第22轮制裁方案：限制与64家俄金融机构交易、将74艘船列入影子船队制裁名单，限制俄运动员和队伍在欧盟境内赛事中代表俄参赛",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1BNTlRR2VoOGJQdUxGZmFvem1LTWpsdEdjcGxfZ0pYWWMxclZqSlVwNHJqNTNucHM1S2g3ZnZIZUkzUExBMlVwS1BxQTU1VWJKbTJpcUViN0Y4emdta2ZSaw?oc=5",
+          "published_at": "2026-12-17T22:17:26+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2026-12-18T05:13:12+08:00",
+          "excerpt": "欧盟通过对俄第22轮制裁方案：限制与64家俄金融机构交易、将74艘船列入影子船队制裁名单，限制俄运动员和队伍在欧盟境内赛事中代表俄参赛 ThePaper.cn 欧盟第22 轮制裁：俄罗斯运动员能否入场，取决于是否中立|俄罗斯|欧盟|制裁措施_新浪新闻 手机新浪网 欧盟就第22轮对俄制裁达成政治协议 丹麦要求全面禁止向俄公民发放旅游签证 QQ News 欧盟在新一轮对俄制裁中禁止与吉尔吉斯斯坦最大私营银行MBank进行交易。 富途牛牛 今日体育 - 欧盟进一步制裁俄罗斯 禁止在欧洲体育比赛中悬挂俄罗斯国旗 RFI",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "cankaoxiaoxi_23262b8b979f",
+          "article_id": "cankaoxiaoxi_23262b8b979f",
+          "source_id": "cankaoxiaoxi",
+          "source_name": "参考消息",
+          "publisher_name": "参考消息",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "cankaoxiaoxi",
+          "is_reprint_copy": false,
+          "title": "欧盟欲禁止俄运动员参赛遭批",
+          "url": "https://ckxxapp.ckxx.net/pages/2026/12/17/4c3f0b415fe94b78ad85200bf0f53bdd.html",
+          "published_at": "2026-12-17T15:07:17+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-18T05:13:03+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 36.0,
+      "radar_score": 82,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "summary": "欧盟通过对俄第22轮制裁方案，限制与64家俄金融机构交易、将74艘船列入影子船队，并限制俄运动员在欧盟境内赛事中代表俄参赛。",
+      "summary_zh": "欧盟通过对俄第22轮制裁方案，限制与64家俄金融机构交易、将74艘船列入影子船队，并限制俄运动员在欧盟境内赛事中代表俄参赛。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "欧盟欲禁止俄运动员参赛遭批",
+      "translation_status": "native_zh",
+      "title_en": "",
+      "summary_en": "",
+      "ai_analysis_en": "",
+      "deep_qa": [
+        {
+          "question": "欧盟通过对俄第22轮制裁并限制俄运动员参赛有何地缘政治考量？",
+          "answer": "欧盟意在通过金融交易限制与影子船队打击持续削弱俄罗斯的战争经济造血能力，并通过文体领域的边缘化施加综合心理压力。",
+          "historical_parallel": "冷战时期西方国家对苏联及其盟友实施的多层次经济禁运与体育赛事联合抵制。"
+        }
+      ]
     },
     {
       "schema_version": "4.1",
@@ -556,16 +1103,16 @@
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-18T00:34:36+08:00",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
       "first_reported_at": "2026-12-17T21:00:16+08:00",
       "latest_fact_update_at": "2026-12-17T21:00:16+08:00",
       "latest_reported_at": "2026-12-17T21:00:16+08:00",
-      "fetched_at": "2026-12-18T00:34:36+08:00",
-      "input_batch_id": "raw-20261218-003436",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
       "fact_summary": "一段关于中日领导人通过翻译简短交谈的视频经AI唇语分析后，引发了各方对人工智能潜在安全影响的讨论。",
       "fact_atoms": [
         {
-          "atom_id": "fa_8510722",
+          "atom_id": "fa_86671843",
           "subject": "APEC / 重大国际峰会与经贸协定",
           "metric_or_action": "Can AI read world leaders’ lips? G20 clip of Xi and Takaichi raises security alarms",
           "value": null,
@@ -578,7 +1125,7 @@
           "source_url": "https://www.scmp.com/news/china/science/article/3378505/can-ai-read-world-leaders-lips-g20-clip-xi-and-takaichi-raises-security-alarms",
           "source_excerpt_or_locator": "Viral AI analysis of a video showing a brief conversation this week between the leaders of China and Japan via interpreters has ignited discussions concerning the security implicat",
           "published_at": "2026-12-17T21:00:16+08:00",
-          "discovered_at": "2026-12-18T00:34:36+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
           "revision": 1
         }
       ],
@@ -601,7 +1148,7 @@
           "url": "https://www.scmp.com/news/china/science/article/3378505/can-ai-read-world-leaders-lips-g20-clip-xi-and-takaichi-raises-security-alarms",
           "published_at": "2026-12-17T21:00:16+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-18T00:34:37+08:00",
+          "fetched_at": "2026-12-18T05:13:04+08:00",
           "excerpt": "Viral AI analysis of a video showing a brief conversation this week between the leaders of China and Japan via interpreters has ignited discussions concerning the security implications of artificial intelligence (AI) at international…",
           "thumbnail_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/17/94590838-ffb3-42d7-8a44-c4f5763d9568_0cffa18c.jpg?itok=lte0TMfr&v=1797505783",
           "deep_fetch_status": null,
@@ -617,7 +1164,7 @@
       "followup": null,
       "is_new_in_batch": true,
       "update_kind": "new_discovery",
-      "heavy_score": 20.7,
+      "heavy_score": 18.0,
       "radar_score": 76,
       "severity_tier": "B",
       "severity_label": "B级常规",
@@ -695,16 +1242,16 @@
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-18T00:34:36+08:00",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
       "first_reported_at": "2026-12-17T21:00:14+08:00",
       "latest_fact_update_at": "2026-12-17T21:00:14+08:00",
       "latest_reported_at": "2026-12-17T21:00:14+08:00",
-      "fetched_at": "2026-12-18T00:34:36+08:00",
-      "input_batch_id": "raw-20261218-003436",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
       "fact_summary": "特朗普在迈阿密G20峰会礼品袋中加入定制高尔夫球杆、MAGA棒球帽及姓名首字母公文包等个人风格物件。",
       "fact_atoms": [
         {
-          "atom_id": "fa_73962626",
+          "atom_id": "fa_79425589",
           "subject": "APEC / 重大国际峰会与经贸协定",
           "metric_or_action": "From golf bags to Maga swag, Trump makes his mark on G20 gift packs",
           "value": null,
@@ -717,7 +1264,7 @@
           "source_url": "https://www.scmp.com/news/china/diplomacy/article/3378495/golf-bags-maga-swag-trump-makes-his-mark-g20-gift-packs",
           "source_excerpt_or_locator": "World leaders came away from Miami with a distinctively Trumpian set of gifts, including custom golf clubs, gold-stitched “Make America Great Again” caps and monogrammed leather po",
           "published_at": "2026-12-17T21:00:14+08:00",
-          "discovered_at": "2026-12-18T00:34:36+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
           "revision": 1
         }
       ],
@@ -740,7 +1287,7 @@
           "url": "https://www.scmp.com/news/china/diplomacy/article/3378495/golf-bags-maga-swag-trump-makes-his-mark-g20-gift-packs",
           "published_at": "2026-12-17T21:00:14+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-18T00:34:37+08:00",
+          "fetched_at": "2026-12-18T05:13:04+08:00",
           "excerpt": "World leaders came away from Miami with a distinctively Trumpian set of gifts, including custom golf clubs, gold-stitched “Make America Great Again” caps and monogrammed leather portfolios.",
           "thumbnail_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/17/296eb16d-1662-4fef-a4cd-1b2cf245990c_988af4de.jpg?itok=rF275mvo&v=1797502268",
           "deep_fetch_status": null,
@@ -756,7 +1303,7 @@
       "followup": null,
       "is_new_in_batch": true,
       "update_kind": "new_discovery",
-      "heavy_score": 20.7,
+      "heavy_score": 18.0,
       "radar_score": 76,
       "severity_tier": "B",
       "severity_label": "B级常规",
@@ -834,16 +1381,16 @@
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-18T00:34:36+08:00",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
       "first_reported_at": "2026-12-17T20:45:05+08:00",
       "latest_fact_update_at": "2026-12-17T20:45:05+08:00",
       "latest_reported_at": "2026-12-17T20:45:05+08:00",
-      "fetched_at": "2026-12-18T00:34:36+08:00",
-      "input_batch_id": "raw-20261218-003436",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
       "fact_summary": "南华早报回顾了2026年迈阿密G20峰会期间关于AI芯片、大国关系及其潜在影响的相关报道。",
       "fact_atoms": [
         {
-          "atom_id": "fa_32274052",
+          "atom_id": "fa_43276176",
           "subject": "APEC / 重大国际峰会与经贸协定",
           "metric_or_action": "From AI chips to Xi-Trump rapport, the impact of the G20 summit in Miami",
           "value": null,
@@ -856,7 +1403,7 @@
           "source_url": "https://www.scmp.com/news/china/diplomacy/article/3378455/ai-chips-xi-trump-rapport-impact-g20-summit-miami",
           "source_excerpt_or_locator": "Catch up on the SCMP’s reporting on the 2026 G20 summit in Miami and its potential implications. If you would like to see more of our reporting, please consider subscribing.",
           "published_at": "2026-12-17T20:45:05+08:00",
-          "discovered_at": "2026-12-18T00:34:36+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
           "revision": 1
         }
       ],
@@ -879,7 +1426,7 @@
           "url": "https://www.scmp.com/news/china/diplomacy/article/3378455/ai-chips-xi-trump-rapport-impact-g20-summit-miami",
           "published_at": "2026-12-17T20:45:05+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-18T00:34:37+08:00",
+          "fetched_at": "2026-12-18T05:13:04+08:00",
           "excerpt": "Catch up on the SCMP’s reporting on the 2026 G20 summit in Miami and its potential implications. If you would like to see more of our reporting, please consider subscribing.",
           "thumbnail_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/17/7b282554-b2e2-45c7-8274-28706b33e7b0_a9726a01.jpg?itok=y-ceXXn2&v=1797493360",
           "deep_fetch_status": null,
@@ -895,7 +1442,7 @@
       "followup": null,
       "is_new_in_batch": true,
       "update_kind": "new_discovery",
-      "heavy_score": 20.7,
+      "heavy_score": 18.0,
       "radar_score": 76,
       "severity_tier": "B",
       "severity_label": "B级常规",
@@ -973,16 +1520,16 @@
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-18T00:34:36+08:00",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
       "first_reported_at": "2026-12-17T13:00:12+08:00",
       "latest_fact_update_at": "2026-12-17T13:00:12+08:00",
       "latest_reported_at": "2026-12-17T13:00:12+08:00",
-      "fetched_at": "2026-12-18T00:34:36+08:00",
-      "input_batch_id": "raw-20261218-003436",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
       "fact_summary": "中国国家主席习近平在G20峰会后与美国总统特朗普共进私人晚餐，并于周三上午离开迈阿密。",
       "fact_atoms": [
         {
-          "atom_id": "fa_37815679",
+          "atom_id": "fa_85227730",
           "subject": "中美外交与元首峰会",
           "metric_or_action": "How was Xi seen off in Miami after his private dinner with Trump?",
           "value": null,
@@ -995,7 +1542,7 @@
           "source_url": "https://www.scmp.com/news/china/diplomacy/article/3378414/how-was-xi-seen-miami-after-his-private-dinner-trump",
           "source_excerpt_or_locator": "Chinese President Xi Jinping left Miami on Wednesday morning after a private dinner with US President Donald Trump following the Group of 20 summit. He arrived back in Beijing on T",
           "published_at": "2026-12-17T13:00:12+08:00",
-          "discovered_at": "2026-12-18T00:34:36+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
           "revision": 1
         }
       ],
@@ -1018,7 +1565,7 @@
           "url": "https://www.scmp.com/news/china/diplomacy/article/3378414/how-was-xi-seen-miami-after-his-private-dinner-trump",
           "published_at": "2026-12-17T13:00:12+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-18T00:34:37+08:00",
+          "fetched_at": "2026-12-18T05:13:04+08:00",
           "excerpt": "Chinese President Xi Jinping left Miami on Wednesday morning after a private dinner with US President Donald Trump following the Group of 20 summit. He arrived back in Beijing on Thursday afternoon, state news agency Xinhua reported.",
           "thumbnail_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/17/2bc8a237-134c-42c0-8e5e-080d3fb83466_228d1265.jpg?itok=WNLVaZdg&v=1797495809",
           "deep_fetch_status": null,
@@ -1051,36 +1598,35 @@
     },
     {
       "schema_version": "4.1",
-      "event_id": "evt_8c509120b67f",
-      "storyline_id": "st_2c8ea271e903",
+      "event_id": "evt_e7fcf30bd875",
+      "storyline_id": "st_2bd206ef434f",
       "article_ids": [
-        "sina-7x24_5c60ff78976a"
+        "wscn-global-channel_36106f696d5f"
       ],
       "legacy_event_ids": [],
-      "title": "上月全球海运原油进口量创下历史新高",
+      "title": "非美货币普遍走高，巴西雷亚尔涨约1.7%",
       "category": "global",
       "entities": [
-        "地缘冲突、能源与大宗商品"
+        "美联储 FOMC 与全球流动性"
       ],
       "entity_ids": [
-        "ent_geopolitics_energy"
+        "ent_macro_fomc"
       ],
       "entity_confidences": {
-        "地缘冲突、能源与大宗商品": 0.96
+        "美联储 FOMC 与全球流动性": 0.86
       },
       "matched_entities": [
         {
-          "entity_id": "ent_geopolitics_energy",
-          "canonical_name": "地缘冲突、能源与大宗商品",
+          "entity_id": "ent_macro_fomc",
+          "canonical_name": "美联储 FOMC 与全球流动性",
           "entity_type": "macro",
-          "sector": "能源安全与避险资产",
+          "sector": "宏观利率与汇率",
           "matched_aliases": [
-            "原油",
-            "中东"
+            "加息"
           ],
           "tickers": [],
-          "reason": "正文/实体匹配关键词「原油 / 中东」",
-          "confidence": 0.96
+          "reason": "正文/实体匹配关键词「加息」",
+          "confidence": 0.86
         }
       ],
       "importance": "medium",
@@ -1090,7 +1636,7 @@
       "material_stage_label": null,
       "material_stage_confidence": null,
       "thumbnail_url": null,
-      "publisher_name": "新浪财经 7×24 电报",
+      "publisher_name": "华尔街见闻 7×24 全球",
       "source_status": "ok",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
@@ -1105,61 +1651,61 @@
       "platform_count": 1,
       "independent_publisher_count": 1,
       "reprint_count": 0,
-      "published_at": "2026-12-18T00:23:17+08:00",
+      "published_at": "2026-12-18T04:31:30+08:00",
       "event_date": "2026-12-18",
-      "event_time": "2026-12-18T00:23:17+08:00",
+      "event_time": "2026-12-18T04:31:30+08:00",
       "stale": false,
       "event_date_source": "llm_extracted",
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-18T00:34:36+08:00",
-      "first_reported_at": "2026-12-18T00:23:17+08:00",
-      "latest_fact_update_at": "2026-12-18T00:23:17+08:00",
-      "latest_reported_at": "2026-12-18T00:23:17+08:00",
-      "fetched_at": "2026-12-18T00:34:36+08:00",
-      "input_batch_id": "raw-20261218-003436",
-      "fact_summary": "Vortexa与Kpler数据显示，受中东原油运量持续回升等因素推动，上月全球海运原油及凝析油到货量超过每日4500万桶，创下至少十年统计数据中的历史峰值。",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
+      "first_reported_at": "2026-12-18T04:31:30+08:00",
+      "latest_fact_update_at": "2026-12-18T04:31:30+08:00",
+      "latest_reported_at": "2026-12-18T04:31:30+08:00",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
+      "fact_summary": "周四（12月17日）纽约尾盘，欧元兑美元涨0.57%，刷新日高至1.0731，整体持续上扬，欧洲央行宣布年内第三次加息、行长拉加德举行任期内最后一次新闻发布会之际曾一度回吐涨幅。英镑兑美元涨0.33%，报1.2799，英国央行宣布按兵不动时从1.2780上方跳水、20:01刷新日低至1.2715。美元兑瑞郎跌0.74%，报0.8668。商品货币对中，澳元兑美元涨1%，纽元兑美元涨0.59%，美元兑加元跌0.3%。",
       "fact_atoms": [
         {
-          "atom_id": "fa_7523491",
-          "subject": "地缘冲突、能源与大宗商品",
-          "metric_or_action": "上月全球海运原油进口量创下历史新高",
-          "value": null,
-          "unit": null,
+          "atom_id": "fa_99682453",
+          "subject": "美联储 FOMC 与全球流动性",
+          "metric_or_action": "非美货币普遍走高，巴西雷亚尔涨约1.7%",
+          "value": "1.7",
+          "unit": "%",
           "period": "单次披露/未注明周期",
           "scope": "新闻事件陈述",
           "fact_status": "reported_unconfirmed_by_filing",
-          "attribution": "新浪财经 7×24 电报",
-          "source_ref": "sina-7x24_5c60ff78976a",
-          "source_url": "https://finance.sina.cn/7x24/2026-12-18/detail-inkenmkz1453998.d.html",
-          "source_excerpt_or_locator": "【上月全球海运原油进口量创下历史新高】两家业内顶尖石油与航运分析机构的数据显示，受中东原油运量持续回升、其他主要出口地区保持高出货量推动，上月全球海运原油进口量创下历史新高。Vortexa 和 Kpler 的数据均显示，11月各国海运原油及凝析油到货量超过每日4500万桶。两家机构至少十年统计数据中，该值均为历史峰值；仅原油一项的进口量同样创出新高。进口量大",
-          "published_at": "2026-12-18T00:23:17+08:00",
-          "discovered_at": "2026-12-18T00:34:36+08:00",
+          "attribution": "华尔街见闻 7×24 全球",
+          "source_ref": "wscn-global-channel_36106f696d5f",
+          "source_url": "https://wallstreetcn.com/livenews/3217105",
+          "source_excerpt_or_locator": "周四（12月17日）纽约尾盘，欧元兑美元涨0.57%，刷新日高至1.0731，整体持续上扬，欧洲央行宣布年内第三次加息、行长拉加德举行任期内最后一次新闻发布会之际曾一度回吐涨幅。英镑兑美元涨0.33%，报1.2799，英国央行宣布按兵不动时从1.2780上方跳水、20:01刷新日低至1.2715。美元兑瑞郎跌0.74%，报0.8668。商品货币对中，澳元兑美",
+          "published_at": "2026-12-18T04:31:30+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
           "revision": 1
         }
       ],
-      "ai_analysis": "海上原油贸易量的大幅冲高表明全球实体经济的能源消耗刚性依然存在，未因欧美高利率环境出现断崖式萎缩。",
+      "ai_analysis": "牵动美联储 FOMC 与全球流动性跨区风险溢价与供应链预期，重点跟踪涉事各方下一轮官方通报。",
       "unverified_claims": [],
       "speculation_or_outlook": null,
       "sources": [
         {
-          "item_id": "sina-7x24_5c60ff78976a",
-          "article_id": "sina-7x24_5c60ff78976a",
-          "source_id": "sina-7x24",
-          "source_name": "新浪财经 7×24 电报",
-          "publisher_name": "新浪财经 7×24 电报",
+          "item_id": "wscn-global-channel_36106f696d5f",
+          "article_id": "wscn-global-channel_36106f696d5f",
+          "source_id": "wscn-global-channel",
+          "source_name": "华尔街见闻 7×24 全球",
+          "publisher_name": "华尔街见闻 7×24 全球",
           "source_status": "ok",
           "source_kind": "news",
           "source_tier": "direct_media",
-          "publisher_family": "sina-7x24",
+          "publisher_family": "wallstreetcn",
           "is_reprint_copy": false,
-          "title": "上月全球海运原油进口量创下历史新高",
-          "url": "https://finance.sina.cn/7x24/2026-12-18/detail-inkenmkz1453998.d.html",
-          "published_at": "2026-12-18T00:23:17+08:00",
+          "title": "非美货币普遍走高，巴西雷亚尔涨约1.7%",
+          "url": "https://wallstreetcn.com/livenews/3217105",
+          "published_at": "2026-12-18T04:31:30+08:00",
           "published_at_source": "upstream_api",
-          "fetched_at": "2026-12-18T00:34:37+08:00",
-          "excerpt": "【上月全球海运原油进口量创下历史新高】两家业内顶尖石油与航运分析机构的数据显示，受中东原油运量持续回升、其他主要出口地区保持高出货量推动，上月全球海运原油进口量创下历史新高。Vortexa 和 Kpler 的数据均显示，11月各国海运原油及凝析油到货量超过每日4500万桶。两家机构至少十年统计数据中，该值均为历史峰值；仅原油一项的进口量同样创出新高。进口量大增，也解释了布伦特原油期货上月大跌23%的原因，缓解了市场对伊朗冲突以及德黑兰方面试图封锁霍尔木兹海峡油气通道带来通胀冲击的担忧。",
+          "fetched_at": "2026-12-18T05:13:04+08:00",
+          "excerpt": "周四（12月17日）纽约尾盘，欧元兑美元涨0.57%，刷新日高至1.0731，整体持续上扬，欧洲央行宣布年内第三次加息、行长拉加德举行任期内最后一次新闻发布会之际曾一度回吐涨幅。英镑兑美元涨0.33%，报1.2799，英国央行宣布按兵不动时从1.2780上方跳水、20:01刷新日低至1.2715。美元兑瑞郎跌0.74%，报0.8668。商品货币对中，澳元兑美元涨1%，纽元兑美元涨0.59%，美元兑加元跌0.3%。瑞典克朗兑美元涨1.09%，挪威克朗兑美元涨1.38%，丹麦克朗兑美元张0.61%。波兰兹罗提兑美元涨1%，美元兑匈牙利福林跌0.84%。",
           "thumbnail_url": null,
           "deep_fetch_status": null
         }
@@ -1177,26 +1723,24 @@
       "radar_score": 76,
       "severity_tier": "B",
       "severity_label": "B级常规",
-      "summary": "Vortexa与Kpler数据显示，受中东原油运量持续回升等因素推动，上月全球海运原油及凝析油到货量超过每日4500万桶，创下至少十年统计数据中的历史峰值。",
-      "summary_zh": "Vortexa与Kpler数据显示，受中东原油运量持续回升等因素推动，上月全球海运原油及凝析油到货量超过每日4500万桶，创下至少十年统计数据中的历史峰值。",
-      "ai_overlaid": true,
       "translation_attempts": 0,
       "translation_error": null,
-      "title_zh": "上月全球海运原油进口量创下历史新高",
+      "title_zh": "非美货币普遍走高，巴西雷亚尔涨约1.7%",
       "translation_status": "native_zh",
+      "summary_zh": "周四（12月17日）纽约尾盘，欧元兑美元涨0.57%，刷新日高至1.0731，整体持续上扬，欧洲央行宣布年内第三次加息、行长拉加德举行任期内最后一次新闻发布会之际曾一度回吐涨幅。英镑兑美元涨0.33%，报1.2799，英国央行宣布按兵不动时从1.2780上方跳水、20:01刷新日低至1.2715。美元兑瑞郎跌0.74%，报0.8668。商品货币对中，澳元兑美元涨1%，纽元兑美元涨0.59%，美元兑加元跌0.3%。",
       "title_en": "",
       "summary_en": "",
       "ai_analysis_en": ""
     },
     {
       "schema_version": "4.1",
-      "event_id": "evt_37a6ee0b90c1",
-      "storyline_id": "st_d08120f3e81c",
+      "event_id": "evt_cbd48913aba3",
+      "storyline_id": "st_a01e149e4664",
       "article_ids": [
-        "ifeng_28469e3c5555"
+        "wscn-global-channel_3b53a7ad2779"
       ],
       "legacy_event_ids": [],
-      "title": "泽连斯基称愿辞职换停火，专家解读背后三层考量",
+      "title": "伊朗外长：不会向敌人的经济压力屈服",
       "category": "global",
       "entities": [
         "地缘冲突、能源与大宗商品"
@@ -1214,94 +1758,90 @@
           "entity_type": "macro",
           "sector": "能源安全与避险资产",
           "matched_aliases": [
-            "泽连斯基"
+            "伊朗"
           ],
           "tickers": [],
-          "reason": "正文/实体匹配关键词「泽连斯基」",
+          "reason": "正文/实体匹配关键词「伊朗」",
           "confidence": 0.86
         }
       ],
-      "importance": "normal",
+      "importance": "medium",
       "sentiment": "Mixed",
       "special_note": null,
       "material_stage": null,
       "material_stage_label": null,
       "material_stage_confidence": null,
       "thumbnail_url": null,
-      "publisher_name": "凤凰网热点",
+      "publisher_name": "华尔街见闻 7×24 全球",
       "source_status": "ok",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
-      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，仅基于标题素材），尚未见独立渠道交叉或官方确认",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
       "attribution_warning": null,
       "regulatory_note": null,
       "contradictions": [],
-      "downweight_reasons": [
-        "仅含标题素材 (-8)"
-      ],
-      "quality_flags": [
-        "missing_pub_time"
-      ],
-      "material_depth": "title_only",
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
       "source_count": 1,
       "platform_count": 1,
       "independent_publisher_count": 1,
       "reprint_count": 0,
-      "published_at": null,
+      "published_at": "2026-12-18T04:16:41+08:00",
       "event_date": "2026-12-18",
-      "event_time": "2026-12-18",
+      "event_time": "2026-12-18T04:16:41+08:00",
       "stale": false,
       "event_date_source": "llm_extracted",
       "is_stale_rehash": false,
-      "time_trust_level": "fetch_fallback",
-      "time_confidence": "fetch_fallback",
-      "first_discovered_at": "2026-12-18T00:34:36+08:00",
-      "first_reported_at": null,
-      "latest_fact_update_at": null,
-      "latest_reported_at": null,
-      "fetched_at": "2026-12-18T00:34:36+08:00",
-      "input_batch_id": "raw-20261218-003436",
-      "fact_summary": "针对泽连斯基称愿辞职换停火的言论，专家从多个维度解读了其背后的政治考量。",
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-18T05:13:03+08:00",
+      "first_reported_at": "2026-12-18T04:16:41+08:00",
+      "latest_fact_update_at": "2026-12-18T04:16:41+08:00",
+      "latest_reported_at": "2026-12-18T04:16:41+08:00",
+      "fetched_at": "2026-12-18T05:13:03+08:00",
+      "input_batch_id": "raw-20261218-051303",
+      "fact_summary": "伊朗外长阿拉格齐表示，伊朗绝不会向敌人的经济压力屈服。美国曾试图关闭伊朗的陆路边界，但未能得逞。伊朗正密切关注周边国家的情况，以防范经济压力。伊朗负责经济事务的副外长正在逐一走访伊朗各边境口岸并提交报告，这使伊朗能够通过与邻国协商，迅速解决相关问题。只有当美国承认其失败时，这次战事才会结束。这次（对伊）战事并未给美国带来任何收益，相反，它让美国蒙受了损失。",
       "fact_atoms": [
         {
-          "atom_id": "fa_93916653",
+          "atom_id": "fa_49942676",
           "subject": "地缘冲突、能源与大宗商品",
-          "metric_or_action": "泽连斯基称愿辞职换停火，专家解读背后三层考量",
+          "metric_or_action": "伊朗外长：不会向敌人的经济压力屈服",
           "value": null,
           "unit": null,
           "period": "单次披露/未注明周期",
           "scope": "新闻事件陈述",
           "fact_status": "reported_unconfirmed_by_filing",
-          "attribution": "凤凰网热点",
-          "source_ref": "ifeng_28469e3c5555",
-          "source_url": "https://original.ifeng.com/c/8yw6mTghbSG",
-          "source_excerpt_or_locator": "泽连斯基称愿辞职换停火，专家解读背后三层考量",
-          "published_at": null,
-          "discovered_at": "2026-12-18T00:34:36+08:00",
+          "attribution": "华尔街见闻 7×24 全球",
+          "source_ref": "wscn-global-channel_3b53a7ad2779",
+          "source_url": "https://wallstreetcn.com/livenews/3217097",
+          "source_excerpt_or_locator": "伊朗外长阿拉格齐表示，伊朗绝不会向敌人的经济压力屈服。美国曾试图关闭伊朗的陆路边界，但未能得逞。伊朗正密切关注周边国家的情况，以防范经济压力。伊朗负责经济事务的副外长正在逐一走访伊朗各边境口岸并提交报告，这使伊朗能够通过与邻国协商，迅速解决相关问题。只有当美国承认其失败时，这次战事才会结束。这次（对伊）战事并未给美国带来任何收益，相反，它让美国蒙受了损失。“",
+          "published_at": "2026-12-18T04:16:41+08:00",
+          "discovered_at": "2026-12-18T05:13:03+08:00",
           "revision": 1
         }
       ],
-      "ai_analysis": "战时领导人通过极端表态测试国内民意底线与外部盟友支持力度，折射出长期消耗战下基辅面临的深层政治压力。",
+      "ai_analysis": "牵动地缘冲突、能源与大宗商品跨区风险溢价与供应链预期，重点跟踪涉事各方下一轮官方通报。",
       "unverified_claims": [],
       "speculation_or_outlook": null,
       "sources": [
         {
-          "item_id": "ifeng_28469e3c5555",
-          "article_id": "ifeng_28469e3c5555",
-          "source_id": "ifeng",
-          "source_name": "凤凰网热点",
-          "publisher_name": "凤凰网热点",
+          "item_id": "wscn-global-channel_3b53a7ad2779",
+          "article_id": "wscn-global-channel_3b53a7ad2779",
+          "source_id": "wscn-global-channel",
+          "source_name": "华尔街见闻 7×24 全球",
+          "publisher_name": "华尔街见闻 7×24 全球",
           "source_status": "ok",
           "source_kind": "news",
-          "source_tier": "aggregator_lead",
-          "publisher_family": "ifeng",
+          "source_tier": "direct_media",
+          "publisher_family": "wallstreetcn",
           "is_reprint_copy": false,
-          "title": "泽连斯基称愿辞职换停火，专家解读背后三层考量",
-          "url": "https://original.ifeng.com/c/8yw6mTghbSG",
-          "published_at": null,
-          "published_at_source": null,
-          "fetched_at": "2026-12-18T00:34:36+08:00",
-          "excerpt": null,
+          "title": "伊朗外长：不会向敌人的经济压力屈服",
+          "url": "https://wallstreetcn.com/livenews/3217097",
+          "published_at": "2026-12-18T04:16:41+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-18T05:13:04+08:00",
+          "excerpt": "伊朗外长阿拉格齐表示，伊朗绝不会向敌人的经济压力屈服。美国曾试图关闭伊朗的陆路边界，但未能得逞。伊朗正密切关注周边国家的情况，以防范经济压力。伊朗负责经济事务的副外长正在逐一走访伊朗各边境口岸并提交报告，这使伊朗能够通过与邻国协商，迅速解决相关问题。只有当美国承认其失败时，这次战事才会结束。这次（对伊）战事并未给美国带来任何收益，相反，它让美国蒙受了损失。“只有在伊朗确信战事已经结束的情况下，才会进行谈判并达成协议。”目前并没有任何实质性的谈判进程正在进行。敌人每增加一项对伊制裁，启动谈判的条件也会随之增加。如果局势升级，伊朗的条件将会变得更加严苛。",
           "thumbnail_url": null,
           "deep_fetch_status": null
         }
@@ -1316,16 +1856,14 @@
       "is_new_in_batch": true,
       "update_kind": "new_discovery",
       "heavy_score": 20.7,
-      "radar_score": 53,
+      "radar_score": 76,
       "severity_tier": "B",
       "severity_label": "B级常规",
-      "summary": "针对泽连斯基称愿辞职换停火的言论，专家从多个维度解读了其背后的政治考量。",
-      "summary_zh": "针对泽连斯基称愿辞职换停火的言论，专家从多个维度解读了其背后的政治考量。",
-      "ai_overlaid": true,
       "translation_attempts": 0,
       "translation_error": null,
-      "title_zh": "泽连斯基称愿辞职换停火，专家解读背后三层考量",
+      "title_zh": "伊朗外长：不会向敌人的经济压力屈服",
       "translation_status": "native_zh",
+      "summary_zh": "伊朗外长阿拉格齐表示，伊朗绝不会向敌人的经济压力屈服。美国曾试图关闭伊朗的陆路边界，但未能得逞。伊朗正密切关注周边国家的情况，以防范经济压力。伊朗负责经济事务的副外长正在逐一走访伊朗各边境口岸并提交报告，这使伊朗能够通过与邻国协商，迅速解决相关问题。只有当美国承认其失败时，这次战事才会结束。这次（对伊）战事并未给美国带来任何收益，相反，它让美国蒙受了损失。",
       "title_en": "",
       "summary_en": "",
       "ai_analysis_en": ""

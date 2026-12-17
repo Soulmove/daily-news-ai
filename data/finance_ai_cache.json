@@ -1,6 +1,6 @@
 {
-  "ts": 1797525711.0810945,
-  "updated_at": "2026-12-18T00:35:17+08:00",
+  "ts": 1797542292.8954682,
+  "updated_at": "2026-12-18T05:13:52+08:00",
   "items": {
     "evt_e0a60b8a28f0": {
       "one_liner": "美联储加息预期趋缓，实际利率下行驱动黄金配置价值，利好金矿股估值修复。",
@@ -5843,6 +5843,894 @@
         }
       ],
       "_ts": 1797525711.0810945
+    },
+    "brk_wscn-us-stock-channel_4465df7a16c4": {
+      "one_liner": "特朗普施压美联储要求低利率并抨击沃什，推升长端美债收益率下行预期，压制美元、利好黄金及风险资产。",
+      "expectation_gap": "市场此前预期联储保持政治独立性及抗通胀定力，当前施压加码将扰乱降息路径，预期差在于财政赤字货币化与债务担忧重燃。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "降息及弱美元诉求直接利好无息资产与高负债成长股。",
+          "stocks": [
+            {
+              "name": "SPDR黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "名义利率下行预期推升金价",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "长端收益率回落驱动美股高估值科技板块估值修复。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "贴现率下降提升科技股现值",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "美元信用受损引发美债遭抛售，资金阶段性流向非美市场与大宗商品。",
+          "stocks": [
+            {
+              "name": "安硕新兴市场ETF",
+              "code": "EEM",
+              "market": "美股",
+              "exposure_logic": "弱美元促使资金回流新兴市场",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2018-12-19",
+          "event_title": "特朗普公开批评美联储加息",
+          "t1_reaction": "美股延续跌势，美元指数走弱",
+          "t5_reaction": "市场持续交易政策转向预期，贵金属走强",
+          "lesson": "政治干预货币政策短期加剧市场波动，中期压制美元资产信用"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美元指数跌幅",
+          "threshold": "> 0.5% 日内跌幅",
+          "action_implication": "加仓黄金及非美高弹性权益资产"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "> 4.50%",
+          "action_implication": "清仓长久期成长股并规避流动性收紧风险"
+        }
+      ],
+      "_ts": 1797542292.8954682
+    },
+    "美国总统特朗普重申美联储应降低利率我们应该拥有最低的利率": {
+      "one_liner": "特朗普施压美联储要求低利率并抨击沃什，推升长端美债收益率下行预期，压制美元、利好黄金及风险资产。",
+      "expectation_gap": "市场此前预期联储保持政治独立性及抗通胀定力，当前施压加码将扰乱降息路径，预期差在于财政赤字货币化与债务担忧重燃。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "降息及弱美元诉求直接利好无息资产与高负债成长股。",
+          "stocks": [
+            {
+              "name": "SPDR黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "名义利率下行预期推升金价",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "长端收益率回落驱动美股高估值科技板块估值修复。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "贴现率下降提升科技股现值",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "美元信用受损引发美债遭抛售，资金阶段性流向非美市场与大宗商品。",
+          "stocks": [
+            {
+              "name": "安硕新兴市场ETF",
+              "code": "EEM",
+              "market": "美股",
+              "exposure_logic": "弱美元促使资金回流新兴市场",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2018-12-19",
+          "event_title": "特朗普公开批评美联储加息",
+          "t1_reaction": "美股延续跌势，美元指数走弱",
+          "t5_reaction": "市场持续交易政策转向预期，贵金属走强",
+          "lesson": "政治干预货币政策短期加剧市场波动，中期压制美元资产信用"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美元指数跌幅",
+          "threshold": "> 0.5% 日内跌幅",
+          "action_implication": "加仓黄金及非美高弹性权益资产"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "> 4.50%",
+          "action_implication": "清仓长久期成长股并规避流动性收紧风险"
+        }
+      ],
+      "_ts": 1797542292.8954682
+    },
+    "evt_90a2adce809e": {
+      "one_liner": "美光科技数据中心营收大超预期并上修资本开支，直接验证AI算力基建高景气度持续向存储芯片传导。",
+      "expectation_gap": "市场此前担忧AI硬件投资边际放缓，财报大超预期及240亿美元高额资本开支打破周期悲观预期，存在显著业绩超预期差。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "HBM及数据中心存储需求爆发，直接增厚公司利润。",
+          "stocks": [
+            {
+              "name": "美光科技",
+              "code": "MU",
+              "market": "美股",
+              "exposure_logic": "全球存储巨头，HBM与企业级SSD放量",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "存储资本开支激增拉动上游半导体设备及封测需求。",
+          "stocks": [
+            {
+              "name": "应用材料",
+              "code": "AMAT",
+              "market": "美股",
+              "exposure_logic": "受益于存储厂资本开支与产能扩张",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "全球半导体板块估值中枢因AI强劲现实而获得整体抬升。",
+          "stocks": [
+            {
+              "name": "中芯国际",
+              "code": "00981.HK",
+              "market": "港股",
+              "exposure_logic": "行业景气度外溢，提振板块风险偏好",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-03-20",
+          "event_title": "美光财报超预期指引HBM供不应求",
+          "t1_reaction": "美光单日大涨超14%，带动半导体板块普涨",
+          "t5_reaction": "AI硬件链维持强势震荡上行",
+          "lesson": "存储大厂业绩是验证AI基建真实景气度的试金石"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "费城半导体指数涨幅",
+          "threshold": "> 2.5%",
+          "action_implication": "积极配置AI存储产业链标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "美光股价盘中回撤",
+          "threshold": "> 5% 且伴随放量",
+          "action_implication": "警惕预期过热，择机锁定半导体持仓收益"
+        }
+      ],
+      "_ts": 1797542292.8954682
+    },
+    "美光科技第一财季核心数据中心营收2089亿美元预期169": {
+      "one_liner": "美光科技数据中心营收大超预期并上修资本开支，直接验证AI算力基建高景气度持续向存储芯片传导。",
+      "expectation_gap": "市场此前担忧AI硬件投资边际放缓，财报大超预期及240亿美元高额资本开支打破周期悲观预期，存在显著业绩超预期差。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "HBM及数据中心存储需求爆发，直接增厚公司利润。",
+          "stocks": [
+            {
+              "name": "美光科技",
+              "code": "MU",
+              "market": "美股",
+              "exposure_logic": "全球存储巨头，HBM与企业级SSD放量",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "存储资本开支激增拉动上游半导体设备及封测需求。",
+          "stocks": [
+            {
+              "name": "应用材料",
+              "code": "AMAT",
+              "market": "美股",
+              "exposure_logic": "受益于存储厂资本开支与产能扩张",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "全球半导体板块估值中枢因AI强劲现实而获得整体抬升。",
+          "stocks": [
+            {
+              "name": "中芯国际",
+              "code": "00981.HK",
+              "market": "港股",
+              "exposure_logic": "行业景气度外溢，提振板块风险偏好",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-03-20",
+          "event_title": "美光财报超预期指引HBM供不应求",
+          "t1_reaction": "美光单日大涨超14%，带动半导体板块普涨",
+          "t5_reaction": "AI硬件链维持强势震荡上行",
+          "lesson": "存储大厂业绩是验证AI基建真实景气度的试金石"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "费城半导体指数涨幅",
+          "threshold": "> 2.5%",
+          "action_implication": "积极配置AI存储产业链标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "美光股价盘中回撤",
+          "threshold": "> 5% 且伴随放量",
+          "action_implication": "警惕预期过热，择机锁定半导体持仓收益"
+        }
+      ],
+      "_ts": 1797542292.8954682
+    },
+    "evt_c8737d6ec729": {
+      "one_liner": "美国商务部长公开力挺黄仁勋并暗示监管风险可控，消除了压制英伟达的政策合规担忧。",
+      "expectation_gap": "市场此前担忧地缘政治与反垄断监管升级对英伟达构成压制，官员表态构筑政策底，存在政策预期差修复。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "消除监管尾部风险，直接修复英伟达估值溢价。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "AI芯片绝对龙头，政策利空出尽",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "北美云厂商算力采购合规阻碍解除，Capex执行确定性增强。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "核心AI算力买方，硬件部署顺畅",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "科技巨头监管担忧缓和，资金回流美股核心科技股资产。",
+          "stocks": [
+            {
+              "name": "景顺QQQ信托",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "科技股权重股集体反弹提振大盘",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-06-30",
+          "event_title": "美国商务部澄清对华出口管制传闻",
+          "t1_reaction": "半导体板块集体大幅反弹",
+          "t5_reaction": "估值回归基本面驱动逻辑",
+          "lesson": "官方高级别表态对稳定科技股风险偏好具有立竿见影的效果"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "英伟达成交额占比",
+          "threshold": "> 美股大盘总成交 15%",
+          "action_implication": "加仓英伟达及AI算力核心标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "听证会后续出台实质性惩罚法案",
+          "threshold": "落地1项限制法案",
+          "action_implication": "迅速减仓政策敏感型科技股"
+        }
+      ],
+      "_ts": 1797542292.8954682
+    },
+    "卢特尼克力挺深陷舆论风波的英伟达ceo黄仁勋": {
+      "one_liner": "美国商务部长公开力挺黄仁勋并暗示监管风险可控，消除了压制英伟达的政策合规担忧。",
+      "expectation_gap": "市场此前担忧地缘政治与反垄断监管升级对英伟达构成压制，官员表态构筑政策底，存在政策预期差修复。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "消除监管尾部风险，直接修复英伟达估值溢价。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "AI芯片绝对龙头，政策利空出尽",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "北美云厂商算力采购合规阻碍解除，Capex执行确定性增强。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "核心AI算力买方，硬件部署顺畅",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "科技巨头监管担忧缓和，资金回流美股核心科技股资产。",
+          "stocks": [
+            {
+              "name": "景顺QQQ信托",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "科技股权重股集体反弹提振大盘",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-06-30",
+          "event_title": "美国商务部澄清对华出口管制传闻",
+          "t1_reaction": "半导体板块集体大幅反弹",
+          "t5_reaction": "估值回归基本面驱动逻辑",
+          "lesson": "官方高级别表态对稳定科技股风险偏好具有立竿见影的效果"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "英伟达成交额占比",
+          "threshold": "> 美股大盘总成交 15%",
+          "action_implication": "加仓英伟达及AI算力核心标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "听证会后续出台实质性惩罚法案",
+          "threshold": "落地1项限制法案",
+          "action_implication": "迅速减仓政策敏感型科技股"
+        }
+      ],
+      "_ts": 1797542292.8954682
+    },
+    "evt_6ab8e2e1ac28": {
+      "one_liner": "大空头伯里平仓看跌并转为做多英伟达，配合听证会利好引发逼空行情，空头回补推升股价飙升。",
+      "expectation_gap": "市场此前对高位AI龙头存在分歧，知名空头反手做多彻底扭转情绪面，预期差在于市场一致预期的快速逆转。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "看涨期权买盘与空头回补形成共振，推升个股大涨。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "期权 gamma 挤压与资金净流入双击",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "情绪外溢至港股及A股AI算力代工与光模块供应商。",
+          "stocks": [
+            {
+              "name": "工业富联",
+              "code": "601138.SH",
+              "market": "A股",
+              "exposure_logic": "核心AI服务器代工巨头，映射英伟达大涨",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "恐慌指数回落，投机资金再度涌入高贝塔科技成长板块。",
+          "stocks": [
+            {
+              "name": "标普500波动率ETF",
+              "code": "VIXY",
+              "market": "美股",
+              "exposure_logic": "市场情绪回暖致波动率下行",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-05-25",
+          "event_title": "英伟达发布超预期财报引发空头大举回补",
+          "t1_reaction": "股价单日暴涨24%",
+          "t5_reaction": "开启长达数月的趋势性上涨行情",
+          "lesson": "情绪极度一致时的龙头反转往往伴随剧烈的期权挤压行情"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "期权隐含波动率(IV)与股价同向飙升",
+          "threshold": "IV升幅 > 10%",
+          "action_implication": "跟随趋势顺势做多看涨期权"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "次日出现放量长上影线回落",
+          "threshold": "日内回撤 > 4%",
+          "action_implication": "警惕情绪过热后的短期见顶，及时止盈"
+        }
+      ],
+      "_ts": 1797542292.8954682
+    },
+    "英伟达日内涨幅扩大至10美国商务部长卢特尼克正在国会山出": {
+      "one_liner": "大空头伯里平仓看跌并转为做多英伟达，配合听证会利好引发逼空行情，空头回补推升股价飙升。",
+      "expectation_gap": "市场此前对高位AI龙头存在分歧，知名空头反手做多彻底扭转情绪面，预期差在于市场一致预期的快速逆转。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "看涨期权买盘与空头回补形成共振，推升个股大涨。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "期权 gamma 挤压与资金净流入双击",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "情绪外溢至港股及A股AI算力代工与光模块供应商。",
+          "stocks": [
+            {
+              "name": "工业富联",
+              "code": "601138.SH",
+              "market": "A股",
+              "exposure_logic": "核心AI服务器代工巨头，映射英伟达大涨",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "恐慌指数回落，投机资金再度涌入高贝塔科技成长板块。",
+          "stocks": [
+            {
+              "name": "标普500波动率ETF",
+              "code": "VIXY",
+              "market": "美股",
+              "exposure_logic": "市场情绪回暖致波动率下行",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-05-25",
+          "event_title": "英伟达发布超预期财报引发空头大举回补",
+          "t1_reaction": "股价单日暴涨24%",
+          "t5_reaction": "开启长达数月的趋势性上涨行情",
+          "lesson": "情绪极度一致时的龙头反转往往伴随剧烈的期权挤压行情"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "期权隐含波动率(IV)与股价同向飙升",
+          "threshold": "IV升幅 > 10%",
+          "action_implication": "跟随趋势顺势做多看涨期权"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "次日出现放量长上影线回落",
+          "threshold": "日内回撤 > 4%",
+          "action_implication": "警惕情绪过热后的短期见顶，及时止盈"
+        }
+      ],
+      "_ts": 1797542292.8954682
+    },
+    "evt_c4cc17b86b27": {
+      "one_liner": "英伟达开源Qwen4-35B-A3B-NVFP4量化模型，加速轻量化AI模型在终端边缘侧的商业化落地。",
+      "expectation_gap": "市场此前认为英伟达仅专注云端硬件，开源低精度量化模型表明其在软硬协同生态布局超预期。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "软硬件协同优化巩固其在AI生态开发者的垄断地位。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "NVFP4量化格式推动算力效率倍增",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "终端AI推理成本大幅下降，利好消费电子与边缘计算芯片设计商。",
+          "stocks": [
+            {
+              "name": "联发科",
+              "code": "2454.TW",
+              "market": "台股",
+              "exposure_logic": "边缘AI芯片适配轻量化大模型落地",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "大模型推理成本边际骤降，加速各行业垂直应用商业化落地。",
+          "stocks": [
+            {
+              "name": "金山办公",
+              "code": "688111.SH",
+              "market": "A股",
+              "exposure_logic": "AI应用端运营成本因底层模型优化而下降",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-07-23",
+          "event_title": "Meta发布Llama 3开源大模型",
+          "t1_reaction": "开源生态概念股盘中走强",
+          "t5_reaction": "推理芯片及应用端公司迎来订单验证期",
+          "lesson": "底层推理格式和开源模型升级直接降低应用门槛"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "Hugging Face下载量周环比",
+          "threshold": "> 50%",
+          "action_implication": "布局AI边缘计算及应用端软硬件标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "开发者社区反馈性能未达预期",
+          "threshold": "基准测试得分不及同类模型",
+          "action_implication": "放弃概念炒作，回归传统硬件逻辑"
+        }
+      ],
+      "_ts": 1797542292.8954682
+    },
+    "hf模型卡nvidiaqwen435ba3bnvfp4更": {
+      "one_liner": "英伟达开源Qwen4-35B-A3B-NVFP4量化模型，加速轻量化AI模型在终端边缘侧的商业化落地。",
+      "expectation_gap": "市场此前认为英伟达仅专注云端硬件，开源低精度量化模型表明其在软硬协同生态布局超预期。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "软硬件协同优化巩固其在AI生态开发者的垄断地位。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "NVFP4量化格式推动算力效率倍增",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "终端AI推理成本大幅下降，利好消费电子与边缘计算芯片设计商。",
+          "stocks": [
+            {
+              "name": "联发科",
+              "code": "2454.TW",
+              "market": "台股",
+              "exposure_logic": "边缘AI芯片适配轻量化大模型落地",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "大模型推理成本边际骤降，加速各行业垂直应用商业化落地。",
+          "stocks": [
+            {
+              "name": "金山办公",
+              "code": "688111.SH",
+              "market": "A股",
+              "exposure_logic": "AI应用端运营成本因底层模型优化而下降",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-07-23",
+          "event_title": "Meta发布Llama 3开源大模型",
+          "t1_reaction": "开源生态概念股盘中走强",
+          "t5_reaction": "推理芯片及应用端公司迎来订单验证期",
+          "lesson": "底层推理格式和开源模型升级直接降低应用门槛"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "Hugging Face下载量周环比",
+          "threshold": "> 50%",
+          "action_implication": "布局AI边缘计算及应用端软硬件标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "开发者社区反馈性能未达预期",
+          "threshold": "基准测试得分不及同类模型",
+          "action_implication": "放弃概念炒作，回归传统硬件逻辑"
+        }
+      ],
+      "_ts": 1797542292.8954682
+    },
+    "evt_ed9fdcfe1bd2": {
+      "one_liner": "Anthropic利用AI智能体发布生物序列索引并出资1亿美元，标志着AI制药从概念验证正式走向大规模临床前突破。",
+      "expectation_gap": "市场此前对AI生物医药的商业化落地持怀疑态度，大厂实质性资金投入与成百上千靶点突破超出市场预期。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "AI制药龙头获得资本与技术双重催化，估值体系重塑。",
+          "stocks": [
+            {
+              "name": "晶泰科技-P",
+              "code": "02228.HK",
+              "market": "港股",
+              "exposure_logic": "量子物理与AI驱动的药物研发先驱",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "CRO及CXO企业加速拥抱AI以提升研发效率并获取订单溢价。",
+          "stocks": [
+            {
+              "name": "药明康德",
+              "code": "603259.SH",
+              "market": "A股",
+              "exposure_logic": "头部CRO布局AI辅助药物发现与合成",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "生物科技板块风险偏好整体改善，吸引风险资本与机构长线资金。",
+          "stocks": [
+            {
+              "name": "iShares生物技术ETF",
+              "code": "IBB",
+              "market": "美股",
+              "exposure_logic": "AI+医疗交叉领域创新拉动板块估值",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-05-08",
+          "event_title": "DeepMind发布AlphaFold 3并公布生物分子新突破",
+          "t1_reaction": "全球AI制药概念股掀起涨停潮",
+          "t5_reaction": "资金持续聚焦具备CXO商业转化能力的公司",
+          "lesson": "AI在垂直科学领域的底层突破能迅速引爆主题投资机会"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "AI制药板块成交额占比",
+          "threshold": "> 医药板块总成交 10%",
+          "action_implication": "积极增持AI+生物医药研发服务商"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "后续跟进研究未能复现实验结果",
+          "threshold": "权威学术期刊发布证伪论文",
+          "action_implication": "迅速剥离概念溢价过高的AI制药标的"
+        }
+      ],
+      "_ts": 1797542292.8954682
+    },
+    "anthropic发布ai挖掘的生物序列索引出资1亿美元": {
+      "one_liner": "Anthropic利用AI智能体发布生物序列索引并出资1亿美元，标志着AI制药从概念验证正式走向大规模临床前突破。",
+      "expectation_gap": "市场此前对AI生物医药的商业化落地持怀疑态度，大厂实质性资金投入与成百上千靶点突破超出市场预期。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "AI制药龙头获得资本与技术双重催化，估值体系重塑。",
+          "stocks": [
+            {
+              "name": "晶泰科技-P",
+              "code": "02228.HK",
+              "market": "港股",
+              "exposure_logic": "量子物理与AI驱动的药物研发先驱",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "CRO及CXO企业加速拥抱AI以提升研发效率并获取订单溢价。",
+          "stocks": [
+            {
+              "name": "药明康德",
+              "code": "603259.SH",
+              "market": "A股",
+              "exposure_logic": "头部CRO布局AI辅助药物发现与合成",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "生物科技板块风险偏好整体改善，吸引风险资本与机构长线资金。",
+          "stocks": [
+            {
+              "name": "iShares生物技术ETF",
+              "code": "IBB",
+              "market": "美股",
+              "exposure_logic": "AI+医疗交叉领域创新拉动板块估值",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-05-08",
+          "event_title": "DeepMind发布AlphaFold 3并公布生物分子新突破",
+          "t1_reaction": "全球AI制药概念股掀起涨停潮",
+          "t5_reaction": "资金持续聚焦具备CXO商业转化能力的公司",
+          "lesson": "AI在垂直科学领域的底层突破能迅速引爆主题投资机会"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "AI制药板块成交额占比",
+          "threshold": "> 医药板块总成交 10%",
+          "action_implication": "积极增持AI+生物医药研发服务商"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "后续跟进研究未能复现实验结果",
+          "threshold": "权威学术期刊发布证伪论文",
+          "action_implication": "迅速剥离概念溢价过高的AI制药标的"
+        }
+      ],
+      "_ts": 1797542292.8954682
     }
   }
 }
