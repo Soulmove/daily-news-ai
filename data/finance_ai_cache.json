@@ -1,613 +1,7 @@
 {
-  "ts": 1797554727.7191145,
-  "updated_at": "2026-12-18T08:40:53+08:00",
+  "ts": 1797576009.8643,
+  "updated_at": "2026-12-18T14:36:11+08:00",
   "items": {
-    "evt_e0a60b8a28f0": {
-      "one_liner": "美联储加息预期趋缓，实际利率下行驱动黄金配置价值，利好金矿股估值修复。",
-      "expectation_gap": "市场已计价降息路径，但对通胀粘性仍有分歧。预期差在于实际利率下行速度是否快于名义利率，金矿股具备高杠杆弹性。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "金价上涨直接增厚矿企毛利，提升资源重估价值。",
-          "stocks": [
-            {
-              "name": "山东黄金",
-              "code": "600547.SH",
-              "market": "A股",
-              "exposure_logic": "国内黄金开采龙头，金价高弹性标的",
-              "direction": "positive"
-            },
-            {
-              "name": "SPDR Gold Shares",
-              "code": "GLD",
-              "market": "美股",
-              "exposure_logic": "直接跟踪现货金价，避险资金首选",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "金价上涨带动下游珠宝消费与投资需求，提升零售商周转率。",
-          "stocks": [
-            {
-              "name": "周大福",
-              "code": "01929.HK",
-              "market": "港股",
-              "exposure_logic": "黄金珠宝零售龙头，受益于金价上涨带来的存货增值",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "资金从高估值成长股流向避险资产，压制美元指数。",
-          "stocks": [
-            {
-              "name": "美元指数ETF",
-              "code": "UUP",
-              "market": "美股",
-              "exposure_logic": "与黄金呈负相关，避险情绪升温时承压",
-              "direction": "negative"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-12-13",
-          "event_title": "美联储FOMC释放鸽派信号",
-          "t1_reaction": "金价跳空高开，矿企股普涨",
-          "t5_reaction": "震荡上行，估值中枢稳步抬升",
-          "lesson": "加息终点确认是黄金股长牛起点"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "美国10年期实际利率",
-          "threshold": "<1.5%",
-          "action_implication": "加仓黄金矿企，锁定高Beta收益"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "美国CPI同比",
-          "threshold": ">4.0%",
-          "action_implication": "减仓，防范紧缩预期重燃"
-        }
-      ],
-      "_ts": 1797311456.6970973
-    },
-    "中信建投美联储加息路径逐渐清晰黄金股底部抬升": {
-      "one_liner": "美联储加息预期趋缓，实际利率下行驱动黄金配置价值，利好金矿股估值修复。",
-      "expectation_gap": "市场已计价降息路径，但对通胀粘性仍有分歧。预期差在于实际利率下行速度是否快于名义利率，金矿股具备高杠杆弹性。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "金价上涨直接增厚矿企毛利，提升资源重估价值。",
-          "stocks": [
-            {
-              "name": "山东黄金",
-              "code": "600547.SH",
-              "market": "A股",
-              "exposure_logic": "国内黄金开采龙头，金价高弹性标的",
-              "direction": "positive"
-            },
-            {
-              "name": "SPDR Gold Shares",
-              "code": "GLD",
-              "market": "美股",
-              "exposure_logic": "直接跟踪现货金价，避险资金首选",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "金价上涨带动下游珠宝消费与投资需求，提升零售商周转率。",
-          "stocks": [
-            {
-              "name": "周大福",
-              "code": "01929.HK",
-              "market": "港股",
-              "exposure_logic": "黄金珠宝零售龙头，受益于金价上涨带来的存货增值",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "资金从高估值成长股流向避险资产，压制美元指数。",
-          "stocks": [
-            {
-              "name": "美元指数ETF",
-              "code": "UUP",
-              "market": "美股",
-              "exposure_logic": "与黄金呈负相关，避险情绪升温时承压",
-              "direction": "negative"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-12-13",
-          "event_title": "美联储FOMC释放鸽派信号",
-          "t1_reaction": "金价跳空高开，矿企股普涨",
-          "t5_reaction": "震荡上行，估值中枢稳步抬升",
-          "lesson": "加息终点确认是黄金股长牛起点"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "美国10年期实际利率",
-          "threshold": "<1.5%",
-          "action_implication": "加仓黄金矿企，锁定高Beta收益"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "美国CPI同比",
-          "threshold": ">4.0%",
-          "action_implication": "减仓，防范紧缩预期重燃"
-        }
-      ],
-      "_ts": 1797311456.6970973
-    },
-    "evt_4bd0c59ae393": {
-      "one_liner": "半导体周期见顶担忧与英伟达估值回调，引发全球科技股杀估值风险。",
-      "expectation_gap": "市场对AI资本开支可持续性产生怀疑，英伟达作为AI信仰核心，其波动直接影响全球科技板块风险偏好。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "英伟达领跌，直接冲击AI算力产业链估值逻辑。",
-          "stocks": [
-            {
-              "name": "英伟达",
-              "code": "NVDA",
-              "market": "美股",
-              "exposure_logic": "AI算力核心，情绪风向标",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "上游代工与封装厂订单预期下调，拖累半导体设备板块。",
-          "stocks": [
-            {
-              "name": "台积电",
-              "code": "TSM",
-              "market": "美股",
-              "exposure_logic": "英伟达核心代工厂，受订单波动影响",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "科技股抛售资金回流防御性板块或现金。",
-          "stocks": [
-            {
-              "name": "标普500公用事业ETF",
-              "code": "XLU",
-              "market": "美股",
-              "exposure_logic": "防御性资产，科技股回调时的避风港",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2022-09-13",
-          "event_title": "通胀超预期引发科技股崩盘",
-          "t1_reaction": "纳指大跌，半导体板块领跌",
-          "t5_reaction": "持续探底，估值回归合理区间",
-          "lesson": "高估值科技股对利率敏感度极高"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "英伟达相对强弱指数(RSI)",
-          "threshold": ">30",
-          "action_implication": "超跌反弹，关注技术性修复"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "费城半导体指数跌破年线",
-          "threshold": "有效跌破",
-          "action_implication": "全面减仓科技股，转向防御"
-        }
-      ],
-      "_ts": 1797311456.6970973
-    },
-    "美股收盘三大指数跌超1费半重挫3英伟达创一年半新低": {
-      "one_liner": "半导体周期见顶担忧与英伟达估值回调，引发全球科技股杀估值风险。",
-      "expectation_gap": "市场对AI资本开支可持续性产生怀疑，英伟达作为AI信仰核心，其波动直接影响全球科技板块风险偏好。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "英伟达领跌，直接冲击AI算力产业链估值逻辑。",
-          "stocks": [
-            {
-              "name": "英伟达",
-              "code": "NVDA",
-              "market": "美股",
-              "exposure_logic": "AI算力核心，情绪风向标",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "上游代工与封装厂订单预期下调，拖累半导体设备板块。",
-          "stocks": [
-            {
-              "name": "台积电",
-              "code": "TSM",
-              "market": "美股",
-              "exposure_logic": "英伟达核心代工厂，受订单波动影响",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "科技股抛售资金回流防御性板块或现金。",
-          "stocks": [
-            {
-              "name": "标普500公用事业ETF",
-              "code": "XLU",
-              "market": "美股",
-              "exposure_logic": "防御性资产，科技股回调时的避风港",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2022-09-13",
-          "event_title": "通胀超预期引发科技股崩盘",
-          "t1_reaction": "纳指大跌，半导体板块领跌",
-          "t5_reaction": "持续探底，估值回归合理区间",
-          "lesson": "高估值科技股对利率敏感度极高"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "英伟达相对强弱指数(RSI)",
-          "threshold": ">30",
-          "action_implication": "超跌反弹，关注技术性修复"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "费城半导体指数跌破年线",
-          "threshold": "有效跌破",
-          "action_implication": "全面减仓科技股，转向防御"
-        }
-      ],
-      "_ts": 1797311456.6970973
-    },
-    "evt_bdffc99c0889": {
-      "one_liner": "昇腾算子加速比提升，国产AI算力生态壁垒加固，利好华为昇腾产业链。",
-      "expectation_gap": "市场低估了国产算子优化对大模型推理成本的边际改善，国产算力在特定场景下具备替代性价比。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "昇腾算力适配效率提升，直接利好昇腾服务器厂商。",
-          "stocks": [
-            {
-              "name": "高新发展",
-              "code": "000628.SZ",
-              "market": "A股",
-              "exposure_logic": "华为昇腾服务器核心供应商",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "算子优化带动国产AI软件生态繁荣，利好AI应用开发商。",
-          "stocks": [
-            {
-              "name": "科大讯飞",
-              "code": "002230.SZ",
-              "market": "A股",
-              "exposure_logic": "深度绑定国产算力，模型推理成本下降",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "国产替代逻辑强化，资金向自主可控板块集聚。",
-          "stocks": [
-            {
-              "name": "信创ETF",
-              "code": "159538.SZ",
-              "market": "A股",
-              "exposure_logic": "覆盖国产软硬件，受益于自主可控政策",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-08-29",
-          "event_title": "华为Mate 60发布",
-          "t1_reaction": "国产芯片板块集体涨停",
-          "t5_reaction": "板块持续活跃，国产替代逻辑发酵",
-          "lesson": "技术突破是国产替代板块的核心驱动"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "昇腾算力出货量增速",
-          "threshold": ">30% YoY",
-          "action_implication": "加仓国产算力核心标的"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "算子兼容性测试失败率",
-          "threshold": ">10%",
-          "action_implication": "减仓，警惕生态落地不及预期"
-        }
-      ],
-      "_ts": 1797311456.6970973
-    },
-    "deepseek公布v41flash1214评测昇腾算子": {
-      "one_liner": "昇腾算子加速比提升，国产AI算力生态壁垒加固，利好华为昇腾产业链。",
-      "expectation_gap": "市场低估了国产算子优化对大模型推理成本的边际改善，国产算力在特定场景下具备替代性价比。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "昇腾算力适配效率提升，直接利好昇腾服务器厂商。",
-          "stocks": [
-            {
-              "name": "高新发展",
-              "code": "000628.SZ",
-              "market": "A股",
-              "exposure_logic": "华为昇腾服务器核心供应商",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "算子优化带动国产AI软件生态繁荣，利好AI应用开发商。",
-          "stocks": [
-            {
-              "name": "科大讯飞",
-              "code": "002230.SZ",
-              "market": "A股",
-              "exposure_logic": "深度绑定国产算力，模型推理成本下降",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "国产替代逻辑强化，资金向自主可控板块集聚。",
-          "stocks": [
-            {
-              "name": "信创ETF",
-              "code": "159538.SZ",
-              "market": "A股",
-              "exposure_logic": "覆盖国产软硬件，受益于自主可控政策",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-08-29",
-          "event_title": "华为Mate 60发布",
-          "t1_reaction": "国产芯片板块集体涨停",
-          "t5_reaction": "板块持续活跃，国产替代逻辑发酵",
-          "lesson": "技术突破是国产替代板块的核心驱动"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "昇腾算力出货量增速",
-          "threshold": ">30% YoY",
-          "action_implication": "加仓国产算力核心标的"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "算子兼容性测试失败率",
-          "threshold": ">10%",
-          "action_implication": "减仓，警惕生态落地不及预期"
-        }
-      ],
-      "_ts": 1797311456.6970973
-    },
-    "evt_79acddb189f7": {
-      "one_liner": "语音交互重塑PC操作范式，AI Agent落地加速，利好人机交互与边缘计算。",
-      "expectation_gap": "市场关注点在于AI模型本身，忽略了交互层面的范式转移。语音操控将极大提升PC生产力，利好软硬件一体化厂商。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "语音交互技术提升，利好具备AI PC布局的硬件厂商。",
-          "stocks": [
-            {
-              "name": "联想集团",
-              "code": "00992.HK",
-              "market": "港股",
-              "exposure_logic": "AI PC先行者，受益于交互体验升级",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "语音识别与处理需求增加，利好语音交互算法与芯片厂商。",
-          "stocks": [
-            {
-              "name": "中科创达",
-              "code": "300496.SZ",
-              "market": "A股",
-              "exposure_logic": "智能操作系统与边缘AI算法提供商",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "AI应用层竞争加剧，资金向具备落地能力的龙头集中。",
-          "stocks": [
-            {
-              "name": "微软",
-              "code": "MSFT",
-              "market": "美股",
-              "exposure_logic": "OpenAI最大股东，操作系统集成商",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2022-11-30",
-          "event_title": "ChatGPT发布",
-          "t1_reaction": "AI概念股全面爆发",
-          "t5_reaction": "板块分化，龙头持续走强",
-          "lesson": "颠覆性交互体验是AI应用爆发的催化剂"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "AI PC渗透率",
-          "threshold": ">15%",
-          "action_implication": "加大对AI PC产业链的配置"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "语音交互延迟",
-          "threshold": ">500ms",
-          "action_implication": "减仓，警惕用户体验不佳导致渗透受阻"
-        }
-      ],
-      "_ts": 1797311456.6970973
-    },
-    "openai推出skydive语音操控电脑后台监听也计额": {
-      "one_liner": "语音交互重塑PC操作范式，AI Agent落地加速，利好人机交互与边缘计算。",
-      "expectation_gap": "市场关注点在于AI模型本身，忽略了交互层面的范式转移。语音操控将极大提升PC生产力，利好软硬件一体化厂商。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "语音交互技术提升，利好具备AI PC布局的硬件厂商。",
-          "stocks": [
-            {
-              "name": "联想集团",
-              "code": "00992.HK",
-              "market": "港股",
-              "exposure_logic": "AI PC先行者，受益于交互体验升级",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "语音识别与处理需求增加，利好语音交互算法与芯片厂商。",
-          "stocks": [
-            {
-              "name": "中科创达",
-              "code": "300496.SZ",
-              "market": "A股",
-              "exposure_logic": "智能操作系统与边缘AI算法提供商",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "AI应用层竞争加剧，资金向具备落地能力的龙头集中。",
-          "stocks": [
-            {
-              "name": "微软",
-              "code": "MSFT",
-              "market": "美股",
-              "exposure_logic": "OpenAI最大股东，操作系统集成商",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2022-11-30",
-          "event_title": "ChatGPT发布",
-          "t1_reaction": "AI概念股全面爆发",
-          "t5_reaction": "板块分化，龙头持续走强",
-          "lesson": "颠覆性交互体验是AI应用爆发的催化剂"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "AI PC渗透率",
-          "threshold": ">15%",
-          "action_implication": "加大对AI PC产业链的配置"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "语音交互延迟",
-          "threshold": ">500ms",
-          "action_implication": "减仓，警惕用户体验不佳导致渗透受阻"
-        }
-      ],
-      "_ts": 1797311456.6970973
-    },
     "brk_wscn-us-stock-channel_a4b1fec7ecd6": {
       "one_liner": "特朗普施压美联储降息，旨在通过货币宽松对冲关税带来的通胀压力，利好高估值成长股与贵金属。",
       "expectation_gap": "市场当前计价美联储维持高利率以抗通胀，特朗普的干预言论若转化为政策压力，将导致美债收益率曲线陡峭化，市场对降息时点的预期存在提前博弈空间。",
@@ -7619,6 +7013,1190 @@
         }
       ],
       "_ts": 1797554727.7191145
+    },
+    "evt_4f6c98484c42": {
+      "one_liner": "特朗普干预美联储人事与政策预期，压制美元指数，利好风险资产。",
+      "expectation_gap": "市场定价已计入降息，但对沃什入主后的政策激进程度存在预期差，可能引发美债收益率波动。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "美联储政策独立性受损，降息预期提前。",
+          "stocks": [
+            {
+              "name": "标普500ETF",
+              "code": "SPY",
+              "market": "美股",
+              "exposure_logic": "美股整体估值修复",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "美元走弱带动非美货币及新兴市场资产。",
+          "stocks": [
+            {
+              "name": "恒生指数ETF",
+              "code": "02800.HK",
+              "market": "港股",
+              "exposure_logic": "流动性改善预期",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险资产受压，资金流向高贝塔资产。",
+          "stocks": [
+            {
+              "name": "美元指数ETF",
+              "code": "UUP",
+              "market": "美股",
+              "exposure_logic": "美元汇率下行",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2018-12-24",
+          "event_title": "特朗普批评鲍威尔",
+          "t1_reaction": "市场剧烈震荡",
+          "t5_reaction": "美联储转鸽后反弹",
+          "lesson": "政治干预短期利空，长期取决于货币政策转向"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "<4.0%",
+          "action_implication": "加仓成长股"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "通胀预期CPI",
+          "threshold": ">3.5%",
+          "action_implication": "减仓避险"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "到目前为止失望特朗普再批美联储应降息并点名自己挑选的主席": {
+      "one_liner": "特朗普干预美联储人事与政策预期，压制美元指数，利好风险资产。",
+      "expectation_gap": "市场定价已计入降息，但对沃什入主后的政策激进程度存在预期差，可能引发美债收益率波动。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "美联储政策独立性受损，降息预期提前。",
+          "stocks": [
+            {
+              "name": "标普500ETF",
+              "code": "SPY",
+              "market": "美股",
+              "exposure_logic": "美股整体估值修复",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "美元走弱带动非美货币及新兴市场资产。",
+          "stocks": [
+            {
+              "name": "恒生指数ETF",
+              "code": "02800.HK",
+              "market": "港股",
+              "exposure_logic": "流动性改善预期",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险资产受压，资金流向高贝塔资产。",
+          "stocks": [
+            {
+              "name": "美元指数ETF",
+              "code": "UUP",
+              "market": "美股",
+              "exposure_logic": "美元汇率下行",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2018-12-24",
+          "event_title": "特朗普批评鲍威尔",
+          "t1_reaction": "市场剧烈震荡",
+          "t5_reaction": "美联储转鸽后反弹",
+          "lesson": "政治干预短期利空，长期取决于货币政策转向"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "<4.0%",
+          "action_implication": "加仓成长股"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "通胀预期CPI",
+          "threshold": ">3.5%",
+          "action_implication": "减仓避险"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "evt_c08cbe1ea91d": {
+      "one_liner": "美联储加息周期终结预期强化，黄金作为抗通胀与避险资产逻辑重构。",
+      "expectation_gap": "市场对5000美元目标价存在分歧，主要博弈点在于实际利率下行速度与央行购金持续性。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "实际利率下行直接利好黄金定价。",
+          "stocks": [
+            {
+              "name": "SPDR黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "直接挂钩金价",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "金价上涨带动上游矿企盈利预期改善。",
+          "stocks": [
+            {
+              "name": "紫金矿业",
+              "code": "601899.SH",
+              "market": "A股",
+              "exposure_logic": "黄金产量弹性",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "资金从高估值科技股向防御性资产切换。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "资金分流效应",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2020-08-01",
+          "event_title": "金价突破2000美元",
+          "t1_reaction": "快速拉升",
+          "t5_reaction": "高位震荡",
+          "lesson": "流动性宽松是金价核心驱动"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "COMEX黄金",
+          "threshold": ">2800美元",
+          "action_implication": "追涨配置"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "实际利率",
+          "threshold": ">2.5%",
+          "action_implication": "止盈离场"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "美联储加息空间几乎耗尽机构研判黄金明年有望重返5000美": {
+      "one_liner": "美联储加息周期终结预期强化，黄金作为抗通胀与避险资产逻辑重构。",
+      "expectation_gap": "市场对5000美元目标价存在分歧，主要博弈点在于实际利率下行速度与央行购金持续性。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "实际利率下行直接利好黄金定价。",
+          "stocks": [
+            {
+              "name": "SPDR黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "直接挂钩金价",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "金价上涨带动上游矿企盈利预期改善。",
+          "stocks": [
+            {
+              "name": "紫金矿业",
+              "code": "601899.SH",
+              "market": "A股",
+              "exposure_logic": "黄金产量弹性",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "资金从高估值科技股向防御性资产切换。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "资金分流效应",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2020-08-01",
+          "event_title": "金价突破2000美元",
+          "t1_reaction": "快速拉升",
+          "t5_reaction": "高位震荡",
+          "lesson": "流动性宽松是金价核心驱动"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "COMEX黄金",
+          "threshold": ">2800美元",
+          "action_implication": "追涨配置"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "实际利率",
+          "threshold": ">2.5%",
+          "action_implication": "止盈离场"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "evt_fb32219eca93": {
+      "one_liner": "油价反弹与降息预期共振，通胀预期回升，能源板块获支撑。",
+      "expectation_gap": "市场低估了地缘政治对供给端的扰动，油价上涨可能延缓美联储降息节奏。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "油价上涨直接提升能源公司利润。",
+          "stocks": [
+            {
+              "name": "埃克森美孚",
+              "code": "XOM",
+              "market": "美股",
+              "exposure_logic": "油价直接敞口",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "能源成本上升传导至下游化工与运输。",
+          "stocks": [
+            {
+              "name": "中国石油",
+              "code": "601857.SH",
+              "market": "A股",
+              "exposure_logic": "油气开采受益",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "通胀预期回升压制长久期资产。",
+          "stocks": [
+            {
+              "name": "iShares 20年期以上美国国债",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "通胀压制债市",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-03-01",
+          "event_title": "油价飙升",
+          "t1_reaction": "能源股大涨",
+          "t5_reaction": "通胀担忧加剧",
+          "lesson": "油价上涨是双刃剑"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "WTI原油",
+          "threshold": ">80美元",
+          "action_implication": "增持能源"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "美国CPI",
+          "threshold": ">4.0%",
+          "action_implication": "减持成长股"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "国际油价大幅收涨超4特朗普重申美联储应降低利率环球市场": {
+      "one_liner": "油价反弹与降息预期共振，通胀预期回升，能源板块获支撑。",
+      "expectation_gap": "市场低估了地缘政治对供给端的扰动，油价上涨可能延缓美联储降息节奏。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "油价上涨直接提升能源公司利润。",
+          "stocks": [
+            {
+              "name": "埃克森美孚",
+              "code": "XOM",
+              "market": "美股",
+              "exposure_logic": "油价直接敞口",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "能源成本上升传导至下游化工与运输。",
+          "stocks": [
+            {
+              "name": "中国石油",
+              "code": "601857.SH",
+              "market": "A股",
+              "exposure_logic": "油气开采受益",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "通胀预期回升压制长久期资产。",
+          "stocks": [
+            {
+              "name": "iShares 20年期以上美国国债",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "通胀压制债市",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-03-01",
+          "event_title": "油价飙升",
+          "t1_reaction": "能源股大涨",
+          "t5_reaction": "通胀担忧加剧",
+          "lesson": "油价上涨是双刃剑"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "WTI原油",
+          "threshold": ">80美元",
+          "action_implication": "增持能源"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "美国CPI",
+          "threshold": ">4.0%",
+          "action_implication": "减持成长股"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "evt_11e10e0be224": {
+      "one_liner": "芯片走私调查引发合规风险，英伟达面临地缘政治监管压力。",
+      "expectation_gap": "市场低估了出口管制升级对英伟达中国区营收的长期负面影响，合规成本上升。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "监管调查压制英伟达估值溢价。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "核心业务合规风险",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "国产算力替代需求加速。",
+          "stocks": [
+            {
+              "name": "海光信息",
+              "code": "688041.SH",
+              "market": "A股",
+              "exposure_logic": "国产替代逻辑",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "半导体板块整体情绪受压。",
+          "stocks": [
+            {
+              "name": "费城半导体指数ETF",
+              "code": "SOXX",
+              "market": "美股",
+              "exposure_logic": "行业情绪传导",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-10-07",
+          "event_title": "美国发布芯片禁令",
+          "t1_reaction": "半导体板块大跌",
+          "t5_reaction": "国产替代逻辑发酵",
+          "lesson": "监管是科技股最大黑天鹅"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "英伟达营收增速",
+          "threshold": ">20%",
+          "action_implication": "逢低买入"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "合规罚款预期",
+          "threshold": ">10亿美元",
+          "action_implication": "减仓避险"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "英伟达董事会被要求明年就芯片走私问题进行公开作证": {
+      "one_liner": "芯片走私调查引发合规风险，英伟达面临地缘政治监管压力。",
+      "expectation_gap": "市场低估了出口管制升级对英伟达中国区营收的长期负面影响，合规成本上升。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "监管调查压制英伟达估值溢价。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "核心业务合规风险",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "国产算力替代需求加速。",
+          "stocks": [
+            {
+              "name": "海光信息",
+              "code": "688041.SH",
+              "market": "A股",
+              "exposure_logic": "国产替代逻辑",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "半导体板块整体情绪受压。",
+          "stocks": [
+            {
+              "name": "费城半导体指数ETF",
+              "code": "SOXX",
+              "market": "美股",
+              "exposure_logic": "行业情绪传导",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-10-07",
+          "event_title": "美国发布芯片禁令",
+          "t1_reaction": "半导体板块大跌",
+          "t5_reaction": "国产替代逻辑发酵",
+          "lesson": "监管是科技股最大黑天鹅"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "英伟达营收增速",
+          "threshold": ">20%",
+          "action_implication": "逢低买入"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "合规罚款预期",
+          "threshold": ">10亿美元",
+          "action_implication": "减仓避险"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "evt_9fec79eb2a0c": {
+      "one_liner": "AI模型轻量化与性能迭代加速，算力需求向应用端转移。",
+      "expectation_gap": "市场对模型性能提升的边际效应存在分歧，应用端变现能力是核心博弈点。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "Mistral生态合作伙伴受益。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "云服务与模型集成",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "AI应用开发商获利好。",
+          "stocks": [
+            {
+              "name": "金山办公",
+              "code": "688111.SH",
+              "market": "A股",
+              "exposure_logic": "AI办公应用落地",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "算力硬件股面临估值回调压力。",
+          "stocks": [
+            {
+              "name": "超微电脑",
+              "code": "SMCI",
+              "market": "美股",
+              "exposure_logic": "硬件需求边际减弱",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-11-06",
+          "event_title": "OpenAI发布GPT-4 Turbo",
+          "t1_reaction": "AI应用股上涨",
+          "t5_reaction": "算力股高位震荡",
+          "lesson": "应用端是下一阶段主线"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "AI应用DAU",
+          "threshold": ">1000万",
+          "action_implication": "加仓应用股"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "模型调用成本",
+          "threshold": "不降反升",
+          "action_implication": "减仓"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "mistral发布mistral5nanoflash预览": {
+      "one_liner": "AI模型轻量化与性能迭代加速，算力需求向应用端转移。",
+      "expectation_gap": "市场对模型性能提升的边际效应存在分歧，应用端变现能力是核心博弈点。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "Mistral生态合作伙伴受益。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "云服务与模型集成",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "AI应用开发商获利好。",
+          "stocks": [
+            {
+              "name": "金山办公",
+              "code": "688111.SH",
+              "market": "A股",
+              "exposure_logic": "AI办公应用落地",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "算力硬件股面临估值回调压力。",
+          "stocks": [
+            {
+              "name": "超微电脑",
+              "code": "SMCI",
+              "market": "美股",
+              "exposure_logic": "硬件需求边际减弱",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-11-06",
+          "event_title": "OpenAI发布GPT-4 Turbo",
+          "t1_reaction": "AI应用股上涨",
+          "t5_reaction": "算力股高位震荡",
+          "lesson": "应用端是下一阶段主线"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "AI应用DAU",
+          "threshold": ">1000万",
+          "action_implication": "加仓应用股"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "模型调用成本",
+          "threshold": "不降反升",
+          "action_implication": "减仓"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "evt_86019d45b455": {
+      "one_liner": "机构资金从硬件向应用端切换，AI投资逻辑进入下半场。",
+      "expectation_gap": "市场对AI应用变现的预期过于乐观，硬件端的护城河可能被低估。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "AI应用龙头获资金青睐。",
+          "stocks": [
+            {
+              "name": "Adobe",
+              "code": "ADBE",
+              "market": "美股",
+              "exposure_logic": "AI应用变现龙头",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "SaaS与AI集成商受益。",
+          "stocks": [
+            {
+              "name": "Salesforce",
+              "code": "CRM",
+              "market": "美股",
+              "exposure_logic": "AI赋能企业服务",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "硬件板块面临获利回吐。",
+          "stocks": [
+            {
+              "name": "美光科技",
+              "code": "MU",
+              "market": "美股",
+              "exposure_logic": "硬件资金流出",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2000-03-01",
+          "event_title": "互联网泡沫破裂前夕",
+          "t1_reaction": "硬件股见顶",
+          "t5_reaction": "应用股分化",
+          "lesson": "硬件先行，应用后发"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "AI应用营收占比",
+          "threshold": ">10%",
+          "action_implication": "重仓应用"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "应用端毛利率",
+          "threshold": "<30%",
+          "action_implication": "减仓"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "但斌透露最新持仓动向硬件仅留英伟达和英特尔已重点转向重仓": {
+      "one_liner": "机构资金从硬件向应用端切换，AI投资逻辑进入下半场。",
+      "expectation_gap": "市场对AI应用变现的预期过于乐观，硬件端的护城河可能被低估。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "AI应用龙头获资金青睐。",
+          "stocks": [
+            {
+              "name": "Adobe",
+              "code": "ADBE",
+              "market": "美股",
+              "exposure_logic": "AI应用变现龙头",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "SaaS与AI集成商受益。",
+          "stocks": [
+            {
+              "name": "Salesforce",
+              "code": "CRM",
+              "market": "美股",
+              "exposure_logic": "AI赋能企业服务",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "硬件板块面临获利回吐。",
+          "stocks": [
+            {
+              "name": "美光科技",
+              "code": "MU",
+              "market": "美股",
+              "exposure_logic": "硬件资金流出",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2000-03-01",
+          "event_title": "互联网泡沫破裂前夕",
+          "t1_reaction": "硬件股见顶",
+          "t5_reaction": "应用股分化",
+          "lesson": "硬件先行，应用后发"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "AI应用营收占比",
+          "threshold": ">10%",
+          "action_implication": "重仓应用"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "应用端毛利率",
+          "threshold": "<30%",
+          "action_implication": "减仓"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "evt_b7096fbd10f6": {
+      "one_liner": "金融智能体评测领先，AI在垂直领域的落地能力获验证。",
+      "expectation_gap": "市场对金融AI的合规与准确性存在疑虑，评测结果有助于提升机构采纳率。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "MiniMax相关概念股受益。",
+          "stocks": [
+            {
+              "name": "商汤-W",
+              "code": "00020.HK",
+              "market": "港股",
+              "exposure_logic": "AI模型技术对标",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "金融IT服务商获利好。",
+          "stocks": [
+            {
+              "name": "恒生电子",
+              "code": "600570.SH",
+              "market": "A股",
+              "exposure_logic": "金融AI落地场景",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "传统投研模式面临替代压力。",
+          "stocks": [
+            {
+              "name": "中信证券",
+              "code": "600030.SH",
+              "market": "A股",
+              "exposure_logic": "投研效率提升",
+              "direction": "mixed"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-05-01",
+          "event_title": "BloombergGPT发布",
+          "t1_reaction": "金融科技股上涨",
+          "t5_reaction": "行业应用落地加速",
+          "lesson": "垂直领域是AI变现关键"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "金融机构采纳率",
+          "threshold": ">50%",
+          "action_implication": "加仓金融IT"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "模型幻觉率",
+          "threshold": ">1%",
+          "action_implication": "谨慎配置"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "minimax发布金融智能体基准financelaste": {
+      "one_liner": "金融智能体评测领先，AI在垂直领域的落地能力获验证。",
+      "expectation_gap": "市场对金融AI的合规与准确性存在疑虑，评测结果有助于提升机构采纳率。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "MiniMax相关概念股受益。",
+          "stocks": [
+            {
+              "name": "商汤-W",
+              "code": "00020.HK",
+              "market": "港股",
+              "exposure_logic": "AI模型技术对标",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "金融IT服务商获利好。",
+          "stocks": [
+            {
+              "name": "恒生电子",
+              "code": "600570.SH",
+              "market": "A股",
+              "exposure_logic": "金融AI落地场景",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "传统投研模式面临替代压力。",
+          "stocks": [
+            {
+              "name": "中信证券",
+              "code": "600030.SH",
+              "market": "A股",
+              "exposure_logic": "投研效率提升",
+              "direction": "mixed"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-05-01",
+          "event_title": "BloombergGPT发布",
+          "t1_reaction": "金融科技股上涨",
+          "t5_reaction": "行业应用落地加速",
+          "lesson": "垂直领域是AI变现关键"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "金融机构采纳率",
+          "threshold": ">50%",
+          "action_implication": "加仓金融IT"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "模型幻觉率",
+          "threshold": ">1%",
+          "action_implication": "谨慎配置"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "evt_6ae945f29ab5": {
+      "one_liner": "地方政府提前还债，旨在降低利息负担与优化债务结构，释放财政空间。",
+      "expectation_gap": "市场对地方债务风险化解的持续性存在分歧，提前还债规模较小，象征意义大于实质影响。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "地方城投债信用风险溢价下降。",
+          "stocks": [
+            {
+              "name": "城投债ETF",
+              "code": "511220.SH",
+              "market": "A股",
+              "exposure_logic": "信用环境改善",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "基建与地方国企融资成本降低。",
+          "stocks": [
+            {
+              "name": "中国建筑",
+              "code": "601668.SH",
+              "market": "A股",
+              "exposure_logic": "基建项目回款改善",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "资金从高风险资产向稳健资产回流。",
+          "stocks": [
+            {
+              "name": "银行ETF",
+              "code": "512800.SH",
+              "market": "A股",
+              "exposure_logic": "资产质量提升",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-10-01",
+          "event_title": "特殊再融资债券发行",
+          "t1_reaction": "债市企稳",
+          "t5_reaction": "信用利差收窄",
+          "lesson": "化债是稳增长的前提"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "城投债利差",
+          "threshold": "<200bp",
+          "action_implication": "加仓城投"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "地方财政赤字率",
+          "threshold": ">5%",
+          "action_implication": "减仓基建"
+        }
+      ],
+      "_ts": 1797576009.8643
+    },
+    "两省加入地方政府提前还债队伍": {
+      "one_liner": "地方政府提前还债，旨在降低利息负担与优化债务结构，释放财政空间。",
+      "expectation_gap": "市场对地方债务风险化解的持续性存在分歧，提前还债规模较小，象征意义大于实质影响。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "地方城投债信用风险溢价下降。",
+          "stocks": [
+            {
+              "name": "城投债ETF",
+              "code": "511220.SH",
+              "market": "A股",
+              "exposure_logic": "信用环境改善",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "基建与地方国企融资成本降低。",
+          "stocks": [
+            {
+              "name": "中国建筑",
+              "code": "601668.SH",
+              "market": "A股",
+              "exposure_logic": "基建项目回款改善",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "资金从高风险资产向稳健资产回流。",
+          "stocks": [
+            {
+              "name": "银行ETF",
+              "code": "512800.SH",
+              "market": "A股",
+              "exposure_logic": "资产质量提升",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-10-01",
+          "event_title": "特殊再融资债券发行",
+          "t1_reaction": "债市企稳",
+          "t5_reaction": "信用利差收窄",
+          "lesson": "化债是稳增长的前提"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "城投债利差",
+          "threshold": "<200bp",
+          "action_implication": "加仓城投"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "地方财政赤字率",
+          "threshold": ">5%",
+          "action_implication": "减仓基建"
+        }
+      ],
+      "_ts": 1797576009.8643
     }
   }
 }

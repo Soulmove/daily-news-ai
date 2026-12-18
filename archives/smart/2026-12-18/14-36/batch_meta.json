@@ -1,11 +1,11 @@
 {
   "schema_version": "4.2",
-  "batch_id": "smart-20261213-105459",
-  "input_batch_id": "raw-20261213-105413",
-  "input_raw_path": "archives/raw/2026-12-13/10-54/",
-  "input_cutoff_at": "2026-12-13T10:54:13+08:00",
-  "generated_at": "2026-12-13T10:54:59+08:00",
-  "published_at": "2026-12-13T10:58:14+08:00",
+  "batch_id": "smart-20261218-143611",
+  "input_batch_id": "raw-20261218-143503",
+  "input_raw_path": "archives/raw/2026-12-18/14-35/",
+  "input_cutoff_at": "2026-12-18T14:35:03+08:00",
+  "generated_at": "2026-12-18T14:36:11+08:00",
+  "published_at": "2026-12-18T14:38:55+08:00",
   "status": "complete",
   "mode": "ai",
   "generation_mode": "ai_v3_mega_overlay",
@@ -17,204 +17,210 @@
     "healthy_keys": 12,
     "cooled_down_keys": 0,
     "exhausted_keys": 0,
-    "daily_calls_total": 15,
-    "daily_tokens_total": 34975,
-    "date_utc": "2026-12-13",
-    "updated_at": "2026-12-13T03:00:08Z",
+    "daily_calls_total": 30,
+    "daily_tokens_total": 62613,
+    "date_utc": "2026-12-18",
+    "updated_at": "2026-12-18T06:40:46Z",
     "duplicate_env_aliases": {
       "GOOGLE_API_KEY": "KEY_TECH"
     },
     "active_model_breakers": {
+      "gemini-2.5-flash-lite": {
+        "kind": "missing",
+        "until": "2026-12-18T16:39:28Z",
+        "consecutive": 1,
+        "reason": "ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new"
+      },
       "gemini-4-hydrogen": {
         "kind": "transient",
-        "until": "2026-12-13T03:10:38Z",
+        "until": "2026-12-18T06:51:23Z",
         "consecutive": 1,
         "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
       },
       "gemini-3.8-flash": {
         "kind": "transient",
-        "until": "2026-12-13T03:01:22Z",
+        "until": "2026-12-18T06:42:07Z",
         "consecutive": 1,
         "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
       },
       "gemini-3.6-flash": {
         "kind": "transient",
-        "until": "2026-12-13T03:02:06Z",
+        "until": "2026-12-18T06:42:51Z",
         "consecutive": 1,
         "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
       },
       "gemini-3-flash": {
         "kind": "transient",
-        "until": "2026-12-13T03:02:48Z",
+        "until": "2026-12-18T06:43:35Z",
         "consecutive": 1,
         "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
-      }
-    },
-    "active_tool_breakers": {
-      "google_search": {
-        "until": "2026-12-13T06:59:41Z",
+      },
+      "gemini-3.5-flash-lite": {
+        "kind": "transient",
+        "until": "2026-12-18T06:54:58Z",
         "consecutive": 1,
-        "reason": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
+        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
       }
     },
+    "active_tool_breakers": {},
     "keys": [
       {
         "slot": "KEY_TECH",
         "status": "healthy",
-        "daily_calls": 2,
-        "daily_tokens": 365,
+        "daily_calls": 3,
+        "daily_tokens": 457,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-13T02:59:56Z"
+        "last_success_at": "2026-12-18T06:40:07Z"
       },
       {
         "slot": "KEY_GLOBAL",
         "status": "healthy",
         "daily_calls": 2,
-        "daily_tokens": 391,
+        "daily_tokens": 218,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-13T03:00:08Z"
+        "last_success_at": "2026-12-18T00:45:55Z"
       },
       {
         "slot": "KEY_FINANCE",
         "status": "healthy",
-        "daily_calls": 1,
-        "daily_tokens": 0,
+        "daily_calls": 3,
+        "daily_tokens": 6325,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": "TRANSIENT_ERROR",
-        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
-        "last_success_at": "2026-12-12T11:10:55Z"
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-18T06:40:22Z"
       },
       {
         "slot": "KEY_GENERAL",
         "status": "healthy",
-        "daily_calls": 2,
-        "daily_tokens": 22004,
+        "daily_calls": 3,
+        "daily_tokens": 6191,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-13T03:00:07Z"
+        "last_success_at": "2026-12-18T06:40:45Z"
       },
       {
         "slot": "KEY_1",
         "status": "healthy",
-        "daily_calls": 1,
-        "daily_tokens": 0,
+        "daily_calls": 3,
+        "daily_tokens": 226,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": "TRANSIENT_ERROR",
-        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
-        "last_success_at": "2026-12-11T20:59:31Z"
+        "last_error_code": null,
+        "last_error": null,
+        "last_success_at": "2026-12-18T06:40:46Z"
       },
       {
         "slot": "KEY_2",
         "status": "healthy",
-        "daily_calls": 1,
-        "daily_tokens": 963,
+        "daily_calls": 3,
+        "daily_tokens": 1315,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-13T02:55:05Z"
+        "last_success_at": "2026-12-18T06:40:24Z"
       },
       {
         "slot": "KEY_3",
         "status": "healthy",
-        "daily_calls": 1,
-        "daily_tokens": 3562,
+        "daily_calls": 3,
+        "daily_tokens": 30123,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-13T02:59:54Z"
+        "last_success_at": "2026-12-18T06:40:23Z"
       },
       {
         "slot": "KEY_4",
         "status": "healthy",
-        "daily_calls": 1,
-        "daily_tokens": 198,
+        "daily_calls": 2,
+        "daily_tokens": 1051,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-13T02:58:14Z"
+        "last_success_at": "2026-12-18T06:40:01Z"
       },
       {
         "slot": "KEY_5",
         "status": "healthy",
-        "daily_calls": 1,
-        "daily_tokens": 571,
+        "daily_calls": 2,
+        "daily_tokens": 5236,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": null,
-        "last_error": null,
-        "last_success_at": "2026-12-13T02:59:43Z"
+        "last_error_code": "TRANSIENT_ERROR",
+        "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
+        "last_success_at": "2026-12-18T00:45:47Z"
       },
       {
         "slot": "KEY_6",
         "status": "healthy",
-        "daily_calls": 1,
-        "daily_tokens": 662,
+        "daily_calls": 2,
+        "daily_tokens": 6092,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-13T02:59:35Z"
+        "last_success_at": "2026-12-18T06:36:17Z"
       },
       {
         "slot": "KEY_7",
         "status": "healthy",
-        "daily_calls": 1,
-        "daily_tokens": 5991,
+        "daily_calls": 2,
+        "daily_tokens": 414,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-13T02:59:55Z"
+        "last_success_at": "2026-12-18T06:39:59Z"
       },
       {
         "slot": "KEY_8",
         "status": "healthy",
-        "daily_calls": 1,
-        "daily_tokens": 268,
+        "daily_calls": 2,
+        "daily_tokens": 4965,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-13T02:59:35Z"
+        "last_success_at": "2026-12-18T06:38:55Z"
       }
     ]
   },
   "categories": {
     "finance": {
-      "batch_id": "smart-20261213-105459",
-      "path": "archives/smart/2026-12-13/10-54/analysis_finance.json",
-      "comments_path": "archives/smart/2026-12-13/10-54/comments_finance.json",
-      "input_batch_id": "raw-20261213-105413",
-      "input_cutoff_at": "2026-12-13T10:54:13+08:00",
-      "generated_at": "2026-12-13T10:54:59+08:00",
+      "batch_id": "smart-20261218-143611",
+      "path": "archives/smart/2026-12-18/14-36/analysis_finance.json",
+      "comments_path": "archives/smart/2026-12-18/14-36/comments_finance.json",
+      "input_batch_id": "raw-20261218-143503",
+      "input_cutoff_at": "2026-12-18T14:35:03+08:00",
+      "generated_at": "2026-12-18T14:36:11+08:00",
       "status": "ok",
       "is_fallback": false,
       "fallback_reason": null,
-      "item_count": 10,
-      "verified_count": 10,
+      "item_count": 12,
+      "verified_count": 12,
       "needs_verification_count": 0,
       "has_comments": true
     },
     "global": {
-      "batch_id": "smart-20261213-105459",
-      "path": "archives/smart/2026-12-13/10-54/analysis_global.json",
-      "comments_path": "archives/smart/2026-12-13/10-54/comments_global.json",
-      "input_batch_id": "raw-20261213-105413",
-      "input_cutoff_at": "2026-12-13T10:54:13+08:00",
-      "generated_at": "2026-12-13T10:54:59+08:00",
+      "batch_id": "smart-20261218-143611",
+      "path": "archives/smart/2026-12-18/14-36/analysis_global.json",
+      "comments_path": "archives/smart/2026-12-18/14-36/comments_global.json",
+      "input_batch_id": "raw-20261218-143503",
+      "input_cutoff_at": "2026-12-18T14:35:03+08:00",
+      "generated_at": "2026-12-18T14:36:11+08:00",
       "status": "ok",
       "is_fallback": false,
       "fallback_reason": null,
@@ -224,12 +230,12 @@
       "has_comments": true
     },
     "tech": {
-      "batch_id": "smart-20261213-105459",
-      "path": "archives/smart/2026-12-13/10-54/analysis_tech.json",
-      "comments_path": "archives/smart/2026-12-13/10-54/comments_tech.json",
-      "input_batch_id": "raw-20261213-105413",
-      "input_cutoff_at": "2026-12-13T10:54:13+08:00",
-      "generated_at": "2026-12-13T10:54:59+08:00",
+      "batch_id": "smart-20261218-143611",
+      "path": "archives/smart/2026-12-18/14-36/analysis_tech.json",
+      "comments_path": "archives/smart/2026-12-18/14-36/comments_tech.json",
+      "input_batch_id": "raw-20261218-143503",
+      "input_cutoff_at": "2026-12-18T14:35:03+08:00",
+      "generated_at": "2026-12-18T14:36:11+08:00",
       "status": "ok",
       "is_fallback": false,
       "fallback_reason": null,
@@ -239,12 +245,12 @@
       "has_comments": true
     },
     "general": {
-      "batch_id": "smart-20261213-105459",
-      "path": "archives/smart/2026-12-13/10-54/analysis_general.json",
-      "comments_path": "archives/smart/2026-12-13/10-54/comments_general.json",
-      "input_batch_id": "raw-20261213-105413",
-      "input_cutoff_at": "2026-12-13T10:54:13+08:00",
-      "generated_at": "2026-12-13T10:54:59+08:00",
+      "batch_id": "smart-20261218-143611",
+      "path": "archives/smart/2026-12-18/14-36/analysis_general.json",
+      "comments_path": "archives/smart/2026-12-18/14-36/comments_general.json",
+      "input_batch_id": "raw-20261218-143503",
+      "input_cutoff_at": "2026-12-18T14:35:03+08:00",
+      "generated_at": "2026-12-18T14:36:11+08:00",
       "status": "ok",
       "is_fallback": false,
       "fallback_reason": null,
