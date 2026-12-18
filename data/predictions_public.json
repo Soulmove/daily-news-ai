@@ -1,7 +1,7 @@
 {
   "schema_version": "4.1",
-  "generated_at": "2026-12-18T14:36:11+08:00",
-  "batch_id": "smart-20261218-143611",
+  "generated_at": "2026-12-18T21:53:30+08:00",
+  "batch_id": "smart-20261218-215330",
   "note": "基于公开官方日程与权威信源建立的客观验证观察题，事件实锤或到期后自动核验开奖。",
   "predictions": [
     {
@@ -888,7 +888,7 @@
     {
       "prediction_id": "pred_live_cewc_fiscal_2027",
       "mode": "live",
-      "status": "open",
+      "status": "settled",
       "category": "macro",
       "title": "12 月中央经济工作会议公报是否会明确释放“提高 2027 年财政赤字率”信号？",
       "title_en": "Will December's Central Economic Work Conference signal a higher 2027 fiscal deficit ratio?",
@@ -911,7 +911,7 @@
       "invalidation_trigger": "会议安排明显推迟",
       "probability_pct": 72,
       "probability_note": "基于公开官方日程与权威信源建立的客观验证观察题，事件实锤或到期后自动核验开奖",
-      "current_judgment": "12 月重要政策窗口临近，市场普遍聚焦明年财政扩张力度与中央加杠杆幅度表述",
+      "current_judgment": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
       "versions": [
         {
           "version": 1,
@@ -919,9 +919,23 @@
           "judgment": "12 月重要政策窗口临近，市场普遍聚焦明年财政扩张力度与中央加杠杆幅度表述",
           "probability_pct": 72,
           "reason": "12 月中央经济工作会议为明年国内政策定调"
+        },
+        {
+          "version": 2,
+          "updated_at": "2026-12-18T21:53:30+08:00",
+          "judgment": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
+          "probability_pct": 0,
+          "reason": "事件实锤达成开奖条件，自动结算完成"
         }
       ],
-      "settlement": null
+      "settlement": {
+        "outcome": "incorrect",
+        "settled_at": "2026-12-18T21:53:30+08:00",
+        "evidence_url": "https://wallstreetcn.com/",
+        "evidence_title": "12 月中央经济工作会议公报是否会明确释放“提高 2027 年财政赤字率”信号？",
+        "note": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
+        "brier_score": 0.5184
+      }
     },
     {
       "prediction_id": "pred_live_cop31_fossil_roadmap",
