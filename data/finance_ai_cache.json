@@ -1,169 +1,7 @@
 {
-  "ts": 1797705020.671931,
-  "updated_at": "2026-12-20T02:26:04+08:00",
+  "ts": 1797718278.32189,
+  "updated_at": "2026-12-20T06:08:21+08:00",
   "items": {
-    "evt_6ea545a92265": {
-      "one_liner": "AI交易回暖与能源供应担忧共振，科技股与能源股双轮驱动市场反弹。",
-      "expectation_gap": "市场在美光财报前夕博弈AI需求韧性，同时忽视了地缘政治对油价的供给侧冲击，导致股债油同步波动。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "AI硬件需求预期改善，直接利好算力龙头。",
-          "stocks": [
-            {
-              "name": "英伟达",
-              "code": "NVDA",
-              "market": "美股",
-              "exposure_logic": "AI算力核心受益",
-              "direction": "positive"
-            },
-            {
-              "name": "埃克森美孚",
-              "code": "XOM",
-              "market": "美股",
-              "exposure_logic": "油价上涨直接受益",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "科技巨头资本开支增加，带动数据中心基础设施需求。",
-          "stocks": [
-            {
-              "name": "超微电脑",
-              "code": "SMCI",
-              "market": "美股",
-              "exposure_logic": "服务器需求联动",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "原油价格上涨引发通胀担忧，压制国债表现。",
-          "stocks": [
-            {
-              "name": "美国原油基金",
-              "code": "USO",
-              "market": "美股",
-              "exposure_logic": "油价直接敞口",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-10-07",
-          "event_title": "中东冲突爆发导致油价跳涨",
-          "t1_reaction": "能源股领涨，科技股承压",
-          "t5_reaction": "市场回归基本面",
-          "lesson": "能源价格冲击通常是短期脉冲，AI基本面逻辑更具持续性。"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "NVDA股价",
-          "threshold": ">140美元",
-          "action_implication": "维持AI板块超配"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "WTI原油价格",
-          "threshold": ">85美元/桶",
-          "action_implication": "增加能源对冲仓位"
-        }
-      ],
-      "_ts": 1797525711.0810945
-    },
-    "美光财报前夕ai交易回暖纳指100涨2英伟达大涨6美债下": {
-      "one_liner": "AI交易回暖与能源供应担忧共振，科技股与能源股双轮驱动市场反弹。",
-      "expectation_gap": "市场在美光财报前夕博弈AI需求韧性，同时忽视了地缘政治对油价的供给侧冲击，导致股债油同步波动。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "AI硬件需求预期改善，直接利好算力龙头。",
-          "stocks": [
-            {
-              "name": "英伟达",
-              "code": "NVDA",
-              "market": "美股",
-              "exposure_logic": "AI算力核心受益",
-              "direction": "positive"
-            },
-            {
-              "name": "埃克森美孚",
-              "code": "XOM",
-              "market": "美股",
-              "exposure_logic": "油价上涨直接受益",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "科技巨头资本开支增加，带动数据中心基础设施需求。",
-          "stocks": [
-            {
-              "name": "超微电脑",
-              "code": "SMCI",
-              "market": "美股",
-              "exposure_logic": "服务器需求联动",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "原油价格上涨引发通胀担忧，压制国债表现。",
-          "stocks": [
-            {
-              "name": "美国原油基金",
-              "code": "USO",
-              "market": "美股",
-              "exposure_logic": "油价直接敞口",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-10-07",
-          "event_title": "中东冲突爆发导致油价跳涨",
-          "t1_reaction": "能源股领涨，科技股承压",
-          "t5_reaction": "市场回归基本面",
-          "lesson": "能源价格冲击通常是短期脉冲，AI基本面逻辑更具持续性。"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "NVDA股价",
-          "threshold": ">140美元",
-          "action_implication": "维持AI板块超配"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "WTI原油价格",
-          "threshold": ">85美元/桶",
-          "action_implication": "增加能源对冲仓位"
-        }
-      ],
-      "_ts": 1797525711.0810945
-    },
     "evt_5460779fa13e": {
       "one_liner": "地缘政治博弈加剧，乌克兰局势不确定性增加，避险情绪升温。",
       "expectation_gap": "市场此前对特朗普调停乌克兰冲突抱有乐观预期，泽连斯基的表态打破了这种预期，导致避险资产溢价回升。",
@@ -9049,6 +8887,182 @@
         }
       ],
       "_ts": 1797705020.671931
+    },
+    "evt_a456bdf5ce2d": {
+      "one_liner": "DeepSeek-V4.1-Flash升级强化Computer Use与性价比，加速AI Agent商业落地，重构云厂商与高价算力链估值逻辑。",
+      "expectation_gap": "市场此前预期大模型价格战边际缓和，V4.1-Flash超预期降本增效再度击碎高算力溢价，预期差在于Agent应用落地速度将快于传统SaaS重构。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "AI Agent开发商成本骤降，高毛利闭源大模型厂商面临降价压力。",
+          "stocks": [
+            {
+              "name": "金山办公",
+              "code": "688111.SH",
+              "market": "A股",
+              "exposure_logic": "内嵌低成本大模型加速AI办公商业化落地，ARPU值有望提升",
+              "direction": "positive"
+            },
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "高价云AI服务面临低成本开源生态替代分流压力",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "推理端Token消耗量指数级爆发，边缘AI芯片及应用开发外包受益。",
+          "stocks": [
+            {
+              "name": "中际旭创",
+              "code": "300308.SZ",
+              "market": "A股",
+              "exposure_logic": "推理需求放量拉动光模块出货保持高景气",
+              "direction": "positive"
+            },
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "推理端高性价比方案可能推迟部分非紧迫的高端GPU采购",
+              "direction": "mixed"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "资金从重资产AI基础设施转向轻资产高成长软件与应用端。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "科技板块内部高低切，算力权重让位给软件应用龙头",
+              "direction": "mixed"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-05-14",
+          "event_title": "OpenAI发布GPT-4o并大幅降价",
+          "t1_reaction": "算力板块短线回调，软件应用端集体冲高",
+          "t5_reaction": "市场回归基本面，算力因需求超预期修复，应用端分化",
+          "lesson": "极致性价比降价短期冲击估值情绪，长期实质性推升API调用量并利好应用爆发"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "主流云厂商API日均调用量环比增速",
+          "threshold": "> 35%",
+          "action_implication": "加仓AI应用端与推理光模块标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "开源模型商业化变现转化率",
+          "threshold": "< 2%",
+          "action_implication": "减仓高估值应用软件标的，防范主题炒作回撤"
+        }
+      ],
+      "_ts": 1797718278.32189
+    },
+    "deepseekv41flash1214": {
+      "one_liner": "DeepSeek-V4.1-Flash升级强化Computer Use与性价比，加速AI Agent商业落地，重构云厂商与高价算力链估值逻辑。",
+      "expectation_gap": "市场此前预期大模型价格战边际缓和，V4.1-Flash超预期降本增效再度击碎高算力溢价，预期差在于Agent应用落地速度将快于传统SaaS重构。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "AI Agent开发商成本骤降，高毛利闭源大模型厂商面临降价压力。",
+          "stocks": [
+            {
+              "name": "金山办公",
+              "code": "688111.SH",
+              "market": "A股",
+              "exposure_logic": "内嵌低成本大模型加速AI办公商业化落地，ARPU值有望提升",
+              "direction": "positive"
+            },
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "高价云AI服务面临低成本开源生态替代分流压力",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "推理端Token消耗量指数级爆发，边缘AI芯片及应用开发外包受益。",
+          "stocks": [
+            {
+              "name": "中际旭创",
+              "code": "300308.SZ",
+              "market": "A股",
+              "exposure_logic": "推理需求放量拉动光模块出货保持高景气",
+              "direction": "positive"
+            },
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "推理端高性价比方案可能推迟部分非紧迫的高端GPU采购",
+              "direction": "mixed"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "资金从重资产AI基础设施转向轻资产高成长软件与应用端。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "科技板块内部高低切，算力权重让位给软件应用龙头",
+              "direction": "mixed"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-05-14",
+          "event_title": "OpenAI发布GPT-4o并大幅降价",
+          "t1_reaction": "算力板块短线回调，软件应用端集体冲高",
+          "t5_reaction": "市场回归基本面，算力因需求超预期修复，应用端分化",
+          "lesson": "极致性价比降价短期冲击估值情绪，长期实质性推升API调用量并利好应用爆发"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "主流云厂商API日均调用量环比增速",
+          "threshold": "> 35%",
+          "action_implication": "加仓AI应用端与推理光模块标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "开源模型商业化变现转化率",
+          "threshold": "< 2%",
+          "action_implication": "减仓高估值应用软件标的，防范主题炒作回撤"
+        }
+      ],
+      "_ts": 1797718278.32189
     }
   }
 }
