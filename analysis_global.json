@@ -1,45 +1,43 @@
 {
   "schema_version": "4.2",
-  "batch_id": "smart-20261219-064823",
-  "input_batch_id": "raw-20261219-064737",
-  "input_cutoff_at": "2026-12-19T06:47:37+08:00",
-  "generated_at": "2026-12-19T06:48:23+08:00",
-  "published_at": "2026-12-19T06:51:26+08:00",
+  "batch_id": "smart-20261219-101052",
+  "input_batch_id": "raw-20261219-101003",
+  "input_cutoff_at": "2026-12-19T10:10:03+08:00",
+  "generated_at": "2026-12-19T10:10:52+08:00",
+  "published_at": "2026-12-19T10:14:16+08:00",
   "category": "global",
   "category_label": "国际/宏观",
   "generation_mode": "ai_v3_mega_overlay",
-  "model_name": "gemini-3-flash-preview",
+  "model_name": "gemini-2.5-flash",
   "quality_flags": [
     "deterministic_fresh_base"
   ],
   "key_changes": [
     {
-      "headline": "特朗普威胁韩国：除非支付更多费用，否则将撤出驻韩美军",
-      "detail": "特朗普威胁称，除非韩国支付更多防卫费并消除对美贸易顺差，否则将撤出4.5万名驻韩美军，称当前局面“不公平”。",
-      "event_id": "evt_00dd3f3a9939"
+      "headline": "韩国强烈抗议日本新版安保文件有关主张",
+      "detail": "针对日本通过新版安保文件，韩国政府表示强烈抗议，俄罗斯外交部也指出日本正开展新一轮军事化并表示将全面评估相关文件。",
+      "event_id": "evt_3ef164cd36ae",
+      "storyline_id": "st_a2beabeedf95"
     },
     {
-      "headline": "乌克兰袭击克里米亚大桥，导致铁路交通中断数小时",
-      "detail": "乌克兰袭击克里米亚大桥导致铁路中断，泽连斯基称这是永久停火的良机，俄方则淡化受损程度。",
-      "event_id": "evt_afd8674e5769",
-      "storyline_id": "st_f9e7bf264106"
+      "headline": "伊朗称一天内4艘油轮在霍尔木兹海峡附近触雷",
+      "detail": "伊朗方面表示，一天内有4艘油轮在霍尔木兹海峡附近触雷并发生爆炸起火，引发国际社会对该关键能源运输咽喉安全的高度关注。",
+      "event_id": "evt_1772bf6da8f7",
+      "storyline_id": "st_b56e4c315f80"
     },
     {
-      "headline": "OpenAI：我们的研究人员往往无法判断其AI工具做出了什么决定",
-      "detail": "OpenAI报告指出，其研究人员在判断AI工具决策逻辑时的准确率仅为51%，远低于预期，甚至接近随机猜测。",
-      "event_id": "evt_eab58ae96ee2"
+      "headline": "专家谈中美元首年内四会：减少战略误判，引领全球治理",
+      "detail": "多位专家就中美元首年内四会发表看法，认为高层的高频战略沟通有效减少了战略误判，并在关键国际议题上发挥了引领全球治理的作用。",
+      "event_id": "evt_004687a230c9",
+      "storyline_id": "st_e256ac0dafd9"
     }
   ],
   "overview_sections": [
     {
-      "title": "地缘政治与技术风险",
+      "title": "地缘政治与安全博弈",
       "points": [
         {
-          "text": "美国外交政策呈现明显的“成本-收益”导向，传统安全承诺正被转化为贸易谈判的筹码。",
-          "source_refs": []
-        },
-        {
-          "text": "AI模型的可解释性危机已到达临界点，开发者对复杂系统的掌控力正面临根本性挑战。",
+          "text": "中东能源航道安全与东亚防务政策调整成为国际社会焦点，大国协调与局部摩擦交织演化。",
           "source_refs": []
         }
       ]
@@ -48,22 +46,25 @@
   "events": [
     {
       "schema_version": "4.1",
-      "event_id": "evt_00dd3f3a9939",
-      "storyline_id": "st_3ae3fbb83d50",
+      "event_id": "evt_3ef164cd36ae",
+      "storyline_id": "st_a2beabeedf95",
       "article_ids": [
-        "wscn-global-channel_6a280f2b947b"
+        "rss-gnews-world-zh_7b3fee8858e0",
+        "sputniknewscn_55551aab76c2"
       ],
       "legacy_event_ids": [],
-      "title": "特朗普威胁韩国：除非支付更多费用，否则将撤出驻韩美军",
+      "title": "韩国强烈抗议日本新版安保文件有关主张",
       "category": "global",
       "entities": [
         "中美外交与元首峰会"
       ],
       "entity_ids": [
-        "ent_us_china_diplomacy"
+        "ent_us_china_diplomacy",
+        "ent_google"
       ],
       "entity_confidences": {
-        "中美外交与元首峰会": 0.92
+        "中美外交与元首峰会": 0.92,
+        "Google / DeepMind / Gemini": 0.86
       },
       "matched_entities": [
         {
@@ -72,11 +73,31 @@
           "entity_type": "macro",
           "sector": "国际关系与地缘宏观",
           "matched_aliases": [
-            "特朗普"
+            "外交部"
           ],
           "tickers": [],
-          "reason": "正文/实体匹配关键词「特朗普」",
+          "reason": "正文/实体匹配关键词「外交部」",
           "confidence": 0.92
+        },
+        {
+          "entity_id": "ent_google",
+          "canonical_name": "Google / DeepMind / Gemini",
+          "entity_type": "company",
+          "sector": "AI 模型与云基础设施",
+          "matched_aliases": [
+            "google"
+          ],
+          "tickers": [
+            {
+              "symbol": "GOOGL",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "GOOGL.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「google」",
+          "confidence": 0.86
         }
       ],
       "importance": "medium",
@@ -86,76 +107,96 @@
       "material_stage_label": null,
       "material_stage_confidence": null,
       "thumbnail_url": null,
-      "publisher_name": "华尔街见闻 7×24 全球",
+      "publisher_name": "Sohu",
       "source_status": "ok",
-      "evidence_status": "single_source",
-      "evidence_label": "单一独立来源线索",
-      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
       "attribution_warning": null,
       "regulatory_note": null,
       "contradictions": [],
       "downweight_reasons": [],
       "quality_flags": [],
       "material_depth": "title_and_excerpt",
-      "source_count": 1,
-      "platform_count": 1,
-      "independent_publisher_count": 1,
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
       "reprint_count": 0,
-      "published_at": "2026-12-19T05:40:53+08:00",
+      "published_at": "2026-12-19T07:04:00+08:00",
       "event_date": "2026-12-19",
-      "event_time": "2026-12-19T05:40:53+08:00",
+      "event_time": "2026-12-19T07:04:00+08:00",
       "stale": false,
       "event_date_source": "llm_extracted",
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
-      "first_reported_at": "2026-12-19T05:40:53+08:00",
-      "latest_fact_update_at": "2026-12-19T05:40:53+08:00",
-      "latest_reported_at": "2026-12-19T05:40:53+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
-      "fact_summary": "特朗普威胁称，除非韩国支付更多防卫费并消除对美贸易顺差，否则将撤出4.5万名驻韩美军，称当前局面“不公平”。",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
+      "first_reported_at": "2026-12-19T07:04:00+08:00",
+      "latest_fact_update_at": "2026-12-19T07:26:14+08:00",
+      "latest_reported_at": "2026-12-19T07:26:14+08:00",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
+      "fact_summary": "针对日本通过新版安保文件，韩国政府表示强烈抗议，俄罗斯外交部也指出日本正开展新一轮军事化并表示将全面评估相关文件。",
       "fact_atoms": [
         {
-          "atom_id": "fa_86115901",
+          "atom_id": "fa_97189487",
           "subject": "中美外交与元首峰会",
-          "metric_or_action": "特朗普威胁韩国：除非支付更多费用，否则将撤出驻韩美军",
+          "metric_or_action": "韩国强烈抗议日本新版安保文件有关主张",
           "value": null,
           "unit": null,
           "period": "单次披露/未注明周期",
           "scope": "新闻事件陈述",
-          "fact_status": "reported_unconfirmed_by_filing",
-          "attribution": "华尔街见闻 7×24 全球",
-          "source_ref": "wscn-global-channel_6a280f2b947b",
-          "source_url": "https://wallstreetcn.com/livenews/3217857",
-          "source_excerpt_or_locator": "美国总统特朗普威胁称，除非韩国为驻韩美军的存在支付更多费用，并消除其对美国的贸易顺差，否则将从韩国撤出美军。此举在与韩国总统李在明举行双边会晤前，加剧了对这一关键盟友的施压。“我们正在达成某种协议，让我们的军队留在这里，让大家都满意，但我们在这里有4.5万名士兵却什么也得不到，这并不公平，”特朗普告诉记者。这些言论重申了特朗普长期以来的要求，即盟友应承担更多",
-          "published_at": "2026-12-19T05:40:53+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
+          "fact_status": "multi_source_reported",
+          "attribution": "Sohu",
+          "source_ref": "rss-gnews-world-zh_7b3fee8858e0",
+          "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSnI3TXhkMUlSSjhDdTh0cDg4c1lfLWJ3bV9uVHotb1ZnNkFMejJTR3dmM2ZfYUE5Y0VmUGtBVW5oZUVNYi1tTnlTbnktRHlaZTFQVEt0OWVmdGJMUWlCN2VUbkx1eUpfOHNVYnIxZXkxNGFaVnRMSjJ3SEhDQjUwUWRVR0ZKcjZCajNWaA?oc=5",
+          "source_excerpt_or_locator": "俄外交部：日本开展新一轮军事化 将全面评估其新版安保文件 Sohu 在Google 新闻上查看更多头条新闻和观点",
+          "published_at": "2026-12-19T07:04:00+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
           "revision": 1
         }
       ],
-      "ai_analysis": "此举将地缘安全与贸易逆差强行挂钩，不仅动摇了美韩同盟的根基，也可能迫使韩国在东亚安全格局中寻求更独立的军事地位。",
+      "ai_analysis": "日本防务政策的突破性调整正在迅速打破东北亚原有的战略平衡，引发周边国家的强烈地缘政治反弹。",
       "unverified_claims": [],
       "speculation_or_outlook": null,
       "sources": [
         {
-          "item_id": "wscn-global-channel_6a280f2b947b",
-          "article_id": "wscn-global-channel_6a280f2b947b",
-          "source_id": "wscn-global-channel",
-          "source_name": "华尔街见闻 7×24 全球",
-          "publisher_name": "华尔街见闻 7×24 全球",
+          "item_id": "rss-gnews-world-zh_7b3fee8858e0",
+          "article_id": "rss-gnews-world-zh_7b3fee8858e0",
+          "source_id": "rss-gnews-world-zh",
+          "source_name": "Sohu",
+          "publisher_name": "Sohu",
           "source_status": "ok",
           "source_kind": "news",
           "source_tier": "direct_media",
-          "publisher_family": "wallstreetcn",
+          "publisher_family": "m",
           "is_reprint_copy": false,
-          "title": "特朗普威胁韩国：除非支付更多费用，否则将撤出驻韩美军",
-          "url": "https://wallstreetcn.com/livenews/3217857",
-          "published_at": "2026-12-19T05:40:53+08:00",
-          "published_at_source": "upstream_api",
-          "fetched_at": "2026-12-19T06:47:38+08:00",
-          "excerpt": "美国总统特朗普威胁称，除非韩国为驻韩美军的存在支付更多费用，并消除其对美国的贸易顺差，否则将从韩国撤出美军。此举在与韩国总统李在明举行双边会晤前，加剧了对这一关键盟友的施压。“我们正在达成某种协议，让我们的军队留在这里，让大家都满意，但我们在这里有4.5万名士兵却什么也得不到，这并不公平，”特朗普告诉记者。这些言论重申了特朗普长期以来的要求，即盟友应承担更多美国驻军成本，并将驻韩约4.5万名美军的未来与贸易直接挂钩。特朗普援引美国对首尔900亿美元的贸易逆差数据，并称华盛顿向该国提供了“免费的军事保护”。",
+          "title": "俄外交部：日本开展新一轮军事化 将全面评估其新版安保文件",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSnI3TXhkMUlSSjhDdTh0cDg4c1lfLWJ3bV9uVHotb1ZnNkFMejJTR3dmM2ZfYUE5Y0VmUGtBVW5oZUVNYi1tTnlTbnktRHlaZTFQVEt0OWVmdGJMUWlCN2VUbkx1eUpfOHNVYnIxZXkxNGFaVnRMSjJ3SEhDQjUwUWRVR0ZKcjZCajNWaA?oc=5",
+          "published_at": "2026-12-19T07:04:00+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2026-12-19T10:10:14+08:00",
+          "excerpt": "俄外交部：日本开展新一轮军事化 将全面评估其新版安保文件 Sohu 在Google 新闻上查看更多头条新闻和观点",
+          "thumbnail_url": null,
+          "deep_fetch_status": "empty_or_js_rendered"
+        },
+        {
+          "item_id": "sputniknewscn_55551aab76c2",
+          "article_id": "sputniknewscn_55551aab76c2",
+          "source_id": "sputniknewscn",
+          "source_name": "卫星通讯社",
+          "publisher_name": "卫星通讯社",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "sputniknewscn",
+          "is_reprint_copy": false,
+          "title": "韩国强烈抗议日本新版安保文件有关主张",
+          "url": "https://sputniknews.cn/20261219/1074732412.html",
+          "published_at": "2026-12-19T07:26:14+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-19T10:10:03+08:00",
+          "excerpt": null,
           "thumbnail_url": null,
           "deep_fetch_status": null
         }
@@ -169,68 +210,227 @@
       "followup": null,
       "is_new_in_batch": true,
       "update_kind": "new_discovery",
-      "heavy_score": 20.7,
-      "radar_score": 76,
+      "heavy_score": 41.4,
+      "radar_score": 82,
       "severity_tier": "B",
       "severity_label": "B级常规",
-      "summary": "特朗普威胁称，除非韩国支付更多防卫费并消除对美贸易顺差，否则将撤出4.5万名驻韩美军，称当前局面“不公平”。",
-      "summary_zh": "特朗普威胁称，除非韩国支付更多防卫费并消除对美贸易顺差，否则将撤出4.5万名驻韩美军，称当前局面“不公平”。",
+      "summary": "针对日本通过新版安保文件，韩国政府表示强烈抗议，俄罗斯外交部也指出日本正开展新一轮军事化并表示将全面评估相关文件。",
+      "summary_zh": "针对日本通过新版安保文件，韩国政府表示强烈抗议，俄罗斯外交部也指出日本正开展新一轮军事化并表示将全面评估相关文件。",
       "ai_overlaid": true,
       "translation_attempts": 0,
       "translation_error": null,
-      "title_zh": "特朗普威胁韩国：除非支付更多费用，否则将撤出驻韩美军",
+      "title_zh": "韩国强烈抗议日本新版安保文件有关主张",
       "translation_status": "native_zh",
       "title_en": "",
       "summary_en": "",
       "ai_analysis_en": "",
       "deep_qa": [
         {
-          "question": "特朗普撤军威胁对美韩关系有何实质影响？",
-          "answer": "此举旨在通过军事存在作为筹码，强迫韩国在贸易顺差和防务分摊上做出让步，这种交易型外交将削弱美韩同盟的长期互信基础。",
-          "historical_parallel": "类似于20世纪70年代美国要求盟友承担更多防务成本的尼克松主义。"
+          "question": "日本新版安保文件为何引发韩俄两国强烈反应？",
+          "answer": "日本新版安保文件实质性突破了专守防卫原则，赋予自身所谓反击能力，直接对东亚地缘安全格局和周边邻国的国家防卫利益构成现实威胁。",
+          "historical_parallel": "历史上日本每次试图突破和平宪法限制、强化军事外向性动作时，均遭到中韩俄等周边受害国的高度警惕与外交抗议。"
         }
       ]
     },
     {
       "schema_version": "4.1",
-      "event_id": "evt_22a36041ac8a",
-      "storyline_id": "st_9cceb6ec854c",
+      "event_id": "evt_1772bf6da8f7",
+      "storyline_id": "st_b56e4c315f80",
       "article_ids": [
-        "wscn-global-channel_222136cbf70b",
-        "zaobao_bc3b4e8b9e57"
+        "rss-gnews-world-zh_cc271fd646b8",
+        "sputniknewscn_489f18d7a075"
       ],
       "legacy_event_ids": [],
-      "title": "美商务部长卢特尼克英伟达听证会五大看点",
+      "title": "伊朗称一天内4艘油轮在霍尔木兹海峡附近触雷",
       "category": "global",
       "entities": [
-        "英伟达 (NVIDIA)"
+        "地缘冲突、能源与大宗商品"
       ],
       "entity_ids": [
-        "ent_nvidia"
+        "ent_geopolitics_energy"
       ],
       "entity_confidences": {
-        "英伟达 (NVIDIA)": 0.86
+        "地缘冲突、能源与大宗商品": 0.96
       },
       "matched_entities": [
         {
-          "entity_id": "ent_nvidia",
-          "canonical_name": "英伟达 (NVIDIA)",
-          "entity_type": "company",
-          "sector": "半导体 / AI算力",
+          "entity_id": "ent_geopolitics_energy",
+          "canonical_name": "地缘冲突、能源与大宗商品",
+          "entity_type": "macro",
+          "sector": "能源安全与避险资产",
           "matched_aliases": [
-            "英伟达"
+            "伊朗",
+            "霍尔木兹"
           ],
-          "tickers": [
-            {
-              "symbol": "NVDA",
-              "market": "US",
-              "exchange": "NASDAQ",
-              "currency": "USD",
-              "label": "NVDA.US (NASDAQ)"
-            }
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「伊朗 / 霍尔木兹」",
+          "confidence": 0.96
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "财联社",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2026-12-19T03:53:43+08:00",
+      "event_date": "2026-12-19",
+      "event_time": "2026-12-19T03:53:43+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
+      "first_reported_at": "2026-12-19T03:53:43+08:00",
+      "latest_fact_update_at": "2026-12-19T09:27:15+08:00",
+      "latest_reported_at": "2026-12-19T09:27:15+08:00",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
+      "fact_summary": "伊朗方面表示，一天内有4艘油轮在霍尔木兹海峡附近触雷并发生爆炸起火，引发国际社会对该关键能源运输咽喉安全的高度关注。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_98515063",
+          "subject": "地缘冲突、能源与大宗商品",
+          "metric_or_action": "伊朗称一天内4艘油轮在霍尔木兹海峡附近触雷",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "财联社",
+          "source_ref": "rss-gnews-world-zh_cc271fd646b8",
+          "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4xbXcyeFNSOTh5ZU9nQXdsX1lMUG5QTDhzdlFOcXd6OGJoS3FlVjRXSThuTTRCWVhWQXZXYUl0QWZ2TFQxamJCUg?oc=5",
+          "source_excerpt_or_locator": "03:48:57【伊朗称霍尔木兹海峡以东一艘油轮起火】 财联社 伊朗称又一艘油轮在霍尔木兹海峡以东海域触雷 手机新浪网 “数量堪比海中鱼群”！伊朗首次展示霍尔木兹海峡水雷 凤凰网 伊朗称4艘油轮在霍尔木兹海峡爆炸起火 新华网 “水雷可能和鱼一样多”，霍尔木兹海峡，传来大消息！至少8艘油轮遭袭，美媒：这是开战以来最暴力的一天 Sohu",
+          "published_at": "2026-12-19T03:53:43+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "霍尔木兹海峡的安全突发事件直接冲击全球原油供应链的心理预期，推高地缘政治风险溢价。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-gnews-world-zh_cc271fd646b8",
+          "article_id": "rss-gnews-world-zh_cc271fd646b8",
+          "source_id": "rss-gnews-world-zh",
+          "source_name": "财联社",
+          "publisher_name": "财联社",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "cls",
+          "is_reprint_copy": false,
+          "title": "03:48:57【伊朗称霍尔木兹海峡以东一艘油轮起火】",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4xbXcyeFNSOTh5ZU9nQXdsX1lMUG5QTDhzdlFOcXd6OGJoS3FlVjRXSThuTTRCWVhWQXZXYUl0QWZ2TFQxamJCUg?oc=5",
+          "published_at": "2026-12-19T03:53:43+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2026-12-19T10:10:14+08:00",
+          "excerpt": "03:48:57【伊朗称霍尔木兹海峡以东一艘油轮起火】 财联社 伊朗称又一艘油轮在霍尔木兹海峡以东海域触雷 手机新浪网 “数量堪比海中鱼群”！伊朗首次展示霍尔木兹海峡水雷 凤凰网 伊朗称4艘油轮在霍尔木兹海峡爆炸起火 新华网 “水雷可能和鱼一样多”，霍尔木兹海峡，传来大消息！至少8艘油轮遭袭，美媒：这是开战以来最暴力的一天 Sohu",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "sputniknewscn_489f18d7a075",
+          "article_id": "sputniknewscn_489f18d7a075",
+          "source_id": "sputniknewscn",
+          "source_name": "卫星通讯社",
+          "publisher_name": "卫星通讯社",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "sputniknewscn",
+          "is_reprint_copy": false,
+          "title": "伊朗称一天内4艘油轮在霍尔木兹海峡附近触雷",
+          "url": "https://sputniknews.cn/20261219/1074733139.html",
+          "published_at": "2026-12-19T09:27:15+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-19T10:10:03+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 41.4,
+      "radar_score": 82,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "summary": "伊朗方面表示，一天内有4艘油轮在霍尔木兹海峡附近触雷并发生爆炸起火，引发国际社会对该关键能源运输咽喉安全的高度关注。",
+      "summary_zh": "伊朗方面表示，一天内有4艘油轮在霍尔木兹海峡附近触雷并发生爆炸起火，引发国际社会对该关键能源运输咽喉安全的高度关注。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "伊朗称一天内4艘油轮在霍尔木兹海峡附近触雷",
+      "translation_status": "native_zh",
+      "title_en": "",
+      "summary_en": "",
+      "ai_analysis_en": "",
+      "deep_qa": [
+        {
+          "question": "霍尔木兹海峡附近油轮接连触雷对全球能源市场有何冲击？",
+          "answer": "霍尔木兹海峡作为全球最重要的石油运输咽喉，突发安全事件直接加剧了国际原油供应中断的恐慌情绪，并推高地缘政治溢价与航运保险成本。",
+          "historical_parallel": "过去中东地缘政治紧张加剧或波斯湾发生船只遇袭事件时，均曾瞬间引爆国际油价的剧烈波动并引发全球能源供应链重估。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_004687a230c9",
+      "storyline_id": "st_e256ac0dafd9",
+      "article_ids": [
+        "sputniknewscn_d4dc9456d083"
+      ],
+      "legacy_event_ids": [],
+      "title": "专家谈中美元首年内四会：减少战略误判，引领全球治理",
+      "category": "global",
+      "entities": [
+        "中美外交与元首峰会"
+      ],
+      "entity_ids": [
+        "ent_us_china_diplomacy"
+      ],
+      "entity_confidences": {
+        "中美外交与元首峰会": 0.99
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_us_china_diplomacy",
+          "canonical_name": "中美外交与元首峰会",
+          "entity_type": "macro",
+          "sector": "国际关系与地缘宏观",
+          "matched_aliases": [
+            "中美",
+            "中美元首"
           ],
-          "reason": "正文/实体匹配关键词「英伟达」",
-          "confidence": 0.86
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「中美 / 中美元首」",
+          "confidence": 0.99
         }
       ],
       "importance": "high",
@@ -240,11 +440,11 @@
       "material_stage_label": null,
       "material_stage_confidence": null,
       "thumbnail_url": null,
-      "publisher_name": "华尔街见闻 7×24 全球",
+      "publisher_name": "卫星通讯社",
       "source_status": "ok",
-      "evidence_status": "multi_source",
-      "evidence_label": "多独立来源提及（待核官方全文）",
-      "evidence_status_reason": "已有 2 家独立媒体族提及（仅基于标题素材）；多源转载不代表官方公告已证实",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，仅基于标题素材），尚未见独立渠道交叉或官方确认",
       "attribution_warning": null,
       "regulatory_note": null,
       "contradictions": [],
@@ -253,87 +453,67 @@
       ],
       "quality_flags": [],
       "material_depth": "title_only",
-      "source_count": 2,
-      "platform_count": 2,
-      "independent_publisher_count": 2,
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
       "reprint_count": 0,
-      "published_at": "2026-12-18T15:30:19+08:00",
-      "event_date": "2026-12-18",
-      "event_time": "2026-12-18T15:30:19+08:00",
+      "published_at": "2026-12-19T09:27:26+08:00",
+      "event_date": "2026-12-19",
+      "event_time": "2026-12-19T09:27:26+08:00",
       "stale": false,
       "event_date_source": "llm_extracted",
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
-      "first_reported_at": "2026-12-18T15:30:19+08:00",
-      "latest_fact_update_at": "2026-12-19T05:28:27+08:00",
-      "latest_reported_at": "2026-12-19T05:28:27+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
-      "fact_summary": "美商务部长卢特尼克出席关于英伟达的听证会，就出口管制、供应链安全及AI技术领先地位等五大核心议题接受质询。",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
+      "first_reported_at": "2026-12-19T09:27:26+08:00",
+      "latest_fact_update_at": "2026-12-19T09:27:26+08:00",
+      "latest_reported_at": "2026-12-19T09:27:26+08:00",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
+      "fact_summary": "多位专家就中美元首年内四会发表看法，认为高层的高频战略沟通有效减少了战略误判，并在关键国际议题上发挥了引领全球治理的作用。",
       "fact_atoms": [
         {
-          "atom_id": "fa_98161674",
-          "subject": "英伟达 (NVIDIA)",
-          "metric_or_action": "美商务部长卢特尼克英伟达听证会五大看点",
+          "atom_id": "fa_82003860",
+          "subject": "中美外交与元首峰会",
+          "metric_or_action": "专家谈中美元首年内四会：减少战略误判，引领全球治理",
           "value": null,
           "unit": null,
           "period": "单次披露/未注明周期",
           "scope": "新闻事件陈述",
-          "fact_status": "multi_source_reported",
-          "attribution": "华尔街见闻 7×24 全球",
-          "source_ref": "wscn-global-channel_222136cbf70b",
-          "source_url": "https://wallstreetcn.com/livenews/3217852",
-          "source_excerpt_or_locator": "美国总统特朗普：没有看到商务部长卢特尼克将责任归咎于贸易团队。",
-          "published_at": "2026-12-19T05:28:27+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "卫星通讯社",
+          "source_ref": "sputniknewscn_d4dc9456d083",
+          "source_url": "https://sputniknews.cn/20261219/1074733260.html",
+          "source_excerpt_or_locator": "专家谈中美元首年内四会：减少战略误判，引领全球治理",
+          "published_at": "2026-12-19T09:27:26+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
           "revision": 1
         }
       ],
-      "ai_analysis": "听证会反映出美国政府试图在“限制技术外流”与“维持美企全球竞争力”之间寻找极其脆弱的平衡点。",
+      "ai_analysis": "元首外交的战略引领为动荡的世界经济与地缘政治注入了稀缺的稳定性，构建了管控分歧的核心机制。",
       "unverified_claims": [],
       "speculation_or_outlook": null,
       "sources": [
         {
-          "item_id": "wscn-global-channel_222136cbf70b",
-          "article_id": "wscn-global-channel_222136cbf70b",
-          "source_id": "wscn-global-channel",
-          "source_name": "华尔街见闻 7×24 全球",
-          "publisher_name": "华尔街见闻 7×24 全球",
-          "source_status": "ok",
-          "source_kind": "news",
-          "source_tier": "direct_media",
-          "publisher_family": "wallstreetcn",
-          "is_reprint_copy": false,
-          "title": "美国总统特朗普：没有看到商务部长卢特尼克将责任归咎于贸易团队。",
-          "url": "https://wallstreetcn.com/livenews/3217852",
-          "published_at": "2026-12-19T05:28:27+08:00",
-          "published_at_source": "upstream_api",
-          "fetched_at": "2026-12-19T06:47:38+08:00",
-          "excerpt": null,
-          "thumbnail_url": null,
-          "deep_fetch_status": null
-        },
-        {
-          "item_id": "zaobao_bc3b4e8b9e57",
-          "article_id": "zaobao_bc3b4e8b9e57",
-          "source_id": "zaobao",
-          "source_name": "联合早报",
-          "publisher_name": "联合早报",
+          "item_id": "sputniknewscn_d4dc9456d083",
+          "article_id": "sputniknewscn_d4dc9456d083",
+          "source_id": "sputniknewscn",
+          "source_name": "卫星通讯社",
+          "publisher_name": "卫星通讯社",
           "source_status": "ok",
           "source_kind": "news",
           "source_tier": "aggregator_lead",
-          "publisher_family": "zaobao",
+          "publisher_family": "sputniknewscn",
           "is_reprint_copy": false,
-          "title": "美商务部长卢特尼克英伟达听证会五大看点",
-          "url": "https://www.zaochenbao.com/news/politics/202612/1887445.html",
-          "published_at": "2026-12-18T15:30:19+08:00",
-          "published_at_source": "upstream_local_cst",
-          "fetched_at": "2026-12-19T06:47:37+08:00",
+          "title": "专家谈中美元首年内四会：减少战略误判，引领全球治理",
+          "url": "https://sputniknews.cn/20261219/1074733260.html",
+          "published_at": "2026-12-19T09:27:26+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-19T10:10:03+08:00",
           "excerpt": null,
           "thumbnail_url": null,
-          "deep_fetch_status": "not_modified_304"
+          "deep_fetch_status": null
         }
       ],
       "verification": {
@@ -345,24 +525,29 @@
       "followup": null,
       "is_new_in_batch": true,
       "update_kind": "new_discovery",
-      "heavy_score": 57.5,
-      "radar_score": 59,
+      "heavy_score": 50.6,
+      "radar_score": 53,
       "severity_tier": "A",
       "severity_label": "A级要闻",
-      "heavy_reason_tag": "要闻聚焦",
-      "summary": "美商务部长卢特尼克出席关于英伟达的听证会，就出口管制、供应链安全及AI技术领先地位等五大核心议题接受质询。",
-      "summary_zh": "美商务部长卢特尼克出席关于英伟达的听证会，就出口管制、供应链安全及AI技术领先地位等五大核心议题接受质询。",
+      "heavy_reason_tag": "元首/央行表态",
+      "summary": "多位专家就中美元首年内四会发表看法，认为高层的高频战略沟通有效减少了战略误判，并在关键国际议题上发挥了引领全球治理的作用。",
+      "summary_zh": "多位专家就中美元首年内四会发表看法，认为高层的高频战略沟通有效减少了战略误判，并在关键国际议题上发挥了引领全球治理的作用。",
       "deep_qa": [
         {
-          "question": "卢特尼克在听证会上对英伟达的态度有何转变？",
-          "answer": "态度从单纯的合规审查转向了战略支持，强调必须确保英伟达在合规前提下继续主导全球AI芯片市场。",
-          "historical_parallel": "1990年代美国政府对微软的反垄断调查与国家技术竞争力的辩论。"
+          "question": "中美元首年内实现四会对于当前复杂的全球治理体系有何标志性意义？",
+          "answer": "高频且坦诚的元首会晤建立了大国之间应对全球性挑战的底线共识，有效防止了地缘竞争滑向失控的极端对抗。",
+          "historical_parallel": "冷战高峰期美苏领导人通过一系列峰会机制保持战略沟通，成功避免了多次因误判导致的直接军事冲突。"
+        },
+        {
+          "question": "在减少战略误判方面，两国元首会晤如何具体传导至双边经贸与科技政策的执行层面？",
+          "answer": "元首共识为各职能部门确立了“竞争而不冲突”的护栏，有助于在局部制裁与科技封锁之外开辟出气候、供应链韧性等领域的务实合作空间。",
+          "historical_parallel": "20世纪80年代末美日贸易战期间，通过高层政治协商最终确立了半导体等领域的定量管理框架，减缓了全面贸易战的爆发。"
         }
       ],
       "ai_overlaid": true,
       "translation_attempts": 0,
       "translation_error": null,
-      "title_zh": "美商务部长卢特尼克英伟达听证会五大看点",
+      "title_zh": "专家谈中美元首年内四会：减少战略误判，引领全球治理",
       "translation_status": "native_zh",
       "title_en": "",
       "summary_en": "",
@@ -446,16 +631,16 @@
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
       "first_reported_at": "2026-12-18T20:00:10+08:00",
       "latest_fact_update_at": "2026-12-18T20:00:10+08:00",
       "latest_reported_at": "2026-12-18T20:00:10+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
       "fact_summary": "中国外长王毅在迈阿密G20峰会期间的晨跑视频及与特朗普、习近平的交流成为社交媒体热点。",
       "fact_atoms": [
         {
-          "atom_id": "fa_82608736",
+          "atom_id": "fa_96758598",
           "subject": "APEC / 重大国际峰会与经贸协定",
           "metric_or_action": "‘Male idol’: Chinese Foreign Minister Wang Yi’s G20 jog races up social media charts",
           "value": null,
@@ -468,7 +653,7 @@
           "source_url": "https://www.scmp.com/news/china/diplomacy/article/3378589/male-idol-chinese-foreign-minister-wang-yis-g20-jog-races-social-media-charts",
           "source_excerpt_or_locator": "Footage of Chinese Foreign Minister Wang Yi jogging in Miami and his discussions with Donald Trump and Xi Jinping have become some of the viral highlights from the G20 summit on Ch",
           "published_at": "2026-12-18T20:00:10+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
           "revision": 1
         }
       ],
@@ -491,7 +676,7 @@
           "url": "https://www.scmp.com/news/china/diplomacy/article/3378589/male-idol-chinese-foreign-minister-wang-yis-g20-jog-races-social-media-charts",
           "published_at": "2026-12-18T20:00:10+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-19T06:47:38+08:00",
+          "fetched_at": "2026-12-19T10:10:04+08:00",
           "excerpt": "Footage of Chinese Foreign Minister Wang Yi jogging in Miami and his discussions with Donald Trump and Xi Jinping have become some of the viral highlights from the G20 summit on Chinese social media.",
           "thumbnail_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/18/48e0b2c4-0348-4a1d-bce7-989c756d3f00_3c13fc2e.jpg?itok=puRtG5A-&v=1797576132",
           "deep_fetch_status": null,
@@ -528,6 +713,167 @@
           "historical_parallel": "类似于冷战时期乒乓外交通过非正式渠道传递出的缓和信号。"
         }
       ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_0c057ff99cd3",
+      "storyline_id": "st_113f7dd62364",
+      "article_ids": [
+        "wscn-global-channel_a96899e03837"
+      ],
+      "legacy_event_ids": [],
+      "title": "甲骨文与OpenAI合作数据中心配套天然气管道延期三个月",
+      "category": "global",
+      "entities": [
+        "甲骨文 (Oracle)",
+        "OpenAI"
+      ],
+      "entity_ids": [
+        "ent_oracle",
+        "ent_openai"
+      ],
+      "entity_confidences": {
+        "甲骨文 (Oracle)": 0.86,
+        "OpenAI": 0.99
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_oracle",
+          "canonical_name": "甲骨文 (Oracle)",
+          "entity_type": "company",
+          "sector": "云基础设施 / 数据库",
+          "matched_aliases": [
+            "甲骨文"
+          ],
+          "tickers": [
+            {
+              "symbol": "ORCL",
+              "market": "US",
+              "exchange": "NYSE",
+              "currency": "USD",
+              "label": "ORCL.US (NYSE)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「甲骨文」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_openai",
+          "canonical_name": "OpenAI",
+          "entity_type": "company",
+          "sector": "AI 模型与应用",
+          "matched_aliases": [
+            "openai"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「openai」",
+          "confidence": 0.99
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": "https://static.wscn.net/wscn/_static/share.png",
+      "publisher_name": "华尔街见闻 7×24 全球",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "body_lead_extracted",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2026-12-19T07:32:02+08:00",
+      "event_date": "2026-12-19",
+      "event_time": "2026-12-19T07:32:02+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
+      "first_reported_at": "2026-12-19T07:32:02+08:00",
+      "latest_fact_update_at": "2026-12-19T07:32:02+08:00",
+      "latest_reported_at": "2026-12-19T07:32:02+08:00",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
+      "fact_summary": "甲骨文为OpenAI在新墨西哥州建设的大型数据中心配套天然气管道项目再度推迟三个月，绿辣椒管道目前计划投运日期调整为5月17日。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_57062916",
+          "subject": "甲骨文 (Oracle)",
+          "metric_or_action": "甲骨文与OpenAI合作数据中心配套天然气管道延期三个月",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "华尔街见闻 7×24 全球",
+          "source_ref": "wscn-global-channel_a96899e03837",
+          "source_url": "https://wallstreetcn.com/livenews/3217888",
+          "source_excerpt_or_locator": "甲骨文为OpenAI在新墨西哥州建设大型数据中心，其配套天然气管道项目再度推迟三个月。 管道开发商Energy Transfer LP周五提交文件显示，绿辣椒（Green Chile）管道目前计划投运日期为5月17日。此前目标时间为2月1日，这也是该项目继原定2026年8月15日之后的第二次延期。 Energy Transfer与甲骨文均已敦促联邦监管机构加",
+          "published_at": "2026-12-19T07:32:02+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "AI算力基础设施对实体能源配套的深度依赖，使得传统基建项目的工期延误成为制约大模型算力兑现的直接瓶颈。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "wscn-global-channel_a96899e03837",
+          "article_id": "wscn-global-channel_a96899e03837",
+          "source_id": "wscn-global-channel",
+          "source_name": "华尔街见闻 7×24 全球",
+          "publisher_name": "华尔街见闻 7×24 全球",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "甲骨文与OpenAI合作数据中心配套天然气管道延期三个月",
+          "url": "https://wallstreetcn.com/livenews/3217888",
+          "published_at": "2026-12-19T07:32:02+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-19T10:10:04+08:00",
+          "excerpt": "甲骨文为OpenAI在新墨西哥州建设大型数据中心，其配套天然气管道项目再度推迟三个月。 管道开发商Energy Transfer LP周五提交文件显示，绿辣椒（Green Chile）管道目前计划投运日期为5月17日。此前目标时间为2月1日，这也是该项目继原定2026年8月15日之后的第二次延期。 Energy Transfer与甲骨文均已敦促联邦监管机构加快审批这条管线，警示管道延期可能拖累这个名为“木星计划”的数据中心投产。",
+          "thumbnail_url": "https://static.wscn.net/wscn/_static/share.png",
+          "deep_fetch_status": "extracted_body_lead"
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 36.8,
+      "radar_score": 76,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "summary": "甲骨文为OpenAI在新墨西哥州建设的大型数据中心配套天然气管道项目再度推迟三个月，绿辣椒管道目前计划投运日期调整为5月17日。",
+      "summary_zh": "甲骨文为OpenAI在新墨西哥州建设的大型数据中心配套天然气管道项目再度推迟三个月，绿辣椒管道目前计划投运日期调整为5月17日。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "甲骨文与OpenAI合作数据中心配套天然气管道延期三个月",
+      "translation_status": "native_zh",
+      "title_en": "",
+      "summary_en": "",
+      "ai_analysis_en": ""
     },
     {
       "schema_version": "4.1",
@@ -592,16 +938,16 @@
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
       "first_reported_at": "2026-12-18T18:00:10+08:00",
       "latest_fact_update_at": "2026-12-18T18:00:10+08:00",
       "latest_reported_at": "2026-12-18T18:00:10+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
       "fact_summary": "G20峰会期间，中国领导人随身译员孙宁的专业表现受到媒体关注。",
       "fact_atoms": [
         {
-          "atom_id": "fa_37889939",
+          "atom_id": "fa_46156933",
           "subject": "APEC / 重大国际峰会与经贸协定",
           "metric_or_action": "G20 puts spotlight on Sun Ning, the long-serving interpreter behind China’s Xi Jinping",
           "value": null,
@@ -614,7 +960,7 @@
           "source_url": "https://www.scmp.com/news/china/diplomacy/article/3378580/g20-puts-spotlight-sun-ning-long-serving-interpreter-behind-chinas-xi-jinping",
           "source_excerpt_or_locator": "At the Group of 20 summit in Miami this week, every interaction between Chinese President Xi Jinping and his fellow world leaders was closely watched.",
           "published_at": "2026-12-18T18:00:10+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
           "revision": 1
         }
       ],
@@ -637,7 +983,7 @@
           "url": "https://www.scmp.com/news/china/diplomacy/article/3378580/g20-puts-spotlight-sun-ning-long-serving-interpreter-behind-chinas-xi-jinping",
           "published_at": "2026-12-18T18:00:10+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-19T06:47:38+08:00",
+          "fetched_at": "2026-12-19T10:10:04+08:00",
           "excerpt": "At the Group of 20 summit in Miami this week, every interaction between Chinese President Xi Jinping and his fellow world leaders was closely watched.",
           "thumbnail_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/18/1b96473f-a887-46b7-8181-73640dc34fc7_47c57eaf.jpg?itok=HPro0PZG&v=1797573408",
           "deep_fetch_status": null,
@@ -731,16 +1077,16 @@
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
       "first_reported_at": "2026-12-18T12:15:08+08:00",
       "latest_fact_update_at": "2026-12-18T12:15:08+08:00",
       "latest_reported_at": "2026-12-18T12:15:08+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
       "fact_summary": "中国领导人与特朗普在二十国集团峰会上举行私人晚宴。",
       "fact_atoms": [
         {
-          "atom_id": "fa_9514493",
+          "atom_id": "fa_33062948",
           "subject": "APEC / 重大国际峰会与经贸协定",
           "metric_or_action": "Xi-Trump private dinner at G20; Chinese student’s AI solve claim: SCMP’s 7 highlights",
           "value": null,
@@ -753,7 +1099,7 @@
           "source_url": "https://www.scmp.com/news/china/diplomacy/article/3378541/xi-trump-private-dinner-g20-chinese-students-ai-solve-claim-scmps-7-highlights",
           "source_excerpt_or_locator": "We have selected seven stories from this week’s news across Hong Kong, mainland China, the wider Asia region and beyond that resonated with our readers and shed light on topical is",
           "published_at": "2026-12-18T12:15:08+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
           "revision": 1
         }
       ],
@@ -776,7 +1122,7 @@
           "url": "https://www.scmp.com/news/china/diplomacy/article/3378541/xi-trump-private-dinner-g20-chinese-students-ai-solve-claim-scmps-7-highlights",
           "published_at": "2026-12-18T12:15:08+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-19T06:47:38+08:00",
+          "fetched_at": "2026-12-19T10:10:04+08:00",
           "excerpt": "We have selected seven stories from this week’s news across Hong Kong, mainland China, the wider Asia region and beyond that resonated with our readers and shed light on topical issues.",
           "thumbnail_url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/18/20a08054-b294-41c4-acc2-3a70335b02aa_200c34a2.jpg?itok=EQLZ-7mZ&v=1797559502",
           "deep_fetch_status": null,
@@ -820,7 +1166,7 @@
       "storyline_id": "st_fcf220bd2fd8",
       "article_ids": [
         "bbc-world-rss_e595de593b12",
-        "rss-gnews-world-en_3efdd58c858b"
+        "rss-gnews-world-en_df9a329d0d02"
       ],
       "legacy_event_ids": [],
       "title": "俄罗斯称乌克兰袭击了通往克里米亚的俄方桥梁。",
@@ -851,24 +1197,24 @@
       "platform_count": 2,
       "independent_publisher_count": 2,
       "reprint_count": 0,
-      "published_at": "2026-12-18T19:50:00+08:00",
+      "published_at": "2026-12-19T05:15:00+08:00",
       "event_date": "2026-12-19",
-      "event_time": "2026-12-18T19:50:00+08:00",
+      "event_time": "2026-12-19T05:15:00+08:00",
       "stale": false,
       "event_date_source": "llm_extracted",
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
-      "first_reported_at": "2026-12-18T19:50:00+08:00",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
+      "first_reported_at": "2026-12-19T05:15:00+08:00",
       "latest_fact_update_at": "2026-12-19T05:45:15+08:00",
       "latest_reported_at": "2026-12-19T05:45:15+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
       "fact_summary": "俄罗斯指责乌克兰再次袭击连接克里米亚的刻赤大桥，泽连斯基同时呼吁延长停火期限。",
       "fact_atoms": [
         {
-          "atom_id": "fa_80771821",
+          "atom_id": "fa_11497270",
           "subject": "相关主体",
           "metric_or_action": "Ukraine strikes Russian bridge to Crimea, Russia says",
           "value": null,
@@ -881,7 +1227,7 @@
           "source_url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
           "source_excerpt_or_locator": "Train services were temporarily suspended, Russia's transport ministry said, but the extent of the damage is unclear.",
           "published_at": "2026-12-19T05:45:15+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
           "revision": 1
         }
       ],
@@ -904,32 +1250,32 @@
           "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
           "published_at": "2026-12-19T05:45:15+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-19T06:47:38+08:00",
+          "fetched_at": "2026-12-19T10:10:04+08:00",
           "excerpt": "Train services were temporarily suspended, Russia's transport ministry said, but the extent of the damage is unclear.",
           "thumbnail_url": null,
           "deep_fetch_status": null,
           "title_zh": "俄罗斯称乌克兰袭击了通往克里米亚的俄方桥梁。"
         },
         {
-          "item_id": "rss-gnews-world-en_3efdd58c858b",
-          "article_id": "rss-gnews-world-en_3efdd58c858b",
+          "item_id": "rss-gnews-world-en_df9a329d0d02",
+          "article_id": "rss-gnews-world-en_df9a329d0d02",
           "source_id": "rss-gnews-world-en",
-          "source_name": "CBS News",
-          "publisher_name": "CBS News",
+          "source_name": "The Independent",
+          "publisher_name": "The Independent",
           "source_status": "ok",
           "source_kind": "news",
           "source_tier": "direct_media",
-          "publisher_family": "cbsnews",
+          "publisher_family": "independent",
           "is_reprint_copy": false,
-          "title": "Ukraine again strikes Kerch bridge linking Russia to Crimea, Moscow-appointed governor says",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbHl3OW1PLUR1YnlaTXRNektEbDE5UzB2SGFPS1NrYkI1dVg5WmdTWFd5V0sxdlFLMFp0Q0FheFB4VlhLYjlJRGJvSktodzRNOXk4N3JreFBwYXhoMmNYUlFKVGVWVHNKU2stZWFRLWtqQlk5TjZraEhaMV9ZVlRNcDBGY0Q?oc=5",
-          "published_at": "2026-12-18T19:50:00+08:00",
+          "title": "Putin humiliated again after Ukraine strikes key bridge to Crimea",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQ01VZ19laFFKNFhmM0p3VmljYU5DVnBwYm9McHhybC1OWkhtWHZ5RVNxQjk2M0lhUGlXOUZadkl2X1NqZnQ3UkR0WGZzQjQydG1rREh3UmRZNkFtMWtjdlFLaWtuakpzOWRTZjNkT1B5TTZMM3V5cklIR3NiZTUyWXJ5TGNNZGNGcHFWdHFhREcwcnNYWjAyOWYtZmI?oc=5",
+          "published_at": "2026-12-19T05:15:00+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-19T06:47:41+08:00",
-          "excerpt": "Ukraine again strikes Kerch bridge linking Russia to Crimea, Moscow-appointed governor says CBS News Ukraine strikes Russian bridge to Crimea, Russia says BBC Putin humiliated again after Ukraine strikes key bridge to Crimea The Independent Ukraine attacks Ke…",
+          "fetched_at": "2026-12-19T10:10:14+08:00",
+          "excerpt": "Putin humiliated again after Ukraine strikes key bridge to Crimea The Independent Ukraine strikes Russian bridge to Crimea, Russia says BBC Ukraine attacks Kerch rail bridge linking annexed Crimea to Russia The Guardian Putin defends war. Days later, Ukraine…",
           "thumbnail_url": null,
           "deep_fetch_status": null,
-          "title_zh": "乌克兰再次袭击连接俄罗斯与克里米亚的刻赤大桥，莫斯科任命的州长称"
+          "title_zh": "乌克兰袭击克里米亚关键桥梁后，普京再次受辱"
         }
       ],
       "verification": {
@@ -946,7 +1292,7 @@
       "severity_tier": "B",
       "severity_label": "B级常规",
       "title_en": "Ukraine strikes Russian bridge to Crimea, Russia says",
-      "summary_en": "Ukraine again strikes Kerch bridge linking Russia to Crimea, Moscow-appointed governor says CBS News Ukraine strikes Russian bridge to Crimea, Russia says BBC Putin humiliated again after Ukraine strikes key…",
+      "summary_en": "Putin humiliated again after Ukraine strikes key bridge to Crimea The Independent Ukraine strikes Russian bridge to Crimea, Russia says BBC Ukraine attacks Kerch rail bridge linking annexed Crimea to Russia…",
       "summary": "俄罗斯指责乌克兰再次袭击连接克里米亚的刻赤大桥，泽连斯基同时呼吁延长停火期限。",
       "summary_zh": "俄罗斯指责乌克兰再次袭击连接克里米亚的刻赤大桥，泽连斯基同时呼吁延长停火期限。",
       "ai_overlaid": true,
@@ -965,13 +1311,13 @@
     },
     {
       "schema_version": "4.1",
-      "event_id": "evt_961d8e23d602",
-      "storyline_id": "st_5ce140be8176",
+      "event_id": "evt_2ec13b375b08",
+      "storyline_id": "st_117ab5d33510",
       "article_ids": [
-        "wscn-global-channel_d32450aab212"
+        "rss-gnews-world-zh_c0a60edd02e2"
       ],
       "legacy_event_ids": [],
-      "title": "Waymo游说纽约重启自动驾驶出租车落地计划",
+      "title": "乌总统称与美方讨论延长停火的可能性",
       "category": "global",
       "entities": [],
       "entity_ids": [
@@ -987,8 +1333,7 @@
           "entity_type": "company",
           "sector": "AI 模型与云基础设施",
           "matched_aliases": [
-            "谷歌",
-            "alphabet"
+            "google"
           ],
           "tickers": [
             {
@@ -999,7 +1344,7 @@
               "label": "GOOGL.US (NASDAQ)"
             }
           ],
-          "reason": "正文/实体匹配关键词「谷歌 / alphabet」",
+          "reason": "正文/实体匹配关键词「google」",
           "confidence": 0.86
         }
       ],
@@ -1010,7 +1355,7 @@
       "material_stage_label": null,
       "material_stage_confidence": null,
       "thumbnail_url": null,
-      "publisher_name": "华尔街见闻 7×24 全球",
+      "publisher_name": "每日经济新闻",
       "source_status": "ok",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
@@ -1025,61 +1370,61 @@
       "platform_count": 1,
       "independent_publisher_count": 1,
       "reprint_count": 0,
-      "published_at": "2026-12-19T06:38:32+08:00",
+      "published_at": "2026-12-19T08:10:00+08:00",
       "event_date": "2026-12-19",
-      "event_time": "2026-12-19T06:38:32+08:00",
+      "event_time": "2026-12-19T08:10:00+08:00",
       "stale": false,
       "event_date_source": "llm_extracted",
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
-      "first_reported_at": "2026-12-19T06:38:32+08:00",
-      "latest_fact_update_at": "2026-12-19T06:38:32+08:00",
-      "latest_reported_at": "2026-12-19T06:38:32+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
-      "fact_summary": "Waymo正游说纽约州政府重启自动驾驶出租车落地计划，此前该提案曾被州长霍楚尔撤回。",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
+      "first_reported_at": "2026-12-19T08:10:00+08:00",
+      "latest_fact_update_at": "2026-12-19T08:10:00+08:00",
+      "latest_reported_at": "2026-12-19T08:10:00+08:00",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
+      "fact_summary": "乌克兰总统表示，乌方已与美方就延长停火的可能性展开讨论。",
       "fact_atoms": [
         {
-          "atom_id": "fa_95016052",
+          "atom_id": "fa_1151039",
           "subject": "Google / DeepMind / Gemini",
-          "metric_or_action": "Waymo游说纽约重启自动驾驶出租车落地计划",
+          "metric_or_action": "乌总统称与美方讨论延长停火的可能性",
           "value": null,
           "unit": null,
           "period": "单次披露/未注明周期",
           "scope": "新闻事件陈述",
           "fact_status": "reported_unconfirmed_by_filing",
-          "attribution": "华尔街见闻 7×24 全球",
-          "source_ref": "wscn-global-channel_d32450aab212",
-          "source_url": "https://wallstreetcn.com/livenews/3217874",
-          "source_excerpt_or_locator": "据两名知情人士透露，在美国纽约州州长凯西·霍楚尔撤回允许自动驾驶出租车上路运营的提案近一年后，Waymo一直在与州长办公室及州议员会面，敦促他们重启该计划。Waymo是谷歌母公司Alphabet的子公司，已在洛杉矶、凤凰城、旧金山和迈阿密等15个城市运营所谓的自动驾驶出租车，并迫切希望将其引入纽约。霍楚尔最初的提案遭到代表出租车和网约车司机的团体的强烈反对。",
-          "published_at": "2026-12-19T06:38:32+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
+          "attribution": "每日经济新闻",
+          "source_ref": "rss-gnews-world-zh_c0a60edd02e2",
+          "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE04NGdNWXRZTll4R3BjMkJHbWN0QUpCMThDa2l0aFlpU1p5YWxwejE4TUtmUmZCaXBlTHhqaFZoY0lCWGRjcWVkbTdYT1MzTkdGb3ZNa19KNHlOM1RvNkJGemlSTG5BQQ?oc=5",
+          "source_excerpt_or_locator": "乌总统称与美方讨论延长停火的可能性 每日经济新闻 在Google 新闻上查看更多头条新闻和观点",
+          "published_at": "2026-12-19T08:10:00+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
           "revision": 1
         }
       ],
-      "ai_analysis": "Waymo在多城运营的成功数据正成为其突破纽约监管壁垒的筹码，反映出自动驾驶企业正从技术验证转向存量市场争夺。",
+      "ai_analysis": "冲突双方在外部盟友的深度介入下，开始探索通过外交手段将阶段性停火机制常态化的可能路径。",
       "unverified_claims": [],
       "speculation_or_outlook": null,
       "sources": [
         {
-          "item_id": "wscn-global-channel_d32450aab212",
-          "article_id": "wscn-global-channel_d32450aab212",
-          "source_id": "wscn-global-channel",
-          "source_name": "华尔街见闻 7×24 全球",
-          "publisher_name": "华尔街见闻 7×24 全球",
+          "item_id": "rss-gnews-world-zh_c0a60edd02e2",
+          "article_id": "rss-gnews-world-zh_c0a60edd02e2",
+          "source_id": "rss-gnews-world-zh",
+          "source_name": "每日经济新闻",
+          "publisher_name": "每日经济新闻",
           "source_status": "ok",
           "source_kind": "news",
           "source_tier": "direct_media",
-          "publisher_family": "wallstreetcn",
+          "publisher_family": "nbd",
           "is_reprint_copy": false,
-          "title": "Waymo游说纽约重启自动驾驶出租车落地计划",
-          "url": "https://wallstreetcn.com/livenews/3217874",
-          "published_at": "2026-12-19T06:38:32+08:00",
-          "published_at_source": "upstream_api",
-          "fetched_at": "2026-12-19T06:47:38+08:00",
-          "excerpt": "据两名知情人士透露，在美国纽约州州长凯西·霍楚尔撤回允许自动驾驶出租车上路运营的提案近一年后，Waymo一直在与州长办公室及州议员会面，敦促他们重启该计划。Waymo是谷歌母公司Alphabet的子公司，已在洛杉矶、凤凰城、旧金山和迈阿密等15个城市运营所谓的自动驾驶出租车，并迫切希望将其引入纽约。霍楚尔最初的提案遭到代表出租车和网约车司机的团体的强烈反对。州长发言人肖恩·巴特勒并未否认相关讨论正在进行，但表示尚未达成协议。他在一份声明中表示，霍楚尔州长将于1月公布让纽约更经济实惠、更安全的计划，任何暗示她已承诺某些政策的说法都是不正确的。（彭博）",
+          "title": "乌总统称与美方讨论延长停火的可能性",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE04NGdNWXRZTll4R3BjMkJHbWN0QUpCMThDa2l0aFlpU1p5YWxwejE4TUtmUmZCaXBlTHhqaFZoY0lCWGRjcWVkbTdYT1MzTkdGb3ZNa19KNHlOM1RvNkJGemlSTG5BQQ?oc=5",
+          "published_at": "2026-12-19T08:10:00+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2026-12-19T10:10:14+08:00",
+          "excerpt": "乌总统称与美方讨论延长停火的可能性 每日经济新闻 在Google 新闻上查看更多头条新闻和观点",
           "thumbnail_url": null,
           "deep_fetch_status": null
         }
@@ -1097,12 +1442,12 @@
       "radar_score": 76,
       "severity_tier": "B",
       "severity_label": "B级常规",
-      "summary": "Waymo正游说纽约州政府重启自动驾驶出租车落地计划，此前该提案曾被州长霍楚尔撤回。",
-      "summary_zh": "Waymo正游说纽约州政府重启自动驾驶出租车落地计划，此前该提案曾被州长霍楚尔撤回。",
+      "summary": "乌克兰总统表示，乌方已与美方就延长停火的可能性展开讨论。",
+      "summary_zh": "乌克兰总统表示，乌方已与美方就延长停火的可能性展开讨论。",
       "ai_overlaid": true,
       "translation_attempts": 0,
       "translation_error": null,
-      "title_zh": "Waymo游说纽约重启自动驾驶出租车落地计划",
+      "title_zh": "乌总统称与美方讨论延长停火的可能性",
       "translation_status": "native_zh",
       "title_en": "",
       "summary_en": "",
@@ -1110,458 +1455,35 @@
     },
     {
       "schema_version": "4.1",
-      "event_id": "evt_afd8674e5769",
-      "storyline_id": "st_f9e7bf264106",
+      "event_id": "evt_8c6069aa1400",
+      "storyline_id": "st_3c096d8a0345",
       "article_ids": [
-        "rss-gnews-world-zh_c58afcb11ecd"
+        "rss-gnews-reuters-bloomberg_09b01846ea31"
       ],
       "legacy_event_ids": [],
-      "title": "乌克兰袭击克里米亚大桥，导致铁路交通中断数小时",
+      "title": "美国同意为小型进口商延长特朗普时期的关税退税",
       "category": "global",
       "entities": [
-        "地缘冲突、能源与大宗商品"
+        "全球关税、制裁与出口管制"
       ],
       "entity_ids": [
-        "ent_geopolitics_energy"
+        "ent_tariffs_trade"
       ],
       "entity_confidences": {
-        "地缘冲突、能源与大宗商品": 0.76
+        "全球关税、制裁与出口管制": 0.86
       },
       "matched_entities": [
         {
-          "entity_id": "ent_geopolitics_energy",
-          "canonical_name": "地缘冲突、能源与大宗商品",
+          "entity_id": "ent_tariffs_trade",
+          "canonical_name": "全球关税、制裁与出口管制",
           "entity_type": "macro",
-          "sector": "能源安全与避险资产",
+          "sector": "贸易政策与供应链安全",
           "matched_aliases": [
-            "泽连斯基"
+            "tariff"
           ],
           "tickers": [],
-          "reason": "正文/实体匹配关键词「泽连斯基」",
-          "confidence": 0.76
-        }
-      ],
-      "importance": "medium",
-      "sentiment": "Mixed",
-      "special_note": null,
-      "material_stage": null,
-      "material_stage_label": null,
-      "material_stage_confidence": null,
-      "thumbnail_url": null,
-      "publisher_name": "美国之音",
-      "source_status": "ok",
-      "evidence_status": "single_source",
-      "evidence_label": "单一独立来源线索",
-      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
-      "attribution_warning": null,
-      "regulatory_note": null,
-      "contradictions": [],
-      "downweight_reasons": [],
-      "quality_flags": [],
-      "material_depth": "title_and_excerpt",
-      "source_count": 1,
-      "platform_count": 1,
-      "independent_publisher_count": 1,
-      "reprint_count": 0,
-      "published_at": "2026-12-19T03:52:52+08:00",
-      "event_date": "2026-12-19",
-      "event_time": "2026-12-19T03:52:52+08:00",
-      "stale": false,
-      "event_date_source": "llm_extracted",
-      "is_stale_rehash": false,
-      "time_trust_level": "article_timestamp",
-      "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
-      "first_reported_at": "2026-12-19T03:52:52+08:00",
-      "latest_fact_update_at": "2026-12-19T03:52:52+08:00",
-      "latest_reported_at": "2026-12-19T03:52:52+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
-      "fact_summary": "乌克兰袭击克里米亚大桥导致铁路中断，泽连斯基称这是永久停火的良机，俄方则淡化受损程度。",
-      "fact_atoms": [
-        {
-          "atom_id": "fa_30520512",
-          "subject": "地缘冲突、能源与大宗商品",
-          "metric_or_action": "乌克兰袭击克里米亚大桥，导致铁路交通中断数小时",
-          "value": null,
-          "unit": null,
-          "period": "单次披露/未注明周期",
-          "scope": "新闻事件陈述",
-          "fact_status": "reported_unconfirmed_by_filing",
-          "attribution": "美国之音",
-          "source_ref": "rss-gnews-world-zh_c58afcb11ecd",
-          "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTjJUdjhYaWVfUVdnZlVCY0s3NXZGM1dSdWlMVWdOWUdmRW10MHpkdWplQklHWG5QSXQxSElEVmRMd3ItRmptSXdSbGJrem13dE84c0lRekF3TUZzU0hrdlJrckpVcXkweTBHSlFUREh5WjlvUnQxN19adm03aHgzWlhVMGV4QmFtZ01wcy1MU2lmNGdUZVJNVGxaMktZaWNOMkpvYXQzNUU2NFVaWktGSXdNd9IBtgFBVV95cUxPdkk1cEl6VEx0M1pSTTJwYUVkYU10Q3JoOHYxR1JyNUZVNHJna01ENDcyTExzTHd0WTRDMERZOW5SalpKY051TjNoS2VoZ0JIR29JaHBhbEtlY2QyMXVLbUZKS0dNdXlCaGluZTAyaVRYVGV2cFIzQjUyVnhHT1VyT2dJNmJseUVTRHJ0c21TX3g4NTBZX05RQ3hWTnJrQW81MDNGNTBsd0g1SE02V0tDS2lWS3Y3Zw?oc=5",
-          "source_excerpt_or_locator": "乌克兰袭击克里米亚大桥，导致铁路交通中断数小时 美国之音 克里米亚大桥遭袭，桥上交通已关闭 凤凰网 乌克兰向欧安组织通报了在俄罗斯武器中发现铀的最新案例 UA.NEWS 圣诞停火前夕克里米亚大桥再遭袭 泽连斯基称永久停火迎来良机 RFI 据国际文传电讯社：俄罗斯称克里米亚大桥未受严重损坏。 富途牛牛",
-          "published_at": "2026-12-19T03:52:52+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
-          "revision": 1
-        }
-      ],
-      "ai_analysis": "袭击旨在切断俄军后勤补给线，同时在圣诞停火谈判前增加政治筹码，反映出冲突双方在外交窗口期的军事博弈加剧。",
-      "unverified_claims": [],
-      "speculation_or_outlook": null,
-      "sources": [
-        {
-          "item_id": "rss-gnews-world-zh_c58afcb11ecd",
-          "article_id": "rss-gnews-world-zh_c58afcb11ecd",
-          "source_id": "rss-gnews-world-zh",
-          "source_name": "美国之音",
-          "publisher_name": "美国之音",
-          "source_status": "ok",
-          "source_kind": "news",
-          "source_tier": "direct_media",
-          "publisher_family": "voachinese",
-          "is_reprint_copy": false,
-          "title": "乌克兰袭击克里米亚大桥，导致铁路交通中断数小时",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTjJUdjhYaWVfUVdnZlVCY0s3NXZGM1dSdWlMVWdOWUdmRW10MHpkdWplQklHWG5QSXQxSElEVmRMd3ItRmptSXdSbGJrem13dE84c0lRekF3TUZzU0hrdlJrckpVcXkweTBHSlFUREh5WjlvUnQxN19adm03aHgzWlhVMGV4QmFtZ01wcy1MU2lmNGdUZVJNVGxaMktZaWNOMkpvYXQzNUU2NFVaWktGSXdNd9IBtgFBVV95cUxPdkk1cEl6VEx0M1pSTTJwYUVkYU10Q3JoOHYxR1JyNUZVNHJna01ENDcyTExzTHd0WTRDMERZOW5SalpKY051TjNoS2VoZ0JIR29JaHBhbEtlY2QyMXVLbUZKS0dNdXlCaGluZTAyaVRYVGV2cFIzQjUyVnhHT1VyT2dJNmJseUVTRHJ0c21TX3g4NTBZX05RQ3hWTnJrQW81MDNGNTBsd0g1SE02V0tDS2lWS3Y3Zw?oc=5",
-          "published_at": "2026-12-19T03:52:52+08:00",
-          "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-19T06:47:41+08:00",
-          "excerpt": "乌克兰袭击克里米亚大桥，导致铁路交通中断数小时 美国之音 克里米亚大桥遭袭，桥上交通已关闭 凤凰网 乌克兰向欧安组织通报了在俄罗斯武器中发现铀的最新案例 UA.NEWS 圣诞停火前夕克里米亚大桥再遭袭 泽连斯基称永久停火迎来良机 RFI 据国际文传电讯社：俄罗斯称克里米亚大桥未受严重损坏。 富途牛牛",
-          "thumbnail_url": null,
-          "deep_fetch_status": null
-        }
-      ],
-      "verification": {
-        "all_refs_valid": true,
-        "has_primary_url": true,
-        "rejected_refs": [],
-        "has_first_party": false
-      },
-      "followup": null,
-      "is_new_in_batch": true,
-      "update_kind": "new_discovery",
-      "heavy_score": 20.7,
-      "radar_score": 76,
-      "severity_tier": "B",
-      "severity_label": "B级常规",
-      "summary": "乌克兰袭击克里米亚大桥导致铁路中断，泽连斯基称这是永久停火的良机，俄方则淡化受损程度。",
-      "summary_zh": "乌克兰袭击克里米亚大桥导致铁路中断，泽连斯基称这是永久停火的良机，俄方则淡化受损程度。",
-      "ai_overlaid": true,
-      "translation_attempts": 0,
-      "translation_error": null,
-      "title_zh": "乌克兰袭击克里米亚大桥，导致铁路交通中断数小时",
-      "translation_status": "native_zh",
-      "title_en": "",
-      "summary_en": "",
-      "ai_analysis_en": ""
-    },
-    {
-      "schema_version": "4.1",
-      "event_id": "evt_cc461a036e9a",
-      "storyline_id": "st_395327ad4383",
-      "article_ids": [
-        "rss-gnews-world-zh_72fb6f070449",
-        "rss-gnews-world-zh_3289aafcb0f8"
-      ],
-      "legacy_event_ids": [],
-      "title": "塞尔维亚军工厂爆炸事故死亡人数升至16人",
-      "category": "global",
-      "entities": [],
-      "entity_ids": [],
-      "entity_confidences": {},
-      "matched_entities": [],
-      "importance": "normal",
-      "sentiment": "Mixed",
-      "special_note": null,
-      "material_stage": null,
-      "material_stage_label": null,
-      "material_stage_confidence": null,
-      "thumbnail_url": null,
-      "publisher_name": "新华网",
-      "source_status": "ok",
-      "evidence_status": "multi_source",
-      "evidence_label": "多独立来源提及（待核官方全文）",
-      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
-      "attribution_warning": null,
-      "regulatory_note": null,
-      "contradictions": [],
-      "downweight_reasons": [],
-      "quality_flags": [],
-      "material_depth": "title_and_excerpt",
-      "source_count": 2,
-      "platform_count": 1,
-      "independent_publisher_count": 2,
-      "reprint_count": 0,
-      "published_at": "2026-12-18T16:27:00+08:00",
-      "event_date": "2026-12-19",
-      "event_time": "2026-12-18T16:27:00+08:00",
-      "stale": false,
-      "event_date_source": "llm_extracted",
-      "is_stale_rehash": false,
-      "time_trust_level": "article_timestamp",
-      "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
-      "first_reported_at": "2026-12-18T16:27:00+08:00",
-      "latest_fact_update_at": "2026-12-19T00:59:12+08:00",
-      "latest_reported_at": "2026-12-19T00:59:12+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
-      "fact_summary": "塞尔维亚军工厂爆炸死亡人数升至16人；同时印度东部煤矿爆炸事故遇难人数升至42人，救援受危险气体阻碍。",
-      "fact_atoms": [
-        {
-          "atom_id": "fa_10240126",
-          "subject": "相关主体",
-          "metric_or_action": "塞尔维亚军工厂爆炸事故死亡人数升至16人",
-          "value": null,
-          "unit": null,
-          "period": "单次披露/未注明周期",
-          "scope": "新闻事件陈述",
-          "fact_status": "multi_source_reported",
-          "attribution": "新华网",
-          "source_ref": "rss-gnews-world-zh_72fb6f070449",
-          "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1RRTJxdE5ZOE52T1g3V2NqMmxDZWc0OHBzWWZjblAxUElid0Z2ZDVieURqcDR0T3JMQTF1VVptcFV5MEhWdG1LeTFHckY4MTBHaU93WDNUZW5ub3hia0VsWThiSFFCQkJDWEFtaC1Eb2hxMU82c0Y5bmZ1U05MQzA?oc=5",
-          "source_excerpt_or_locator": "塞尔维亚军工厂爆炸事故死亡人数升至16人 新华网 塞尔维亚军工厂爆炸的背后：巴尔干的军工强国、灰色通道与脆弱平衡 ThePaper.cn （外代一线）欧盟将援助塞尔维亚开展军工厂爆炸事故恢复工作 Sohu 习近平就塞尔维亚军工厂爆炸事故向塞尔维亚代总统丘皮奇致慰问电 人民日报 新浪网· 手机新浪网",
-          "published_at": "2026-12-19T00:59:12+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
-          "revision": 1
-        }
-      ],
-      "ai_analysis": "两起严重的工业事故凸显了在全球供应链加速运转背景下，部分国家基础设施老化与安全监管滞后的共性问题。",
-      "unverified_claims": [],
-      "speculation_or_outlook": null,
-      "sources": [
-        {
-          "item_id": "rss-gnews-world-zh_72fb6f070449",
-          "article_id": "rss-gnews-world-zh_72fb6f070449",
-          "source_id": "rss-gnews-world-zh",
-          "source_name": "新华网",
-          "publisher_name": "新华网",
-          "source_status": "ok",
-          "source_kind": "news",
-          "source_tier": "direct_media",
-          "publisher_family": "xinhuanet",
-          "is_reprint_copy": false,
-          "title": "塞尔维亚军工厂爆炸事故死亡人数升至16人",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1RRTJxdE5ZOE52T1g3V2NqMmxDZWc0OHBzWWZjblAxUElid0Z2ZDVieURqcDR0T3JMQTF1VVptcFV5MEhWdG1LeTFHckY4MTBHaU93WDNUZW5ub3hia0VsWThiSFFCQkJDWEFtaC1Eb2hxMU82c0Y5bmZ1U05MQzA?oc=5",
-          "published_at": "2026-12-19T00:59:12+08:00",
-          "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-19T06:47:41+08:00",
-          "excerpt": "塞尔维亚军工厂爆炸事故死亡人数升至16人 新华网 塞尔维亚军工厂爆炸的背后：巴尔干的军工强国、灰色通道与脆弱平衡 ThePaper.cn （外代一线）欧盟将援助塞尔维亚开展军工厂爆炸事故恢复工作 Sohu 习近平就塞尔维亚军工厂爆炸事故向塞尔维亚代总统丘皮奇致慰问电 人民日报 新浪网· 手机新浪网",
-          "thumbnail_url": null,
-          "deep_fetch_status": null
-        },
-        {
-          "item_id": "rss-gnews-world-zh_3289aafcb0f8",
-          "article_id": "rss-gnews-world-zh_3289aafcb0f8",
-          "source_id": "rss-gnews-world-zh",
-          "source_name": "京报网",
-          "publisher_name": "京报网",
-          "source_status": "ok",
-          "source_kind": "news",
-          "source_tier": "direct_media",
-          "publisher_family": "xinwen",
-          "is_reprint_copy": false,
-          "title": "印度东部煤矿爆炸事故遇难人数升至42人",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9Mb2IxeTh1bmdaLThSQ1k3Qk9DTEVsdTZ0T2psTG92WDNqVEUwTm9weUpWcWFkckE0TmlPczZEYXhGTi1WZ1JYdmt3Tk1wcjJTRVdUT1hMVE9GNTFFaXBfSFhKUWRVSkl1M0RPMVFESmwxZw?oc=5",
-          "published_at": "2026-12-18T16:27:00+08:00",
-          "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-19T06:47:41+08:00",
-          "excerpt": "印度东部煤矿爆炸事故遇难人数升至42人 京报网 印度矿难死亡人数升至18人，危险气体阻碍救援 华尔街日报中文网 印度煤矿爆炸 死亡人数升至33人 TRT中文 世界总览｜蓝星俯瞰｜印度煤矿爆炸已致33死 29人被困井下：《每一次爆炸，都不是突然发生的》 潮新闻客户端 印度煤矿场爆炸增至42死 SWI swissinfo.ch",
-          "thumbnail_url": null,
-          "deep_fetch_status": null
-        }
-      ],
-      "verification": {
-        "all_refs_valid": true,
-        "has_primary_url": true,
-        "rejected_refs": [],
-        "has_first_party": false
-      },
-      "followup": null,
-      "is_new_in_batch": true,
-      "update_kind": "new_discovery",
-      "heavy_score": 36.0,
-      "radar_score": 52,
-      "severity_tier": "B",
-      "severity_label": "B级常规",
-      "summary": "塞尔维亚军工厂爆炸死亡人数升至16人；同时印度东部煤矿爆炸事故遇难人数升至42人，救援受危险气体阻碍。",
-      "summary_zh": "塞尔维亚军工厂爆炸死亡人数升至16人；同时印度东部煤矿爆炸事故遇难人数升至42人，救援受危险气体阻碍。",
-      "ai_overlaid": true,
-      "translation_attempts": 0,
-      "translation_error": null,
-      "title_zh": "塞尔维亚军工厂爆炸事故死亡人数升至16人",
-      "translation_status": "native_zh",
-      "title_en": "",
-      "summary_en": "",
-      "ai_analysis_en": "",
-      "deep_qa": [
-        {
-          "question": "近期多国发生工业爆炸事故的原因是什么？",
-          "answer": "多起事故反映了在战时经济或高强度生产压力下，工业设施维护滞后、安全标准执行不到位以及危险气体监测失效等系统性风险的集中爆发。",
-          "historical_parallel": "类似于工业革命时期高强度生产带来的安全事故频发期。"
-        }
-      ]
-    },
-    {
-      "schema_version": "4.1",
-      "event_id": "evt_eab58ae96ee2",
-      "storyline_id": "st_d196daee0c90",
-      "article_ids": [
-        "wscn-global-channel_2cf7e3f71fcc"
-      ],
-      "legacy_event_ids": [],
-      "title": "OpenAI：我们的研究人员往往无法判断其AI工具做出了什么决定",
-      "category": "global",
-      "entities": [
-        "OpenAI"
-      ],
-      "entity_ids": [
-        "ent_openai"
-      ],
-      "entity_confidences": {
-        "OpenAI": 0.99
-      },
-      "matched_entities": [
-        {
-          "entity_id": "ent_openai",
-          "canonical_name": "OpenAI",
-          "entity_type": "company",
-          "sector": "AI 模型与应用",
-          "matched_aliases": [
-            "openai"
-          ],
-          "tickers": [],
-          "reason": "正文/实体匹配关键词「openai」",
-          "confidence": 0.99
-        }
-      ],
-      "importance": "medium",
-      "sentiment": "Mixed",
-      "special_note": null,
-      "material_stage": null,
-      "material_stage_label": null,
-      "material_stage_confidence": null,
-      "thumbnail_url": null,
-      "publisher_name": "华尔街见闻 7×24 全球",
-      "source_status": "ok",
-      "evidence_status": "single_source",
-      "evidence_label": "单一独立来源线索",
-      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
-      "attribution_warning": null,
-      "regulatory_note": null,
-      "contradictions": [],
-      "downweight_reasons": [],
-      "quality_flags": [],
-      "material_depth": "title_and_excerpt",
-      "source_count": 1,
-      "platform_count": 1,
-      "independent_publisher_count": 1,
-      "reprint_count": 0,
-      "published_at": "2026-12-19T05:23:11+08:00",
-      "event_date": "2026-12-19",
-      "event_time": "2026-12-19T05:23:11+08:00",
-      "stale": false,
-      "event_date_source": "llm_extracted",
-      "is_stale_rehash": false,
-      "time_trust_level": "article_timestamp",
-      "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
-      "first_reported_at": "2026-12-19T05:23:11+08:00",
-      "latest_fact_update_at": "2026-12-19T05:23:11+08:00",
-      "latest_reported_at": "2026-12-19T05:23:11+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
-      "fact_summary": "OpenAI报告指出，其研究人员在判断AI工具决策逻辑时的准确率仅为51%，远低于预期，甚至接近随机猜测。",
-      "fact_atoms": [
-        {
-          "atom_id": "fa_25525533",
-          "subject": "OpenAI",
-          "metric_or_action": "OpenAI：我们的研究人员往往无法判断其AI工具做出了什么决定",
-          "value": "51",
-          "unit": "%",
-          "period": "单次披露/未注明周期",
-          "scope": "新闻事件陈述",
-          "fact_status": "reported_unconfirmed_by_filing",
-          "attribution": "华尔街见闻 7×24 全球",
-          "source_ref": "wscn-global-channel_2cf7e3f71fcc",
-          "source_url": "https://wallstreetcn.com/livenews/3217850",
-          "source_excerpt_or_locator": "【OpenAI：我们的研究人员往往无法判断其AI工具做出了什么决定】OpenAI表示，其研究人员往往无法判断自己的AI工具在代表他们运行实验时做出了什么决定，即使是在研究人员认为最重要的选择上。在针对他们认为最重要的决策问题时，研究人员在尝试作答的情况下，回答准确率为51%，而随机猜测的准确率仅为33%。OpenAI指出，重要的结果会经过额外的检查。事后，研",
-          "published_at": "2026-12-19T05:23:11+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
-          "revision": 1
-        }
-      ],
-      "ai_analysis": "这揭示了当前AI安全研究的底层困境：当模型复杂度超过人类理解极限时，传统的“对齐”方法可能失效。",
-      "unverified_claims": [],
-      "speculation_or_outlook": null,
-      "sources": [
-        {
-          "item_id": "wscn-global-channel_2cf7e3f71fcc",
-          "article_id": "wscn-global-channel_2cf7e3f71fcc",
-          "source_id": "wscn-global-channel",
-          "source_name": "华尔街见闻 7×24 全球",
-          "publisher_name": "华尔街见闻 7×24 全球",
-          "source_status": "ok",
-          "source_kind": "news",
-          "source_tier": "direct_media",
-          "publisher_family": "wallstreetcn",
-          "is_reprint_copy": false,
-          "title": "OpenAI：我们的研究人员往往无法判断其AI工具做出了什么决定",
-          "url": "https://wallstreetcn.com/livenews/3217850",
-          "published_at": "2026-12-19T05:23:11+08:00",
-          "published_at_source": "upstream_api",
-          "fetched_at": "2026-12-19T06:47:38+08:00",
-          "excerpt": "【OpenAI：我们的研究人员往往无法判断其AI工具做出了什么决定】OpenAI表示，其研究人员往往无法判断自己的AI工具在代表他们运行实验时做出了什么决定，即使是在研究人员认为最重要的选择上。在针对他们认为最重要的决策问题时，研究人员在尝试作答的情况下，回答准确率为51%，而随机猜测的准确率仅为33%。OpenAI指出，重要的结果会经过额外的检查。事后，研究人员对Codex约6%的决定提出了异议。OpenAI警告称，异议如此之少可能仅仅意味着研究人员并不知道Codex到底做了什么。这些发现指出了该行业可能存在的一个日益严重的问题。",
-          "thumbnail_url": null,
-          "deep_fetch_status": null
-        }
-      ],
-      "verification": {
-        "all_refs_valid": true,
-        "has_primary_url": true,
-        "rejected_refs": [],
-        "has_first_party": false
-      },
-      "followup": null,
-      "is_new_in_batch": true,
-      "update_kind": "new_discovery",
-      "heavy_score": 36.8,
-      "radar_score": 76,
-      "severity_tier": "B",
-      "severity_label": "B级常规",
-      "summary": "OpenAI报告指出，其研究人员在判断AI工具决策逻辑时的准确率仅为51%，远低于预期，甚至接近随机猜测。",
-      "summary_zh": "OpenAI报告指出，其研究人员在判断AI工具决策逻辑时的准确率仅为51%，远低于预期，甚至接近随机猜测。",
-      "ai_overlaid": true,
-      "translation_attempts": 0,
-      "translation_error": null,
-      "title_zh": "OpenAI：我们的研究人员往往无法判断其AI工具做出了什么决定",
-      "translation_status": "native_zh",
-      "title_en": "",
-      "summary_en": "",
-      "ai_analysis_en": ""
-    },
-    {
-      "schema_version": "4.1",
-      "event_id": "evt_3cb2d853e921",
-      "storyline_id": "st_d196daee0c90",
-      "article_ids": [
-        "rss-gnews-reuters-bloomberg_bd21e0b7bb54"
-      ],
-      "legacy_event_ids": [],
-      "title": "OpenAI表示，其研究人员经常无法弄清楚其AI工具做出了什么决定，即使在关键选择上也是如此",
-      "category": "global",
-      "entities": [
-        "OpenAI"
-      ],
-      "entity_ids": [
-        "ent_openai"
-      ],
-      "entity_confidences": {
-        "OpenAI": 0.99
-      },
-      "matched_entities": [
-        {
-          "entity_id": "ent_openai",
-          "canonical_name": "OpenAI",
-          "entity_type": "company",
-          "sector": "AI 模型与应用",
-          "matched_aliases": [
-            "openai"
-          ],
-          "tickers": [],
-          "reason": "正文/实体匹配关键词「openai」",
-          "confidence": 0.99
+          "reason": "正文/实体匹配关键词「tariff」",
+          "confidence": 0.86
         }
       ],
       "importance": "medium",
@@ -1586,47 +1508,47 @@
       "platform_count": 1,
       "independent_publisher_count": 1,
       "reprint_count": 0,
-      "published_at": "2026-12-19T05:13:51+08:00",
+      "published_at": "2026-12-19T07:15:03+08:00",
       "event_date": "2026-12-19",
-      "event_time": "2026-12-19T05:13:51+08:00",
+      "event_time": "2026-12-19T07:15:03+08:00",
       "stale": false,
       "event_date_source": "llm_extracted",
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
-      "first_reported_at": "2026-12-19T05:13:51+08:00",
-      "latest_fact_update_at": "2026-12-19T05:13:51+08:00",
-      "latest_reported_at": "2026-12-19T05:13:51+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
-      "fact_summary": "OpenAI表示，其研究人员经常无法弄清楚其AI工具做出了什么决定，即使在关键选择上也是如此 路透社",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
+      "first_reported_at": "2026-12-19T07:15:03+08:00",
+      "latest_fact_update_at": "2026-12-19T07:15:03+08:00",
+      "latest_reported_at": "2026-12-19T07:15:03+08:00",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
+      "fact_summary": "美国政府正式同意为小型进口商延长特朗普时期的关税退税期限。",
       "fact_atoms": [
         {
-          "atom_id": "fa_45223053",
-          "subject": "OpenAI",
-          "metric_or_action": "OpenAI says its researchers often can't tell what their AI tools decided, even on key choices",
+          "atom_id": "fa_99965590",
+          "subject": "全球关税、制裁与出口管制",
+          "metric_or_action": "US agrees to extend Trump tariff refunds for smaller importers",
           "value": null,
           "unit": null,
           "period": "单次披露/未注明周期",
           "scope": "新闻事件陈述",
           "fact_status": "reported_unconfirmed_by_filing",
           "attribution": "Reuters",
-          "source_ref": "rss-gnews-reuters-bloomberg_bd21e0b7bb54",
-          "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbFlZNE00UFc2SjI1TzlYTjkwMTVFeGJaSlcxZS1NcVNKQllmdDd5UUtOTkxuZk5JX1QwWi1PQ1lodkdwRHdxenhja05NaG5fRVFGSXlCZnk0dC1mZjQ3MWVFMHpucVYyVFZMVDBUdHBENGxuLW83Sjc1UDBGRWNUbnN0Qk1mdUxiXzh4amFFdFRFQXNxRkNtam5QakJNVlZMdThnMFRGTTR0R3dDaHROcU5WMTRCM3lGRDNna19QOUVBRjZqNHc?oc=5",
-          "source_excerpt_or_locator": "OpenAI says its researchers often can't tell what their AI tools decided, even on key choices Reuters",
-          "published_at": "2026-12-19T05:13:51+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
+          "source_ref": "rss-gnews-reuters-bloomberg_09b01846ea31",
+          "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5",
+          "source_excerpt_or_locator": "US agrees to extend Trump tariff refunds for smaller importers Reuters",
+          "published_at": "2026-12-19T07:15:03+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
           "revision": 1
         }
       ],
-      "ai_analysis": "反映OpenAI技术架构与商业落地节奏变化，实际效果仍待开发者生态与第三方实测验证。",
+      "ai_analysis": "行政层面针对中小企业的关税退税延期，反映出国内供应链成本压力下政策对特定市场主体的微调与缓冲。",
       "unverified_claims": [],
       "speculation_or_outlook": null,
       "sources": [
         {
-          "item_id": "rss-gnews-reuters-bloomberg_bd21e0b7bb54",
-          "article_id": "rss-gnews-reuters-bloomberg_bd21e0b7bb54",
+          "item_id": "rss-gnews-reuters-bloomberg_09b01846ea31",
+          "article_id": "rss-gnews-reuters-bloomberg_09b01846ea31",
           "source_id": "rss-gnews-reuters-bloomberg",
           "source_name": "Reuters",
           "publisher_name": "Reuters",
@@ -1635,15 +1557,162 @@
           "source_tier": "direct_media",
           "publisher_family": "reuters",
           "is_reprint_copy": false,
-          "title": "OpenAI says its researchers often can't tell what their AI tools decided, even on key choices",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbFlZNE00UFc2SjI1TzlYTjkwMTVFeGJaSlcxZS1NcVNKQllmdDd5UUtOTkxuZk5JX1QwWi1PQ1lodkdwRHdxenhja05NaG5fRVFGSXlCZnk0dC1mZjQ3MWVFMHpucVYyVFZMVDBUdHBENGxuLW83Sjc1UDBGRWNUbnN0Qk1mdUxiXzh4amFFdFRFQXNxRkNtam5QakJNVlZMdThnMFRGTTR0R3dDaHROcU5WMTRCM3lGRDNna19QOUVBRjZqNHc?oc=5",
-          "published_at": "2026-12-19T05:13:51+08:00",
+          "title": "US agrees to extend Trump tariff refunds for smaller importers",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5",
+          "published_at": "2026-12-19T07:15:03+08:00",
           "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-19T06:47:41+08:00",
-          "excerpt": "OpenAI says its researchers often can't tell what their AI tools decided, even on key choices Reuters",
+          "fetched_at": "2026-12-19T10:10:14+08:00",
+          "excerpt": "US agrees to extend Trump tariff refunds for smaller importers Reuters",
           "thumbnail_url": null,
           "deep_fetch_status": null,
-          "title_zh": "OpenAI表示，其研究人员经常无法弄清楚其AI工具做出了什么决定，即使在关键选择上也是如此"
+          "title_zh": "美国同意为小型进口商延长特朗普时期的关税退税"
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 20.7,
+      "radar_score": 76,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "title_en": "US agrees to extend Trump tariff refunds for smaller importers",
+      "summary_en": "US agrees to extend Trump tariff refunds for smaller importers Reuters",
+      "summary": "美国政府正式同意为小型进口商延长特朗普时期的关税退税期限。",
+      "summary_zh": "美国政府正式同意为小型进口商延长特朗普时期的关税退税期限。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "美国同意为小型进口商延长特朗普时期的关税退税",
+      "translation_status": "native_zh",
+      "ai_analysis_en": ""
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_3cbddddca88d",
+      "storyline_id": "st_511f865d28d2",
+      "article_ids": [
+        "wscn-global-channel_4fae18cb433e"
+      ],
+      "legacy_event_ids": [],
+      "title": "马斯克：二手特斯拉价格快速上涨，配备AI4的Model S/X售价或超新车价",
+      "category": "global",
+      "entities": [
+        "SpaceX / 特斯拉 / 马斯克生态"
+      ],
+      "entity_ids": [
+        "ent_spacex_tesla"
+      ],
+      "entity_confidences": {
+        "SpaceX / 特斯拉 / 马斯克生态": 0.96
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_spacex_tesla",
+          "canonical_name": "SpaceX / 特斯拉 / 马斯克生态",
+          "entity_type": "company",
+          "sector": "商业航天、自动驾驶与 AI",
+          "matched_aliases": [
+            "马斯克",
+            "特斯拉"
+          ],
+          "tickers": [
+            {
+              "symbol": "TSLA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "TSLA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「马斯克 / 特斯拉」",
+          "confidence": 0.96
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "华尔街见闻 7×24 全球",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2026-12-19T09:27:59+08:00",
+      "event_date": "2026-12-19",
+      "event_time": "2026-12-19T09:27:59+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
+      "first_reported_at": "2026-12-19T09:27:59+08:00",
+      "latest_fact_update_at": "2026-12-19T09:27:59+08:00",
+      "latest_reported_at": "2026-12-19T09:27:59+08:00",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
+      "fact_summary": "当地时间12月18日，马斯克在社交平台表示：“二手特斯拉价格正在快速上涨。我猜测，由于配备AI4的Model S或Model X已停产，其价格最终可能会超过它们当初作为新车时的售价。一辆状况良好的初代特斯拉Roadster，如今售价已高于其新车价格。”",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_89834921",
+          "subject": "SpaceX / 特斯拉 / 马斯克生态",
+          "metric_or_action": "马斯克：二手特斯拉价格快速上涨，配备AI4的Model S/X售价或超新车价",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "华尔街见闻 7×24 全球",
+          "source_ref": "wscn-global-channel_4fae18cb433e",
+          "source_url": "https://wallstreetcn.com/livenews/3217900",
+          "source_excerpt_or_locator": "当地时间12月18日，马斯克在社交平台表示：“二手特斯拉价格正在快速上涨。我猜测，由于配备AI4的Model S或Model X已停产，其价格最终可能会超过它们当初作为新车时的售价。一辆状况良好的初代特斯拉Roadster，如今售价已高于其新车价格。”",
+          "published_at": "2026-12-19T09:27:59+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "牵动SpaceX / 特斯拉 / 马斯克生态跨区风险溢价与供应链预期，重点跟踪涉事各方下一轮官方通报。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "wscn-global-channel_4fae18cb433e",
+          "article_id": "wscn-global-channel_4fae18cb433e",
+          "source_id": "wscn-global-channel",
+          "source_name": "华尔街见闻 7×24 全球",
+          "publisher_name": "华尔街见闻 7×24 全球",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "马斯克：二手特斯拉价格快速上涨，配备AI4的Model S/X售价或超新车价",
+          "url": "https://wallstreetcn.com/livenews/3217900",
+          "published_at": "2026-12-19T09:27:59+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-19T10:10:04+08:00",
+          "excerpt": "当地时间12月18日，马斯克在社交平台表示：“二手特斯拉价格正在快速上涨。我猜测，由于配备AI4的Model S或Model X已停产，其价格最终可能会超过它们当初作为新车时的售价。一辆状况良好的初代特斯拉Roadster，如今售价已高于其新车价格。”",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
         }
       ],
       "verification": {
@@ -1659,47 +1728,55 @@
       "radar_score": 76,
       "severity_tier": "B",
       "severity_label": "B级常规",
-      "title_en": "OpenAI says its researchers often can't tell what their AI tools decided, even on key choices",
-      "summary_en": "OpenAI says its researchers often can't tell what their AI tools decided, even on key choices Reuters",
-      "summary": "OpenAI表示，其研究人员经常无法弄清楚其AI工具做出了什么决定，即使在关键选择上也是如此 路透社",
-      "summary_zh": "OpenAI表示，其研究人员经常无法弄清楚其AI工具做出了什么决定，即使在关键选择上也是如此 路透社",
       "translation_attempts": 0,
       "translation_error": null,
-      "title_zh": "OpenAI表示，其研究人员经常无法弄清楚其AI工具做出了什么决定，即使在关键选择上也是如此",
+      "title_zh": "马斯克：二手特斯拉价格快速上涨，配备AI4的Model S/X售价或超新车价",
       "translation_status": "native_zh",
+      "summary_zh": "当地时间12月18日，马斯克在社交平台表示：“二手特斯拉价格正在快速上涨。我猜测，由于配备AI4的Model S或Model X已停产，其价格最终可能会超过它们当初作为新车时的售价。一辆状况良好的初代特斯拉Roadster，如今售价已高于其新车价格。”",
+      "title_en": "",
+      "summary_en": "",
       "ai_analysis_en": ""
     },
     {
       "schema_version": "4.1",
-      "event_id": "evt_1396a6bda938",
-      "storyline_id": "st_06bffbcac222",
+      "event_id": "evt_36ff2187eda5",
+      "storyline_id": "st_4b91ff13ab46",
       "article_ids": [
-        "rss-gnews-world-zh_8d4f5da6db83"
+        "wscn-global-channel_febc9faa76a7"
       ],
       "legacy_event_ids": [],
-      "title": "美国中央司令部司令：海上封锁已阻止伊朗石油收入超350亿美元，2027年伊朗或面临石油收入归零",
+      "title": "报道：英伟达黄敏珊展现魅力，以重塑父亲地位",
       "category": "global",
       "entities": [
-        "地缘冲突、能源与大宗商品"
+        "英伟达 (NVIDIA)"
       ],
       "entity_ids": [
-        "ent_geopolitics_energy"
+        "ent_nvidia"
       ],
       "entity_confidences": {
-        "地缘冲突、能源与大宗商品": 0.86
+        "英伟达 (NVIDIA)": 0.96
       },
       "matched_entities": [
         {
-          "entity_id": "ent_geopolitics_energy",
-          "canonical_name": "地缘冲突、能源与大宗商品",
-          "entity_type": "macro",
-          "sector": "能源安全与避险资产",
+          "entity_id": "ent_nvidia",
+          "canonical_name": "英伟达 (NVIDIA)",
+          "entity_type": "company",
+          "sector": "半导体 / AI算力",
           "matched_aliases": [
-            "伊朗"
+            "英伟达",
+            "黄仁勋"
           ],
-          "tickers": [],
-          "reason": "正文/实体匹配关键词「伊朗」",
-          "confidence": 0.86
+          "tickers": [
+            {
+              "symbol": "NVDA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "NVDA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「英伟达 / 黄仁勋」",
+          "confidence": 0.96
         }
       ],
       "importance": "medium",
@@ -1709,7 +1786,7 @@
       "material_stage_label": null,
       "material_stage_confidence": null,
       "thumbnail_url": null,
-      "publisher_name": "Sohu",
+      "publisher_name": "华尔街见闻 7×24 全球",
       "source_status": "ok",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
@@ -1724,61 +1801,61 @@
       "platform_count": 1,
       "independent_publisher_count": 1,
       "reprint_count": 0,
-      "published_at": "2026-12-18T23:48:00+08:00",
-      "event_date": "2026-12-18",
-      "event_time": "2026-12-18T23:48:00+08:00",
+      "published_at": "2026-12-19T07:52:13+08:00",
+      "event_date": "2026-12-19",
+      "event_time": "2026-12-19T07:52:13+08:00",
       "stale": false,
       "event_date_source": "llm_extracted",
       "is_stale_rehash": false,
       "time_trust_level": "article_timestamp",
       "time_confidence": "article_timestamp",
-      "first_discovered_at": "2026-12-19T06:47:37+08:00",
-      "first_reported_at": "2026-12-18T23:48:00+08:00",
-      "latest_fact_update_at": "2026-12-18T23:48:00+08:00",
-      "latest_reported_at": "2026-12-18T23:48:00+08:00",
-      "fetched_at": "2026-12-19T06:47:37+08:00",
-      "input_batch_id": "raw-20261219-064737",
-      "fact_summary": "美国中央司令部司令：海上封锁已阻止伊朗石油收入超350亿美元，2027年伊朗或面临石油收入归零 Sohu 应对美国海上封锁伊朗谋求开辟贸易新通道--国际 人民网 伊朗外长阿拉格齐：伊朗不会向敌人的经济压力屈服 ThePaper.cn 三星电子大幅加码在美芯片制造投资 规模最高可达1330亿美元 新浪财经 伊朗外长：伊方诉求得到满足前不会重开霍尔木兹海峡 中国日报网",
+      "first_discovered_at": "2026-12-19T10:10:03+08:00",
+      "first_reported_at": "2026-12-19T07:52:13+08:00",
+      "latest_fact_update_at": "2026-12-19T07:52:13+08:00",
+      "latest_reported_at": "2026-12-19T07:52:13+08:00",
+      "fetched_at": "2026-12-19T10:10:03+08:00",
+      "input_batch_id": "raw-20261219-101003",
+      "fact_summary": "英伟达创始人黄仁勋之女黄敏珊（Madison Huang）已成为公司内部的关键权力人物，其在活动策划和市场营销方面的影响力远超其官方职位。据知情人士透露，黄敏珊以紧紧把控公司的对外宣传而闻名——例如，她经常亲自审批用于营销材料中的其父亲的照片。或许最重要的是，在其父亲频繁的公开露面中，她通常陪伴在侧，并且是英伟达内部获取其父亲接见这一至关重要资源的核心枢纽。",
       "fact_atoms": [
         {
-          "atom_id": "fa_93169742",
-          "subject": "地缘冲突、能源与大宗商品",
-          "metric_or_action": "美国中央司令部司令：海上封锁已阻止伊朗石油收入超350亿美元，2027年伊朗或面临石油收入归零",
-          "value": "350",
-          "unit": "亿美元",
+          "atom_id": "fa_49173488",
+          "subject": "英伟达 (NVIDIA)",
+          "metric_or_action": "报道：英伟达黄敏珊展现魅力，以重塑父亲地位",
+          "value": null,
+          "unit": null,
           "period": "单次披露/未注明周期",
-          "scope": "营收/业绩",
+          "scope": "新闻事件陈述",
           "fact_status": "reported_unconfirmed_by_filing",
-          "attribution": "Sohu",
-          "source_ref": "rss-gnews-world-zh_8d4f5da6db83",
-          "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPUklld2xXZGZtLU1DOFNtY0VyLXNRa1JLWTFvZzV6V3NaVWU5NWxKcXUySlU3VWFKa0Znc3poYlhjd1ZicHZDS09sMnRkYTBudkhURGtMS1RaUW5vT0tqaDVXQlFYQlZLWDFMV055aW5sVUxmZXM4dGR4N3JuY2c1NFVhZFNaT3B3cVZZYw?oc=5",
-          "source_excerpt_or_locator": "美国中央司令部司令：海上封锁已阻止伊朗石油收入超350亿美元，2027年伊朗或面临石油收入归零 Sohu 应对美国海上封锁伊朗谋求开辟贸易新通道--国际 人民网 伊朗外长阿拉格齐：伊朗不会向敌人的经济压力屈服 ThePaper.cn 三星电子大幅加码在美芯片制造投资 规模最高可达1330亿美元 新浪财经 伊朗外长：伊方诉求得到满足前不会重开霍尔木兹海峡 中国",
-          "published_at": "2026-12-18T23:48:00+08:00",
-          "discovered_at": "2026-12-19T06:47:37+08:00",
+          "attribution": "华尔街见闻 7×24 全球",
+          "source_ref": "wscn-global-channel_febc9faa76a7",
+          "source_url": "https://wallstreetcn.com/livenews/3217889",
+          "source_excerpt_or_locator": "英伟达创始人黄仁勋之女黄敏珊（Madison Huang）已成为公司内部的关键权力人物，其在活动策划和市场营销方面的影响力远超其官方职位。据知情人士透露，黄敏珊以紧紧把控公司的对外宣传而闻名——例如，她经常亲自审批用于营销材料中的其父亲的照片。或许最重要的是，在其父亲频繁的公开露面中，她通常陪伴在侧，并且是英伟达内部获取其父亲接见这一至关重要资源的核心枢纽。",
+          "published_at": "2026-12-19T07:52:13+08:00",
+          "discovered_at": "2026-12-19T10:10:03+08:00",
           "revision": 1
         }
       ],
-      "ai_analysis": "牵动地缘冲突、能源与大宗商品跨区风险溢价与供应链预期，重点跟踪涉事各方下一轮官方通报。",
+      "ai_analysis": "引发英伟达 (NVIDIA)估值与产业链联动重定价，需紧盯主力资金流向与官方后续披露。",
       "unverified_claims": [],
       "speculation_or_outlook": null,
       "sources": [
         {
-          "item_id": "rss-gnews-world-zh_8d4f5da6db83",
-          "article_id": "rss-gnews-world-zh_8d4f5da6db83",
-          "source_id": "rss-gnews-world-zh",
-          "source_name": "Sohu",
-          "publisher_name": "Sohu",
+          "item_id": "wscn-global-channel_febc9faa76a7",
+          "article_id": "wscn-global-channel_febc9faa76a7",
+          "source_id": "wscn-global-channel",
+          "source_name": "华尔街见闻 7×24 全球",
+          "publisher_name": "华尔街见闻 7×24 全球",
           "source_status": "ok",
           "source_kind": "news",
           "source_tier": "direct_media",
-          "publisher_family": "m",
+          "publisher_family": "wallstreetcn",
           "is_reprint_copy": false,
-          "title": "美国中央司令部司令：海上封锁已阻止伊朗石油收入超350亿美元，2027年伊朗或面临石油收入归零",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPUklld2xXZGZtLU1DOFNtY0VyLXNRa1JLWTFvZzV6V3NaVWU5NWxKcXUySlU3VWFKa0Znc3poYlhjd1ZicHZDS09sMnRkYTBudkhURGtMS1RaUW5vT0tqaDVXQlFYQlZLWDFMV055aW5sVUxmZXM4dGR4N3JuY2c1NFVhZFNaT3B3cVZZYw?oc=5",
-          "published_at": "2026-12-18T23:48:00+08:00",
-          "published_at_source": "upstream_rfc2822",
-          "fetched_at": "2026-12-19T06:47:41+08:00",
-          "excerpt": "美国中央司令部司令：海上封锁已阻止伊朗石油收入超350亿美元，2027年伊朗或面临石油收入归零 Sohu 应对美国海上封锁伊朗谋求开辟贸易新通道--国际 人民网 伊朗外长阿拉格齐：伊朗不会向敌人的经济压力屈服 ThePaper.cn 三星电子大幅加码在美芯片制造投资 规模最高可达1330亿美元 新浪财经 伊朗外长：伊方诉求得到满足前不会重开霍尔木兹海峡 中国日报网",
+          "title": "报道：英伟达黄敏珊展现魅力，以重塑父亲地位",
+          "url": "https://wallstreetcn.com/livenews/3217889",
+          "published_at": "2026-12-19T07:52:13+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-19T10:10:04+08:00",
+          "excerpt": "英伟达创始人黄仁勋之女黄敏珊（Madison Huang）已成为公司内部的关键权力人物，其在活动策划和市场营销方面的影响力远超其官方职位。据知情人士透露，黄敏珊以紧紧把控公司的对外宣传而闻名——例如，她经常亲自审批用于营销材料中的其父亲的照片。或许最重要的是，在其父亲频繁的公开露面中，她通常陪伴在侧，并且是英伟达内部获取其父亲接见这一至关重要资源的核心枢纽。许多人将她形容为其父亲的“幕僚长”（chief of staff）。",
           "thumbnail_url": null,
           "deep_fetch_status": null
         }
@@ -1792,15 +1869,15 @@
       "followup": null,
       "is_new_in_batch": true,
       "update_kind": "new_discovery",
-      "heavy_score": 42.0,
+      "heavy_score": 36.8,
       "radar_score": 76,
       "severity_tier": "B",
       "severity_label": "B级常规",
       "translation_attempts": 0,
       "translation_error": null,
-      "title_zh": "美国中央司令部司令：海上封锁已阻止伊朗石油收入超350亿美元，2027年伊朗或面临石油收入归零",
+      "title_zh": "报道：英伟达黄敏珊展现魅力，以重塑父亲地位",
       "translation_status": "native_zh",
-      "summary_zh": "美国中央司令部司令：海上封锁已阻止伊朗石油收入超350亿美元，2027年伊朗或面临石油收入归零 Sohu 应对美国海上封锁伊朗谋求开辟贸易新通道--国际 人民网 伊朗外长阿拉格齐：伊朗不会向敌人的经济压力屈服 ThePaper.cn 三星电子大幅加码在美芯片制造投资 规模最高可达1330亿美元 新浪财经 伊朗外长：伊方诉求得到满足前不会重开霍尔木兹海峡 中国日报网",
+      "summary_zh": "英伟达创始人黄仁勋之女黄敏珊（Madison Huang）已成为公司内部的关键权力人物，其在活动策划和市场营销方面的影响力远超其官方职位。据知情人士透露，黄敏珊以紧紧把控公司的对外宣传而闻名——例如，她经常亲自审批用于营销材料中的其父亲的照片。或许最重要的是，在其父亲频繁的公开露面中，她通常陪伴在侧，并且是英伟达内部获取其父亲接见这一至关重要资源的核心枢纽。",
       "title_en": "",
       "summary_en": "",
       "ai_analysis_en": ""
