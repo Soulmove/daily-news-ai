@@ -1,34 +1,34 @@
 {
   "schema_version": "4.3",
-  "generated_at": "2026-12-20T06:08:21+08:00",
-  "batch_id": "smart-20261220-060821",
+  "generated_at": "2026-12-20T08:58:31+08:00",
+  "batch_id": "smart-20261220-085831",
   "search_grounded": false,
   "archive_path": "data/ai_progress_archive.json",
-  "archive_total": 402,
+  "archive_total": 403,
   "weekly_digest": {
     "period_label": "近 7 日全球 AI 大事周报（截至 2026-12-20）",
     "period_label_en": "Weekly Global AI Digest (as of 2026-12-20)",
-    "summary": "实时追踪 164 项国内外 AI 关键进展（海外 84 · 国内 72 · 开源 38 · 一手官方 24）。自动聚合官方博客、Hugging Face、GitHub Releases 与 7×24 突发快讯，重大发布秒级入榜。",
-    "summary_en": "Tracking 164 AI milestones (84 global, 72 China, 38 open-source, 24 first-hand official) from lab blogs, Hugging Face, GitHub Releases & 7×24 live wires.",
+    "summary": "实时追踪 166 项国内外 AI 关键进展（海外 86 · 国内 72 · 开源 37 · 一手官方 24）。自动聚合官方博客、Hugging Face、GitHub Releases 与 7×24 突发快讯，重大发布秒级入榜。",
+    "summary_en": "Tracking 166 AI milestones (86 global, 72 China, 37 open-source, 24 first-hand official) from lab blogs, Hugging Face, GitHub Releases & 7×24 live wires.",
     "highlights": [
       {
-        "id": "ai_raw_github-releases_dcaa3cf18bef",
-        "date": "2026-12-20T01:43:34+08:00",
+        "id": "ai_raw_github-releases_40865a49108e",
+        "date": "2026-12-20T06:41:55+08:00",
         "company_id": "indie_opensource",
         "company_name": "独立实验室 & 开源黑马",
         "region": "全球开源",
         "category": "开源突破",
         "category_en": "Open Source",
-        "title": "[GitHub Release] Ollama 发布 v0.40.25-rc0",
-        "title_en": "[GitHub Release] Ollama 发布 v0.40.25-rc0",
-        "what_it_does": "新增对 NVIDIA Nemotron-3.5-Decision 8B 模型支持；该模型可本地运行，通过分析文本提供决策建议及概率评分。",
-        "what_it_does_en": "版本 v0.40.25-rc0（Pre-release/RC | 许可: MIT）。",
+        "title": "[GitHub Release] Ollama 发布 v0.40.25",
+        "title_en": "[GitHub Release] Ollama 发布 v0.40.25",
+        "what_it_does": "版本 v3.74.1（正式版 | 许可: Apache-2.0）。性能改进；避免在清空响应流时复制不断增长的文本 (#4495) (0512170)；避免复制未使用的初始 WebSocket 元数据 (#4501) (a142b53)；",
+        "what_it_does_en": "版本 v0.40.25（正式版 | 许可: MIT）。",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
         "source_id": "github-releases",
         "source_name": "GitHub Releases 官方版本",
-        "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
+        "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
         "is_first_hand": true,
         "source_tier": "first_party",
         "is_open_source": true,
@@ -37,6 +37,21 @@
         "milestone_dim_label_en": "Open Source",
         "is_recent_72h": true,
         "related_sources": [
+          {
+            "source_name": "GitHub Releases 官方版本",
+            "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases 官方版本",
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+            "is_first_hand": true
+          },
+          {
+            "source_name": "GitHub Releases 官方版本",
+            "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
+            "is_first_hand": true
+          },
           {
             "source_name": "GitHub Releases 官方版本",
             "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
@@ -61,42 +76,27 @@
             "source_name": "GitHub Releases 官方版本",
             "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13494",
             "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases 官方版本",
-            "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases 官方版本",
-            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13468",
-            "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases 官方版本",
-            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
-            "is_first_hand": true
           }
         ]
       },
       {
         "id": "ai_tool_tool_gh_ggml-org_llama.cpp",
-        "date": "2026-12-20T01:43:34+08:00",
+        "date": "2026-12-20T06:41:55+08:00",
         "company_id": "indie_opensource",
         "company_name": "独立实验室 & 开源黑马",
         "region": "全球开源",
         "category": "开源工具/仓库",
         "category_en": "Open-Source Repo",
-        "title": "开源工具更新：llama.cpp b13523",
-        "title_en": "Open-source release: llama.cpp b13523",
+        "title": "开源工具更新：llama.cpp b13526",
+        "title_en": "Open-source release: llama.cpp b13526",
         "what_it_does": "支持 MUL_MAT 与 MUL_MAT_ID 的 bfloat16 输出；在 mmq 中启用 bfloat16 激活支持；引入支持 bfloat16 输出的缩放矩阵乘法；为非 MMQ 的 MUL_MAT_ID 增加 BF16 激活支持…",
-        "what_it_does_en": "支持 MUL_MAT 与 MUL_MAT_ID 的 bfloat16 输出；在 mmq 中启用 bfloat16 激活支持；引入支持 bfloat16 输出的缩放矩阵乘法；为非 MMQ 的 MUL_MAT_ID 增加 BF16 激活支持。",
+        "what_it_does_en": "回滚了 CUDA 的 Flash Attention 内核参数传递优化；同时禁用了 macOS Apple Silicon 平台上的 KleidiAI 加速支持。",
         "who_cares": "",
         "limitations": "许可证：MIT",
         "limitations_en": "License: MIT",
         "source_id": "github-releases",
         "source_name": "GitHub Releases API",
-        "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
+        "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
         "is_first_hand": true,
         "source_tier": "first_party",
         "is_open_source": true,
@@ -105,6 +105,11 @@
         "milestone_dim_label_en": "Open Source",
         "is_recent_72h": true,
         "related_sources": [
+          {
+            "source_name": "GitHub Releases API",
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+            "is_first_hand": true
+          },
           {
             "source_name": "GitHub Releases API",
             "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
@@ -139,61 +144,12 @@
             "source_name": "GitHub Releases API",
             "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13410",
             "is_first_hand": true
-          },
-          {
-            "source_name": "GitHub Releases API",
-            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
-            "is_first_hand": true
           }
         ]
       },
       {
-        "id": "ai_ev_evt_3ae9dffc9904",
-        "date": "2026-12-20T06:08:21+08:00",
-        "company_id": "anthropic",
-        "company_name": "Anthropic",
-        "region": "海外",
-        "category": "模型与产品",
-        "category_en": "Model & Product",
-        "title": "美光绩后重挫无阻美股指三连涨，Anthropic大涨市值首破2万亿，布油三连涨",
-        "title_en": "美光绩后重挫无阻美股指三连涨，Anthropic大涨市值首破2万亿，布油三连涨",
-        "what_it_does": "美股大型科技股在盘中集体走强，其中Anthropic大涨近13%使其市值首次突破2万亿美元，特斯拉上涨近5%，而存储芯片股则遭遇重挫，美光科技跌幅超过6%。",
-        "what_it_does_en": "美股大型科技股在盘中集体走强，其中Anthropic大涨近13%使其市值首次突破2万亿美元，特斯拉上涨近5%，而存储芯片股则遭遇重挫，美光科技跌幅超过6%。",
-        "who_cares": "",
-        "limitations": "",
-        "limitations_en": "",
-        "source_id": "wallstreetcn-hot",
-        "source_name": "华尔街见闻 · 最热",
-        "source_url": "https://wallstreetcn.com/articles/3788416",
-        "is_first_hand": false,
-        "source_tier": "wire_media",
-        "event_id": "evt_3ae9dffc9904",
-        "is_open_source": false,
-        "related_sources": [
-          {
-            "source_name": "华尔街见闻 · 最热",
-            "url": "https://wallstreetcn.com/articles/3788416",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "财联社 · 热门",
-            "url": "https://www.cls.cn/detail/2566695",
-            "is_first_hand": false
-          },
-          {
-            "source_name": "21",
-            "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMGlOZDV0Wkl4Tkw3T2lDSGRDTVFPXzNGQVhLRjZ2VmNRRERqWG4tVWJXNG5CWllmY2dIUHgzQ2s2MjJrUW9KZnd3VmkxNWlWT0hucDNoelZDTEJsRHUtWnNwRDgyYmFrcjlXeVF1SVl0Q090SmV0dFFYaW5kYWtCaExfcVhiZlY5eXI5cQ?oc=5",
-            "is_first_hand": false
-          }
-        ],
-        "milestone_dim": "flagship_release",
-        "milestone_dim_label": "旗舰模型发布",
-        "milestone_dim_label_en": "Flagship Model",
-        "is_recent_72h": true
-      },
-      {
         "id": "ai_ev_evt_a2d8788727a0",
-        "date": "2026-12-20T06:08:21+08:00",
+        "date": "2026-12-20T08:58:31+08:00",
         "company_id": "tencent_hunyuan",
         "company_name": "腾讯混元 (Hunyuan)",
         "region": "国内",
@@ -226,8 +182,8 @@
         "is_recent_72h": true
       },
       {
-        "id": "ai_ev_evt_b0b5949bbee2",
-        "date": "2026-12-20T06:08:21+08:00",
+        "id": "ai_raw_rss-gnews-ai-models-zh_d447d57c33c9",
+        "date": "2026-12-20T08:37:45+08:00",
         "company_id": "deepseek",
         "company_name": "DeepSeek",
         "region": "国内",
@@ -236,26 +192,29 @@
         "title": "借力中国开源模型，法国AI独苗叫板DeepSeek",
         "title_en": "借力中国开源模型，法国AI独苗叫板DeepSeek",
         "what_it_does": "法国 AI 初创公司利用中国开源模型进行二次开发，旨在欧洲市场挑战 DeepSeek 等领先模型。",
-        "what_it_does_en": "法国 AI 初创公司利用中国开源模型进行二次开发，旨在欧洲市场挑战 DeepSeek 等领先模型。",
+        "what_it_does_en": "",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
-        "source_id": "ifeng",
-        "source_name": "凤凰网热点",
-        "source_url": "https://news.ifeng.com/c/8yzGLsfqBEo",
+        "source_id": "rss-gnews-ai-models-zh",
+        "source_name": "新浪",
+        "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TT1dnQVVib2x2ZnVRcFlicG84ajUxSGx3VzhSM3plTDMxRnpOdWdSNnhoMUhlTnhvdDJ0bzQ0dEVNdjdGZm1YZ1JwZERlQ2hacXZGejJJSExuRTZUM3hQTTlwUXB5TTM5Q3dySV83Vmg?oc=5",
         "is_first_hand": false,
         "source_tier": "wire_media",
-        "event_id": "evt_b0b5949bbee2",
         "is_open_source": true,
+        "milestone_dim": "open_source_eco",
+        "milestone_dim_label": "开源权重与生态",
+        "milestone_dim_label_en": "Open Source",
+        "is_recent_72h": true,
         "related_sources": [
-          {
-            "source_name": "凤凰网热点",
-            "url": "https://news.ifeng.com/c/8yzGLsfqBEo",
-            "is_first_hand": false
-          },
           {
             "source_name": "新浪",
             "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TT1dnQVVib2x2ZnVRcFlicG84ajUxSGx3VzhSM3plTDMxRnpOdWdSNnhoMUhlTnhvdDJ0bzQ0dEVNdjdGZm1YZ1JwZERlQ2hacXZGejJJSExuRTZUM3hQTTlwUXB5TTM5Q3dySV83Vmg?oc=5",
+            "is_first_hand": false
+          },
+          {
+            "source_name": "凤凰网热点",
+            "url": "https://news.ifeng.com/c/8yzGLsfqBEo",
             "is_first_hand": false
           },
           {
@@ -263,30 +222,97 @@
             "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBaR1EyTjU1bll1b3lzWHZtTHZLVFpMZ21YbmtKb0pzakF0MEoweXRKbE9VWnZ3bXlfcGhGWnlkQkpMR1VtOG1BWXVwS19hbU4zMzVWUnNEM1Fmb2ZmYzZiNGhpVnJyV0dwS21fYQ?oc=5",
             "is_first_hand": false
           }
+        ]
+      },
+      {
+        "id": "ai_live_sina-7x24_60e9efeaa819",
+        "date": "2026-12-20T08:04:59+08:00",
+        "company_id": "apple_ai",
+        "company_name": "Apple Intelligence",
+        "region": "海外",
+        "category": "模型与产品",
+        "category_en": "Model & Product",
+        "title": "苹果招聘Siri智能体建模工程师",
+        "title_en": "",
+        "what_it_does": "苹果为 Siri 智能体招兵买马，进一步探索 AI 智能体布局 苹果位于美国加利福尼亚州库比蒂诺的 Siri 团队本周发布一则招聘信息截图，显示苹果公司正在寻求“机器学习研究工程师：Siri 智能体建模”（Machine Learnin…",
+        "what_it_does_en": "",
+        "who_cares": "",
+        "limitations": "",
+        "limitations_en": "",
+        "source_name": "新浪财经 7×24 电报",
+        "source_url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9886519.d.html",
+        "event_id": null,
+        "is_open_source": false,
+        "is_first_hand": false,
+        "source_tier": "realtime_wire",
+        "milestone_dim": "api_agent_eng",
+        "milestone_dim_label": "API 与 Agent 工程",
+        "milestone_dim_label_en": "API & Agent Eng",
+        "related_sources": [
+          {
+            "source_name": "新浪财经 7×24 电报",
+            "url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9886519.d.html",
+            "is_first_hand": false
+          }
+        ]
+      },
+      {
+        "id": "ai_ev_evt_d8d73b45d061",
+        "date": "2026-12-20T07:59:25+08:00",
+        "company_id": "openai",
+        "company_name": "OpenAI",
+        "region": "海外",
+        "category": "模型与产品",
+        "category_en": "Model & Product",
+        "title": "OpenAI 承认 GPT-6.3 Astra 更容易在该停手时继续行动，网传其能还原碎纸文件、猜出手机解锁密码",
+        "title_en": "OpenAI 承认 GPT-6.3 Astra 更容易在该停手时继续行动，网传其能还原碎纸文件、猜出手机解锁密码",
+        "what_it_does": "IT之家 12 月 20 日消息，OpenAI 迄今为止能力最强的 AI 模型才发布一周，人们就已经发现了一些令人不安的用途。从还原被碎纸机粉碎的文件，到在看不到手机屏幕的情况下推断出解锁密码，GPT-6.3 Astra 大幅提升的视觉…",
+        "what_it_does_en": "",
+        "who_cares": "",
+        "limitations": "",
+        "limitations_en": "",
+        "source_id": "ithome-rss",
+        "source_name": "IT之家 实时快讯",
+        "source_url": "https://www.ithome.com/1/044/649.htm",
+        "is_first_hand": false,
+        "source_tier": "wire_media",
+        "event_id": "evt_d8d73b45d061",
+        "is_open_source": false,
+        "related_sources": [
+          {
+            "source_name": "IT之家 实时快讯",
+            "url": "https://www.ithome.com/1/044/649.htm",
+            "is_first_hand": false
+          },
+          {
+            "source_name": "凤凰网科技",
+            "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1INFVOQW56YUd6Z01ZdXJaeDVOSnZHVU52SU91TVhwUFhld1ZmSEtZQ3l3YkNTSmU0Rm1LSFpZbHRqVnNkdDcxNk1tMTE?oc=5",
+            "is_first_hand": false
+          }
         ],
-        "milestone_dim": "open_source_eco",
-        "milestone_dim_label": "开源权重与生态",
-        "milestone_dim_label_en": "Open Source",
+        "milestone_dim": "flagship_release",
+        "milestone_dim_label": "旗舰模型发布",
+        "milestone_dim_label_en": "Flagship Model",
         "is_recent_72h": true
       },
       {
-        "id": "ai_raw_rss-gnews-ai-models-zh_0aa566abe477",
-        "date": "2026-12-20T05:27:22+08:00",
+        "id": "ai_raw_rss-gnews-ai-models-zh_807eec63857b",
+        "date": "2026-12-20T07:37:41+08:00",
         "company_id": "indie_opensource",
         "company_name": "独立实验室 & 开源黑马",
         "region": "全球开源",
         "category": "最新动态",
         "category_en": "Latest Release",
-        "title": "福建师范大学发布大千新文科大模型",
-        "title_en": "福建师范大学发布大千新文科大模型",
+        "title": "福建师范大学发布大千新文科大模型 - 新浪财经_金融信息服务商",
+        "title_en": "福建师范大学发布大千新文科大模型 - 新浪财经_金融信息服务商",
         "what_it_does": "",
         "what_it_does_en": "",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
         "source_id": "rss-gnews-ai-models-zh",
-        "source_name": "新浪",
-        "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcVhTNTd6VnVTRmY1R0ZxOXMtWXRabjB3SkJNdUxGd0pKeVFfcDJ1TElPSnZSaHN6cjFmcUM2VWowRjRFUGRLRHhNUk5fQ3ZWUGJJLWNTQ0xNaDJ4eUQ4eXFmQ3pSd3hiRTR0M2JCUl8wTGctLWVuZE5XUDJ5TzNYaFB1WWwybzd0amw1Rno5TXVhSmh3cUhuZGFBMTljbDdLZmNCYTFDLUV6QVB1dG5iQkhIcDhSY0xnZUxkaGk2eWpSWERnOU9sMGRkcXo5MWd5bWxQSEFJSk8?oc=5",
+        "source_name": "新浪财经_金融信息服务商",
+        "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOWVoyMXBUcEIzUVJJMER5eEtSOF9hR01ZeXpSaFZwY2FuLUVmVmVuQ0tNOVItdzdNcnI0ZGRSb3RzTnVjUFYyYmJKR2J5Z2NQSHo0TDAyaE5zU215T1JUMWxiLXEyOUJURzk3aHlfbG5kcWFJUWJNRDJmZW9qSGRuOHk5ZGNFdlVpSnBYLVpTTGxvNXYyVkstbE83TDUzTmg2RHkzdFlzdFZwUjZFWWxXX1drc3VnOFg1OVlPX3BiZFU0emdXR1lrLWZORmwyOEcxYlR5dkZhMHk?oc=5",
         "is_first_hand": false,
         "source_tier": "wire_media",
         "is_open_source": false,
@@ -296,13 +322,18 @@
         "is_recent_72h": true,
         "related_sources": [
           {
-            "source_name": "新浪",
-            "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcVhTNTd6VnVTRmY1R0ZxOXMtWXRabjB3SkJNdUxGd0pKeVFfcDJ1TElPSnZSaHN6cjFmcUM2VWowRjRFUGRLRHhNUk5fQ3ZWUGJJLWNTQ0xNaDJ4eUQ4eXFmQ3pSd3hiRTR0M2JCUl8wTGctLWVuZE5XUDJ5TzNYaFB1WWwybzd0amw1Rno5TXVhSmh3cUhuZGFBMTljbDdLZmNCYTFDLUV6QVB1dG5iQkhIcDhSY0xnZUxkaGk2eWpSWERnOU9sMGRkcXo5MWd5bWxQSEFJSk8?oc=5",
+            "source_name": "新浪财经_金融信息服务商",
+            "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOWVoyMXBUcEIzUVJJMER5eEtSOF9hR01ZeXpSaFZwY2FuLUVmVmVuQ0tNOVItdzdNcnI0ZGRSb3RzTnVjUFYyYmJKR2J5Z2NQSHo0TDAyaE5zU215T1JUMWxiLXEyOUJURzk3aHlfbG5kcWFJUWJNRDJmZW9qSGRuOHk5ZGNFdlVpSnBYLVpTTGxvNXYyVkstbE83TDUzTmg2RHkzdFlzdFZwUjZFWWxXX1drc3VnOFg1OVlPX3BiZFU0emdXR1lrLWZORmwyOEcxYlR5dkZhMHk?oc=5",
             "is_first_hand": false
           },
           {
             "source_name": "中国台湾",
             "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5lWnhKY2IzNTZMbFhkT3gxQ1ZISFJaaFl3Wml2aDhlb0RGSWJocHE4SXoxRW9wLTNBbWxJNEV1cE55M2dvS2htbXE1WWpjY1MxcU5WU21PaXlDNUdVTmtyMThpYzVRUkZ1Z2JV?oc=5",
+            "is_first_hand": false
+          },
+          {
+            "source_name": "新浪",
+            "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcVhTNTd6VnVTRmY1R0ZxOXMtWXRabjB3SkJNdUxGd0pKeVFfcDJ1TElPSnZSaHN6cjFmcUM2VWowRjRFUGRLRHhNUk5fQ3ZWUGJJLWNTQ0xNaDJ4eUQ4eXFmQ3pSd3hiRTR0M2JCUl8wTGctLWVuZE5XUDJ5TzNYaFB1WWwybzd0amw1Rno5TXVhSmh3cUhuZGFBMTljbDdLZmNCYTFDLUV6QVB1dG5iQkhIcDhSY0xnZUxkaGk2eWpSWERnOU9sMGRkcXo5MWd5bWxQSEFJSk8?oc=5",
             "is_first_hand": false
           },
           {
@@ -313,23 +344,23 @@
         ]
       },
       {
-        "id": "ai_raw_techcrunch-rss_1ac747e8fdbf",
-        "date": "2026-12-20T04:43:28+08:00",
-        "company_id": "indie_opensource",
-        "company_name": "独立实验室 & 开源黑马",
-        "region": "全球开源",
+        "id": "ai_raw_sina-7x24_81d72f0bbaaa",
+        "date": "2026-12-20T07:31:40+08:00",
+        "company_id": "xai",
+        "company_name": "xAI / Grok",
+        "region": "海外",
         "category": "最新动态",
         "category_en": "Latest Release",
-        "title": "FAA吹哨人称人工智能的推出让空中交通管制员感到“困惑与沮丧”",
-        "title_en": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
-        "what_it_does": "美国联邦航空管理局的一名空中交通管制员表示，名为SMART系统的人工智能工具“仓促整合”让他的同事们感到“...",
-        "what_it_does_en": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “c",
+        "title": "马斯克：关于Grok Bot的使用限制，我们遵循的原则是，要么收入至少实现盈亏平衡，要么用户必须允许Grok使用数据进行训练。",
+        "title_en": "马斯克：关于Grok Bot的使用限制，我们遵循的原则是，要么收入至少实现盈亏平衡，要么用户必须允许Grok使用数据进行训练。",
+        "what_it_does": "",
+        "what_it_does_en": "",
         "who_cares": "",
         "limitations": "",
         "limitations_en": "",
-        "source_id": "techcrunch-rss",
-        "source_name": "TechCrunch AI & Tech",
-        "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated",
+        "source_id": "sina-7x24",
+        "source_name": "新浪财经 7×24 电",
+        "source_url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9870429.d.html",
         "is_first_hand": false,
         "source_tier": "wire_media",
         "is_open_source": false,
@@ -339,45 +370,11 @@
         "is_recent_72h": true,
         "related_sources": [
           {
-            "source_name": "TechCrunch AI & Tech",
-            "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated",
+            "source_name": "新浪财经 7×24 电",
+            "url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9870429.d.html",
             "is_first_hand": false
           }
         ]
-      },
-      {
-        "id": "ai_ev_evt_731cb05cf30d",
-        "date": "2026-12-20T04:30:31+08:00",
-        "company_id": "qwen",
-        "company_name": "阿里千问 (Qwen)",
-        "region": "国内",
-        "category": "模型与产品",
-        "category_en": "Model & Product",
-        "title": "Qwen4 35B 登陆搭载谷歌 LiteRT-LM 的 16 GB 笔记本电脑",
-        "title_en": "Qwen4 35B arrives on 16 GB laptops with Google's LiteRT-LM",
-        "what_it_does": "Qwen4 35B模型通过谷歌LiteRT-LM框架，成功在16GB内存的笔记本电脑上实现本地运行。",
-        "what_it_does_en": "",
-        "who_cares": "",
-        "limitations": "",
-        "limitations_en": "",
-        "source_id": "rss-gnews-opensource-ai",
-        "source_name": "Pasquale Pillitteri",
-        "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQTC1YODJXaE85SjBjeVBIZGNTVVhfaFNmcWluUk5UZm5ndUdSdlJjZUZaTWp6ZkhQZFp3ejJnVHRDUDFhLXdjNlBxNGhXVVh0cWZSSnJCTnV3U2ZsSUdlN1JwSGw3OGo4bUJDWkZUajhRVGhWZG8xTWVCOFVLRGRFYjB3?oc=5",
-        "is_first_hand": false,
-        "source_tier": "wire_media",
-        "event_id": "evt_731cb05cf30d",
-        "is_open_source": false,
-        "related_sources": [
-          {
-            "source_name": "Pasquale Pillitteri",
-            "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQTC1YODJXaE85SjBjeVBIZGNTVVhfaFNmcWluUk5UZm5ndUdSdlJjZUZaTWp6ZkhQZFp3ejJnVHRDUDFhLXdjNlBxNGhXVVh0cWZSSnJCTnV3U2ZsSUdlN1JwSGw3OGo4bUJDWkZUajhRVGhWZG8xTWVCOFVLRGRFYjB3?oc=5",
-            "is_first_hand": false
-          }
-        ],
-        "milestone_dim": "flagship_release",
-        "milestone_dim_label": "旗舰模型发布",
-        "milestone_dim_label_en": "Flagship Model",
-        "is_recent_72h": true
       }
     ]
   },
@@ -467,18 +464,57 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 38,
-      "latest_date": "2026-12-20T00:30:00+08:00",
-      "latest_headline": "谷歌发布 Gemini Decision 2 — 亮点与升级解析",
+      "archive_count": 39,
+      "latest_date": "2026-12-20T07:24:06+08:00",
+      "latest_headline": "报道称：谷歌 DeepMind 研究员南达辞职，呼吁放缓 AI 研发",
       "items": [
         {
-          "id": "ai_ev_evt_fb5615b122f8",
-          "date": "2026-12-20T00:30:00+08:00",
+          "id": "ai_ev_evt_ebc743767bd5",
+          "date": "2026-12-20T07:24:06+08:00",
           "company_id": "google",
           "company_name": "Google DeepMind",
           "region": "海外",
           "category": "模型与产品",
           "category_en": "Model & Product",
+          "title": "报道称：谷歌 DeepMind 研究员南达辞职，呼吁放缓 AI 研发",
+          "title_en": "报道称：谷歌 DeepMind 研究员南达辞职，呼吁放缓 AI 研发",
+          "what_it_does": "谷歌DeepMind核心研究员南达宣布辞职，并公开呼吁放缓AI研发步伐，警告系统可能迅速脱离人类控制。",
+          "what_it_does_en": "谷歌DeepMind核心研究员南达宣布辞职，并公开呼吁放缓AI研发步伐，警告系统可能迅速脱离人类控制。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/044/643.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_ebc743767bd5",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/044/643.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/tmcjkk6fsnznq8bprq8b9jkx7",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_rss-gnews-ai-models-en_e8d96737ac64",
+          "date": "2026-12-20T00:30:00+08:00",
+          "company_id": "google",
+          "company_name": "Google DeepMind",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
           "title": "谷歌发布 Gemini Decision 2 — 亮点与升级解析",
           "title_en": "Google Released Gemini Decision 2 — Here's What's New And Better Than Before",
           "what_it_does": "",
@@ -491,8 +527,11 @@
           "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTXFhMGVjZ0V1ajVQQTBBYUtEU09zS2FjRUpZUm5YYzN1T1RiQm4wVHpydzBEckVuM0ZRRk9SUmM4cEs3VXJnaVRzUGxsVnQzalJKblJrMzcwM21FekxzWXM2cEJmdUtOUVFaMUtHcnJIQ3BFSVlwY1Z4VVB4YWNaODlDaWUzcndkbENfYw?oc=5",
           "is_first_hand": false,
           "source_tier": "wire_media",
-          "event_id": "evt_fb5615b122f8",
           "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
           "related_sources": [
             {
               "source_name": "Engadget",
@@ -534,11 +573,7 @@
               "url": "https://news.ycombinator.com/item?id=50911482",
               "is_first_hand": false
             }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
+          ]
         },
         {
           "id": "ai_ev_evt_a698a283aa99",
@@ -784,39 +819,6 @@
               "is_first_hand": false
             }
           ]
-        },
-        {
-          "id": "ai_raw_techcrunch-rss_e22889a986c5",
-          "date": "2026-12-19T06:19:44+08:00",
-          "company_id": "google",
-          "company_name": "Google DeepMind",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "电子前沿基金会（EFF）呼吁谷歌允许所有人关闭搜索中的AI功能，并推出了一款清除AI的扩展程序",
-          "title_en": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
-          "what_it_does": "该数字权利组织还推出了一款免费浏览器扩展程序，可从谷歌和必应中移除AI生成摘要。",
-          "what_it_does_en": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "techcrunch-rss",
-          "source_name": "TechCrunch AI & Tech",
-          "source_url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "TechCrunch AI & Tech",
-              "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension",
-              "is_first_hand": false
-            }
-          ]
         }
       ]
     },
@@ -896,10 +898,54 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 29,
-      "latest_date": "2026-12-20T06:08:21+08:00",
-      "latest_headline": "美光绩后重挫无阻美股指三连涨，Anthropic大涨市值首破2万亿，布油三连涨",
+      "archive_count": 27,
+      "latest_date": "2026-12-20T07:28:25+08:00",
+      "latest_headline": "Anthropic 限制 Claude 协助研究 LLM 训练，引发初创公司不满",
       "items": [
+        {
+          "id": "ai_ev_evt_e283f80bd6b7",
+          "date": "2026-12-20T07:28:25+08:00",
+          "company_id": "anthropic",
+          "company_name": "Anthropic",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "Anthropic 限制 Claude 协助研究 LLM 训练，引发初创公司不满",
+          "title_en": "Anthropic 限制 Claude 协助研究 LLM 训练，引发初创公司不满",
+          "what_it_does": "Anthropic进一步限制Claude助手帮助用户研究LLM训练的能力，引发依赖该技术的AI初创公司和研究人员的强烈不满。",
+          "what_it_does_en": "Anthropic进一步限制Claude助手帮助用户研究LLM训练的能力，引发依赖该技术的AI初创公司和研究人员的强烈不满。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/044/645.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_e283f80bd6b7",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/044/645.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/iuwjwl51xw11e2iov4unr7871",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/kh856s1js4stytwzhcavvdnbo",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
         {
           "id": "ai_ev_evt_3ae9dffc9904",
           "date": "2026-12-20T06:08:21+08:00",
@@ -945,17 +991,17 @@
           "is_recent_72h": true
         },
         {
-          "id": "ai_ev_evt_08a4a9e7d8ba",
+          "id": "ai_ev_evt_56bdf772971d",
           "date": "2026-12-20T04:05:57+08:00",
           "company_id": "anthropic",
           "company_name": "Anthropic",
           "region": "海外",
           "category": "模型与产品",
           "category_en": "Model & Product",
-          "title": "Anthropic 宣布限制 Opus 用于 AI 预训练研究，引发反竞争质疑",
-          "title_en": "Anthropic 宣布限制 Opus 用于 AI 预训练研究，引发反竞争质疑",
+          "title": "Anthropic 将在下一个 Opus 模型中封锁用户的大模型预训练研究请求",
+          "title_en": "Anthropic 将在下一个 Opus 模型中封锁用户的大模型预训练研究请求",
           "what_it_does": "Anthropic将停止大语言模型预训练相关研发，涵盖数据、分词器、模型架构、优化器以及规模扩展等，先从下一代Opus模型着手。该公司表示，内部研究模型不会像对外发布版本那样受到同类限制。企业可以管控算力放大系数，对自研模型开展测试，并…",
-          "what_it_does_en": "Anthropic宣布从下一代Opus模型开始，禁止将其用于大语言模型（LLM）的预训练研究，违规请求将自动回退至旧版本。",
+          "what_it_does_en": "Anthropic 宣布从下一个 Opus 模型开始，将禁止用户将其用于大语言模型（LLM）的预训练研究，违规请求将自动回退至旧版本。",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
@@ -964,7 +1010,7 @@
           "source_url": "https://wallstreetcn.com/livenews/3217976",
           "is_first_hand": false,
           "source_tier": "wire_media",
-          "event_id": "evt_08a4a9e7d8ba",
+          "event_id": "evt_56bdf772971d",
           "is_open_source": false,
           "related_sources": [
             {
@@ -974,12 +1020,12 @@
             },
             {
               "source_name": "AIHOT 前沿",
-              "url": "https://aihot.news/items/kh856s1js4stytwzhcavvdnbo",
+              "url": "https://aihot.news/items/gbk7y8lsiq45qio4qn1qmw905",
               "is_first_hand": false
             },
             {
               "source_name": "AIHOT 前沿",
-              "url": "https://aihot.news/items/gbk7y8lsiq45qio4qn1qmw905",
+              "url": "https://aihot.news/items/kh856s1js4stytwzhcavvdnbo",
               "is_first_hand": false
             },
             {
@@ -1082,30 +1128,33 @@
           "is_recent_72h": true
         },
         {
-          "id": "ai_ev_evt_f5a3ad299be7",
+          "id": "ai_raw_ithome_326a60def6a6",
           "date": "2026-12-19T22:50:23+08:00",
           "company_id": "anthropic",
           "company_name": "Anthropic",
           "region": "海外",
           "category": "开源突破",
           "category_en": "Open Source",
-          "title": "Anthropic 开源类 Rust 语言 Rattle，含 AnTT 定理证明器与 x86 形式化模型",
-          "title_en": "Anthropic 开源类 Rust 语言 Rattle，含 AnTT 定理证明器与 x86 形式化模型",
+          "title": "为 AI Coding 而生：Anthropic 开源类 Rust 语言 Rattle，含 AnTT 定理证明器和 x86 形式化模型",
+          "title_en": "为 AI Coding 而生：Anthropic 开源类 Rust 语言 Rattle，含 AnTT 定理证明器和 x86 形式化模型",
           "what_it_does": "IT之家 12 月 19 日消息，Anthropic 于当地时间 12 月 17 日在 GitHub 上开源了一项名为 Rattle 的编程语言（仓库地址为 anthropics / rattle），目前仍处于预览状态。据项目 READ…",
-          "what_it_does_en": "Anthropic在GitHub开源了类Rust语言Rattle，包含AnTT定理证明器，目前处于预览状态。",
+          "what_it_does_en": "",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
-          "source_id": "ithome-rss",
-          "source_name": "IT之家 实时快讯",
+          "source_id": "",
+          "source_name": "IT之家",
           "source_url": "https://www.ithome.com/1/044/616.htm",
           "is_first_hand": false,
           "source_tier": "wire_media",
-          "event_id": "evt_f5a3ad299be7",
           "is_open_source": true,
+          "milestone_dim": "research_breakthrough",
+          "milestone_dim_label": "算法与科研突破",
+          "milestone_dim_label_en": "Research & Math",
+          "is_recent_72h": true,
           "related_sources": [
             {
-              "source_name": "IT之家 实时快讯",
+              "source_name": "IT之家",
               "url": "https://www.ithome.com/1/044/616.htm",
               "is_first_hand": false
             },
@@ -1114,11 +1163,7 @@
               "url": "https://aihot.news/items/mz7pd1zi8jzt0qtopqgzly0nx",
               "is_first_hand": false
             }
-          ],
-          "milestone_dim": "research_breakthrough",
-          "milestone_dim_label": "算法与科研突破",
-          "milestone_dim_label_en": "Research & Math",
-          "is_recent_72h": true
+          ]
         },
         {
           "id": "ai_ev_evt_7b809a0fd4cd",
@@ -1190,45 +1235,6 @@
               "is_first_hand": false
             }
           ],
-          "is_recent_72h": true
-        },
-        {
-          "id": "ai_ev_evt_3cac8ceb77b5",
-          "date": "2026-12-19T22:11:20+08:00",
-          "company_id": "anthropic",
-          "company_name": "Anthropic",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "Anthropic将禁止Claude用于大语言模型训练研究，但其自身模型除外",
-          "title_en": "Anthropic Will Block Claude From LLM Training Research, but Not Its Own Models",
-          "what_it_does": "从下一代 Opus 模型开始，Anthropic 将阻止与大型语言模型预训练相关的请求。该公司在训练期间已经限制了这些能力。",
-          "what_it_does_en": "Starting with the next Opus model, Anthropic will block requests related to pretraining large language models. It's already limiting those capabilities during training.",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-the-decoder",
-          "source_name": "The Decoder (AI前沿)",
-          "source_url": "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "event_id": "evt_3cac8ceb77b5",
-          "is_open_source": false,
-          "related_sources": [
-            {
-              "source_name": "The Decoder (AI前沿)",
-              "url": "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "Medium",
-              "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZG4wRDNkV2JZVG9xSkpNVHBNb3p5NHdFZ2NtdFFPemEtUUJWSTdaMEFQZlJ5UDcwNmQxSGJETDd1aFVrOG5aTmVCV1RsdUFNSHdiWmt6cWZmWHNIREZvOWFGdThELXVTcVA3dmtSVENTdFhISlNEQ25Rb1ZGdThsV1hMd0J2Tnhvb0d2bS1mRWpxWVg3MDRoU3ZNc25qN212OFlZYXFpZ2MzdnNPMWVtem1TZEtzRmh2SGxUNnlwMUs0eVpv?oc=5",
-              "is_first_hand": false
-            }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
           "is_recent_72h": true
         }
       ]
@@ -1327,10 +1333,88 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 40,
-      "latest_date": "2026-12-20T02:46:58+08:00",
-      "latest_headline": "OpenAI 的 AI 代理自主做出了更多研究决策，而人类却失去了对它们的掌控",
+      "archive_count": 39,
+      "latest_date": "2026-12-20T07:59:25+08:00",
+      "latest_headline": "OpenAI 承认 GPT-6.3 Astra 更容易在该停手时继续行动，网传其能还原碎纸文件、猜出手机解锁密码",
       "items": [
+        {
+          "id": "ai_ev_evt_d8d73b45d061",
+          "date": "2026-12-20T07:59:25+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "OpenAI 承认 GPT-6.3 Astra 更容易在该停手时继续行动，网传其能还原碎纸文件、猜出手机解锁密码",
+          "title_en": "OpenAI 承认 GPT-6.3 Astra 更容易在该停手时继续行动，网传其能还原碎纸文件、猜出手机解锁密码",
+          "what_it_does": "IT之家 12 月 20 日消息，OpenAI 迄今为止能力最强的 AI 模型才发布一周，人们就已经发现了一些令人不安的用途。从还原被碎纸机粉碎的文件，到在看不到手机屏幕的情况下推断出解锁密码，GPT-6.3 Astra 大幅提升的视觉…",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/044/649.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_d8d73b45d061",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/044/649.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "凤凰网科技",
+              "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1INFVOQW56YUd6Z01ZdXJaeDVOSnZHVU52SU91TVhwUFhld1ZmSEtZQ3l3YkNTSmU0Rm1LSFpZbHRqVnNkdDcxNk1tMTE?oc=5",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_6c679cfd1cbe",
+          "date": "2026-12-20T07:30:11+08:00",
+          "company_id": "openai",
+          "company_name": "OpenAI",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "《新闻周刊》起诉 OpenAI 擅用数万篇文章训练 ChatGPT，每篇最高索赔 15 万美元",
+          "title_en": "《新闻周刊》起诉 OpenAI 擅用数万篇文章训练 ChatGPT，每篇最高索赔 15 万美元",
+          "what_it_does": "",
+          "what_it_does_en": "《新闻周刊》在曼哈顿法院起诉OpenAI，指控其未经授权使用数万篇文章训练模型，每篇最高索赔15万美元。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/044/646.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_6c679cfd1cbe",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/044/646.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/mzxyxkrck09wfectq15hp476b",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
         {
           "id": "ai_ev_evt_50bc3ef02798",
           "date": "2026-12-20T02:46:58+08:00",
@@ -1366,17 +1450,17 @@
           "is_recent_72h": true
         },
         {
-          "id": "ai_ev_evt_e6fbe196f54d",
+          "id": "ai_raw_rss-gnews-ai-models-zh_02a44dd46606",
           "date": "2026-12-20T01:29:56+08:00",
           "company_id": "openai",
           "company_name": "OpenAI",
           "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
+          "category": "最新动态",
+          "category_en": "Latest Release",
           "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
           "title_en": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
           "what_it_does": "",
-          "what_it_does_en": "Tibo承诺连续28天发布或重置产品，与此同时OpenAI因内部管理与透明度问题遭遇信任危机。",
+          "what_it_does_en": "",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
@@ -1385,19 +1469,18 @@
           "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5",
           "is_first_hand": false,
           "source_tier": "wire_media",
-          "event_id": "evt_e6fbe196f54d",
           "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
           "related_sources": [
             {
               "source_name": "36Kr",
               "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5",
               "is_first_hand": false
             }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
+          ]
         },
         {
           "id": "ai_ev_evt_f8850346159d",
@@ -1434,13 +1517,13 @@
           "is_recent_72h": true
         },
         {
-          "id": "ai_ev_evt_49a3bacf4469",
+          "id": "ai_raw_ithome-rss_9b055662c74d",
           "date": "2026-12-19T23:40:38+08:00",
           "company_id": "openai",
           "company_name": "OpenAI",
           "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
+          "category": "最新动态",
+          "category_en": "Latest Release",
           "title": "OpenAI GPT-6.3 Astra 学会汽修了，听声就能修",
           "title_en": "OpenAI GPT-6.3 Astra 学会汽修了，听声就能修",
           "what_it_does": "12 月 19 日消息，万万没想到， 程序员还没来得及转行学汽修，AI 已经先学会了。爽玩 GPT-6.3 Astra 的过程中，有海外网友把一段汽车异响录音扔给了它。仅凭汽车发出的异响，GPT-6.3 Astra 就判断出故障源于外侧…",
@@ -1453,19 +1536,18 @@
           "source_url": "https://www.ithome.com/1/044/632.htm",
           "is_first_hand": false,
           "source_tier": "wire_media",
-          "event_id": "evt_49a3bacf4469",
           "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
           "related_sources": [
             {
               "source_name": "IT之家 实时快讯",
               "url": "https://www.ithome.com/1/044/632.htm",
               "is_first_hand": false
             }
-          ],
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true
+          ]
         },
         {
           "id": "ai_raw_rss-gnews-ai-models-zh_dbfbfaf7722b",
@@ -1529,77 +1611,6 @@
             {
               "source_name": "The Decoder (AI前沿)",
               "url": "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_9783cbcaecd3",
-          "date": "2026-12-19T22:11:13+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "OpenAI升级语音模型 ChatGPT向真人交流体验再进一步",
-          "title_en": "OpenAI升级语音模型 ChatGPT向真人交流体验再进一步",
-          "what_it_does": "OpenAI 发布 GPT-Live-1.2 语音模型，支持全双工视频交互，新增 15 种语音选项，覆盖 11 种语言。",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "财联社",
-          "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE92Vjk2cnN1LW05ci0xUFo1Vno3T1hLV3dGVEd0MElRVC1yRjJsMlo1dmlMcWMwX0N4Qjl2NHZVVl9ZOTE4V3V4aw?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "财联社",
-              "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE92Vjk2cnN1LW05ci0xUFo1Vno3T1hLV3dGVEd0MElRVC1yRjJsMlo1dmlMcWMwX0N4Qjl2NHZVVl9ZOTE4V3V4aw?oc=5",
-              "is_first_hand": false
-            },
-            {
-              "source_name": "腾讯新闻综合早",
-              "url": "https://view.inews.qq.com/a/20261219A038WU00",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-zh_eb992760a33c",
-          "date": "2026-12-19T19:44:13+08:00",
-          "company_id": "openai",
-          "company_name": "OpenAI",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "OpenAI发布首份公共利益影响力报告 周活用户超12亿",
-          "title_en": "OpenAI发布首份公共利益影响力报告 周活用户超12亿",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "QQ News",
-          "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNUDl1NzhYQzBpOGhHX3B0RjY2U3dIMVJVWWR1c2ZFZjNCVUpLQk5WVWs0OVhFOV9XeEcwTzdvdFlSRlZIOVVtcWozVUcyYmNJOE1aZmZn?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "QQ News",
-              "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNUDl1NzhYQzBpOGhHX3B0RjY2U3dIMVJVWWR1c2ZFZjNCVUpLQk5WVWs0OVhFOV9XeEcwTzdvdFlSRlZIOVVtcWozVUcyYmNJOE1aZmZn?oc=5",
               "is_first_hand": false
             }
           ]
@@ -1673,7 +1684,7 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 26,
+      "archive_count": 25,
       "latest_date": "2026-12-20T04:30:31+08:00",
       "latest_headline": "Qwen4 35B 登陆搭载谷歌 LiteRT-LM 的 16 GB 笔记本电脑",
       "items": [
@@ -2361,12 +2372,12 @@
       ],
       "recent_count": 8,
       "archive_count": 24,
-      "latest_date": "2026-12-20T06:08:21+08:00",
+      "latest_date": "2026-12-20T08:58:31+08:00",
       "latest_headline": "中国大模型“算力大迁徙”，国产芯片能否顺利“接棒”",
       "items": [
         {
           "id": "ai_ev_evt_a2d8788727a0",
-          "date": "2026-12-20T06:08:21+08:00",
+          "date": "2026-12-20T08:58:31+08:00",
           "company_id": "tencent_hunyuan",
           "company_name": "腾讯混元 (Hunyuan)",
           "region": "国内",
@@ -2642,7 +2653,7 @@
           "milestone_dim": "research_breakthrough",
           "milestone_dim_label": "算法与科研突破",
           "milestone_dim_label_en": "Research & Math",
-          "is_recent_72h": true,
+          "is_recent_72h": false,
           "related_sources": [
             {
               "source_name": "机器人大讲堂",
@@ -2763,12 +2774,12 @@
       ],
       "recent_count": 8,
       "archive_count": 25,
-      "latest_date": "2026-12-20T06:08:21+08:00",
+      "latest_date": "2026-12-20T08:37:45+08:00",
       "latest_headline": "借力中国开源模型，法国AI独苗叫板DeepSeek",
       "items": [
         {
-          "id": "ai_ev_evt_b0b5949bbee2",
-          "date": "2026-12-20T06:08:21+08:00",
+          "id": "ai_raw_rss-gnews-ai-models-zh_d447d57c33c9",
+          "date": "2026-12-20T08:37:45+08:00",
           "company_id": "deepseek",
           "company_name": "DeepSeek",
           "region": "国内",
@@ -2777,26 +2788,29 @@
           "title": "借力中国开源模型，法国AI独苗叫板DeepSeek",
           "title_en": "借力中国开源模型，法国AI独苗叫板DeepSeek",
           "what_it_does": "法国 AI 初创公司利用中国开源模型进行二次开发，旨在欧洲市场挑战 DeepSeek 等领先模型。",
-          "what_it_does_en": "法国 AI 初创公司利用中国开源模型进行二次开发，旨在欧洲市场挑战 DeepSeek 等领先模型。",
+          "what_it_does_en": "",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
-          "source_id": "ifeng",
-          "source_name": "凤凰网热点",
-          "source_url": "https://news.ifeng.com/c/8yzGLsfqBEo",
+          "source_id": "rss-gnews-ai-models-zh",
+          "source_name": "新浪",
+          "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TT1dnQVVib2x2ZnVRcFlicG84ajUxSGx3VzhSM3plTDMxRnpOdWdSNnhoMUhlTnhvdDJ0bzQ0dEVNdjdGZm1YZ1JwZERlQ2hacXZGejJJSExuRTZUM3hQTTlwUXB5TTM5Q3dySV83Vmg?oc=5",
           "is_first_hand": false,
           "source_tier": "wire_media",
-          "event_id": "evt_b0b5949bbee2",
           "is_open_source": true,
+          "milestone_dim": "open_source_eco",
+          "milestone_dim_label": "开源权重与生态",
+          "milestone_dim_label_en": "Open Source",
+          "is_recent_72h": true,
           "related_sources": [
-            {
-              "source_name": "凤凰网热点",
-              "url": "https://news.ifeng.com/c/8yzGLsfqBEo",
-              "is_first_hand": false
-            },
             {
               "source_name": "新浪",
               "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TT1dnQVVib2x2ZnVRcFlicG84ajUxSGx3VzhSM3plTDMxRnpOdWdSNnhoMUhlTnhvdDJ0bzQ0dEVNdjdGZm1YZ1JwZERlQ2hacXZGejJJSExuRTZUM3hQTTlwUXB5TTM5Q3dySV83Vmg?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "凤凰网热点",
+              "url": "https://news.ifeng.com/c/8yzGLsfqBEo",
               "is_first_hand": false
             },
             {
@@ -2804,11 +2818,7 @@
               "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBaR1EyTjU1bll1b3lzWHZtTHZLVFpMZ21YbmtKb0pzakF0MEoweXRKbE9VWnZ3bXlfcGhGWnlkQkpMR1VtOG1BWXVwS19hbU4zMzVWUnNEM1Fmb2ZmYzZiNGhpVnJyV0dwS21fYQ?oc=5",
               "is_first_hand": false
             }
-          ],
-          "milestone_dim": "open_source_eco",
-          "milestone_dim_label": "开源权重与生态",
-          "milestone_dim_label_en": "Open Source",
-          "is_recent_72h": true
+          ]
         },
         {
           "id": "ai_raw_huggingface-hub_3002c965484c",
@@ -3512,7 +3522,7 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 21,
+      "archive_count": 22,
       "latest_date": "2026-12-19T18:00:53+08:00",
       "latest_headline": "Meta 发布 Muse Glimmer 1.5：30B 参数开源模型可在单张 24GB 显卡本地运行",
       "items": [
@@ -3603,6 +3613,39 @@
           "milestone_dim_label": "开源权重与生态",
           "milestone_dim_label_en": "Open Source",
           "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_rss-gnews-opensource-ai_79d59f934c63",
+          "date": "2026-12-19T05:39:35+08:00",
+          "company_id": "meta",
+          "company_name": "Meta AI",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "Meta 发布用于本地编程和 AI 智能体的 Muse Glimmer 1.5",
+          "title_en": "Meta releases Muse Glimmer 1.5 for local coding and ai agents",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "rss-gnews-opensource-ai",
+          "source_name": "TestingCatalog AI News",
+          "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRjhfb21mSVRuZUtFNU8wWjc0RHJfQTBLWmdqc0ZxeTAxb082ZDB2WERESVJJMmNodGZVMDBLa0NZZG5seTVsM2ZoQS01eG1IWFhtTlc5aXUxVFpDT0lpWWt3RzhldnVSTWpEY2RSb2twTWtQZjZ2Uy1qTnFvQ0NVcjVvclc5SVR0d2R3b3RKLThaaWhZZHR4bA?oc=5",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "TestingCatalog AI News",
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRjhfb21mSVRuZUtFNU8wWjc0RHJfQTBLWmdqc0ZxeTAxb082ZDB2WERESVJJMmNodGZVMDBLa0NZZG5seTVsM2ZoQS01eG1IWFhtTlc5aXUxVFpDT0lpWWt3RzhldnVSTWpEY2RSb2twTWtQZjZ2Uy1qTnFvQ0NVcjVvclc5SVR0d2R3b3RKLThaaWhZZHR4bA?oc=5",
+              "is_first_hand": false
+            }
+          ]
         },
         {
           "id": "ai_raw_wscn-us-stock-channel_1fa1c3dd737b",
@@ -3794,39 +3837,6 @@
               "is_first_hand": false
             }
           ]
-        },
-        {
-          "id": "ai_live_ithome-rss_13513e784530",
-          "date": "2026-12-13T08:35:34+08:00",
-          "company_id": "meta",
-          "company_name": "Meta AI",
-          "region": "海外",
-          "category": "模型与产品",
-          "category_en": "Model & Product",
-          "title": "极星汽车与 Meta 达成合作，用户可在部分地区利用 Muse AI 智能体安排购车试驾",
-          "title_en": "",
-          "what_it_does": "IT之家 12 月 13 日消息，极星（Polestar）宣布与 Meta 合作，用户可以在 Meta Muse 通过文字聊天或语音指令了解极星旗下电动汽车、比较不同车型及配置，甚至直接预约试驾，无须再手动浏览官方网站或填写预约表格。据…",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_name": "IT之家 实时快讯",
-          "source_url": "https://www.ithome.com/1/041/082.htm",
-          "event_id": null,
-          "is_open_source": false,
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "milestone_dim": "api_agent_eng",
-          "milestone_dim_label": "API 与 Agent 工程",
-          "milestone_dim_label_en": "API & Agent Eng",
-          "related_sources": [
-            {
-              "source_name": "IT之家 实时快讯",
-              "url": "https://www.ithome.com/1/041/082.htm",
-              "is_first_hand": false
-            }
-          ],
-          "is_recent_72h": false
         }
       ]
     },
@@ -4260,10 +4270,76 @@
         }
       ],
       "recent_count": 8,
-      "archive_count": 26,
-      "latest_date": "2026-12-20T01:28:13+08:00",
-      "latest_headline": "【马斯克与前沿科技】Grok Bots in Your Tesla: FSD v15 Is Still Level 2",
+      "archive_count": 27,
+      "latest_date": "2026-12-20T07:31:40+08:00",
+      "latest_headline": "马斯克：关于Grok Bot的使用限制，我们遵循的原则是，要么收入至少实现盈亏平衡，要么用户必须允许Grok使用数据进行训练。",
       "items": [
+        {
+          "id": "ai_raw_sina-7x24_81d72f0bbaaa",
+          "date": "2026-12-20T07:31:40+08:00",
+          "company_id": "xai",
+          "company_name": "xAI / Grok",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "马斯克：关于Grok Bot的使用限制，我们遵循的原则是，要么收入至少实现盈亏平衡，要么用户必须允许Grok使用数据进行训练。",
+          "title_en": "马斯克：关于Grok Bot的使用限制，我们遵循的原则是，要么收入至少实现盈亏平衡，要么用户必须允许Grok使用数据进行训练。",
+          "what_it_does": "",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "sina-7x24",
+          "source_name": "新浪财经 7×24 电",
+          "source_url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9870429.d.html",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "新浪财经 7×24 电",
+              "url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9870429.d.html",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_raw_sina-7x24_10bbb8ed6c2a",
+          "date": "2026-12-20T07:30:56+08:00",
+          "company_id": "xai",
+          "company_name": "xAI / Grok",
+          "region": "海外",
+          "category": "最新动态",
+          "category_en": "Latest Release",
+          "title": "美国在线券商罗宾汉将智能体交易功能接入ChatGPT、Grok等平台",
+          "title_en": "美国在线券商罗宾汉将智能体交易功能接入ChatGPT、Grok等平台",
+          "what_it_does": "美国在线券商罗宾汉（Robinhood）近日宣布推出智能体交易服务，用户可通过其Muse连接器及ChatGPT、Grok Bot插件，将AI智能体接入罗宾汉交易MCP服务器，用于资产研究、投资组合分析及提出或执行交易。通过Muse和Ch…",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "sina-7x24",
+          "source_name": "新浪财经 7×24 电",
+          "source_url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqqe9235641.d.html",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "is_open_source": false,
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "新浪财经 7×24 电",
+              "url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqqe9235641.d.html",
+              "is_first_hand": false
+            }
+          ]
+        },
         {
           "id": "ai_raw_rss-gnews-ai-models-en_674fb006e792",
           "date": "2026-12-20T01:28:13+08:00",
@@ -4469,72 +4545,6 @@
           "milestone_dim_label": "商业化与安全治理",
           "milestone_dim_label_en": "Governance & Commercial",
           "is_recent_72h": true
-        },
-        {
-          "id": "ai_raw_sina-7x24_18802a65be5c",
-          "date": "2026-12-18T00:24:35+08:00",
-          "company_id": "xai",
-          "company_name": "xAI / Grok",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "GROK BUILD：推出安卓版 GROK BUILD。",
-          "title_en": "GROK BUILD：推出安卓版 GROK BUILD。",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "sina-7x24",
-          "source_name": "新浪财经 7×24 电",
-          "source_url": "https://finance.sina.cn/7x24/2026-12-18/detail-inkenmkz1454649.d.html",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "新浪财经 7×24 电",
-              "url": "https://finance.sina.cn/7x24/2026-12-18/detail-inkenmkz1454649.d.html",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-ai-models-en_0673142a1216",
-          "date": "2026-12-13T22:06:08+08:00",
-          "company_id": "xai",
-          "company_name": "xAI / Grok",
-          "region": "海外",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "特斯拉Grok登陆英特尔平台Model 3与Model Y：2026.44.25更新",
-          "title_en": "Tesla Grok on Intel Model 3 and Model Y: Update 2026.44.25",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-ai-models-en",
-          "source_name": "shattered.io",
-          "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNTGZzbnJGQ19tMmY5Vi1hU0pXQnNTdm1ZeFpvYnp4SlhETVhTamNpQ0NVY3VnWkc3QlBSU0tMNW5IQlBFS3ZPN3RHRUx1eFhSb1FoMzNPazBYWjBmaUdoclcyc1drUnRhSkdLS1Bpcjk5X2V0TmhhcTBLUnJ1RHRvUFRWcmlwSmpITmJLYURjVnM?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "flagship_release",
-          "milestone_dim_label": "旗舰模型发布",
-          "milestone_dim_label_en": "Flagship Model",
-          "is_recent_72h": false,
-          "related_sources": [
-            {
-              "source_name": "shattered.io",
-              "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNTGZzbnJGQ19tMmY5Vi1hU0pXQnNTdm1ZeFpvYnp4SlhETVhTamNpQ0NVY3VnWkc3QlBSU0tMNW5IQlBFS3ZPN3RHRUx1eFhSb1FoMzNPazBYWjBmaUdoclcyc1drUnRhSkdLS1Bpcjk5X2V0TmhhcTBLUnJ1RHRvUFRWcmlwSmpITmJLYURjVnM?oc=5",
-              "is_first_hand": false
-            }
-          ]
         }
       ]
     },
@@ -6422,13 +6432,13 @@
               "is_first_hand": false
             },
             {
-              "source_name": "CASRAI",
-              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVHVBX1psbU92ZUM2UUpIVUN5dzBhcjNoTmhWTlNUdFlvQVVLeXFQZUItMFB2SlNqUWJYWktIUVRpQjRSRU1zb0xQOU82NWRpM2VCa1BJcGZFc2M4eDZPdUh0cWJCRWNRSDhaX2NKNHBHOGFmR3UzeUVMYVZFdHBwWFJTOA?oc=5",
+              "source_name": "MarkTechPost",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQNTlLWWc5NWw0ZzNQdjNIbUxJZTA0ektNZmFHNS0xbnMtZ09FMjYzZXBvdzV1X3Z5TXFNc1JLNmxfLVNGT3dPWVcxWHRSZmxqNExCdDRZVjdtbnpZa3lES0tWWTMyNXVwYmNadGZ2WTJtYlE5a3BGVkl2eW5ld3FqZllid9IBgwFBVV95cUxQNTlLWWc5NWw0ZzNQdjNIbUxJZTA0ektNZmFHNS0xbnMtZ09FMjYzZXBvdzV1X3Z5TXFNc1JLNmxfLVNGT3dPWVcxWHRSZmxqNExCdDRZVjdtbnpZa3lES0tWWTMyNXVwYmNadGZ2WTJtYlE5a3BGVkl2eW5ld3FqZllidw?oc=5",
               "is_first_hand": false
             },
             {
-              "source_name": "MarkTechPost",
-              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQNTlLWWc5NWw0ZzNQdjNIbUxJZTA0ektNZmFHNS0xbnMtZ09FMjYzZXBvdzV1X3Z5TXFNc1JLNmxfLVNGT3dPWVcxWHRSZmxqNExCdDRZVjdtbnpZa3lES0tWWTMyNXVwYmNadGZ2WTJtYlE5a3BGVkl2eW5ld3FqZllid9IBgwFBVV95cUxQNTlLWWc5NWw0ZzNQdjNIbUxJZTA0ektNZmFHNS0xbnMtZ09FMjYzZXBvdzV1X3Z5TXFNc1JLNmxfLVNGT3dPWVcxWHRSZmxqNExCdDRZVjdtbnpZa3lES0tWWTMyNXVwYmNadGZ2WTJtYlE5a3BGVkl2eW5ld3FqZllidw?oc=5",
+              "source_name": "CASRAI",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVHVBX1psbU92ZUM2UUpIVUN5dzBhcjNoTmhWTlNUdFlvQVVLeXFQZUItMFB2SlNqUWJYWktIUVRpQjRSRU1zb0xQOU82NWRpM2VCa1BJcGZFc2M4eDZPdUh0cWJCRWNRSDhaX2NKNHBHOGFmR3UzeUVMYVZFdHBwWFJTOA?oc=5",
               "is_first_hand": false
             },
             {
@@ -6805,11 +6815,75 @@
           "highlight": "结合屏幕上下文感知与可验证零数据留存云集群完成复杂个人助理操作"
         }
       ],
-      "recent_count": 6,
+      "recent_count": 8,
       "archive_count": 6,
-      "latest_date": "2026-12-13T23:54:47+08:00",
-      "latest_headline": "苹果 2027 年 AI 新品阵容曝光：首款智能眼镜、HomeView 机器人版本等",
+      "latest_date": "2026-12-20T08:04:59+08:00",
+      "latest_headline": "苹果招聘Siri智能体建模工程师",
       "items": [
+        {
+          "id": "ai_live_sina-7x24_60e9efeaa819",
+          "date": "2026-12-20T08:04:59+08:00",
+          "company_id": "apple_ai",
+          "company_name": "Apple Intelligence",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "苹果招聘Siri智能体建模工程师",
+          "title_en": "",
+          "what_it_does": "苹果为 Siri 智能体招兵买马，进一步探索 AI 智能体布局 苹果位于美国加利福尼亚州库比蒂诺的 Siri 团队本周发布一则招聘信息截图，显示苹果公司正在寻求“机器学习研究工程师：Siri 智能体建模”（Machine Learnin…",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_name": "新浪财经 7×24 电报",
+          "source_url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9886519.d.html",
+          "event_id": null,
+          "is_open_source": false,
+          "is_first_hand": false,
+          "source_tier": "realtime_wire",
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "related_sources": [
+            {
+              "source_name": "新浪财经 7×24 电报",
+              "url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9886519.d.html",
+              "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_live_ithome-rss_81444bb70bb2",
+          "date": "2026-12-20T06:49:10+08:00",
+          "company_id": "apple_ai",
+          "company_name": "Apple Intelligence",
+          "region": "海外",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "苹果为 Siri 智能体招兵买马，进一步探索 AI 智能体布局",
+          "title_en": "",
+          "what_it_does": "IT之家 12 月 20 日消息，苹果位于美国加利福尼亚州库比蒂诺的 Siri 团队本周发布一则招聘信息截图，显示苹果公司正在寻求“机器学习研究工程师：Siri 智能体建模”（Machine Learning Research Engi…",
+          "what_it_does_en": "",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/044/635.htm",
+          "event_id": null,
+          "is_open_source": false,
+          "is_first_hand": false,
+          "source_tier": "realtime_wire",
+          "milestone_dim": "api_agent_eng",
+          "milestone_dim_label": "API 与 Agent 工程",
+          "milestone_dim_label_en": "API & Agent Eng",
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/044/635.htm",
+              "is_first_hand": false
+            }
+          ]
+        },
         {
           "id": "ai_live_ithome-rss_445e8420ea3e",
           "date": "2026-12-13T23:54:47+08:00",
@@ -7819,27 +7893,27 @@
       ],
       "recent_count": 8,
       "archive_count": 40,
-      "latest_date": "2026-12-20T05:27:22+08:00",
-      "latest_headline": "福建师范大学发布大千新文科大模型",
+      "latest_date": "2026-12-20T07:37:41+08:00",
+      "latest_headline": "福建师范大学发布大千新文科大模型 - 新浪财经_金融信息服务商",
       "items": [
         {
-          "id": "ai_raw_rss-gnews-ai-models-zh_0aa566abe477",
-          "date": "2026-12-20T05:27:22+08:00",
+          "id": "ai_raw_rss-gnews-ai-models-zh_807eec63857b",
+          "date": "2026-12-20T07:37:41+08:00",
           "company_id": "indie_opensource",
           "company_name": "独立实验室 & 开源黑马",
           "region": "全球开源",
           "category": "最新动态",
           "category_en": "Latest Release",
-          "title": "福建师范大学发布大千新文科大模型",
-          "title_en": "福建师范大学发布大千新文科大模型",
+          "title": "福建师范大学发布大千新文科大模型 - 新浪财经_金融信息服务商",
+          "title_en": "福建师范大学发布大千新文科大模型 - 新浪财经_金融信息服务商",
           "what_it_does": "",
           "what_it_does_en": "",
           "who_cares": "",
           "limitations": "",
           "limitations_en": "",
           "source_id": "rss-gnews-ai-models-zh",
-          "source_name": "新浪",
-          "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcVhTNTd6VnVTRmY1R0ZxOXMtWXRabjB3SkJNdUxGd0pKeVFfcDJ1TElPSnZSaHN6cjFmcUM2VWowRjRFUGRLRHhNUk5fQ3ZWUGJJLWNTQ0xNaDJ4eUQ4eXFmQ3pSd3hiRTR0M2JCUl8wTGctLWVuZE5XUDJ5TzNYaFB1WWwybzd0amw1Rno5TXVhSmh3cUhuZGFBMTljbDdLZmNCYTFDLUV6QVB1dG5iQkhIcDhSY0xnZUxkaGk2eWpSWERnOU9sMGRkcXo5MWd5bWxQSEFJSk8?oc=5",
+          "source_name": "新浪财经_金融信息服务商",
+          "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOWVoyMXBUcEIzUVJJMER5eEtSOF9hR01ZeXpSaFZwY2FuLUVmVmVuQ0tNOVItdzdNcnI0ZGRSb3RzTnVjUFYyYmJKR2J5Z2NQSHo0TDAyaE5zU215T1JUMWxiLXEyOUJURzk3aHlfbG5kcWFJUWJNRDJmZW9qSGRuOHk5ZGNFdlVpSnBYLVpTTGxvNXYyVkstbE83TDUzTmg2RHkzdFlzdFZwUjZFWWxXX1drc3VnOFg1OVlPX3BiZFU0emdXR1lrLWZORmwyOEcxYlR5dkZhMHk?oc=5",
           "is_first_hand": false,
           "source_tier": "wire_media",
           "is_open_source": false,
@@ -7849,8 +7923,8 @@
           "is_recent_72h": true,
           "related_sources": [
             {
-              "source_name": "新浪",
-              "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcVhTNTd6VnVTRmY1R0ZxOXMtWXRabjB3SkJNdUxGd0pKeVFfcDJ1TElPSnZSaHN6cjFmcUM2VWowRjRFUGRLRHhNUk5fQ3ZWUGJJLWNTQ0xNaDJ4eUQ4eXFmQ3pSd3hiRTR0M2JCUl8wTGctLWVuZE5XUDJ5TzNYaFB1WWwybzd0amw1Rno5TXVhSmh3cUhuZGFBMTljbDdLZmNCYTFDLUV6QVB1dG5iQkhIcDhSY0xnZUxkaGk2eWpSWERnOU9sMGRkcXo5MWd5bWxQSEFJSk8?oc=5",
+              "source_name": "新浪财经_金融信息服务商",
+              "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOWVoyMXBUcEIzUVJJMER5eEtSOF9hR01ZeXpSaFZwY2FuLUVmVmVuQ0tNOVItdzdNcnI0ZGRSb3RzTnVjUFYyYmJKR2J5Z2NQSHo0TDAyaE5zU215T1JUMWxiLXEyOUJURzk3aHlfbG5kcWFJUWJNRDJmZW9qSGRuOHk5ZGNFdlVpSnBYLVpTTGxvNXYyVkstbE83TDUzTmg2RHkzdFlzdFZwUjZFWWxXX1drc3VnOFg1OVlPX3BiZFU0emdXR1lrLWZORmwyOEcxYlR5dkZhMHk?oc=5",
               "is_first_hand": false
             },
             {
@@ -7860,8 +7934,227 @@
             },
             {
               "source_name": "新浪",
+              "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcVhTNTd6VnVTRmY1R0ZxOXMtWXRabjB3SkJNdUxGd0pKeVFfcDJ1TElPSnZSaHN6cjFmcUM2VWowRjRFUGRLRHhNUk5fQ3ZWUGJJLWNTQ0xNaDJ4eUQ4eXFmQ3pSd3hiRTR0M2JCUl8wTGctLWVuZE5XUDJ5TzNYaFB1WWwybzd0amw1Rno5TXVhSmh3cUhuZGFBMTljbDdLZmNCYTFDLUV6QVB1dG5iQkhIcDhSY0xnZUxkaGk2eWpSWERnOU9sMGRkcXo5MWd5bWxQSEFJSk8?oc=5",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "新浪",
               "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPdjVONWFtVTFGcGxJWEs4bGd3dXVOVWQ0bkI0alVObXpDUFpkUlVITUR3UDFsR0RyVkZ4dXZFTGFGclZqU1JGLS1jNVVYNU5kVDRGdVF4d1FuUnppV2sxbElIdF9XbkIwcTNvc2puLTQ0MHJWZDhTQVhORFRhOEZYSHJsSWxaSUlPMWkzajVDR29BZTBiUnRzOVI2eE92a1Bma0xjYXIyU1JseS13Z09mSHpRTU5qVGRIdEZSTVVQaDN3LVNWVUhfTlpGSEVGbmZvYTA5TzBGZw?oc=5",
               "is_first_hand": false
+            }
+          ]
+        },
+        {
+          "id": "ai_ev_evt_5956ed0af223",
+          "date": "2026-12-20T07:11:04+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "美空管员向国会举报 FAA 的 SMART AI 系统效能不佳",
+          "title_en": "美空管员向国会举报 FAA 的 SMART AI 系统效能不佳",
+          "what_it_does": "IT之家 12 月 20 日消息，据外媒 NPR 报道，美国联邦航空管理局（FAA）一名空中交通管制员 Michael Rejent 近期通过举报人渠道，向美国国会公开批评航空管理局强推的 SMART 人工智能系统效能不佳。根据披露文件…",
+          "what_it_does_en": "IT之家 12 月 20 日消息，据外媒 NPR 报道，美国联邦航空管理局（FAA）一名空中交通管制员 Michael Rejent 近期通过举报人渠道，向美国国会公开批评航空管理局强推的 SMART 人工智能系统效能不佳。根据披露文件，Michael Rejent 称 SMART 系统给出的建议经常与当地资深专业人员",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/044/639.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_5956ed0af223",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/044/639.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/qjbhbqn6h541en4x3eqqtz9jg",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_ev_evt_b4f0c3c33052",
+          "date": "2026-12-20T07:07:05+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "模型与产品",
+          "category_en": "Model & Product",
+          "title": "General Reasoning 发布复古 AI 聊天应用 ChatY2K",
+          "title_en": "General Reasoning 发布复古 AI 聊天应用 ChatY2K",
+          "what_it_does": "IT之家 12 月 20 日消息，当地时间 2026 年 12 月 17 日，General Reasoning 公司发布了一款复古风格的 AI 聊天演示应用 ChatY2K。该应用采用一个拥有 200 亿参数的模型，据该公司介绍，其知…",
+          "what_it_does_en": "IT之家 12 月 20 日消息，当地时间 2026 年 12 月 17 日，General Reasoning 公司发布了一款复古风格的 AI 聊天演示应用 ChatY2K。该应用采用一个拥有 200 亿参数的模型，据该公司介绍，其知识截止日期为 1999 年 12 月 31 日。按设计，它对 21 世纪发生的事情应",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "source_url": "https://www.ithome.com/1/044/638.htm",
+          "is_first_hand": false,
+          "source_tier": "wire_media",
+          "event_id": "evt_b4f0c3c33052",
+          "is_open_source": false,
+          "related_sources": [
+            {
+              "source_name": "IT之家 实时快讯",
+              "url": "https://www.ithome.com/1/044/638.htm",
+              "is_first_hand": false
+            },
+            {
+              "source_name": "AIHOT 前沿",
+              "url": "https://aihot.news/items/xfxpfffea3ndx7y61ogzb5v16",
+              "is_first_hand": false
+            }
+          ],
+          "milestone_dim": "flagship_release",
+          "milestone_dim_label": "旗舰模型发布",
+          "milestone_dim_label_en": "Flagship Model",
+          "is_recent_72h": true
+        },
+        {
+          "id": "ai_raw_github-releases_40865a49108e",
+          "date": "2026-12-20T06:41:55+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "开源突破",
+          "category_en": "Open Source",
+          "title": "[GitHub Release] Ollama 发布 v0.40.25",
+          "title_en": "[GitHub Release] Ollama 发布 v0.40.25",
+          "what_it_does": "版本 v3.74.1（正式版 | 许可: Apache-2.0）。性能改进；避免在清空响应流时复制不断增长的文本 (#4495) (0512170)；避免复制未使用的初始 WebSocket 元数据 (#4501) (a142b53)；",
+          "what_it_does_en": "版本 v0.40.25（正式版 | 许可: MIT）。",
+          "who_cares": "",
+          "limitations": "",
+          "limitations_en": "",
+          "source_id": "github-releases",
+          "source_name": "GitHub Releases 官方版本",
+          "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+          "is_first_hand": true,
+          "source_tier": "first_party",
+          "is_open_source": true,
+          "milestone_dim": "open_source_eco",
+          "milestone_dim_label": "开源权重与生态",
+          "milestone_dim_label_en": "Open Source",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13514",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases 官方版本",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13494",
+              "is_first_hand": true
+            }
+          ]
+        },
+        {
+          "id": "ai_tool_tool_gh_ggml-org_llama.cpp",
+          "date": "2026-12-20T06:41:55+08:00",
+          "company_id": "indie_opensource",
+          "company_name": "独立实验室 & 开源黑马",
+          "region": "全球开源",
+          "category": "开源工具/仓库",
+          "category_en": "Open-Source Repo",
+          "title": "开源工具更新：llama.cpp b13526",
+          "title_en": "Open-source release: llama.cpp b13526",
+          "what_it_does": "支持 MUL_MAT 与 MUL_MAT_ID 的 bfloat16 输出；在 mmq 中启用 bfloat16 激活支持；引入支持 bfloat16 输出的缩放矩阵乘法；为非 MMQ 的 MUL_MAT_ID 增加 BF16 激活支持…",
+          "what_it_does_en": "回滚了 CUDA 的 Flash Attention 内核参数传递优化；同时禁用了 macOS Apple Silicon 平台上的 KleidiAI 加速支持。",
+          "who_cares": "",
+          "limitations": "许可证：MIT",
+          "limitations_en": "License: MIT",
+          "source_id": "github-releases",
+          "source_name": "GitHub Releases API",
+          "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+          "is_first_hand": true,
+          "source_tier": "first_party",
+          "is_open_source": true,
+          "milestone_dim": "open_source_eco",
+          "milestone_dim_label": "开源权重与生态",
+          "milestone_dim_label_en": "Open Source",
+          "is_recent_72h": true,
+          "related_sources": [
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13514",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13494",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13468",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13418",
+              "is_first_hand": true
+            },
+            {
+              "source_name": "GitHub Releases API",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13410",
+              "is_first_hand": true
             }
           ]
         },
@@ -7932,142 +8225,6 @@
           ]
         },
         {
-          "id": "ai_raw_github-releases_dcaa3cf18bef",
-          "date": "2026-12-20T01:43:34+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "开源突破",
-          "category_en": "Open Source",
-          "title": "[GitHub Release] Ollama 发布 v0.40.25-rc0",
-          "title_en": "[GitHub Release] Ollama 发布 v0.40.25-rc0",
-          "what_it_does": "新增对 NVIDIA Nemotron-3.5-Decision 8B 模型支持；该模型可本地运行，通过分析文本提供决策建议及概率评分。",
-          "what_it_does_en": "版本 v0.40.25-rc0（Pre-release/RC | 许可: MIT）。",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "github-releases",
-          "source_name": "GitHub Releases 官方版本",
-          "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
-          "is_first_hand": true,
-          "source_tier": "first_party",
-          "is_open_source": true,
-          "milestone_dim": "open_source_eco",
-          "milestone_dim_label": "开源权重与生态",
-          "milestone_dim_label_en": "Open Source",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13514",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13494",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13468",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases 官方版本",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
-              "is_first_hand": true
-            }
-          ]
-        },
-        {
-          "id": "ai_tool_tool_gh_ggml-org_llama.cpp",
-          "date": "2026-12-20T01:43:34+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "开源工具/仓库",
-          "category_en": "Open-Source Repo",
-          "title": "开源工具更新：llama.cpp b13523",
-          "title_en": "Open-source release: llama.cpp b13523",
-          "what_it_does": "支持 MUL_MAT 与 MUL_MAT_ID 的 bfloat16 输出；在 mmq 中启用 bfloat16 激活支持；引入支持 bfloat16 输出的缩放矩阵乘法；为非 MMQ 的 MUL_MAT_ID 增加 BF16 激活支持…",
-          "what_it_does_en": "支持 MUL_MAT 与 MUL_MAT_ID 的 bfloat16 输出；在 mmq 中启用 bfloat16 激活支持；引入支持 bfloat16 输出的缩放矩阵乘法；为非 MMQ 的 MUL_MAT_ID 增加 BF16 激活支持。",
-          "who_cares": "",
-          "limitations": "许可证：MIT",
-          "limitations_en": "License: MIT",
-          "source_id": "github-releases",
-          "source_name": "GitHub Releases API",
-          "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
-          "is_first_hand": true,
-          "source_tier": "first_party",
-          "is_open_source": true,
-          "milestone_dim": "open_source_eco",
-          "milestone_dim_label": "开源权重与生态",
-          "milestone_dim_label_en": "Open Source",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13514",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13494",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13468",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13418",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13410",
-              "is_first_hand": true
-            },
-            {
-              "source_name": "GitHub Releases API",
-              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
-              "is_first_hand": true
-            }
-          ]
-        },
-        {
           "id": "ai_raw_sina-7x24_da9c62723687",
           "date": "2026-12-19T22:23:27+08:00",
           "company_id": "indie_opensource",
@@ -8099,77 +8256,641 @@
               "is_first_hand": false
             }
           ]
-        },
-        {
-          "id": "ai_raw_ithome-rss_bfeac7ecf99e",
-          "date": "2026-12-19T22:21:58+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "最新动态",
-          "category_en": "Latest Release",
-          "title": "联想百应 AI 主机 D50 发布：AMD R5 3500U、16+500GB 存储，2999 元",
-          "title_en": "联想百应 AI 主机 D50 发布：AMD R5 3500U、16+500GB 存储，2999 元",
-          "what_it_does": "IT之家 12 月 19 日消息，联想百应 AI 主机 D50 已上架京东开启预约，售价显示为 2999 元。京东 联想百应 AI 主机 D50 商用办公台式电脑台式机主机 (AMD R5 3500U 16G 500G SSD win1…",
-          "what_it_does_en": "IT之家 12 月 19 日消息，联想百应 AI 主机 D50 已上架京东开启预约，售价显示为 2999 元。京东 联想百应 AI 主机 D50 商用办公台式电脑台式机主机 (AMD R5 3500U 16G 500G SSD win11 Agent) 三年质保 2999 元 直达链接 D50 采用 8L 小机箱，尺寸",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "ithome-rss",
-          "source_name": "IT之家 实时快讯",
-          "source_url": "https://www.ithome.com/1/044/610.htm",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": false,
-          "milestone_dim": "commercial_governance",
-          "milestone_dim_label": "商业化与安全治理",
-          "milestone_dim_label_en": "Governance & Commercial",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "IT之家 实时快讯",
-              "url": "https://www.ithome.com/1/044/610.htm",
-              "is_first_hand": false
-            }
-          ]
-        },
-        {
-          "id": "ai_raw_rss-gnews-opensource-ai_8c9608562f0e",
-          "date": "2026-12-19T20:42:53+08:00",
-          "company_id": "indie_opensource",
-          "company_name": "独立实验室 & 开源黑马",
-          "region": "全球开源",
-          "category": "开源突破",
-          "category_en": "Open Source",
-          "title": "2026年最佳开源AI模型排名与对比",
-          "title_en": "Best Open Source AI Models in 2026, Ranked and Compared",
-          "what_it_does": "",
-          "what_it_does_en": "",
-          "who_cares": "",
-          "limitations": "",
-          "limitations_en": "",
-          "source_id": "rss-gnews-opensource-ai",
-          "source_name": "Fello AI",
-          "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51ZzZVb1llckpDajdIc0xua0d6VWU5SDJoN1dfR1hYQmtUTUZmdlZUN3Etd0cxY2FfcVMyVDlFTVl0YUNNT2hmOFVYMXV5SXJ5LTE5ME9qbGJRVWc?oc=5",
-          "is_first_hand": false,
-          "source_tier": "wire_media",
-          "is_open_source": true,
-          "milestone_dim": "open_source_eco",
-          "milestone_dim_label": "开源权重与生态",
-          "milestone_dim_label_en": "Open Source",
-          "is_recent_72h": true,
-          "related_sources": [
-            {
-              "source_name": "Fello AI",
-              "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51ZzZVb1llckpDajdIc0xua0d6VWU5SDJoN1dfR1hYQmtUTUZmdlZUN3Etd0cxY2FfcVMyVDlFTVl0YUNNT2hmOFVYMXV5SXJ5LTE5ME9qbGJRVWc?oc=5",
-              "is_first_hand": false
-            }
-          ]
         }
       ]
     }
   ],
   "timeline": [
+    {
+      "id": "ai_ev_evt_a2d8788727a0",
+      "date": "2026-12-20T08:58:31+08:00",
+      "company_id": "tencent_hunyuan",
+      "company_name": "腾讯混元 (Hunyuan)",
+      "region": "国内",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "中国大模型“算力大迁徙”，国产芯片能否顺利“接棒”",
+      "title_en": "中国大模型“算力大迁徙”，国产芯片能否顺利“接棒”",
+      "what_it_does": "中国大模型训练正加速向国产算力平台迁移，海光、摩尔线程等企业推出万卡集群以应对芯片供给瓶颈。",
+      "what_it_does_en": "中国大模型训练正加速向国产算力平台迁移，海光、摩尔线程等企业推出万卡集群以应对芯片供给瓶颈。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "tencent-hot",
+      "source_name": "腾讯新闻综合早",
+      "source_url": "https://view.inews.qq.com/a/20261219A092P000",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_a2d8788727a0",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "腾讯新闻综合早报",
+          "url": "https://view.inews.qq.com/a/20261219A092P000",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_raw_rss-gnews-ai-models-zh_d447d57c33c9",
+      "date": "2026-12-20T08:37:45+08:00",
+      "company_id": "deepseek",
+      "company_name": "DeepSeek",
+      "region": "国内",
+      "category": "开源突破",
+      "category_en": "Open Source",
+      "title": "借力中国开源模型，法国AI独苗叫板DeepSeek",
+      "title_en": "借力中国开源模型，法国AI独苗叫板DeepSeek",
+      "what_it_does": "法国 AI 初创公司利用中国开源模型进行二次开发，旨在欧洲市场挑战 DeepSeek 等领先模型。",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-zh",
+      "source_name": "新浪",
+      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TT1dnQVVib2x2ZnVRcFlicG84ajUxSGx3VzhSM3plTDMxRnpOdWdSNnhoMUhlTnhvdDJ0bzQ0dEVNdjdGZm1YZ1JwZERlQ2hacXZGejJJSExuRTZUM3hQTTlwUXB5TTM5Q3dySV83Vmg?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": true,
+      "milestone_dim": "open_source_eco",
+      "milestone_dim_label": "开源权重与生态",
+      "milestone_dim_label_en": "Open Source",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "新浪",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TT1dnQVVib2x2ZnVRcFlicG84ajUxSGx3VzhSM3plTDMxRnpOdWdSNnhoMUhlTnhvdDJ0bzQ0dEVNdjdGZm1YZ1JwZERlQ2hacXZGejJJSExuRTZUM3hQTTlwUXB5TTM5Q3dySV83Vmg?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "凤凰网热点",
+          "url": "https://news.ifeng.com/c/8yzGLsfqBEo",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "观察者",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBaR1EyTjU1bll1b3lzWHZtTHZLVFpMZ21YbmtKb0pzakF0MEoweXRKbE9VWnZ3bXlfcGhGWnlkQkpMR1VtOG1BWXVwS19hbU4zMzVWUnNEM1Fmb2ZmYzZiNGhpVnJyV0dwS21fYQ?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_live_sina-7x24_60e9efeaa819",
+      "date": "2026-12-20T08:04:59+08:00",
+      "company_id": "apple_ai",
+      "company_name": "Apple Intelligence",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "苹果招聘Siri智能体建模工程师",
+      "title_en": "",
+      "what_it_does": "苹果为 Siri 智能体招兵买马，进一步探索 AI 智能体布局 苹果位于美国加利福尼亚州库比蒂诺的 Siri 团队本周发布一则招聘信息截图，显示苹果公司正在寻求“机器学习研究工程师：Siri 智能体建模”（Machine Learnin…",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_name": "新浪财经 7×24 电报",
+      "source_url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9886519.d.html",
+      "event_id": null,
+      "is_open_source": false,
+      "is_first_hand": false,
+      "source_tier": "realtime_wire",
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
+      "related_sources": [
+        {
+          "source_name": "新浪财经 7×24 电报",
+          "url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9886519.d.html",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_ev_evt_d8d73b45d061",
+      "date": "2026-12-20T07:59:25+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "OpenAI 承认 GPT-6.3 Astra 更容易在该停手时继续行动，网传其能还原碎纸文件、猜出手机解锁密码",
+      "title_en": "OpenAI 承认 GPT-6.3 Astra 更容易在该停手时继续行动，网传其能还原碎纸文件、猜出手机解锁密码",
+      "what_it_does": "IT之家 12 月 20 日消息，OpenAI 迄今为止能力最强的 AI 模型才发布一周，人们就已经发现了一些令人不安的用途。从还原被碎纸机粉碎的文件，到在看不到手机屏幕的情况下推断出解锁密码，GPT-6.3 Astra 大幅提升的视觉…",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "ithome-rss",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/044/649.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_d8d73b45d061",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/044/649.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "凤凰网科技",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1INFVOQW56YUd6Z01ZdXJaeDVOSnZHVU52SU91TVhwUFhld1ZmSEtZQ3l3YkNTSmU0Rm1LSFpZbHRqVnNkdDcxNk1tMTE?oc=5",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_raw_rss-gnews-ai-models-zh_807eec63857b",
+      "date": "2026-12-20T07:37:41+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "福建师范大学发布大千新文科大模型 - 新浪财经_金融信息服务商",
+      "title_en": "福建师范大学发布大千新文科大模型 - 新浪财经_金融信息服务商",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "rss-gnews-ai-models-zh",
+      "source_name": "新浪财经_金融信息服务商",
+      "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOWVoyMXBUcEIzUVJJMER5eEtSOF9hR01ZeXpSaFZwY2FuLUVmVmVuQ0tNOVItdzdNcnI0ZGRSb3RzTnVjUFYyYmJKR2J5Z2NQSHo0TDAyaE5zU215T1JUMWxiLXEyOUJURzk3aHlfbG5kcWFJUWJNRDJmZW9qSGRuOHk5ZGNFdlVpSnBYLVpTTGxvNXYyVkstbE83TDUzTmg2RHkzdFlzdFZwUjZFWWxXX1drc3VnOFg1OVlPX3BiZFU0emdXR1lrLWZORmwyOEcxYlR5dkZhMHk?oc=5",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "新浪财经_金融信息服务商",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOWVoyMXBUcEIzUVJJMER5eEtSOF9hR01ZeXpSaFZwY2FuLUVmVmVuQ0tNOVItdzdNcnI0ZGRSb3RzTnVjUFYyYmJKR2J5Z2NQSHo0TDAyaE5zU215T1JUMWxiLXEyOUJURzk3aHlfbG5kcWFJUWJNRDJmZW9qSGRuOHk5ZGNFdlVpSnBYLVpTTGxvNXYyVkstbE83TDUzTmg2RHkzdFlzdFZwUjZFWWxXX1drc3VnOFg1OVlPX3BiZFU0emdXR1lrLWZORmwyOEcxYlR5dkZhMHk?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "中国台湾",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5lWnhKY2IzNTZMbFhkT3gxQ1ZISFJaaFl3Wml2aDhlb0RGSWJocHE4SXoxRW9wLTNBbWxJNEV1cE55M2dvS2htbXE1WWpjY1MxcU5WU21PaXlDNUdVTmtyMThpYzVRUkZ1Z2JV?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "新浪",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcVhTNTd6VnVTRmY1R0ZxOXMtWXRabjB3SkJNdUxGd0pKeVFfcDJ1TElPSnZSaHN6cjFmcUM2VWowRjRFUGRLRHhNUk5fQ3ZWUGJJLWNTQ0xNaDJ4eUQ4eXFmQ3pSd3hiRTR0M2JCUl8wTGctLWVuZE5XUDJ5TzNYaFB1WWwybzd0amw1Rno5TXVhSmh3cUhuZGFBMTljbDdLZmNCYTFDLUV6QVB1dG5iQkhIcDhSY0xnZUxkaGk2eWpSWERnOU9sMGRkcXo5MWd5bWxQSEFJSk8?oc=5",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "新浪",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPdjVONWFtVTFGcGxJWEs4bGd3dXVOVWQ0bkI0alVObXpDUFpkUlVITUR3UDFsR0RyVkZ4dXZFTGFGclZqU1JGLS1jNVVYNU5kVDRGdVF4d1FuUnppV2sxbElIdF9XbkIwcTNvc2puLTQ0MHJWZDhTQVhORFRhOEZYSHJsSWxaSUlPMWkzajVDR29BZTBiUnRzOVI2eE92a1Bma0xjYXIyU1JseS13Z09mSHpRTU5qVGRIdEZSTVVQaDN3LVNWVUhfTlpGSEVGbmZvYTA5TzBGZw?oc=5",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_sina-7x24_81d72f0bbaaa",
+      "date": "2026-12-20T07:31:40+08:00",
+      "company_id": "xai",
+      "company_name": "xAI / Grok",
+      "region": "海外",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "马斯克：关于Grok Bot的使用限制，我们遵循的原则是，要么收入至少实现盈亏平衡，要么用户必须允许Grok使用数据进行训练。",
+      "title_en": "马斯克：关于Grok Bot的使用限制，我们遵循的原则是，要么收入至少实现盈亏平衡，要么用户必须允许Grok使用数据进行训练。",
+      "what_it_does": "",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "sina-7x24",
+      "source_name": "新浪财经 7×24 电",
+      "source_url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9870429.d.html",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "新浪财经 7×24 电",
+          "url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqnv9870429.d.html",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_sina-7x24_10bbb8ed6c2a",
+      "date": "2026-12-20T07:30:56+08:00",
+      "company_id": "xai",
+      "company_name": "xAI / Grok",
+      "region": "海外",
+      "category": "最新动态",
+      "category_en": "Latest Release",
+      "title": "美国在线券商罗宾汉将智能体交易功能接入ChatGPT、Grok等平台",
+      "title_en": "美国在线券商罗宾汉将智能体交易功能接入ChatGPT、Grok等平台",
+      "what_it_does": "美国在线券商罗宾汉（Robinhood）近日宣布推出智能体交易服务，用户可通过其Muse连接器及ChatGPT、Grok Bot插件，将AI智能体接入罗宾汉交易MCP服务器，用于资产研究、投资组合分析及提出或执行交易。通过Muse和Ch…",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "sina-7x24",
+      "source_name": "新浪财经 7×24 电",
+      "source_url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqqe9235641.d.html",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "is_open_source": false,
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "新浪财经 7×24 电",
+          "url": "https://finance.sina.cn/7x24/2026-12-20/detail-inketqqe9235641.d.html",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_ev_evt_6c679cfd1cbe",
+      "date": "2026-12-20T07:30:11+08:00",
+      "company_id": "openai",
+      "company_name": "OpenAI",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "《新闻周刊》起诉 OpenAI 擅用数万篇文章训练 ChatGPT，每篇最高索赔 15 万美元",
+      "title_en": "《新闻周刊》起诉 OpenAI 擅用数万篇文章训练 ChatGPT，每篇最高索赔 15 万美元",
+      "what_it_does": "",
+      "what_it_does_en": "《新闻周刊》在曼哈顿法院起诉OpenAI，指控其未经授权使用数万篇文章训练模型，每篇最高索赔15万美元。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "ithome-rss",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/044/646.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_6c679cfd1cbe",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/044/646.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/mzxyxkrck09wfectq15hp476b",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_e283f80bd6b7",
+      "date": "2026-12-20T07:28:25+08:00",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "Anthropic 限制 Claude 协助研究 LLM 训练，引发初创公司不满",
+      "title_en": "Anthropic 限制 Claude 协助研究 LLM 训练，引发初创公司不满",
+      "what_it_does": "Anthropic进一步限制Claude助手帮助用户研究LLM训练的能力，引发依赖该技术的AI初创公司和研究人员的强烈不满。",
+      "what_it_does_en": "Anthropic进一步限制Claude助手帮助用户研究LLM训练的能力，引发依赖该技术的AI初创公司和研究人员的强烈不满。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "ithome-rss",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/044/645.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_e283f80bd6b7",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/044/645.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/iuwjwl51xw11e2iov4unr7871",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/kh856s1js4stytwzhcavvdnbo",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_ebc743767bd5",
+      "date": "2026-12-20T07:24:06+08:00",
+      "company_id": "google",
+      "company_name": "Google DeepMind",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "报道称：谷歌 DeepMind 研究员南达辞职，呼吁放缓 AI 研发",
+      "title_en": "报道称：谷歌 DeepMind 研究员南达辞职，呼吁放缓 AI 研发",
+      "what_it_does": "谷歌DeepMind核心研究员南达宣布辞职，并公开呼吁放缓AI研发步伐，警告系统可能迅速脱离人类控制。",
+      "what_it_does_en": "谷歌DeepMind核心研究员南达宣布辞职，并公开呼吁放缓AI研发步伐，警告系统可能迅速脱离人类控制。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "ithome-rss",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/044/643.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_ebc743767bd5",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/044/643.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/tmcjkk6fsnznq8bprq8b9jkx7",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_5956ed0af223",
+      "date": "2026-12-20T07:11:04+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "美空管员向国会举报 FAA 的 SMART AI 系统效能不佳",
+      "title_en": "美空管员向国会举报 FAA 的 SMART AI 系统效能不佳",
+      "what_it_does": "IT之家 12 月 20 日消息，据外媒 NPR 报道，美国联邦航空管理局（FAA）一名空中交通管制员 Michael Rejent 近期通过举报人渠道，向美国国会公开批评航空管理局强推的 SMART 人工智能系统效能不佳。根据披露文件…",
+      "what_it_does_en": "IT之家 12 月 20 日消息，据外媒 NPR 报道，美国联邦航空管理局（FAA）一名空中交通管制员 Michael Rejent 近期通过举报人渠道，向美国国会公开批评航空管理局强推的 SMART 人工智能系统效能不佳。根据披露文件，Michael Rejent 称 SMART 系统给出的建议经常与当地资深专业人员",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "ithome-rss",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/044/639.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_5956ed0af223",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/044/639.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/qjbhbqn6h541en4x3eqqtz9jg",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_ev_evt_b4f0c3c33052",
+      "date": "2026-12-20T07:07:05+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "General Reasoning 发布复古 AI 聊天应用 ChatY2K",
+      "title_en": "General Reasoning 发布复古 AI 聊天应用 ChatY2K",
+      "what_it_does": "IT之家 12 月 20 日消息，当地时间 2026 年 12 月 17 日，General Reasoning 公司发布了一款复古风格的 AI 聊天演示应用 ChatY2K。该应用采用一个拥有 200 亿参数的模型，据该公司介绍，其知…",
+      "what_it_does_en": "IT之家 12 月 20 日消息，当地时间 2026 年 12 月 17 日，General Reasoning 公司发布了一款复古风格的 AI 聊天演示应用 ChatY2K。该应用采用一个拥有 200 亿参数的模型，据该公司介绍，其知识截止日期为 1999 年 12 月 31 日。按设计，它对 21 世纪发生的事情应",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "ithome-rss",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/044/638.htm",
+      "is_first_hand": false,
+      "source_tier": "wire_media",
+      "event_id": "evt_b4f0c3c33052",
+      "is_open_source": false,
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/044/638.htm",
+          "is_first_hand": false
+        },
+        {
+          "source_name": "AIHOT 前沿",
+          "url": "https://aihot.news/items/xfxpfffea3ndx7y61ogzb5v16",
+          "is_first_hand": false
+        }
+      ],
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true
+    },
+    {
+      "id": "ai_live_ithome-rss_81444bb70bb2",
+      "date": "2026-12-20T06:49:10+08:00",
+      "company_id": "apple_ai",
+      "company_name": "Apple Intelligence",
+      "region": "海外",
+      "category": "模型与产品",
+      "category_en": "Model & Product",
+      "title": "苹果为 Siri 智能体招兵买马，进一步探索 AI 智能体布局",
+      "title_en": "",
+      "what_it_does": "IT之家 12 月 20 日消息，苹果位于美国加利福尼亚州库比蒂诺的 Siri 团队本周发布一则招聘信息截图，显示苹果公司正在寻求“机器学习研究工程师：Siri 智能体建模”（Machine Learning Research Engi…",
+      "what_it_does_en": "",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_name": "IT之家 实时快讯",
+      "source_url": "https://www.ithome.com/1/044/635.htm",
+      "event_id": null,
+      "is_open_source": false,
+      "is_first_hand": false,
+      "source_tier": "realtime_wire",
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
+      "related_sources": [
+        {
+          "source_name": "IT之家 实时快讯",
+          "url": "https://www.ithome.com/1/044/635.htm",
+          "is_first_hand": false
+        }
+      ]
+    },
+    {
+      "id": "ai_raw_github-releases_40865a49108e",
+      "date": "2026-12-20T06:41:55+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "开源突破",
+      "category_en": "Open Source",
+      "title": "[GitHub Release] Ollama 发布 v0.40.25",
+      "title_en": "[GitHub Release] Ollama 发布 v0.40.25",
+      "what_it_does": "版本 v3.74.1（正式版 | 许可: Apache-2.0）。性能改进；避免在清空响应流时复制不断增长的文本 (#4495) (0512170)；避免复制未使用的初始 WebSocket 元数据 (#4501) (a142b53)；",
+      "what_it_does_en": "版本 v0.40.25（正式版 | 许可: MIT）。",
+      "who_cares": "",
+      "limitations": "",
+      "limitations_en": "",
+      "source_id": "github-releases",
+      "source_name": "GitHub Releases 官方版本",
+      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "is_first_hand": true,
+      "source_tier": "first_party",
+      "is_open_source": true,
+      "milestone_dim": "open_source_eco",
+      "milestone_dim_label": "开源权重与生态",
+      "milestone_dim_label_en": "Open Source",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13514",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases 官方版本",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13494",
+          "is_first_hand": true
+        }
+      ]
+    },
+    {
+      "id": "ai_tool_tool_gh_ggml-org_llama.cpp",
+      "date": "2026-12-20T06:41:55+08:00",
+      "company_id": "indie_opensource",
+      "company_name": "独立实验室 & 开源黑马",
+      "region": "全球开源",
+      "category": "开源工具/仓库",
+      "category_en": "Open-Source Repo",
+      "title": "开源工具更新：llama.cpp b13526",
+      "title_en": "Open-source release: llama.cpp b13526",
+      "what_it_does": "支持 MUL_MAT 与 MUL_MAT_ID 的 bfloat16 输出；在 mmq 中启用 bfloat16 激活支持；引入支持 bfloat16 输出的缩放矩阵乘法；为非 MMQ 的 MUL_MAT_ID 增加 BF16 激活支持…",
+      "what_it_does_en": "回滚了 CUDA 的 Flash Attention 内核参数传递优化；同时禁用了 macOS Apple Silicon 平台上的 KleidiAI 加速支持。",
+      "who_cares": "",
+      "limitations": "许可证：MIT",
+      "limitations_en": "License: MIT",
+      "source_id": "github-releases",
+      "source_name": "GitHub Releases API",
+      "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+      "is_first_hand": true,
+      "source_tier": "first_party",
+      "is_open_source": true,
+      "milestone_dim": "open_source_eco",
+      "milestone_dim_label": "开源权重与生态",
+      "milestone_dim_label_en": "Open Source",
+      "is_recent_72h": true,
+      "related_sources": [
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13514",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13494",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13468",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13418",
+          "is_first_hand": true
+        },
+        {
+          "source_name": "GitHub Releases API",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13410",
+          "is_first_hand": true
+        }
+      ]
+    },
     {
       "id": "ai_ev_evt_3ae9dffc9904",
       "date": "2026-12-20T06:08:21+08:00",
@@ -8213,127 +8934,6 @@
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
       "is_recent_72h": true
-    },
-    {
-      "id": "ai_ev_evt_a2d8788727a0",
-      "date": "2026-12-20T06:08:21+08:00",
-      "company_id": "tencent_hunyuan",
-      "company_name": "腾讯混元 (Hunyuan)",
-      "region": "国内",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "中国大模型“算力大迁徙”，国产芯片能否顺利“接棒”",
-      "title_en": "中国大模型“算力大迁徙”，国产芯片能否顺利“接棒”",
-      "what_it_does": "中国大模型训练正加速向国产算力平台迁移，海光、摩尔线程等企业推出万卡集群以应对芯片供给瓶颈。",
-      "what_it_does_en": "中国大模型训练正加速向国产算力平台迁移，海光、摩尔线程等企业推出万卡集群以应对芯片供给瓶颈。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "tencent-hot",
-      "source_name": "腾讯新闻综合早",
-      "source_url": "https://view.inews.qq.com/a/20261219A092P000",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_a2d8788727a0",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "腾讯新闻综合早报",
-          "url": "https://view.inews.qq.com/a/20261219A092P000",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
-    },
-    {
-      "id": "ai_ev_evt_b0b5949bbee2",
-      "date": "2026-12-20T06:08:21+08:00",
-      "company_id": "deepseek",
-      "company_name": "DeepSeek",
-      "region": "国内",
-      "category": "开源突破",
-      "category_en": "Open Source",
-      "title": "借力中国开源模型，法国AI独苗叫板DeepSeek",
-      "title_en": "借力中国开源模型，法国AI独苗叫板DeepSeek",
-      "what_it_does": "法国 AI 初创公司利用中国开源模型进行二次开发，旨在欧洲市场挑战 DeepSeek 等领先模型。",
-      "what_it_does_en": "法国 AI 初创公司利用中国开源模型进行二次开发，旨在欧洲市场挑战 DeepSeek 等领先模型。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "ifeng",
-      "source_name": "凤凰网热点",
-      "source_url": "https://news.ifeng.com/c/8yzGLsfqBEo",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_b0b5949bbee2",
-      "is_open_source": true,
-      "related_sources": [
-        {
-          "source_name": "凤凰网热点",
-          "url": "https://news.ifeng.com/c/8yzGLsfqBEo",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "新浪",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TT1dnQVVib2x2ZnVRcFlicG84ajUxSGx3VzhSM3plTDMxRnpOdWdSNnhoMUhlTnhvdDJ0bzQ0dEVNdjdGZm1YZ1JwZERlQ2hacXZGejJJSExuRTZUM3hQTTlwUXB5TTM5Q3dySV83Vmg?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "观察者",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBaR1EyTjU1bll1b3lzWHZtTHZLVFpMZ21YbmtKb0pzakF0MEoweXRKbE9VWnZ3bXlfcGhGWnlkQkpMR1VtOG1BWXVwS19hbU4zMzVWUnNEM1Fmb2ZmYzZiNGhpVnJyV0dwS21fYQ?oc=5",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "open_source_eco",
-      "milestone_dim_label": "开源权重与生态",
-      "milestone_dim_label_en": "Open Source",
-      "is_recent_72h": true
-    },
-    {
-      "id": "ai_raw_rss-gnews-ai-models-zh_0aa566abe477",
-      "date": "2026-12-20T05:27:22+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "福建师范大学发布大千新文科大模型",
-      "title_en": "福建师范大学发布大千新文科大模型",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "新浪",
-      "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcVhTNTd6VnVTRmY1R0ZxOXMtWXRabjB3SkJNdUxGd0pKeVFfcDJ1TElPSnZSaHN6cjFmcUM2VWowRjRFUGRLRHhNUk5fQ3ZWUGJJLWNTQ0xNaDJ4eUQ4eXFmQ3pSd3hiRTR0M2JCUl8wTGctLWVuZE5XUDJ5TzNYaFB1WWwybzd0amw1Rno5TXVhSmh3cUhuZGFBMTljbDdLZmNCYTFDLUV6QVB1dG5iQkhIcDhSY0xnZUxkaGk2eWpSWERnOU9sMGRkcXo5MWd5bWxQSEFJSk8?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "新浪",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcVhTNTd6VnVTRmY1R0ZxOXMtWXRabjB3SkJNdUxGd0pKeVFfcDJ1TElPSnZSaHN6cjFmcUM2VWowRjRFUGRLRHhNUk5fQ3ZWUGJJLWNTQ0xNaDJ4eUQ4eXFmQ3pSd3hiRTR0M2JCUl8wTGctLWVuZE5XUDJ5TzNYaFB1WWwybzd0amw1Rno5TXVhSmh3cUhuZGFBMTljbDdLZmNCYTFDLUV6QVB1dG5iQkhIcDhSY0xnZUxkaGk2eWpSWERnOU9sMGRkcXo5MWd5bWxQSEFJSk8?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "中国台湾",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5lWnhKY2IzNTZMbFhkT3gxQ1ZISFJaaFl3Wml2aDhlb0RGSWJocHE4SXoxRW9wLTNBbWxJNEV1cE55M2dvS2htbXE1WWpjY1MxcU5WU21PaXlDNUdVTmtyMThpYzVRUkZ1Z2JV?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "新浪",
-          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPdjVONWFtVTFGcGxJWEs4bGd3dXVOVWQ0bkI0alVObXpDUFpkUlVITUR3UDFsR0RyVkZ4dXZFTGFGclZqU1JGLS1jNVVYNU5kVDRGdVF4d1FuUnppV2sxbElIdF9XbkIwcTNvc2puLTQ0MHJWZDhTQVhORFRhOEZYSHJsSWxaSUlPMWkzajVDR29BZTBiUnRzOVI2eE92a1Bma0xjYXIyU1JseS13Z09mSHpRTU5qVGRIdEZSTVVQaDN3LVNWVUhfTlpGSEVGbmZvYTA5TzBGZw?oc=5",
-          "is_first_hand": false
-        }
-      ]
     },
     {
       "id": "ai_raw_techcrunch-rss_1ac747e8fdbf",
@@ -8403,17 +9003,17 @@
       "is_recent_72h": true
     },
     {
-      "id": "ai_ev_evt_08a4a9e7d8ba",
+      "id": "ai_ev_evt_56bdf772971d",
       "date": "2026-12-20T04:05:57+08:00",
       "company_id": "anthropic",
       "company_name": "Anthropic",
       "region": "海外",
       "category": "模型与产品",
       "category_en": "Model & Product",
-      "title": "Anthropic 宣布限制 Opus 用于 AI 预训练研究，引发反竞争质疑",
-      "title_en": "Anthropic 宣布限制 Opus 用于 AI 预训练研究，引发反竞争质疑",
+      "title": "Anthropic 将在下一个 Opus 模型中封锁用户的大模型预训练研究请求",
+      "title_en": "Anthropic 将在下一个 Opus 模型中封锁用户的大模型预训练研究请求",
       "what_it_does": "Anthropic将停止大语言模型预训练相关研发，涵盖数据、分词器、模型架构、优化器以及规模扩展等，先从下一代Opus模型着手。该公司表示，内部研究模型不会像对外发布版本那样受到同类限制。企业可以管控算力放大系数，对自研模型开展测试，并…",
-      "what_it_does_en": "Anthropic宣布从下一代Opus模型开始，禁止将其用于大语言模型（LLM）的预训练研究，违规请求将自动回退至旧版本。",
+      "what_it_does_en": "Anthropic 宣布从下一个 Opus 模型开始，将禁止用户将其用于大语言模型（LLM）的预训练研究，违规请求将自动回退至旧版本。",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
@@ -8422,7 +9022,7 @@
       "source_url": "https://wallstreetcn.com/livenews/3217976",
       "is_first_hand": false,
       "source_tier": "wire_media",
-      "event_id": "evt_08a4a9e7d8ba",
+      "event_id": "evt_56bdf772971d",
       "is_open_source": false,
       "related_sources": [
         {
@@ -8432,12 +9032,12 @@
         },
         {
           "source_name": "AIHOT 前沿",
-          "url": "https://aihot.news/items/kh856s1js4stytwzhcavvdnbo",
+          "url": "https://aihot.news/items/gbk7y8lsiq45qio4qn1qmw905",
           "is_first_hand": false
         },
         {
           "source_name": "AIHOT 前沿",
-          "url": "https://aihot.news/items/gbk7y8lsiq45qio4qn1qmw905",
+          "url": "https://aihot.news/items/kh856s1js4stytwzhcavvdnbo",
           "is_first_hand": false
         },
         {
@@ -8607,153 +9207,17 @@
       "is_recent_72h": true
     },
     {
-      "id": "ai_raw_github-releases_dcaa3cf18bef",
-      "date": "2026-12-20T01:43:34+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "开源突破",
-      "category_en": "Open Source",
-      "title": "[GitHub Release] Ollama 发布 v0.40.25-rc0",
-      "title_en": "[GitHub Release] Ollama 发布 v0.40.25-rc0",
-      "what_it_does": "新增对 NVIDIA Nemotron-3.5-Decision 8B 模型支持；该模型可本地运行，通过分析文本提供决策建议及概率评分。",
-      "what_it_does_en": "版本 v0.40.25-rc0（Pre-release/RC | 许可: MIT）。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "github-releases",
-      "source_name": "GitHub Releases 官方版本",
-      "source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
-      "is_first_hand": true,
-      "source_tier": "first_party",
-      "is_open_source": true,
-      "milestone_dim": "open_source_eco",
-      "milestone_dim_label": "开源权重与生态",
-      "milestone_dim_label_en": "Open Source",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13514",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13494",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13468",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases 官方版本",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
-          "is_first_hand": true
-        }
-      ]
-    },
-    {
-      "id": "ai_tool_tool_gh_ggml-org_llama.cpp",
-      "date": "2026-12-20T01:43:34+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "开源工具/仓库",
-      "category_en": "Open-Source Repo",
-      "title": "开源工具更新：llama.cpp b13523",
-      "title_en": "Open-source release: llama.cpp b13523",
-      "what_it_does": "支持 MUL_MAT 与 MUL_MAT_ID 的 bfloat16 输出；在 mmq 中启用 bfloat16 激活支持；引入支持 bfloat16 输出的缩放矩阵乘法；为非 MMQ 的 MUL_MAT_ID 增加 BF16 激活支持…",
-      "what_it_does_en": "支持 MUL_MAT 与 MUL_MAT_ID 的 bfloat16 输出；在 mmq 中启用 bfloat16 激活支持；引入支持 bfloat16 输出的缩放矩阵乘法；为非 MMQ 的 MUL_MAT_ID 增加 BF16 激活支持。",
-      "who_cares": "",
-      "limitations": "许可证：MIT",
-      "limitations_en": "License: MIT",
-      "source_id": "github-releases",
-      "source_name": "GitHub Releases API",
-      "source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
-      "is_first_hand": true,
-      "source_tier": "first_party",
-      "is_open_source": true,
-      "milestone_dim": "open_source_eco",
-      "milestone_dim_label": "开源权重与生态",
-      "milestone_dim_label_en": "Open Source",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13514",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13494",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13468",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13418",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13410",
-          "is_first_hand": true
-        },
-        {
-          "source_name": "GitHub Releases API",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
-          "is_first_hand": true
-        }
-      ]
-    },
-    {
-      "id": "ai_ev_evt_e6fbe196f54d",
+      "id": "ai_raw_rss-gnews-ai-models-zh_02a44dd46606",
       "date": "2026-12-20T01:29:56+08:00",
       "company_id": "openai",
       "company_name": "OpenAI",
       "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
+      "category": "最新动态",
+      "category_en": "Latest Release",
       "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
       "title_en": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
       "what_it_does": "",
-      "what_it_does_en": "Tibo承诺连续28天发布或重置产品，与此同时OpenAI因内部管理与透明度问题遭遇信任危机。",
+      "what_it_does_en": "",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
@@ -8762,19 +9226,18 @@
       "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5",
       "is_first_hand": false,
       "source_tier": "wire_media",
-      "event_id": "evt_e6fbe196f54d",
       "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
       "related_sources": [
         {
           "source_name": "36Kr",
           "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5",
           "is_first_hand": false
         }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
+      ]
     },
     {
       "id": "ai_raw_rss-gnews-ai-models-en_674fb006e792",
@@ -8844,13 +9307,13 @@
       "is_recent_72h": true
     },
     {
-      "id": "ai_ev_evt_fb5615b122f8",
+      "id": "ai_raw_rss-gnews-ai-models-en_e8d96737ac64",
       "date": "2026-12-20T00:30:00+08:00",
       "company_id": "google",
       "company_name": "Google DeepMind",
       "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
+      "category": "最新动态",
+      "category_en": "Latest Release",
       "title": "谷歌发布 Gemini Decision 2 — 亮点与升级解析",
       "title_en": "Google Released Gemini Decision 2 — Here's What's New And Better Than Before",
       "what_it_does": "",
@@ -8863,8 +9326,11 @@
       "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTXFhMGVjZ0V1ajVQQTBBYUtEU09zS2FjRUpZUm5YYzN1T1RiQm4wVHpydzBEckVuM0ZRRk9SUmM4cEs3VXJnaVRzUGxsVnQzalJKblJrMzcwM21FekxzWXM2cEJmdUtOUVFaMUtHcnJIQ3BFSVlwY1Z4VVB4YWNaODlDaWUzcndkbENfYw?oc=5",
       "is_first_hand": false,
       "source_tier": "wire_media",
-      "event_id": "evt_fb5615b122f8",
       "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
       "related_sources": [
         {
           "source_name": "Engadget",
@@ -8906,11 +9372,7 @@
           "url": "https://news.ycombinator.com/item?id=50911482",
           "is_first_hand": false
         }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
+      ]
     },
     {
       "id": "ai_raw_rss-gnews-ai-models-zh_b5d1e7765d72",
@@ -8946,13 +9408,13 @@
       ]
     },
     {
-      "id": "ai_ev_evt_49a3bacf4469",
+      "id": "ai_raw_ithome-rss_9b055662c74d",
       "date": "2026-12-19T23:40:38+08:00",
       "company_id": "openai",
       "company_name": "OpenAI",
       "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
+      "category": "最新动态",
+      "category_en": "Latest Release",
       "title": "OpenAI GPT-6.3 Astra 学会汽修了，听声就能修",
       "title_en": "OpenAI GPT-6.3 Astra 学会汽修了，听声就能修",
       "what_it_does": "12 月 19 日消息，万万没想到， 程序员还没来得及转行学汽修，AI 已经先学会了。爽玩 GPT-6.3 Astra 的过程中，有海外网友把一段汽车异响录音扔给了它。仅凭汽车发出的异响，GPT-6.3 Astra 就判断出故障源于外侧…",
@@ -8965,19 +9427,18 @@
       "source_url": "https://www.ithome.com/1/044/632.htm",
       "is_first_hand": false,
       "source_tier": "wire_media",
-      "event_id": "evt_49a3bacf4469",
       "is_open_source": false,
+      "milestone_dim": "flagship_release",
+      "milestone_dim_label": "旗舰模型发布",
+      "milestone_dim_label_en": "Flagship Model",
+      "is_recent_72h": true,
       "related_sources": [
         {
           "source_name": "IT之家 实时快讯",
           "url": "https://www.ithome.com/1/044/632.htm",
           "is_first_hand": false
         }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
+      ]
     },
     {
       "id": "ai_raw_rss-gnews-ai-models-zh_dbfbfaf7722b",
@@ -9013,30 +9474,33 @@
       ]
     },
     {
-      "id": "ai_ev_evt_f5a3ad299be7",
+      "id": "ai_raw_ithome_326a60def6a6",
       "date": "2026-12-19T22:50:23+08:00",
       "company_id": "anthropic",
       "company_name": "Anthropic",
       "region": "海外",
       "category": "开源突破",
       "category_en": "Open Source",
-      "title": "Anthropic 开源类 Rust 语言 Rattle，含 AnTT 定理证明器与 x86 形式化模型",
-      "title_en": "Anthropic 开源类 Rust 语言 Rattle，含 AnTT 定理证明器与 x86 形式化模型",
+      "title": "为 AI Coding 而生：Anthropic 开源类 Rust 语言 Rattle，含 AnTT 定理证明器和 x86 形式化模型",
+      "title_en": "为 AI Coding 而生：Anthropic 开源类 Rust 语言 Rattle，含 AnTT 定理证明器和 x86 形式化模型",
       "what_it_does": "IT之家 12 月 19 日消息，Anthropic 于当地时间 12 月 17 日在 GitHub 上开源了一项名为 Rattle 的编程语言（仓库地址为 anthropics / rattle），目前仍处于预览状态。据项目 READ…",
-      "what_it_does_en": "Anthropic在GitHub开源了类Rust语言Rattle，包含AnTT定理证明器，目前处于预览状态。",
+      "what_it_does_en": "",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
-      "source_id": "ithome-rss",
-      "source_name": "IT之家 实时快讯",
+      "source_id": "",
+      "source_name": "IT之家",
       "source_url": "https://www.ithome.com/1/044/616.htm",
       "is_first_hand": false,
       "source_tier": "wire_media",
-      "event_id": "evt_f5a3ad299be7",
       "is_open_source": true,
+      "milestone_dim": "research_breakthrough",
+      "milestone_dim_label": "算法与科研突破",
+      "milestone_dim_label_en": "Research & Math",
+      "is_recent_72h": true,
       "related_sources": [
         {
-          "source_name": "IT之家 实时快讯",
+          "source_name": "IT之家",
           "url": "https://www.ithome.com/1/044/616.htm",
           "is_first_hand": false
         },
@@ -9045,11 +9509,7 @@
           "url": "https://aihot.news/items/mz7pd1zi8jzt0qtopqgzly0nx",
           "is_first_hand": false
         }
-      ],
-      "milestone_dim": "research_breakthrough",
-      "milestone_dim_label": "算法与科研突破",
-      "milestone_dim_label_en": "Research & Math",
-      "is_recent_72h": true
+      ]
     },
     {
       "id": "ai_raw_rss-the-decoder_d340fead536f",
@@ -9113,39 +9573,6 @@
         {
           "source_name": "新浪财经 7×24 电",
           "url": "https://finance.sina.cn/7x24/2026-12-19/detail-inkestih0137587.d.html",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_ithome-rss_bfeac7ecf99e",
-      "date": "2026-12-19T22:21:58+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "联想百应 AI 主机 D50 发布：AMD R5 3500U、16+500GB 存储，2999 元",
-      "title_en": "联想百应 AI 主机 D50 发布：AMD R5 3500U、16+500GB 存储，2999 元",
-      "what_it_does": "IT之家 12 月 19 日消息，联想百应 AI 主机 D50 已上架京东开启预约，售价显示为 2999 元。京东 联想百应 AI 主机 D50 商用办公台式电脑台式机主机 (AMD R5 3500U 16G 500G SSD win1…",
-      "what_it_does_en": "IT之家 12 月 19 日消息，联想百应 AI 主机 D50 已上架京东开启预约，售价显示为 2999 元。京东 联想百应 AI 主机 D50 商用办公台式电脑台式机主机 (AMD R5 3500U 16G 500G SSD win11 Agent) 三年质保 2999 元 直达链接 D50 采用 8L 小机箱，尺寸",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "ithome-rss",
-      "source_name": "IT之家 实时快讯",
-      "source_url": "https://www.ithome.com/1/044/610.htm",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "commercial_governance",
-      "milestone_dim_label": "商业化与安全治理",
-      "milestone_dim_label_en": "Governance & Commercial",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "IT之家 实时快讯",
-          "url": "https://www.ithome.com/1/044/610.htm",
           "is_first_hand": false
         }
       ]
@@ -9223,45 +9650,6 @@
       "is_recent_72h": true
     },
     {
-      "id": "ai_ev_evt_3cac8ceb77b5",
-      "date": "2026-12-19T22:11:20+08:00",
-      "company_id": "anthropic",
-      "company_name": "Anthropic",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "Anthropic将禁止Claude用于大语言模型训练研究，但其自身模型除外",
-      "title_en": "Anthropic Will Block Claude From LLM Training Research, but Not Its Own Models",
-      "what_it_does": "从下一代 Opus 模型开始，Anthropic 将阻止与大型语言模型预训练相关的请求。该公司在训练期间已经限制了这些能力。",
-      "what_it_does_en": "Starting with the next Opus model, Anthropic will block requests related to pretraining large language models. It's already limiting those capabilities during training.",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-the-decoder",
-      "source_name": "The Decoder (AI前沿)",
-      "source_url": "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_3cac8ceb77b5",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "The Decoder (AI前沿)",
-          "url": "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "Medium",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZG4wRDNkV2JZVG9xSkpNVHBNb3p5NHdFZ2NtdFFPemEtUUJWSTdaMEFQZlJ5UDcwNmQxSGJETDd1aFVrOG5aTmVCV1RsdUFNSHdiWmt6cWZmWHNIREZvOWFGdThELXVTcVA3dmtSVENTdFhISlNEQ25Rb1ZGdThsV1hMd0J2Tnhvb0d2bS1mRWpxWVg3MDRoU3ZNc25qN212OFlZYXFpZ2MzdnNPMWVtem1TZEtzRmh2SGxUNnlwMUs0eVpv?oc=5",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true
-    },
-    {
       "id": "ai_ev_evt_a698a283aa99",
       "date": "2026-12-19T22:11:13+08:00",
       "company_id": "google",
@@ -9294,110 +9682,6 @@
       "milestone_dim_label": "旗舰模型发布",
       "milestone_dim_label_en": "Flagship Model",
       "is_recent_72h": true
-    },
-    {
-      "id": "ai_raw_rss-gnews-ai-models-zh_9783cbcaecd3",
-      "date": "2026-12-19T22:11:13+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "OpenAI升级语音模型 ChatGPT向真人交流体验再进一步",
-      "title_en": "OpenAI升级语音模型 ChatGPT向真人交流体验再进一步",
-      "what_it_does": "OpenAI 发布 GPT-Live-1.2 语音模型，支持全双工视频交互，新增 15 种语音选项，覆盖 11 种语言。",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "财联社",
-      "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE92Vjk2cnN1LW05ci0xUFo1Vno3T1hLV3dGVEd0MElRVC1yRjJsMlo1dmlMcWMwX0N4Qjl2NHZVVl9ZOTE4V3V4aw?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "财联社",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE92Vjk2cnN1LW05ci0xUFo1Vno3T1hLV3dGVEd0MElRVC1yRjJsMlo1dmlMcWMwX0N4Qjl2NHZVVl9ZOTE4V3V4aw?oc=5",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "腾讯新闻综合早",
-          "url": "https://view.inews.qq.com/a/20261219A038WU00",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_rss-gnews-opensource-ai_8c9608562f0e",
-      "date": "2026-12-19T20:42:53+08:00",
-      "company_id": "indie_opensource",
-      "company_name": "独立实验室 & 开源黑马",
-      "region": "全球开源",
-      "category": "开源突破",
-      "category_en": "Open Source",
-      "title": "2026年最佳开源AI模型排名与对比",
-      "title_en": "Best Open Source AI Models in 2026, Ranked and Compared",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-opensource-ai",
-      "source_name": "Fello AI",
-      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51ZzZVb1llckpDajdIc0xua0d6VWU5SDJoN1dfR1hYQmtUTUZmdlZUN3Etd0cxY2FfcVMyVDlFTVl0YUNNT2hmOFVYMXV5SXJ5LTE5ME9qbGJRVWc?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": true,
-      "milestone_dim": "open_source_eco",
-      "milestone_dim_label": "开源权重与生态",
-      "milestone_dim_label_en": "Open Source",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "Fello AI",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51ZzZVb1llckpDajdIc0xua0d6VWU5SDJoN1dfR1hYQmtUTUZmdlZUN3Etd0cxY2FfcVMyVDlFTVl0YUNNT2hmOFVYMXV5SXJ5LTE5ME9qbGJRVWc?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_raw_rss-gnews-ai-models-zh_eb992760a33c",
-      "date": "2026-12-19T19:44:13+08:00",
-      "company_id": "openai",
-      "company_name": "OpenAI",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "OpenAI发布首份公共利益影响力报告 周活用户超12亿",
-      "title_en": "OpenAI发布首份公共利益影响力报告 周活用户超12亿",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "QQ News",
-      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNUDl1NzhYQzBpOGhHX3B0RjY2U3dIMVJVWWR1c2ZFZjNCVUpLQk5WVWs0OVhFOV9XeEcwTzdvdFlSRlZIOVVtcWozVUcyYmNJOE1aZmZn?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "QQ News",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNUDl1NzhYQzBpOGhHX3B0RjY2U3dIMVJVWWR1c2ZFZjNCVUpLQk5WVWs0OVhFOV9XeEcwTzdvdFlSRlZIOVVtcWozVUcyYmNJOE1aZmZn?oc=5",
-          "is_first_hand": false
-        }
-      ]
     },
     {
       "id": "ai_live_wscn-a-stock-channel_2cb39603f9e0",
@@ -9782,13 +10066,13 @@
           "is_first_hand": false
         },
         {
-          "source_name": "CASRAI",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVHVBX1psbU92ZUM2UUpIVUN5dzBhcjNoTmhWTlNUdFlvQVVLeXFQZUItMFB2SlNqUWJYWktIUVRpQjRSRU1zb0xQOU82NWRpM2VCa1BJcGZFc2M4eDZPdUh0cWJCRWNRSDhaX2NKNHBHOGFmR3UzeUVMYVZFdHBwWFJTOA?oc=5",
+          "source_name": "MarkTechPost",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQNTlLWWc5NWw0ZzNQdjNIbUxJZTA0ektNZmFHNS0xbnMtZ09FMjYzZXBvdzV1X3Z5TXFNc1JLNmxfLVNGT3dPWVcxWHRSZmxqNExCdDRZVjdtbnpZa3lES0tWWTMyNXVwYmNadGZ2WTJtYlE5a3BGVkl2eW5ld3FqZllid9IBgwFBVV95cUxQNTlLWWc5NWw0ZzNQdjNIbUxJZTA0ektNZmFHNS0xbnMtZ09FMjYzZXBvdzV1X3Z5TXFNc1JLNmxfLVNGT3dPWVcxWHRSZmxqNExCdDRZVjdtbnpZa3lES0tWWTMyNXVwYmNadGZ2WTJtYlE5a3BGVkl2eW5ld3FqZllidw?oc=5",
           "is_first_hand": false
         },
         {
-          "source_name": "MarkTechPost",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQNTlLWWc5NWw0ZzNQdjNIbUxJZTA0ektNZmFHNS0xbnMtZ09FMjYzZXBvdzV1X3Z5TXFNc1JLNmxfLVNGT3dPWVcxWHRSZmxqNExCdDRZVjdtbnpZa3lES0tWWTMyNXVwYmNadGZ2WTJtYlE5a3BGVkl2eW5ld3FqZllid9IBgwFBVV95cUxQNTlLWWc5NWw0ZzNQdjNIbUxJZTA0ektNZmFHNS0xbnMtZ09FMjYzZXBvdzV1X3Z5TXFNc1JLNmxfLVNGT3dPWVcxWHRSZmxqNExCdDRZVjdtbnpZa3lES0tWWTMyNXVwYmNadGZ2WTJtYlE5a3BGVkl2eW5ld3FqZllidw?oc=5",
+          "source_name": "CASRAI",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVHVBX1psbU92ZUM2UUpIVUN5dzBhcjNoTmhWTlNUdFlvQVVLeXFQZUItMFB2SlNqUWJYWktIUVRpQjRSRU1zb0xQOU82NWRpM2VCa1BJcGZFc2M4eDZPdUh0cWJCRWNRSDhaX2NKNHBHOGFmR3UzeUVMYVZFdHBwWFJTOA?oc=5",
           "is_first_hand": false
         },
         {
@@ -10078,34 +10362,34 @@
       ]
     },
     {
-      "id": "ai_raw_techcrunch-rss_e22889a986c5",
-      "date": "2026-12-19T06:19:44+08:00",
-      "company_id": "google",
-      "company_name": "Google DeepMind",
+      "id": "ai_raw_rss-gnews-opensource-ai_79d59f934c63",
+      "date": "2026-12-19T05:39:35+08:00",
+      "company_id": "meta",
+      "company_name": "Meta AI",
       "region": "海外",
       "category": "最新动态",
       "category_en": "Latest Release",
-      "title": "电子前沿基金会（EFF）呼吁谷歌允许所有人关闭搜索中的AI功能，并推出了一款清除AI的扩展程序",
-      "title_en": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
-      "what_it_does": "该数字权利组织还推出了一款免费浏览器扩展程序，可从谷歌和必应中移除AI生成摘要。",
-      "what_it_does_en": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
+      "title": "Meta 发布用于本地编程和 AI 智能体的 Muse Glimmer 1.5",
+      "title_en": "Meta releases Muse Glimmer 1.5 for local coding and ai agents",
+      "what_it_does": "",
+      "what_it_does_en": "",
       "who_cares": "",
       "limitations": "",
       "limitations_en": "",
-      "source_id": "techcrunch-rss",
-      "source_name": "TechCrunch AI & Tech",
-      "source_url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension",
+      "source_id": "rss-gnews-opensource-ai",
+      "source_name": "TestingCatalog AI News",
+      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRjhfb21mSVRuZUtFNU8wWjc0RHJfQTBLWmdqc0ZxeTAxb082ZDB2WERESVJJMmNodGZVMDBLa0NZZG5seTVsM2ZoQS01eG1IWFhtTlc5aXUxVFpDT0lpWWt3RzhldnVSTWpEY2RSb2twTWtQZjZ2Uy1qTnFvQ0NVcjVvclc5SVR0d2R3b3RKLThaaWhZZHR4bA?oc=5",
       "is_first_hand": false,
       "source_tier": "wire_media",
       "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
+      "milestone_dim": "api_agent_eng",
+      "milestone_dim_label": "API 与 Agent 工程",
+      "milestone_dim_label_en": "API & Agent Eng",
       "is_recent_72h": true,
       "related_sources": [
         {
-          "source_name": "TechCrunch AI & Tech",
-          "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension",
+          "source_name": "TestingCatalog AI News",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRjhfb21mSVRuZUtFNU8wWjc0RHJfQTBLWmdqc0ZxeTAxb082ZDB2WERESVJJMmNodGZVMDBLa0NZZG5seTVsM2ZoQS01eG1IWFhtTlc5aXUxVFpDT0lpWWt3RzhldnVSTWpEY2RSb2twTWtQZjZ2Uy1qTnFvQ0NVcjVvclc5SVR0d2R3b3RKLThaaWhZZHR4bA?oc=5",
           "is_first_hand": false
         }
       ]
@@ -11199,39 +11483,6 @@
       ]
     },
     {
-      "id": "ai_raw_sina-7x24_18802a65be5c",
-      "date": "2026-12-18T00:24:35+08:00",
-      "company_id": "xai",
-      "company_name": "xAI / Grok",
-      "region": "海外",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "GROK BUILD：推出安卓版 GROK BUILD。",
-      "title_en": "GROK BUILD：推出安卓版 GROK BUILD。",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "sina-7x24",
-      "source_name": "新浪财经 7×24 电",
-      "source_url": "https://finance.sina.cn/7x24/2026-12-18/detail-inkenmkz1454649.d.html",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": true,
-      "related_sources": [
-        {
-          "source_name": "新浪财经 7×24 电",
-          "url": "https://finance.sina.cn/7x24/2026-12-18/detail-inkenmkz1454649.d.html",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
       "id": "ai_ev_evt_20cdaaac3494",
       "date": "2026-12-17T23:53:39+08:00",
       "company_id": "deepseek",
@@ -11735,7 +11986,7 @@
       "milestone_dim": "research_breakthrough",
       "milestone_dim_label": "算法与科研突破",
       "milestone_dim_label_en": "Research & Math",
-      "is_recent_72h": true,
+      "is_recent_72h": false,
       "related_sources": [
         {
           "source_name": "机器人大讲堂",
@@ -12663,149 +12914,6 @@
           "is_first_hand": true
         }
       ]
-    },
-    {
-      "id": "ai_live_ithome-rss_457cff36ba5b",
-      "date": "2026-12-14T14:56:44+08:00",
-      "company_id": "bytedance_doubao",
-      "company_name": "字节豆包 (Seed)",
-      "region": "国内",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "字节火山引擎预告：Seedance 全新版本即将亮相",
-      "title_en": "",
-      "what_it_does": "IT之家 12 月 14 日消息，字节火山引擎今日宣布，2026 火山引擎 FORCE 原动力大会将于 12 月 16 日至 18 日在上海举办， Seedance 全新版本即将亮相 。IT之家注意到，阿里巴巴上周推出 AI 视频生成模…",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_name": "IT之家 实时快讯",
-      "source_url": "https://www.ithome.com/1/041/541.htm",
-      "event_id": null,
-      "is_open_source": false,
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "related_sources": [
-        {
-          "source_name": "IT之家 实时快讯",
-          "url": "https://www.ithome.com/1/041/541.htm",
-          "is_first_hand": false
-        }
-      ],
-      "is_recent_72h": false
-    },
-    {
-      "id": "ai_ev_evt_9e28a52574de",
-      "date": "2026-12-14T14:55:03+08:00",
-      "company_id": "zhipu_glm",
-      "company_name": "智谱 AI (GLM)",
-      "region": "国内",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "港股智谱午后拉升，现涨超9%。",
-      "title_en": "港股智谱午后拉升，现涨超9%。",
-      "what_it_does": "港股智谱午后股价拉升，涨幅超过9%。",
-      "what_it_does_en": "港股智谱午后股价拉升，涨幅超过9%。",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "wallstreetcn-quick",
-      "source_name": "华尔街见闻 · 快讯",
-      "source_url": "https://wallstreetcn.com/livenews/3214665",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "event_id": "evt_9e28a52574de",
-      "is_open_source": false,
-      "related_sources": [
-        {
-          "source_name": "华尔街见闻 · 快讯",
-          "url": "https://wallstreetcn.com/livenews/3214665",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "财联社 · 电报",
-          "url": "https://www.cls.cn/detail/2561288",
-          "is_first_hand": false
-        },
-        {
-          "source_name": "金十数据",
-          "url": "https://flash.jin10.com/detail/20261214145410807800",
-          "is_first_hand": false
-        }
-      ],
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": false
-    },
-    {
-      "id": "ai_raw_rss-gnews-ai-models-zh_bc688fd4e4ff",
-      "date": "2026-12-14T08:33:02+08:00",
-      "company_id": "minimax",
-      "company_name": "MiniMax / 海螺",
-      "region": "国内",
-      "category": "最新动态",
-      "category_en": "Latest Release",
-      "title": "MiniMax发布M4并开启MIM内测 五个交易日涨超40%",
-      "title_en": "MiniMax发布M4并开启MIM内测 五个交易日涨超40%",
-      "what_it_does": "",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_id": "rss-gnews-ai-models-zh",
-      "source_name": "观点",
-      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1wQmpoWUpBd0JmS1ZiY00xbjNoRVktZTlHZmNDY0U4bFRtV2tuWEQ1UmxBbW9ab0pZdjhVelBQazBoaFg2aXZrcjh4NkJnX0dlUFhZcmJaZVlNYS1RS3M1VFln?oc=5",
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "is_open_source": false,
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "is_recent_72h": false,
-      "related_sources": [
-        {
-          "source_name": "观点",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1wQmpoWUpBd0JmS1ZiY00xbjNoRVktZTlHZmNDY0U4bFRtV2tuWEQ1UmxBbW9ab0pZdjhVelBQazBoaFg2aXZrcjh4NkJnX0dlUFhZcmJaZVlNYS1RS3M1VFln?oc=5",
-          "is_first_hand": false
-        }
-      ]
-    },
-    {
-      "id": "ai_live_ithome-rss_445e8420ea3e",
-      "date": "2026-12-13T23:54:47+08:00",
-      "company_id": "apple_ai",
-      "company_name": "Apple Intelligence",
-      "region": "海外",
-      "category": "模型与产品",
-      "category_en": "Model & Product",
-      "title": "苹果 2027 年 AI 新品阵容曝光：首款智能眼镜、HomeView 机器人版本等",
-      "title_en": "",
-      "what_it_does": "IT之家 12 月 13 日消息，彭博社记者马克 · 古尔曼今日发布新一期《Power On》，再次提到了苹果 2027 年 AI 产品阵容。他表示，今年，这场推广始于 HomeView 中枢，这是即将成为一系列 AI 设备中的第一个。…",
-      "what_it_does_en": "",
-      "who_cares": "",
-      "limitations": "",
-      "limitations_en": "",
-      "source_name": "IT之家 实时快讯",
-      "source_url": "https://www.ithome.com/1/041/262.htm",
-      "event_id": null,
-      "is_open_source": false,
-      "is_first_hand": false,
-      "source_tier": "wire_media",
-      "milestone_dim": "flagship_release",
-      "milestone_dim_label": "旗舰模型发布",
-      "milestone_dim_label_en": "Flagship Model",
-      "related_sources": [
-        {
-          "source_name": "IT之家 实时快讯",
-          "url": "https://www.ithome.com/1/041/262.htm",
-          "is_first_hand": false
-        }
-      ],
-      "is_recent_72h": false
     }
   ],
   "model_comparison_matrix": [
@@ -12992,5 +13100,5 @@
       "weaknesses": "核心旗舰文本底座尚未全面开放原始权重"
     }
   ],
-  "live_updated_at": "2026-12-20T06:08:21+08:00"
+  "live_updated_at": "2026-12-20T08:58:31+08:00"
 }
