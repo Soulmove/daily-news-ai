@@ -1,6 +1,6 @@
 {
   "schema_version": "4.1",
-  "site_published_at": "2026-12-20T21:20:57+08:00",
+  "site_published_at": "2026-12-21T00:13:12+08:00",
   "smart": {
     "latest_batch_id": "smart-20261220-211948",
     "latest_path": "archives/smart/2026-12-20/21-19/",
@@ -81,14 +81,14 @@
     }
   },
   "raw": {
-    "latest_batch_id": "raw-20261220-211905",
-    "latest_path": "archives/raw/2026-12-20/21-19/",
-    "meta_path": "archives/raw/2026-12-20/21-19/meta.json",
-    "connectors_path": "archives/raw/2026-12-20/21-19/connectors.json",
-    "fetched_at": "2026-12-20T21:19:05+08:00",
-    "published_at": "2026-12-20T21:19:36+08:00",
+    "latest_batch_id": "raw-20261221-001221",
+    "latest_path": "archives/raw/2026-12-21/00-12/",
+    "meta_path": "archives/raw/2026-12-21/00-12/meta.json",
+    "connectors_path": "archives/raw/2026-12-21/00-12/connectors.json",
+    "fetched_at": "2026-12-21T00:12:21+08:00",
+    "published_at": "2026-12-21T00:13:12+08:00",
     "target_cadence_minutes": 15,
-    "schedule_source": "ai_compensation_schedule",
+    "schedule_source": "schedule",
     "status": "partial",
     "summary": {
       "configured_sources": 84,
@@ -97,73 +97,73 @@
       "error_sources": 2,
       "stale_sources": 0,
       "retired_sources": 5,
-      "total_raw_items": 1542,
+      "total_raw_items": 1549,
       "first_party_items": 31,
       "healthy_connectors": 7,
       "total_connectors": 7,
-      "deep_fetched_enriched": 21,
-      "deduped_events": 1273
+      "deep_fetched_enriched": 20,
+      "deduped_events": 1246
     },
     "categories": {
       "finance": {
         "file": "data_finance.json",
-        "path": "archives/raw/2026-12-20/21-19/data_finance.json",
+        "path": "archives/raw/2026-12-21/00-12/data_finance.json",
         "status": "partial",
         "source_count": 20,
         "ok_sources": 19,
         "error_sources": 1,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 381
+        "item_count": 390
       },
       "global": {
         "file": "data_global.json",
-        "path": "archives/raw/2026-12-20/21-19/data_global.json",
+        "path": "archives/raw/2026-12-21/00-12/data_global.json",
         "status": "partial",
         "source_count": 15,
         "ok_sources": 14,
         "error_sources": 1,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 282
+        "item_count": 275
       },
       "tech": {
         "file": "data_tech.json",
-        "path": "archives/raw/2026-12-20/21-19/data_tech.json",
+        "path": "archives/raw/2026-12-21/00-12/data_tech.json",
         "status": "partial",
         "source_count": 34,
         "ok_sources": 32,
         "error_sources": 0,
         "empty_sources": 2,
         "stale_sources": 0,
-        "item_count": 541
+        "item_count": 545
       },
       "general": {
         "file": "data_general.json",
-        "path": "archives/raw/2026-12-20/21-19/data_general.json",
+        "path": "archives/raw/2026-12-21/00-12/data_general.json",
         "status": "ok",
         "source_count": 15,
         "ok_sources": 15,
         "error_sources": 0,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 338
+        "item_count": 339
       }
     }
   },
   "scheduler": {
-    "provider": "cloud_engine",
+    "provider": "cloud_runner",
     "raw_cron": "*/15 * * * *",
     "smart_cron": "15 */1 * * *",
-    "note": "云端全天候错峰智能采编与多源交叉核验。"
+    "note": "高频错峰调度（原始抓取每 15 分钟 / 深度研报每小时）；服务端静默增量同步。"
   },
   "connectors": {
     "latest_path": "data/connectors_latest.json",
-    "fetched_at": "2026-12-20T21:19:05+08:00",
+    "fetched_at": "2026-12-21T00:12:21+08:00",
     "summary": {
       "total_connectors": 7,
       "healthy_connectors": 7,
-      "total_first_party_items": 631,
+      "total_first_party_items": 630,
       "tech_tools_count": 32,
       "calendar_events_count": 5
     }
@@ -204,7 +204,13 @@
     "radar_count": 47
   },
   "degraded": true,
-  "alerts": [],
+  "alerts": [
+    {
+      "code": "raw_crawl_degraded",
+      "severity": "warning",
+      "message": "原始抓取状态：partial（错误源 2 个）"
+    }
+  ],
   "gemini_quota": {
     "total_configured_keys": 12,
     "healthy_keys": 12,
@@ -213,30 +219,11 @@
     "daily_calls_total": 43,
     "daily_tokens_total": 107670,
     "date_utc": "2026-12-20",
-    "updated_at": "2026-12-20T13:22:37Z",
+    "updated_at": "2026-12-20T16:12:54Z",
     "duplicate_env_aliases": {
       "GOOGLE_API_KEY": "KEY_TECH"
     },
-    "active_model_breakers": {
-      "gemini-4-hydrogen": {
-        "kind": "transient",
-        "until": "2026-12-20T13:35:02Z",
-        "consecutive": 1,
-        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
-      },
-      "gemini-3.8-flash": {
-        "kind": "transient",
-        "until": "2026-12-20T13:35:08Z",
-        "consecutive": 1,
-        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
-      },
-      "gemini-3.6-flash": {
-        "kind": "transient",
-        "until": "2026-12-20T13:35:15Z",
-        "consecutive": 1,
-        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
-      }
-    },
+    "active_model_breakers": {},
     "active_tool_breakers": {
       "google_search": {
         "until": "2026-12-20T17:22:06Z",
