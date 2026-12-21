@@ -1,47 +1,58 @@
 {
   "schema_version": "4.2",
   "date_utc": "2026-12-21",
-  "updated_at": "2026-12-21T08:58:01Z",
+  "updated_at": "2026-12-21T19:04:49Z",
   "resolved_models": {
     "gemini-4-hydrogen": "gemini-4-hydrogen",
     "gemini-3.8-flash": "gemini-3.8-flash",
     "gemini-3.6-flash": "gemini-3.6-flash",
     "gemini-3-flash": "gemini-3-flash-preview",
     "gemini-2.5-flash": "gemini-2.5-flash",
-    "gemini-2.5-flash-lite": "gemini-2.5-flash-lite",
     "gemini-3.5-flash-lite": "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite": "gemini-3.1-flash-lite"
   },
-  "resolved_models_at": "2026-12-21T08:53:51Z",
+  "resolved_models_at": "2026-12-21T18:57:38Z",
   "model_breakers": {
-    "gemini-4-hydrogen": {
+    "gemini-3.1-flash-lite": {
       "kind": "transient",
-      "until": "2026-12-21T09:09:06Z",
+      "until": "2026-12-21T19:12:40Z",
       "consecutive": 1,
       "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
     },
+    "gemini-2.5-flash-lite": {
+      "kind": "missing",
+      "until": "2026-12-22T18:57:40Z",
+      "consecutive": 1,
+      "reason": "ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new"
+    },
     "gemini-3.8-flash": {
       "kind": "transient",
-      "until": "2026-12-21T08:59:50Z",
-      "consecutive": 1,
+      "until": "2026-12-21T19:22:55Z",
+      "consecutive": 2,
       "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
     },
     "gemini-3.6-flash": {
       "kind": "transient",
-      "until": "2026-12-21T09:10:21Z",
+      "until": "2026-12-21T19:48:17Z",
+      "consecutive": 2,
+      "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+    },
+    "gemini-2.5-flash": {
+      "kind": "transient",
+      "until": "2026-12-21T19:17:31Z",
       "consecutive": 1,
       "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
     },
     "gemini-3-flash": {
       "kind": "transient",
-      "until": "2026-12-21T09:01:05Z",
-      "consecutive": 1,
-      "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
+      "until": "2026-12-21T19:49:39Z",
+      "consecutive": 2,
+      "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
     }
   },
   "tool_breakers": {
     "google_search": {
-      "until": "2026-12-21T12:57:19Z",
+      "until": "2026-12-21T23:01:55Z",
       "consecutive": 1,
       "reason": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
     }
@@ -51,23 +62,26 @@
       "slot": "KEY_TECH",
       "fingerprint": "09c80db8",
       "date_utc": "2026-12-21",
-      "daily_calls": 2,
+      "daily_calls": 4,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
       "last_error_code": null,
       "last_error": null,
-      "last_success_at": "2026-12-21T08:53:52Z",
+      "last_success_at": "2026-12-21T19:02:01Z",
       "consecutive_errors": 0,
       "model_cooldown_until": {},
       "model_daily_calls": {
         "gemini-3.6-flash": 1,
-        "gemini-3.5-flash-lite": 1
+        "gemini-3.5-flash-lite": 1,
+        "gemini-4-hydrogen": 1,
+        "gemini-3-flash": 1
       },
       "model_daily_tokens": {
-        "gemini-3.5-flash-lite": 384
+        "gemini-3.5-flash-lite": 384,
+        "gemini-3-flash": 1471
       },
-      "daily_tokens": 384,
+      "daily_tokens": 1855,
       "tool_cooldown_until": {},
       "model_429_streak": {},
       "last_tool_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
@@ -76,17 +90,19 @@
       "slot": "KEY_GLOBAL",
       "fingerprint": "99678299",
       "date_utc": "2026-12-21",
-      "daily_calls": 3,
+      "daily_calls": 4,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
-      "last_error_code": null,
-      "last_error": null,
+      "last_error_code": "TRANSIENT_ERROR",
+      "last_error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand ",
       "last_success_at": "2026-12-21T08:56:35Z",
-      "consecutive_errors": 0,
-      "model_cooldown_until": {},
+      "consecutive_errors": 1,
+      "model_cooldown_until": {
+        "gemini-3-flash": "2026-12-21T19:04:59Z"
+      },
       "model_daily_calls": {
-        "gemini-3-flash": 1,
+        "gemini-3-flash": 2,
         "gemini-3.6-flash": 1,
         "gemini-3.5-flash-lite": 1
       },
@@ -103,19 +119,20 @@
       "slot": "KEY_FINANCE",
       "fingerprint": "08e82e75",
       "date_utc": "2026-12-21",
-      "daily_calls": 3,
+      "daily_calls": 4,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
-      "last_error_code": null,
-      "last_error": null,
+      "last_error_code": "TRANSIENT_ERROR",
+      "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
       "last_success_at": "2026-12-21T08:57:14Z",
-      "consecutive_errors": 0,
+      "consecutive_errors": 1,
       "model_cooldown_until": {},
       "model_daily_calls": {
         "gemini-3.8-flash": 1,
         "gemini-4-hydrogen": 1,
-        "gemini-3.5-flash-lite": 1
+        "gemini-3.5-flash-lite": 1,
+        "gemini-3-flash": 1
       },
       "model_daily_tokens": {
         "gemini-3.5-flash-lite": 830
@@ -129,24 +146,27 @@
       "slot": "KEY_GENERAL",
       "fingerprint": "f9d158c9",
       "date_utc": "2026-12-21",
-      "daily_calls": 2,
+      "daily_calls": 4,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
-      "last_error_code": "TRANSIENT_ERROR",
-      "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
-      "last_success_at": "2026-12-21T02:06:57Z",
-      "consecutive_errors": 1,
+      "last_error_code": null,
+      "last_error": null,
+      "last_success_at": "2026-12-21T19:04:49Z",
+      "consecutive_errors": 0,
       "model_cooldown_until": {},
       "model_daily_calls": {
-        "gemini-3.5-flash-lite": 1,
-        "gemini-3-flash": 1
+        "gemini-3.5-flash-lite": 2,
+        "gemini-3-flash": 1,
+        "gemini-2.5-flash": 1
       },
       "model_daily_tokens": {
-        "gemini-3.5-flash-lite": 272
+        "gemini-3.5-flash-lite": 774
       },
-      "daily_tokens": 272,
-      "tool_cooldown_until": {},
+      "daily_tokens": 774,
+      "tool_cooldown_until": {
+        "gemini-2.5-flash": "2026-12-21T19:06:55Z"
+      },
       "model_429_streak": {},
       "last_tool_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
     },
@@ -154,25 +174,30 @@
       "slot": "KEY_1",
       "fingerprint": "f48c8cc9",
       "date_utc": "2026-12-21",
-      "daily_calls": 3,
+      "daily_calls": 5,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
       "last_error_code": null,
       "last_error": null,
-      "last_success_at": "2026-12-21T08:57:15Z",
+      "last_success_at": "2026-12-21T19:04:07Z",
       "consecutive_errors": 0,
       "model_cooldown_until": {},
       "model_daily_calls": {
         "gemini-4-hydrogen": 1,
         "gemini-3.8-flash": 1,
-        "gemini-3.5-flash-lite": 1
+        "gemini-3.5-flash-lite": 1,
+        "gemini-3.6-flash": 1,
+        "gemini-3-flash": 1
       },
       "model_daily_tokens": {
-        "gemini-3.5-flash-lite": 442
+        "gemini-3.5-flash-lite": 442,
+        "gemini-3-flash": 5604
       },
-      "daily_tokens": 442,
-      "tool_cooldown_until": {},
+      "daily_tokens": 6046,
+      "tool_cooldown_until": {
+        "gemini-2.5-flash": "2026-12-21T19:06:55Z"
+      },
       "model_429_streak": {},
       "last_tool_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
     },
@@ -180,18 +205,20 @@
       "slot": "KEY_2",
       "fingerprint": "d6427670",
       "date_utc": "2026-12-21",
-      "daily_calls": 2,
+      "daily_calls": 4,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
-      "last_error_code": null,
-      "last_error": null,
+      "last_error_code": "TRANSIENT_ERROR",
+      "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
       "last_success_at": "2026-12-21T08:56:28Z",
-      "consecutive_errors": 0,
+      "consecutive_errors": 2,
       "model_cooldown_until": {},
       "model_daily_calls": {
         "gemini-3.5-flash-lite": 1,
-        "gemini-2.5-flash": 1
+        "gemini-2.5-flash": 1,
+        "gemini-3.1-flash-lite": 1,
+        "gemini-3-flash": 1
       },
       "model_daily_tokens": {
         "gemini-3.5-flash-lite": 1056,
@@ -206,25 +233,26 @@
       "slot": "KEY_3",
       "fingerprint": "0ca484b5",
       "date_utc": "2026-12-21",
-      "daily_calls": 2,
+      "daily_calls": 4,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
-      "last_error_code": null,
-      "last_error": null,
-      "last_success_at": "2026-12-21T08:57:36Z",
-      "consecutive_errors": 0,
+      "last_error_code": "TRANSIENT_ERROR",
+      "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
+      "last_success_at": "2026-12-21T19:00:17Z",
+      "consecutive_errors": 1,
       "model_cooldown_until": {},
       "model_daily_calls": {
-        "gemini-3.5-flash-lite": 2
+        "gemini-3.5-flash-lite": 2,
+        "gemini-3-flash": 1,
+        "gemini-3.8-flash": 1
       },
       "model_daily_tokens": {
-        "gemini-3.5-flash-lite": 9110
+        "gemini-3.5-flash-lite": 9110,
+        "gemini-3-flash": 14883
       },
-      "daily_tokens": 9110,
-      "tool_cooldown_until": {
-        "gemini-2.5-flash": "2026-12-21T09:02:19Z"
-      },
+      "daily_tokens": 23993,
+      "tool_cooldown_until": {},
       "model_429_streak": {},
       "last_tool_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
     },
@@ -232,25 +260,26 @@
       "slot": "KEY_4",
       "fingerprint": "27eb07c4",
       "date_utc": "2026-12-21",
-      "daily_calls": 2,
+      "daily_calls": 4,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
       "last_error_code": null,
       "last_error": null,
-      "last_success_at": "2026-12-21T08:57:54Z",
+      "last_success_at": "2026-12-21T19:03:34Z",
       "consecutive_errors": 0,
       "model_cooldown_until": {},
       "model_daily_calls": {
-        "gemini-3.5-flash-lite": 2
+        "gemini-3.5-flash-lite": 2,
+        "gemini-3.8-flash": 1,
+        "gemini-3-flash": 1
       },
       "model_daily_tokens": {
-        "gemini-3.5-flash-lite": 6265
+        "gemini-3.5-flash-lite": 6265,
+        "gemini-3-flash": 4648
       },
-      "daily_tokens": 6265,
-      "tool_cooldown_until": {
-        "gemini-3.5-flash-lite": "2026-12-21T09:02:19Z"
-      },
+      "daily_tokens": 10913,
+      "tool_cooldown_until": {},
       "model_429_streak": {},
       "last_tool_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
     },
@@ -258,25 +287,27 @@
       "slot": "KEY_5",
       "fingerprint": "5b1c687f",
       "date_utc": "2026-12-21",
-      "daily_calls": 2,
+      "daily_calls": 4,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
-      "last_error_code": null,
-      "last_error": null,
-      "last_success_at": "2026-12-21T08:57:44Z",
-      "consecutive_errors": 0,
-      "model_cooldown_until": {},
+      "last_error_code": "TRANSIENT_ERROR",
+      "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
+      "last_success_at": "2026-12-21T19:00:22Z",
+      "consecutive_errors": 1,
+      "model_cooldown_until": {
+        "gemini-3-flash": "2026-12-21T19:04:56Z"
+      },
       "model_daily_calls": {
-        "gemini-3.5-flash-lite": 2
+        "gemini-3.5-flash-lite": 2,
+        "gemini-3-flash": 2
       },
       "model_daily_tokens": {
-        "gemini-3.5-flash-lite": 11498
+        "gemini-3.5-flash-lite": 11498,
+        "gemini-3-flash": 1413
       },
-      "daily_tokens": 11498,
-      "tool_cooldown_until": {
-        "gemini-2.5-flash": "2026-12-21T09:02:19Z"
-      },
+      "daily_tokens": 12911,
+      "tool_cooldown_until": {},
       "model_429_streak": {},
       "last_tool_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
     },
@@ -284,25 +315,25 @@
       "slot": "KEY_6",
       "fingerprint": "3ccfa6cf",
       "date_utc": "2026-12-21",
-      "daily_calls": 2,
+      "daily_calls": 4,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
       "last_error_code": null,
       "last_error": null,
-      "last_success_at": "2026-12-21T08:58:01Z",
+      "last_success_at": "2026-12-21T19:04:12Z",
       "consecutive_errors": 0,
       "model_cooldown_until": {},
       "model_daily_calls": {
-        "gemini-3.5-flash-lite": 2
+        "gemini-3.5-flash-lite": 2,
+        "gemini-3-flash": 2
       },
       "model_daily_tokens": {
-        "gemini-3.5-flash-lite": 1038
+        "gemini-3.5-flash-lite": 1038,
+        "gemini-3-flash": 6529
       },
-      "daily_tokens": 1038,
-      "tool_cooldown_until": {
-        "gemini-3.5-flash-lite": "2026-12-21T09:02:19Z"
-      },
+      "daily_tokens": 7567,
+      "tool_cooldown_until": {},
       "model_429_streak": {},
       "last_tool_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
     },
@@ -310,22 +341,24 @@
       "slot": "KEY_7",
       "fingerprint": "1b965772",
       "date_utc": "2026-12-21",
-      "daily_calls": 2,
+      "daily_calls": 3,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
       "last_error_code": null,
       "last_error": null,
-      "last_success_at": "2026-12-21T08:57:20Z",
+      "last_success_at": "2026-12-21T19:01:43Z",
       "consecutive_errors": 0,
       "model_cooldown_until": {},
       "model_daily_calls": {
-        "gemini-3.5-flash-lite": 2
+        "gemini-3.5-flash-lite": 2,
+        "gemini-3-flash": 1
       },
       "model_daily_tokens": {
-        "gemini-3.5-flash-lite": 5189
+        "gemini-3.5-flash-lite": 5189,
+        "gemini-3-flash": 2417
       },
-      "daily_tokens": 5189,
+      "daily_tokens": 7606,
       "tool_cooldown_until": {},
       "model_429_streak": {},
       "last_tool_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
@@ -334,22 +367,25 @@
       "slot": "KEY_8",
       "fingerprint": "700d209b",
       "date_utc": "2026-12-21",
-      "daily_calls": 1,
+      "daily_calls": 4,
       "cooldown_until": null,
       "exhausted_until": null,
       "model_exhausted_until": {},
       "last_error_code": null,
       "last_error": null,
-      "last_success_at": "2026-12-21T02:06:25Z",
+      "last_success_at": "2026-12-21T19:01:48Z",
       "consecutive_errors": 0,
       "model_cooldown_until": {},
       "model_daily_calls": {
-        "gemini-3.5-flash-lite": 1
+        "gemini-3.5-flash-lite": 2,
+        "gemini-3.6-flash": 1,
+        "gemini-3-flash": 1
       },
       "model_daily_tokens": {
-        "gemini-3.5-flash-lite": 255
+        "gemini-3.5-flash-lite": 255,
+        "gemini-3-flash": 1295
       },
-      "daily_tokens": 255,
+      "daily_tokens": 1550,
       "tool_cooldown_until": {},
       "model_429_streak": {},
       "last_tool_error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
