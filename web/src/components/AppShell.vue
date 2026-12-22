@@ -35,6 +35,7 @@ import SmartTime from './SmartTime.vue'
 import UserAvatar from './UserAvatar.vue'
 import {
   apiFetchMyFeedback,
+  apiFetchPublicAccessConfig,
   apiGetPublicSettings,
   apiSubmitFeedback,
   isAdminRole,
@@ -43,7 +44,7 @@ import {
   type FeedbackRecordItem,
   type PublicSiteSettings,
 } from '../core/auth'
-import { appLang, syncHtmlLangAttr, t } from '../core/i18n'
+import { appLang, syncHtmlLangAttr, t, toggleAppLang } from '../core/i18n'
 import { isAndroidAppShell } from '../core/mobilePush'
 import { presenceState } from '../core/presenceStore'
 import { formatShanghaiDateTime, parseTimestampMs } from '../core/time'
@@ -349,6 +350,7 @@ onMounted(() => {
   syncHtmlLangAttr()
   syncStickyTopOffset(headerHidden.value)
   localSessionUser.value = loadAuthSession()?.user ?? null
+  void apiFetchPublicAccessConfig()
   void apiGetPublicSettings().then((s) => {
     siteSettings.value = s
     monitorPublic.value = Boolean(s.monitor_public)
@@ -503,6 +505,17 @@ onUnmounted(() => {
               <User class="w-3.5 h-3.5 hidden sm:inline shrink-0" :stroke-width="1.75" />
               <span class="sm:hidden">{{ t('登录', 'Sign In') }}</span>
               <span class="hidden sm:inline">{{ t('登录 / 注册', 'Sign In / Up') }}</span>
+            </button>
+
+            <!-- Language Toggle (zh / en) -->
+            <button
+              type="button"
+              @click.stop="toggleAppLang()"
+              class="hidden md:inline-flex desktop-shell-only ios-tap items-center justify-center h-8 px-2 rounded-lg text-[11px] font-bold tracking-tight text-zinc-700 dark:text-zinc-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] border border-black/[0.06] dark:border-white/[0.1] transition-colors shrink-0 whitespace-nowrap"
+              :aria-label="appLang === 'en' ? 'Switch to Chinese' : '切换为英文'"
+              data-testid="topbar-lang-toggle-btn"
+            >
+              {{ appLang === 'en' ? 'EN / 中' : '中 / EN' }}
             </button>
 
             <!-- Dark / Light Toggle (desktop topbar only; on mobile lives inside Menu / Me tab) -->
@@ -774,6 +787,14 @@ onUnmounted(() => {
             >
               <History class="w-3.5 h-3.5" :stroke-width="1.5" />
               <span>{{ t('归档', 'Archive') }}</span>
+            </button>
+            <button
+              type="button"
+              @click="toggleAppLang()"
+              class="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl text-xs font-semibold whitespace-nowrap bg-black/[0.05] dark:bg-white/[0.08] text-zinc-800 dark:text-zinc-100"
+              data-testid="mobile-lang-toggle-btn"
+            >
+              <span>{{ appLang === 'en' ? 'EN / 中文' : '中文 / EN' }}</span>
             </button>
             <button
               type="button"

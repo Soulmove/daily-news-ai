@@ -54,6 +54,13 @@ _SCOPE_PRIORITY: Dict[str, Tuple[str, ...]] = {
     "briefing:general": ("KEY_GENERAL", "KEY_7", "KEY_8", "KEY_1", "GOOGLE_API_KEY"),
     "comments:general": ("KEY_GENERAL", "KEY_8", "KEY_7", "KEY_1", "GOOGLE_API_KEY"),
     "briefing:mega": ("KEY_1", "KEY_FINANCE", "KEY_TECH", "KEY_GLOBAL", "KEY_GENERAL", "GOOGLE_API_KEY"),
+    "briefing:finance:mega": ("KEY_FINANCE", "KEY_1", "KEY_2", "GOOGLE_API_KEY", "KEY_TECH"),
+    "briefing:tech:mega": ("KEY_TECH", "KEY_5", "KEY_6", "GOOGLE_API_KEY", "KEY_1"),
+    "briefing:global:mega": ("KEY_GLOBAL", "KEY_3", "KEY_4", "GOOGLE_API_KEY", "KEY_7"),
+    "briefing:general:mega": ("KEY_GENERAL", "KEY_7", "KEY_8", "GOOGLE_API_KEY", "KEY_3"),
+    "ai_lineage": ("KEY_TECH", "KEY_1", "KEY_5", "KEY_3", "GOOGLE_API_KEY", "KEY_7"),
+    "bilingual:en": ("KEY_2", "KEY_4", "KEY_6", "KEY_8", "GOOGLE_API_KEY", "KEY_GLOBAL"),
+    "wire_bilingual": ("KEY_4", "KEY_6", "KEY_8", "KEY_2", "GOOGLE_API_KEY", "KEY_FINANCE"),
     "search_hunter": ("KEY_6", "KEY_7", "KEY_8", "GOOGLE_API_KEY", "KEY_4", "KEY_2"),
     "ai_radar": ("KEY_5", "KEY_8", "GOOGLE_API_KEY", "KEY_4", "KEY_TECH", "KEY_3"),
     "bilingual": ("KEY_2", "KEY_4", "KEY_6", "KEY_8", "GOOGLE_API_KEY", "KEY_GLOBAL"),
@@ -71,19 +78,21 @@ _SCOPE_PRIORITY: Dict[str, Tuple[str, ...]] = {
     "weekly_digest_items": ("KEY_2", "KEY_GLOBAL", "KEY_FINANCE", "KEY_4", "KEY_8", "GOOGLE_API_KEY"),
 }
 
-# Verified per-key model quota specs across all 8 Gemini models (total 1,120 RPD/key x 13 = 14,560 RPD, all 250K TPM)
+# Verified per-key model quota specs across all registered Gemini models (independent per-(key, model) quota pools; all 250K TPM)
 MODEL_QUOTA_SPECS: Dict[str, Dict[str, Any]] = {
+    "gemini-4-helium": {"tier": 1, "rpm": 5, "rpd": 20, "soft_rpd": 18, "min_interval_sec": 13.0, "tokens": ("gemini", "helium"), "exclude": ("lite",)},
     "gemini-4-hydrogen": {"tier": 1, "rpm": 5, "rpd": 20, "soft_rpd": 18, "min_interval_sec": 13.0, "tokens": ("gemini", "4", "hydrogen"), "exclude": ("lite",)},
     "gemini-3.8-flash": {"tier": 1, "rpm": 5, "rpd": 20, "soft_rpd": 18, "min_interval_sec": 13.0, "tokens": ("gemini", "3.8", "flash"), "exclude": ("lite", "pro")},
     "gemini-3.6-flash": {"tier": 1, "rpm": 5, "rpd": 20, "soft_rpd": 18, "min_interval_sec": 13.0, "tokens": ("gemini", "3.6", "flash"), "exclude": ("lite", "pro")},
     "gemini-3-flash": {"tier": 1, "rpm": 5, "rpd": 20, "soft_rpd": 18, "min_interval_sec": 13.0, "tokens": ("gemini", "3", "flash"), "exclude": ("3.1", "3.5", "3.6", "3.8", "lite", "pro")},
     "gemini-2.5-flash": {"tier": 1, "rpm": 5, "rpd": 20, "soft_rpd": 18, "min_interval_sec": 13.0, "tokens": ("gemini", "2.5", "flash"), "exclude": ("lite", "pro")},
-    "gemini-2.5-flash-lite": {"tier": 1, "rpm": 10, "rpd": 20, "soft_rpd": 18, "min_interval_sec": 6.5, "tokens": ("gemini", "2.5", "flash", "lite"), "exclude": ()},
+    "gemini-2.5-flash-lite": {"tier": 1, "rpm": 10, "rpd": 20, "soft_rpd": 18, "min_interval_sec": 6.5, "tokens": ("gemini", "2.5", "flash", "lite"), "exclude": (), "retired": True},
     "gemini-3.5-flash-lite": {"tier": 2, "rpm": 15, "rpd": 500, "soft_rpd": 475, "min_interval_sec": 4.2, "tokens": ("gemini", "3.5", "flash", "lite"), "exclude": ()},
     "gemini-3.1-flash-lite": {"tier": 2, "rpm": 15, "rpd": 500, "soft_rpd": 475, "min_interval_sec": 4.2, "tokens": ("gemini", "3.1", "flash", "lite"), "exclude": ()},
 }
 
 TIER1_DEEP_MODELS: Tuple[str, ...] = (
+    "gemini-4-helium",
     "gemini-4-hydrogen",
     "gemini-3.8-flash",
     "gemini-3.6-flash",
@@ -91,13 +100,11 @@ TIER1_DEEP_MODELS: Tuple[str, ...] = (
     "gemini-2.5-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
-    "gemini-2.5-flash-lite",
 )
 
 TIER2_HIGH_THROUGHPUT_MODELS: Tuple[str, ...] = (
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
-    "gemini-2.5-flash-lite",
     "gemini-3.8-flash",
     "gemini-3.6-flash",
     "gemini-3-flash",
@@ -112,7 +119,7 @@ _LAST_CALL_MONO: Dict[Tuple[str, str, str], float] = {}
 _LAST_KEY_CALL_MONO: Dict[Tuple[str, str], float] = {}
 _KEY_MIN_SPACING_SEC = 1.5
 _TELEMETRY_KEEP_DAYS = 7
-_TELEMETRY_MAX_EVENTS = 1500
+_TELEMETRY_MAX_EVENTS = 4000
 _RESOLVED_MODELS_CACHE: Dict[str, Tuple[float, Dict[str, str]]] = {}
 _SKIP_NON_TEXT_RE = re.compile(r"(?:embedding|imagen|veo|tts|audio|robotics|aqa|lyria|gemma-3n-e)", re.I)
 AI_USAGE_TELEMETRY_FILENAME = "ai_usage_telemetry.json"
@@ -354,6 +361,8 @@ def _canonical_model_key(model_name: str) -> str:
             return canon
     if "3.0" in slug and "flash" in slug and not any(ex in slug for ex in ("lite", "pro")):
         return "gemini-3-flash"
+    if "gemini" in slug and "helium" in slug and "lite" not in slug:
+        return "gemini-4-helium"
     return slug
 
 
@@ -382,6 +391,8 @@ def _match_model_slug(logical_name: str, live_slugs: Sequence[str]) -> Optional[
         if not (all(t in ls for t in tokens) or alt_ok):
             continue
         score = 0 if ls.startswith(ln) else (1 if "preview" in ls else 2)
+        if ln == "gemini-4-helium" and ls.startswith("gemini-helium"):
+            score = 0
         if "-exp" in ls:
             score += 2
         candidates.append((score, len(ls), raw_s))
@@ -955,7 +966,7 @@ def call_gemini_raw(
     tier: Optional[str] = None,
     temperature: float = 0.2,
     max_output_tokens: Optional[int] = None,
-    timeout_ms: int = 25_000,
+    timeout_ms: int = 45_000,
     response_mime_type: Optional[str] = None,
     tools: Optional[List[Any]] = None,
     base_dir: Path | str | None = ".",
@@ -1041,7 +1052,7 @@ def call_gemini_raw(
     per_key_errors: List[Dict[str, str]] = []
     attempts = 0
     max_attempts = min(6, max(4, len(ordered_models) * 2)) if tool_cap else min(18, max(10, len(slots) + 4))
-    deadline = time.monotonic() + 180.0
+    deadline = time.monotonic() + 240.0
     saw_quota_exhaustion = False
     tool_model_429_trips = 0
     tool_429_distinct_keys: set[str] = set()
@@ -1399,15 +1410,30 @@ def call_gemini_raw(
                             consec_mb = int(prev_mb.get("consecutive") or 0) + 1
                             is_timeout_err = any(k in low_err for k in ("504", "deadline", "timeout", "timed out"))
                             if is_timeout_err:
-                                brk_secs = 300 if consec_mb == 1 else (1200 if consec_mb == 2 else 3600)
+                                # 2-strike policy for 504/timeout so a single slow prompt never locks out Helium/Hydrogen cross-run
+                                if consec_mb >= 2:
+                                    brk_secs = 180 if consec_mb == 2 else 600
+                                    mb_map[canon_m] = {
+                                        "kind": "transient",
+                                        "until": _iso_utc(now + timedelta(seconds=brk_secs)),
+                                        "consecutive": consec_mb,
+                                        "reason": short_msg,
+                                    }
+                                else:
+                                    mb_map[canon_m] = {
+                                        "kind": "soft_warn",
+                                        "until": _iso_utc(now + timedelta(seconds=1)),
+                                        "consecutive": consec_mb,
+                                        "reason": short_msg,
+                                    }
                             else:
                                 brk_secs = 900 if consec_mb == 1 else (2700 if consec_mb == 2 else 7200)
-                            mb_map[canon_m] = {
-                                "kind": "transient",
-                                "until": _iso_utc(now + timedelta(seconds=brk_secs)),
-                                "consecutive": consec_mb,
-                                "reason": short_msg,
-                            }
+                                mb_map[canon_m] = {
+                                    "kind": "transient",
+                                    "until": _iso_utc(now + timedelta(seconds=brk_secs)),
+                                    "consecutive": consec_mb,
+                                    "reason": short_msg,
+                                }
                         _save_quota_ledger(ledger, base_dir)
                         _record_telemetry_event(
                             base_dir,

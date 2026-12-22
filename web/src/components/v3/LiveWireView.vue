@@ -7,6 +7,7 @@ import SmartTime from '../SmartTime.vue'
 import type { LiveWireDoc, LiveWireItem, WatchlistItem } from '../../core/types'
 import { dedupeAndMergeWireItems, getWireTimeBucket } from '../../core/wireDedup'
 import type { WireTransportMode } from '../../core/wireStream'
+import { apiFetchWireHistory } from '../../core/auth'
 import { extractHeadlineQualifiers, resolveEvidenceTierBadge } from '../../core/evidence'
 import { centerPillIntoView } from '../../core/dom'
 import { formatWireHeadline, pickBiText, stripMarkdownArtifacts, t, translateSourceName, truncateAtSentence } from '../../core/i18n'
@@ -35,7 +36,89 @@ const catFilter = ref<WireCat>('all')
 const expandedId = ref<string | null>(null)
 const effectiveNowMs = computed(() => props.nowMs ?? Date.now())
 
-const items = computed<LiveWireItem[]>(() => dedupeAndMergeWireItems(props.doc?.items ?? []))
+type WireRangeMode = 'realtime' | 'today' | 'yesterday' | '3d' | '7d' | 'date'
+const rangeMode = ref<WireRangeMode>('realtime')
+const selectedDate = ref('')
+const historyItems = ref<LiveWireItem[]>([])
+const historyLoading = ref(false)
+const historyError = ref('')
+const historyHasMore = ref(false)
+const historyNextBefore = ref<string | null>(null)
+const availableDays = ref<string[]>([])
+
+function formatCstDateOffset(daysAgo = 0): string {
+  const cstMs = Date.now() + 8 * 3600 * 1000 - daysAgo * 86400 * 1000
+  return new Date(cstMs).toISOString().slice(0, 10)
+}
+
+async function fetchHistory(reset = true) {
+  if (rangeMode.value === 'realtime') {
+    historyItems.value = []
+    historyHasMore.value = false
+    historyNextBefore.value = null
+    historyError.value = ''
+    return
+  }
+  historyLoading.value = true
+  historyError.value = ''
+  try {
+    const params: Parameters<typeof apiFetchWireHistory>[0] = {
+      limit: 120,
+      importance: catFilter.value === 'high' ? 'high' : 'all',
+    }
+    if (!reset && historyNextBefore.value) {
+      params.before = historyNextBefore.value
+    }
+    if (rangeMode.value === 'today') {
+      params.day = formatCstDateOffset(0)
+    } else if (rangeMode.value === 'yesterday') {
+      params.day = formatCstDateOffset(1)
+    } else if (rangeMode.value === '3d') {
+      params.days = 3
+    } else if (rangeMode.value === '7d') {
+      params.days = 7
+    } else if (rangeMode.value === 'date' && selectedDate.value) {
+      params.day = selectedDate.value
+    }
+    const res = await apiFetchWireHistory(params)
+    const incoming = Array.isArray(res.items) ? res.items : []
+    if (reset) {
+      historyItems.value = incoming
+    } else {
+      historyItems.value = dedupeAndMergeWireItems([...historyItems.value, ...incoming])
+    }
+    historyHasMore.value = Boolean(res.has_more && res.next_before)
+    historyNextBefore.value = res.next_before || null
+    if (Array.isArray(res.available_days) && res.available_days.length > 0) {
+      availableDays.value = res.available_days
+    }
+  } catch {
+    historyError.value = t('历史快讯加载失败，请稍后重试', 'Failed to load wire history')
+  } finally {
+    historyLoading.value = false
+  }
+}
+
+function selectRangeMode(mode: WireRangeMode) {
+  rangeMode.value = mode
+  if (mode === 'date' && !selectedDate.value) {
+    selectedDate.value = availableDays.value[0] || formatCstDateOffset(0)
+  }
+  void fetchHistory(true)
+}
+
+function onDatePicked() {
+  if (!selectedDate.value) return
+  rangeMode.value = 'date'
+  void fetchHistory(true)
+}
+
+const items = computed<LiveWireItem[]>(() => {
+  if (rangeMode.value === 'realtime') {
+    return dedupeAndMergeWireItems(props.doc?.items ?? [])
+  }
+  return dedupeAndMergeWireItems(historyItems.value)
+})
 const arrivedSet = computed(() => new Set(props.justArrivedIds ?? []))
 const effectiveQuery = computed(() => (props.searchQuery || '').trim())
 
@@ -207,9 +290,12 @@ function onWireTouchEnd(e: TouchEvent) {
   }
 }
 
-watch(catFilter, () => {
+watch(catFilter, (next, prev) => {
   if (typeof window !== 'undefined' && window.scrollY > 120) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  if (rangeMode.value !== 'realtime' && (next === 'high' || prev === 'high')) {
+    void fetchHistory(true)
   }
 })
 
@@ -316,7 +402,56 @@ function clearAll() {
       </button>
     </div>
 
-    <LoadingSkeleton v-if="loading && !items.length" variant="list" :count="8" />
+    <div class="flex flex-wrap items-center justify-between gap-2 px-1" data-testid="wire-history-bar">
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <button
+          v-for="rm in ([
+            { id: 'realtime', label: t('实时', 'Live') },
+            { id: 'today', label: t('今天', 'Today') },
+            { id: 'yesterday', label: t('昨天', 'Yesterday') },
+            { id: '3d', label: t('近 3 天', '3 Days') },
+            { id: '7d', label: t('近 7 天', '7 Days') },
+          ] as const)"
+          :key="rm.id"
+          type="button"
+          @click="selectRangeMode(rm.id)"
+          class="ios-tap px-2.5 py-1 rounded-full font-semibold transition-colors whitespace-nowrap border"
+          :class="
+            rangeMode === rm.id
+              ? 'bg-[#007AFF] text-white border-[#007AFF]'
+              : 'bg-white dark:bg-[#1C1C1E] text-zinc-600 dark:text-zinc-300 border-black/[0.06] dark:border-white/[0.08] hover:border-[#007AFF]/50'
+          "
+        >
+          {{ rm.label }}
+        </button>
+        <input
+          v-model="selectedDate"
+          type="date"
+          :max="formatCstDateOffset(0)"
+          @change="onDatePicked"
+          class="h-7 px-2 rounded-full bg-white dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.1] text-[11px] font-mono text-zinc-700 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#007AFF]"
+          :aria-label="t('选择回溯日期', 'Pick history date')"
+          data-testid="wire-history-date-input"
+        />
+      </div>
+      <div class="flex items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+        <span v-if="historyLoading">{{ t('回溯加载中...', 'Loading history...') }}</span>
+        <span v-else-if="historyError" class="text-rose-500">{{ historyError }}</span>
+        <span v-else-if="rangeMode !== 'realtime'" class="tabular-nums">
+          {{ t(`历史回溯 · 共 ${items.length} 条`, `History · ${items.length} items`) }}
+        </span>
+        <button
+          v-else
+          type="button"
+          @click="selectRangeMode('3d')"
+          class="text-[#007AFF] hover:underline font-semibold"
+        >
+          {{ t('回看历史快讯', 'Browse History') }}
+        </button>
+      </div>
+    </div>
+
+    <LoadingSkeleton v-if="(loading || historyLoading) && !items.length" variant="list" :count="8" />
 
     <EmptySearchState
       v-else-if="!filtered.length"
@@ -505,6 +640,30 @@ function clearAll() {
         </template>
 
         <div :style="virtualWindow.bottomPad > 0 ? { height: `${virtualWindow.bottomPad}px` } : undefined" />
+      </div>
+
+      <div
+        v-if="rangeMode !== 'realtime' ? historyHasMore : items.length >= 20"
+        class="flex justify-center pt-1 pb-2"
+      >
+        <button
+          v-if="rangeMode !== 'realtime' && historyHasMore"
+          type="button"
+          :disabled="historyLoading"
+          @click="fetchHistory(false)"
+          class="ios-tap px-4 py-2 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.1] text-xs font-semibold text-[#007AFF] hover:bg-[#007AFF]/10 disabled:opacity-50"
+          data-testid="wire-load-more-btn"
+        >
+          {{ historyLoading ? t('加载中...', 'Loading...') : t('加载更早记录', 'Load Older Records') }}
+        </button>
+        <button
+          v-else-if="rangeMode === 'realtime'"
+          type="button"
+          @click="selectRangeMode('3d')"
+          class="ios-tap px-4 py-2 rounded-xl bg-white dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.1] text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:border-[#007AFF]/50"
+        >
+          {{ t('查看更早历史快讯与突发急电回溯', 'Load Historical Wire & Flash Alerts') }}
+        </button>
       </div>
     </div>
   </section>

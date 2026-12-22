@@ -957,9 +957,9 @@ def _rewrite_item_batch_with_ai(
     res = call_gemini_json(
         scope="weekly_digest_items",
         prompt=batch_prompt,
-        tier="tier1",
+        models=("gemini-4-helium", "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3-flash", "gemini-2.5-flash"),
         temperature=0.25,
-        timeout_ms=42_000,
+        timeout_ms=80_000,
         base_dir=base_path,
     )
     if not res.ok or not isinstance(res.data, dict):
@@ -1042,9 +1042,9 @@ def _enrich_with_ai(stage1: Dict[str, Any], base_path: Path, use_ai: bool = True
     res = call_gemini_json(
         scope="weekly_digest",
         prompt=prompt,
-        tier="tier1",
+        models=("gemini-4-helium", "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3-flash", "gemini-2.5-flash"),
         temperature=0.25,
-        timeout_ms=42_000,
+        timeout_ms=80_000,
         base_dir=base_path,
     )
     data = res.data if (res.ok and isinstance(res.data, dict)) else {}
@@ -1171,6 +1171,103 @@ def _enrich_with_ai(stage1: Dict[str, Any], base_path: Path, use_ai: bool = True
     }
 
 
+def enrich_weekly_digest_english(doc: Dict[str, Any], base_path: Path) -> bool:
+    """Populate `*_en` bilingual fields across the weekly digest using cached Gemini translation."""
+    if not isinstance(doc, dict):
+        return False
+    from .bilingual import _has_cjk_text, _translate_texts_with_pipeline, sanitize_en_output
+
+    refs: List[Tuple[Any, Any, str]] = []
+
+    def _queue(container: Any, key: Any, raw_val: Any, max_len: int = 240) -> None:
+        s = str(raw_val or "").strip()
+        if not s or not _has_cjk_text(s):
+            return
+        if isinstance(container, dict):
+            existing = str(container.get(key) or "").strip()
+            if existing and not _has_cjk_text(existing):
+                return
+        refs.append((container, key, s[:max_len]))
+
+    _queue(doc, "week_theme_en", doc.get("week_theme"), 140)
+    thesis_list = [str(x or "").strip() for x in (doc.get("executive_thesis") or []) if str(x or "").strip()]
+    if thesis_list:
+        doc["executive_thesis_en"] = list(doc.get("executive_thesis_en") or [""] * len(thesis_list))
+        while len(doc["executive_thesis_en"]) < len(thesis_list):
+            doc["executive_thesis_en"].append("")
+        for idx, t_val in enumerate(thesis_list):
+            if _has_cjk_text(t_val) and not doc["executive_thesis_en"][idx]:
+                refs.append((doc["executive_thesis_en"], idx, t_val[:200]))
+            elif not doc["executive_thesis_en"][idx]:
+                doc["executive_thesis_en"][idx] = t_val
+
+    kw_list = [str(x or "").strip() for x in (doc.get("keywords") or []) if str(x or "").strip()]
+    if kw_list:
+        doc["keywords_en"] = list(doc.get("keywords_en") or [""] * len(kw_list))
+        while len(doc["keywords_en"]) < len(kw_list):
+            doc["keywords_en"].append("")
+        for idx, kw in enumerate(kw_list):
+            if _has_cjk_text(kw) and not doc["keywords_en"][idx]:
+                refs.append((doc["keywords_en"], idx, kw[:60]))
+            elif not doc["keywords_en"][idx]:
+                doc["keywords_en"][idx] = kw
+
+    for sec in doc.get("sectors") or []:
+        if not isinstance(sec, dict):
+            continue
+        _queue(sec, "sector_takeaway_en", sec.get("sector_takeaway"), 180)
+        for it in sec.get("items") or []:
+            if not isinstance(it, dict):
+                continue
+            _queue(it, "plain_title_en", it.get("plain_title") or it.get("title"), 120)
+            _queue(it, "title_en", it.get("title"), 140)
+            _queue(it, "one_line_takeaway_en", it.get("one_line_takeaway"), 180)
+            _queue(it, "why_it_matters_en", it.get("why_it_matters"), 240)
+            _queue(it, "next_week_watch_en", it.get("next_week_watch"), 160)
+
+    for th in doc.get("cross_sector_threads") or []:
+        if isinstance(th, dict):
+            _queue(th, "title_en", th.get("title"), 120)
+            _queue(th, "logic_en", th.get("logic"), 220)
+
+    for cat in doc.get("next_week_catalysts") or []:
+        if isinstance(cat, dict):
+            _queue(cat, "title_en", cat.get("title"), 120)
+            _queue(cat, "why_watch_en", cat.get("why_watch"), 200)
+            _queue(cat, "action_hint_en", cat.get("action_hint"), 120)
+
+    for out_item in doc.get("next_week_outlook") or []:
+        if isinstance(out_item, dict):
+            _queue(out_item, "topic_en", out_item.get("topic"), 100)
+            _queue(out_item, "direction_label_en", out_item.get("direction_label"), 60)
+            _queue(out_item, "plain_forecast_en", out_item.get("plain_forecast"), 240)
+            _queue(out_item, "if_up_trigger_en", out_item.get("if_up_trigger"), 180)
+            _queue(out_item, "if_down_trigger_en", out_item.get("if_down_trigger"), 180)
+            _queue(out_item, "watch_time_en", out_item.get("watch_time"), 80)
+
+    if not refs:
+        return False
+
+    translated, _, _ = _translate_texts_with_pipeline(
+        [txt for _, _, txt in refs],
+        "en",
+        max_retries=1,
+        backoff_base=0.3,
+        chunk_size=28,
+        base_dir=base_path,
+    )
+    if not translated:
+        return False
+    changed = False
+    for pos, (container, key, _src) in enumerate(refs):
+        raw_en = translated[pos] if pos < len(translated) else ""
+        cleaned = sanitize_en_output(raw_en) if raw_en else ""
+        if cleaned and not _has_cjk_text(cleaned):
+            container[key] = cleaned
+            changed = True
+    return changed
+
+
 def build_and_write_weekly_digest(
     base_dir: Path | str = ".",
     *,
@@ -1246,6 +1343,11 @@ def build_and_write_weekly_digest(
         "next_week_catalysts": synth["next_week_catalysts"],
         "next_week_outlook": synth.get("next_week_outlook") or [],
     }
+    if use_ai and count_healthy_keys(base_dir=base_path) > 0:
+        try:
+            enrich_weekly_digest_english(doc, base_path)
+        except Exception as en_exc:
+            print(f"[weekly_digest] Warning: English enrichment skipped ({en_exc}).")
 
     data_dir = base_path / "data"
     digests_dir = data_dir / "weekly_digests"

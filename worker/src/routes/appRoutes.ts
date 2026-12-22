@@ -6,9 +6,11 @@ import {
   PRESENCE_STATUS_CACHE_KEY,
   getRealOnlineCounts,
   markPresenceLeave,
+  normalizeCountryCode,
   purgePresenceStatusEdgeCache,
   recordPresencePing,
   resolveOnlineDisplay,
+  resolveSuggestedLangFromCountry,
 } from '../presence'
 import {
   ALLOWED_REACTION_KEYS,
@@ -50,7 +52,13 @@ import { handleR2MirrorRequest } from '../r2Mirror'
 import { checkAndHitRateLimit } from '../rateLimit'
 import { resolveShareMeta } from '../shareMeta'
 import type { Env, HonoVariables } from '../types'
-import { AI_PROGRESS_CACHE_KEY, WIRE_CACHE_KEY, getWireLatestDoc } from '../wireCron'
+import {
+  AI_PROGRESS_CACHE_KEY,
+  WIRE_CACHE_KEY,
+  WIRE_HISTORY_CACHE_PREFIX,
+  getWireHistoryDoc,
+  getWireLatestDoc,
+} from '../wireCron'
 
 export const publicAndCoreRoutes = new Hono<{ Bindings: Env; Variables: HonoVariables }>()
 
@@ -65,6 +73,9 @@ publicAndCoreRoutes.get('/health', (c) => {
 
 publicAndCoreRoutes.get('/public/access-config', (c) => {
   const accessMode = c.get('accessMode')
+  const visitorCountry = normalizeCountryCode(
+    c.req.header('cf-ipcountry') || (c.req.raw as { cf?: { country?: string } }).cf?.country || '',
+  )
   return c.json(
     {
       access_mode: accessMode,
@@ -73,6 +84,8 @@ publicAndCoreRoutes.get('/public/access-config', (c) => {
       site_url: c.env.SITE_PUBLIC_URL || 'https://mirrorinfo.xyz',
       data_base_url: c.env.DATA_PUBLIC_BASE_URL || 'https://data.mirrorinfo.xyz',
       data_fallback_base_url: '/api/r2-mirror',
+      visitor_country: visitorCountry,
+      suggested_lang: resolveSuggestedLangFromCountry(visitorCountry),
     },
     200,
     { 'Cache-Control': 'no-store' },
@@ -338,6 +351,64 @@ publicAndCoreRoutes.get('/wire/latest', async (c) => {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': httpCacheControl(c, 'public, max-age=30'),
+      'X-MirrorBrief-Cache': 'MISS',
+    },
+  })
+})
+
+publicAndCoreRoutes.get('/wire/history', async (c) => {
+  const rawDay = (c.req.query('day') || '').trim()
+  const rawDays = Number(c.req.query('days') || 0)
+  const importance = c.req.query('importance') === 'high' ? 'high' : 'all'
+  const before = (c.req.query('before') || '').trim()
+  const limit = Math.max(1, Math.min(200, Number(c.req.query('limit') || 80)))
+  const cacheKey = `${WIRE_HISTORY_CACHE_PREFIX}day=${encodeURIComponent(rawDay)}&days=${rawDays || 0}&imp=${importance}&before=${encodeURIComponent(before)}&limit=${limit}`
+  const cache = getDefaultEdgeCache()
+  const cacheReq = new Request(cacheKey)
+
+  if (cache && c.get('accessMode') !== 'private_gate') {
+    try {
+      const hit = await cache.match(cacheReq)
+      if (hit) {
+        return new Response(hit.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'public, max-age=60',
+            'X-MirrorBrief-Cache': 'HIT',
+          },
+        })
+      }
+    } catch {
+      // Ignore cache error
+    }
+  }
+
+  const doc = await getWireHistoryDoc(c.env, {
+    day: rawDay || undefined,
+    days: Number.isFinite(rawDays) && rawDays > 0 ? rawDays : undefined,
+    importance,
+    before: before || undefined,
+    limit,
+  })
+  const bodyStr = JSON.stringify(doc)
+
+  if (cache && c.get('accessMode') !== 'private_gate') {
+    const cacheResp = new Response(bodyStr, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=60',
+      },
+    })
+    await safeWaitUntil(c, cache.put(cacheReq, cacheResp.clone()))
+  }
+
+  return new Response(bodyStr, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': httpCacheControl(c, 'public, max-age=60'),
       'X-MirrorBrief-Cache': 'MISS',
     },
   })

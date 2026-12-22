@@ -861,10 +861,14 @@ export interface AiModelLineageNode {
   generation: string
   release_date: string
   status?: string
+  status_en?: string
   specs: string
+  specs_en?: string
   pricing_or_license?: string
+  pricing_or_license_en?: string
   filter_keyword?: string
   highlight: string
+  highlight_en?: string
 }
 
 export interface AiRelatedSource {
@@ -1228,11 +1232,16 @@ export interface WeeklyDigestItem {
   category?: CategoryKey | string
   title: string
   plain_title?: string
+  plain_title_en?: string
   title_en?: string
   fact_summary: string
+  fact_summary_en?: string
   one_line_takeaway: string
+  one_line_takeaway_en?: string
   why_it_matters: string
+  why_it_matters_en?: string
   next_week_watch: string
+  next_week_watch_en?: string
   active_days: string[]
   first_seen: string
   last_seen: string
@@ -1254,6 +1263,7 @@ export interface WeeklyDigestSector {
   subtitle_en?: string
   accent: string
   sector_takeaway: string
+  sector_takeaway_en?: string
   item_count: number
   p0_count: number
   items: WeeklyDigestItem[]
@@ -1261,17 +1271,22 @@ export interface WeeklyDigestSector {
 
 export interface WeeklyCrossThread {
   title: string
+  title_en?: string
   from_sector: WeeklySectorId
   to_sector: WeeklySectorId
   logic: string
+  logic_en?: string
 }
 
 export interface WeeklyNextCatalyst {
   date: string
   title: string
+  title_en?: string
   sector_id: WeeklySectorId
   why_watch: string
+  why_watch_en?: string
   action_hint: string
+  action_hint_en?: string
 }
 
 export type WeeklyOutlookDirection = 'up' | 'down' | 'volatile' | 'watch'
@@ -1280,13 +1295,19 @@ export interface WeeklyNextOutlookItem {
   id: string
   sector_id: WeeklySectorId
   topic: string
+  topic_en?: string
   direction: WeeklyOutlookDirection
   direction_label: string
+  direction_label_en?: string
   confidence_pct: number
   plain_forecast: string
+  plain_forecast_en?: string
   if_up_trigger: string
+  if_up_trigger_en?: string
   if_down_trigger: string
+  if_down_trigger_en?: string
   watch_time: string
+  watch_time_en?: string
   linked_prediction_id?: string | null
 }
 
@@ -1316,8 +1337,11 @@ export interface WeeklyDigestDoc {
     scheduled_target_at?: string
   }
   week_theme: string
+  week_theme_en?: string
   executive_thesis: string[]
+  executive_thesis_en?: string[]
   keywords: string[]
+  keywords_en?: string[]
   sectors: WeeklyDigestSector[]
   cross_sector_threads: WeeklyCrossThread[]
   next_week_catalysts: WeeklyNextCatalyst[]

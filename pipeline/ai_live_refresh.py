@@ -21,6 +21,7 @@ from pipeline.ai_radar_builder import (
     _LAB_CATALOG,
     _infer_company,
     _infer_what_it_does_zh,
+    _sanitize_existing_lineage,
     classify_ai_milestone_dim,
     detect_is_open_source,
     is_first_hand_ai_source,
@@ -318,6 +319,8 @@ def merge_live_ai_items_into_doc(
     doc: Optional[Dict[str, Any]],
     live_raw_items: List[dict],
     generated_at_iso: str,
+    *,
+    archive_out: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Dict[str, Any], List[str]]:
     """Merge live wire and first-hand official drops into an AiProgressDoc."""
     base = deepcopy(doc) if isinstance(doc, dict) and doc.get("companies") else _empty_doc(generated_at_iso)
@@ -351,11 +354,26 @@ def merge_live_ai_items_into_doc(
             base["companies"].append(comp)
         else:
             comp = by_company[cid]
-            comp["flagship_model"] = spec["flagship_model"]
+            spec_lin = [dict(n) for n in (spec.get("model_lineage") or []) if isinstance(n, dict)]
+            sanitized_existing = _sanitize_existing_lineage(cid, comp.get("model_lineage") or [])
+            merged_lin = list(spec_lin)
+            seen_gens = {str(n.get("generation") or "").strip().lower() for n in merged_lin}
+            max_spec_date = max((str(n.get("release_date") or "") for n in spec_lin), default="")
+            has_newer_extra = False
+            for node in sanitized_existing:
+                gl = str(node.get("generation") or "").strip().lower()
+                if gl and gl not in seen_gens:
+                    merged_lin.append(node)
+                    seen_gens.add(gl)
+                    if str(node.get("release_date") or "") >= max_spec_date and max_spec_date:
+                        has_newer_extra = True
+            merged_lin.sort(key=lambda n: str(n.get("release_date") or "9999-99"))
+            existing_flag = str(comp.get("flagship_model") or "").strip()
+            comp["flagship_model"] = existing_flag if (has_newer_extra and existing_flag) else spec["flagship_model"]
             comp["open_source_line"] = spec["open_source_line"]
             comp["access_limits"] = spec["access_limits"]
             comp["access_limits_en"] = spec.get("access_limits_en") or spec["access_limits"]
-            comp["model_lineage"] = list(spec.get("model_lineage") or [])
+            comp["model_lineage"] = merged_lin
 
     seen_urls: Dict[str, Dict[str, Any]] = {}
     seen_titles: Dict[str, Dict[str, Any]] = {}
@@ -581,13 +599,18 @@ def merge_live_ai_items_into_doc(
                 continue
             seen_local.add(key)
             deduped_comp.append(it)
-        if len(deduped_comp) != len(comp.get("items") or []) or len(deduped_comp) > 8:
+        full_count = len(deduped_comp)
+        if len(deduped_comp) != len(comp.get("items") or []):
             mutated = True
-        comp["items"] = deduped_comp[:8]
+        full_comp_items = deduped_comp[:200]
+        if archive_out is not None:
+            archive_out.setdefault("company_items", {})[str(comp.get("company_id") or "")] = full_comp_items
+        comp["items"] = deduped_comp[:25]
         comp["recent_count"] = len(comp["items"])
+        comp["archive_count"] = max(int(comp.get("archive_count") or 0), full_count)
         comp["latest_date"] = comp["items"][0]["date"] if comp["items"] else ""
         comp["latest_headline"] = comp["items"][0]["title"] if comp["items"] else ""
-        for it in comp["items"]:
+        for it in full_comp_items:
             uk = _norm_url_key(it.get("source_url")) or _norm_title_key(it.get("title")) or str(it.get("id"))
             if uk not in unique_global and not any(
                 is_similar_ai_release(
@@ -603,7 +626,10 @@ def merge_live_ai_items_into_doc(
                 unique_global[uk] = it
 
     all_items = sorted(unique_global.values(), key=lambda x: _sort_key_iso_desc(x.get("date")), reverse=True)
-    base["timeline"] = all_items[:120]
+    base["timeline"] = all_items[:300]
+    base["archive_total"] = max(int(base.get("archive_total") or 0), len(all_items))
+    if archive_out is not None:
+        archive_out["timeline"] = all_items[:2000]
 
     # Top highlights: prioritize newest day-bucket, then first-hand / full-timestamp items
     highlights = sorted(
@@ -675,11 +701,70 @@ def refresh_ai_progress_live(
     if include_remote_first_hand:
         raw_pool.extend(fetch_first_hand_ai_drops(cache_dir=cache_dir))
 
-    merged_doc, new_ids = merge_live_ai_items_into_doc(existing_doc, raw_pool, generated_at_iso)
+    archive_out: Dict[str, Any] = {}
+    merged_doc, new_ids = merge_live_ai_items_into_doc(existing_doc, raw_pool, generated_at_iso, archive_out=archive_out)
+    # Persist full merged archive separately without attaching transient internal keys onto merged_doc
+    archive_path = data_dir / "ai_progress_archive.json"
+    archive_timeline_extra = archive_out.get("timeline")
+    archive_company_items = archive_out.get("company_items") or {}
+    archive_comps: List[Dict[str, Any]] = []
+    for comp in merged_doc.get("companies") or []:
+        if not isinstance(comp, dict):
+            continue
+        full_its = archive_company_items.get(str(comp.get("company_id") or ""))
+        comp_copy = dict(comp)
+        if isinstance(full_its, list):
+            comp_copy["items"] = full_its[:200]
+            comp_copy["recent_count"] = len(comp_copy["items"])
+        archive_comps.append(comp_copy)
+
+    # Guard against losing pre-existing archive items by merging old archive file when present
+    if archive_path.exists():
+        try:
+            old_arch = json.loads(archive_path.read_text(encoding="utf-8"))
+            if isinstance(old_arch, dict):
+                old_by_cid = {c.get("company_id"): c for c in (old_arch.get("companies") or []) if isinstance(c, dict)}
+                seen_tl = {str(x.get("id") or _norm_url_key(x.get("source_url")) or x.get("title")): x for x in (archive_timeline_extra or []) if isinstance(x, dict)}
+                for old_it in old_arch.get("timeline") or []:
+                    if not isinstance(old_it, dict):
+                        continue
+                    ok = str(old_it.get("id") or _norm_url_key(old_it.get("source_url")) or old_it.get("title"))
+                    if ok and ok not in seen_tl:
+                        seen_tl[ok] = old_it
+                merged_arch_tl = sorted(seen_tl.values(), key=lambda x: _sort_key_iso_desc(x.get("date")), reverse=True)[:2000]
+                for cc in archive_comps:
+                    old_c = old_by_cid.get(cc.get("company_id")) or {}
+                    c_seen = {str(x.get("id") or _norm_url_key(x.get("source_url")) or x.get("title")): x for x in (cc.get("items") or []) if isinstance(x, dict)}
+                    for oit in old_c.get("items") or []:
+                        if isinstance(oit, dict):
+                            ok = str(oit.get("id") or _norm_url_key(oit.get("source_url")) or oit.get("title"))
+                            if ok and ok not in c_seen:
+                                c_seen[ok] = oit
+                    cc["items"] = sorted(c_seen.values(), key=lambda x: _sort_key_iso_desc(x.get("date")), reverse=True)[:200]
+                    cc["recent_count"] = len(cc["items"])
+                    cc["archive_count"] = max(int(cc.get("archive_count") or 0), len(cc["items"]))
+                archive_timeline_extra = merged_arch_tl
+                merged_doc["archive_total"] = max(int(merged_doc.get("archive_total") or 0), len(merged_arch_tl))
+        except Exception:
+            pass
+
     # Persist if file didn't exist, new items arrived, or existing timestamps/first-hand flags were upgraded
     changed = bool(new_ids) or (not ai_path.exists()) or (existing_doc is not None and merged_doc.get("generated_at") != existing_doc.get("generated_at"))
     if changed:
         atomic_write_json(ai_path, merged_doc)
+        if isinstance(archive_timeline_extra, list) and archive_timeline_extra:
+            atomic_write_json(
+                archive_path,
+                {
+                    "schema_version": "4.3",
+                    "generated_at": generated_at_iso,
+                    "batch_id": merged_doc.get("batch_id") or "live",
+                    "mode": "archive_365d",
+                    "weekly_digest": merged_doc.get("weekly_digest") or {},
+                    "companies": archive_comps,
+                    "timeline": archive_timeline_extra[:2000],
+                },
+            )
 
     return {
         "doc": merged_doc,

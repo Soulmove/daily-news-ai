@@ -215,6 +215,7 @@ const trafficReport = ref<AdminTrafficResponse | null>(null)
 const trafficLoading = ref(false)
 const trafficDay = ref('')
 const trafficFilter = ref<'all' | 'auth' | 'guest' | 'online'>('all')
+const trafficCountryFilter = ref<string>('')
 const trafficSort = ref<'visits' | 'recent'>('visits')
 const trafficSearch = ref('')
 const trafficSessionsExpanded = ref(true)
@@ -684,6 +685,40 @@ async function loadFeedbackList() {
   }
 }
 
+const COUNTRY_ZH_MAP: Record<string, string> = {
+  CN: '中国大陆', HK: '中国香港', MO: '中国澳门', TW: '中国台湾',
+  US: '美国', GB: '英国', JP: '日本', KR: '韩国', SG: '新加坡',
+  DE: '德国', FR: '法国', CA: '加拿大', AU: '澳大利亚', NZ: '新西兰',
+  NL: '荷兰', SE: '瑞典', NO: '挪威', DK: '丹麦', FI: '芬兰',
+  CH: '瑞士', IT: '意大利', ES: '西班牙', PT: '葡萄牙', BE: '比利时',
+  AT: '奥地利', IE: '爱尔兰', PL: '波兰', CZ: '捷克', RU: '俄罗斯',
+  UA: '乌克兰', TR: '土耳其', IL: '以色列', AE: '阿联酋', SA: '沙特',
+  IN: '印度', ID: '印度尼西亚', MY: '马来西亚', TH: '泰国', VN: '越南',
+  PH: '菲律宾', BR: '巴西', MX: '墨西哥', AR: '阿根廷', CL: '智利',
+  CO: '哥伦比亚', ZA: '南非', EG: '埃及', NG: '尼日利亚', KE: '肯尼亚',
+  RO: '罗马尼亚', HU: '匈牙利', GR: '希腊', BG: '保加利亚', HR: '克罗地亚',
+  IS: '冰岛', LU: '卢森堡', SK: '斯洛伐克', SI: '斯洛文尼亚', EE: '爱沙尼亚',
+  LV: '拉脱维亚', LT: '立陶宛', KZ: '哈萨克斯坦', PK: '巴基斯坦', BD: '孟加拉国',
+  T1: 'Tor 匿名节点', XX: '未知地区',
+}
+
+let regionDisplayNames: Intl.DisplayNames | null = null
+function formatCountryLabel(rawCode?: string | null): string {
+  const code = String(rawCode || '').trim().toUpperCase()
+  if (!code) return ''
+  if (COUNTRY_ZH_MAP[code]) return `${COUNTRY_ZH_MAP[code]} (${code})`
+  try {
+    if (!regionDisplayNames && typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+      regionDisplayNames = new Intl.DisplayNames(['zh-CN'], { type: 'region' })
+    }
+    const localized = regionDisplayNames?.of(code)
+    if (localized && localized.toUpperCase() !== code) return `${localized} (${code})`
+  } catch {
+    // ignore invalid region code
+  }
+  return code
+}
+
 async function loadTrafficReport() {
   if (!session.value || !isAdmin.value) return
   trafficLoading.value = true
@@ -693,6 +728,7 @@ async function loadTrafficReport() {
       filter: trafficFilter.value,
       sort: trafficSort.value,
       q: trafficSearch.value.trim(),
+      country: trafficCountryFilter.value || undefined,
       limit: 150,
     })
     trafficReport.value = res
@@ -1098,6 +1134,7 @@ async function refreshTrafficSilently() {
       filter: trafficFilter.value,
       sort: trafficSort.value,
       q: trafficSearch.value.trim(),
+      country: trafficCountryFilter.value || undefined,
       limit: 150,
     })
     trafficReport.value = res
@@ -1116,8 +1153,9 @@ const filteredTrafficRows = computed(() => {
     if (trafficFilter.value === 'auth' && !row.has_auth) return false
     if (trafficFilter.value === 'guest' && row.has_auth) return false
     if (trafficFilter.value === 'online' && !row.is_online) return false
+    if (trafficCountryFilter.value && (row.country || '').toUpperCase() !== trafficCountryFilter.value.toUpperCase()) return false
     if (q) {
-      const hay = `${row.ip} ${row.country} ${row.last_username} ${row.usernames.join(' ')} ${row.last_tab}`.toLowerCase()
+      const hay = `${row.ip} ${row.country} ${formatCountryLabel(row.country)} ${row.last_username} ${row.usernames.join(' ')} ${row.last_tab}`.toLowerCase()
       if (!hay.includes(q)) return false
     }
     return true
@@ -2689,7 +2727,7 @@ onBeforeUnmount(() => {
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">单日网页访问频率分析（登录 + 未登录 · 北京时间）</h2>
-                <p class="text-xs text-slate-500">每次页面进入、关闭切回超过 10 分钟计为 1 次独立访问，50 秒保活心跳（静置 10 分钟自动休眠节省免费额度）。</p>
+                <p class="text-xs text-slate-500">每次页面进入、关闭切回超过 10 分钟计为 1 次独立访问，90 秒保活心跳（静置 10 分钟自动休眠节省免费额度）。</p>
               </div>
               <div class="flex flex-wrap items-center gap-2 text-xs">
                 <select
@@ -2839,6 +2877,31 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
+            <div
+              v-if="(trafficReport?.country_stats || []).length > 0"
+              class="flex flex-wrap items-center gap-1.5 pb-1"
+              data-testid="admin-traffic-country-pills"
+            >
+              <button
+                type="button"
+                @click="trafficCountryFilter = ''; loadTrafficReport()"
+                class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors"
+                :class="!trafficCountryFilter ? 'bg-blue-600 text-white border-blue-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400'"
+              >
+                全部地区
+              </button>
+              <button
+                v-for="cs in (trafficReport?.country_stats || []).slice(0, 12)"
+                :key="cs.country || 'XX'"
+                type="button"
+                @click="trafficCountryFilter = (trafficCountryFilter === cs.country ? '' : cs.country); loadTrafficReport()"
+                class="px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors tabular-nums"
+                :class="trafficCountryFilter === cs.country ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-400'"
+              >
+                {{ formatCountryLabel(cs.country || 'XX') }} · {{ cs.unique_ips }} IP / {{ cs.total_visits }} 次
+              </button>
+            </div>
+
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="relative flex-1 min-w-[200px] max-w-sm">
                 <Search class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
@@ -2907,9 +2970,9 @@ onBeforeUnmount(() => {
                         </button>
                         <span
                           v-if="row.country"
-                          class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-slate-500"
+                          class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10.5px] font-medium text-slate-600 dark:text-slate-300"
                         >
-                          {{ row.country }}
+                          {{ formatCountryLabel(row.country) }}
                         </span>
                       </div>
                     </td>
@@ -2991,7 +3054,7 @@ onBeforeUnmount(() => {
                       </span>
                     </div>
                     <div class="font-mono text-[11px] text-slate-500 truncate">
-                      {{ s.ip }}{{ s.country ? ` · ${s.country}` : '' }} · {{ tabLabel(s.current_tab) }}
+                      {{ s.ip }}{{ s.country ? ` · ${formatCountryLabel(s.country)}` : '' }} · {{ tabLabel(s.current_tab) }}
                     </div>
                   </div>
                   <span class="font-mono text-[10.5px] text-slate-400 shrink-0">{{ formatCstTimeOnly(s.last_seen_at) }}</span>

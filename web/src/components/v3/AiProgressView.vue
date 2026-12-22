@@ -14,6 +14,7 @@ import {
 } from 'lucide-vue-next'
 import EmptySearchState from '../EmptySearchState.vue'
 import SmartTime from '../SmartTime.vue'
+import { fetchAiProgressArchive } from '../../core/fetcher'
 import { appLang, pickBiText, t, translateSourceName } from '../../core/i18n'
 import { centerPillIntoView } from '../../core/dom'
 import { stripEmoji } from '../../core/icons'
@@ -63,7 +64,42 @@ const DIMENSION_TABS = [
   { id: 'commercial_governance', zh: '商业治理', en: 'Governance' },
 ] as const
 
-const activeDoc = computed<AiProgressDoc | null>(() => props.doc)
+const archiveDoc = ref<AiProgressDoc | null>(null)
+const loadingArchive = ref(false)
+const archiveError = ref('')
+const visibleLimit = ref(40)
+
+const activeDoc = computed<AiProgressDoc | null>(() => archiveDoc.value || props.doc)
+const archiveTotalCount = computed(() =>
+  Math.max(
+    props.doc?.archive_total || 0,
+    archiveDoc.value?.timeline?.length || 0,
+    props.doc?.timeline?.length || 0,
+  ),
+)
+
+async function handleLoadFullArchive() {
+  if (loadingArchive.value) return
+  if (archiveDoc.value) {
+    visibleLimit.value += 30
+    return
+  }
+  loadingArchive.value = true
+  archiveError.value = ''
+  try {
+    const loaded = await fetchAiProgressArchive(props.manifest, true)
+    if (loaded && Array.isArray(loaded.timeline) && loaded.timeline.length > 0) {
+      archiveDoc.value = loaded
+      visibleLimit.value = Math.max(80, visibleLimit.value + 40)
+    } else {
+      archiveError.value = t('暂未读取到更早的历史归档', 'No older archive found yet')
+    }
+  } catch {
+    archiveError.value = t('归档加载失败，请稍后重试', 'Failed to load archive, please retry')
+  } finally {
+    loadingArchive.value = false
+  }
+}
 
 function isFirstHandItem(it: { is_first_hand?: boolean; source_tier?: string }): boolean {
   return Boolean(it.is_first_hand || it.source_tier === 'first_party')
@@ -618,10 +654,10 @@ function resetLocalFilters() {
                       {{ activeLineageNode.release_date }}
                     </span>
                     <span
-                      v-if="activeLineageNode.status"
+                      v-if="activeLineageNode.status || activeLineageNode.status_en"
                       class="px-1.5 py-0.5 rounded bg-emerald-500/12 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300 text-[10px] font-semibold"
                     >
-                      {{ activeLineageNode.status }}
+                      {{ pickBiText(activeLineageNode.status, activeLineageNode.status_en) }}
                     </span>
                   </div>
                   <button
@@ -644,18 +680,18 @@ function resetLocalFilters() {
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
                   <div class="rounded-lg bg-white/80 dark:bg-zinc-900/70 px-2.5 py-1.5 border border-black/[0.04] dark:border-white/[0.06]">
                     <span class="font-semibold text-zinc-500 dark:text-zinc-400">{{ t('参数与上下文：', 'Specs & Context: ') }}</span>
-                    <span class="font-mono text-zinc-800 dark:text-zinc-200">{{ activeLineageNode.specs }}</span>
+                    <span class="font-mono text-zinc-800 dark:text-zinc-200">{{ pickBiText(activeLineageNode.specs, activeLineageNode.specs_en) }}</span>
                   </div>
                   <div
-                    v-if="activeLineageNode.pricing_or_license"
+                    v-if="activeLineageNode.pricing_or_license || activeLineageNode.pricing_or_license_en"
                     class="rounded-lg bg-white/80 dark:bg-zinc-900/70 px-2.5 py-1.5 border border-black/[0.04] dark:border-white/[0.06]"
                   >
                     <span class="font-semibold text-zinc-500 dark:text-zinc-400">{{ t('定价 / 协议：', 'Pricing / License: ') }}</span>
-                    <span class="text-zinc-800 dark:text-zinc-200">{{ activeLineageNode.pricing_or_license }}</span>
+                    <span class="text-zinc-800 dark:text-zinc-200">{{ pickBiText(activeLineageNode.pricing_or_license, activeLineageNode.pricing_or_license_en) }}</span>
                   </div>
                 </div>
                 <div class="text-zinc-700 dark:text-zinc-200 leading-relaxed">
-                  <strong class="text-zinc-500 dark:text-zinc-400 font-semibold">{{ t('核心突破与评测：', 'Breakthrough: ') }}</strong>{{ scrubDisplayText(activeLineageNode.highlight) }}
+                  <strong class="text-zinc-500 dark:text-zinc-400 font-semibold">{{ t('核心突破与评测：', 'Breakthrough: ') }}</strong>{{ scrubDisplayText(pickBiText(activeLineageNode.highlight, activeLineageNode.highlight_en)) }}
                 </div>
               </div>
             </div>
@@ -711,7 +747,7 @@ function resetLocalFilters() {
           <!-- Spacious Multi-Line Non-Truncating List -->
           <ul v-else class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
             <li
-              v-for="item in filteredTimeline"
+              v-for="item in filteredTimeline.slice(0, visibleLimit)"
               :key="item.id"
               class="transition-colors"
               :class="
@@ -861,6 +897,38 @@ function resetLocalFilters() {
               </div>
             </li>
           </ul>
+
+          <div
+            v-if="filteredTimeline.length > visibleLimit || (!archiveDoc && archiveTotalCount > (props.doc?.timeline?.length || 0)) || archiveError"
+            class="px-4 py-3 border-t border-black/[0.05] dark:border-white/[0.07] flex flex-wrap items-center justify-center gap-2 text-xs"
+          >
+            <button
+              v-if="filteredTimeline.length > visibleLimit"
+              type="button"
+              @click="visibleLimit += 30"
+              class="ios-tap px-3.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 font-semibold transition-colors"
+            >
+              {{ t(`展开更多（当前 ${Math.min(visibleLimit, filteredTimeline.length)} / ${filteredTimeline.length} 条）`, `Show More (${Math.min(visibleLimit, filteredTimeline.length)} / ${filteredTimeline.length})`) }}
+            </button>
+            <button
+              v-if="!archiveDoc && archiveTotalCount > (props.doc?.timeline?.length || 0)"
+              type="button"
+              :disabled="loadingArchive"
+              @click="handleLoadFullArchive"
+              class="ios-tap px-3.5 py-1.5 rounded-xl bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold transition-colors disabled:opacity-60"
+              data-testid="ai-load-archive-btn"
+            >
+              {{
+                loadingArchive
+                  ? t('正在加载完整历史归档...', 'Loading full archive...')
+                  : t(
+                      `加载完整历史归档（当前 ${props.doc?.timeline?.length || 0} / 共 ${archiveTotalCount} 条）`,
+                      `Load Full History Archive (${props.doc?.timeline?.length || 0} / ${archiveTotalCount})`,
+                    )
+              }}
+            </button>
+            <span v-if="archiveError" class="text-rose-500 text-[11px]">{{ archiveError }}</span>
+          </div>
         </div>
       </div>
     </template>

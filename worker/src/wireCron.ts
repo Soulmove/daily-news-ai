@@ -3,8 +3,13 @@ import { getDefaultEdgeCache } from './quotes'
 import type { Env } from './types'
 
 export const WIRE_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/wire_latest_v1'
+export const WIRE_HISTORY_CACHE_PREFIX = 'https://mirrorinfo.xyz/__edge_cache/wire_history_v1?'
 export const AI_PROGRESS_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/ai_progress_latest_v1'
 export const WIRE_R2_EDGE_KEY = 'data/live_wire_edge.json'
+export const WIRE_ARCHIVE_PREFIX = 'data/wire_archive/'
+export const WIRE_ARCHIVE_INDEX_KEY = 'data/wire_archive/index.json'
+const WIRE_D1_RETENTION_DAYS = 14
+const WIRE_R2_ARCHIVE_DAYS = 90
 
 const HTML_RE = /<[^>]+>/g
 const URL_TAIL_RE = /https?:\/\/\S+/gi
@@ -510,9 +515,283 @@ async function fetchSinaWire(fetchedIso: string): Promise<RawWireCandidate[]> {
   return out
 }
 
-export async function cleanupOldWireItems(db: D1Database): Promise<void> {
-  const staleCutoff = nowShanghaiIso(-72 * 3600_000)
+export async function cleanupOldWireItems(db: D1Database, nowMs = Date.now()): Promise<void> {
+  const cutoffDt = new Date(nowMs + 8 * 3600_000 - WIRE_D1_RETENTION_DAYS * 86_400_000)
+  const staleCutoff = `${cutoffDt.toISOString().slice(0, 19)}+08:00`
   await db.prepare('DELETE FROM live_wire_items WHERE published_at < ?1').bind(staleCutoff).run()
+}
+
+interface WireDbRow {
+  id: string
+  dedup_key: string
+  source_id: string
+  source_name: string
+  category: string
+  title: string
+  excerpt: string
+  url: string
+  published_at: string
+  fetched_at: string
+  importance: string
+  severity_tier: string
+  heavy_reason_tag: string | null
+  metric_label: string | null
+}
+
+function cstDayFromMs(ms: number): string {
+  return new Date(ms + 8 * 3600_000).toISOString().slice(0, 10)
+}
+
+function addDaysCst(day: string, deltaDays: number): string {
+  const ms = Date.parse(`${day}T12:00:00+08:00`) + deltaDays * 86_400_000
+  return cstDayFromMs(ms)
+}
+
+function mapWireRowToRaw(r: WireDbRow) {
+  return {
+    id: r.id,
+    title: r.title,
+    excerpt: r.excerpt || r.title,
+    category: r.category || 'finance',
+    source_name: r.source_name,
+    url: r.url,
+    published_at: r.published_at,
+    fetched_at: r.fetched_at,
+    severity_tier: r.severity_tier || 'B',
+    heavy_reason_tag: r.heavy_reason_tag,
+    importance: r.importance || 'normal',
+    tag: r.metric_label || CAT_TAG_MAP[r.category] || '实时快讯',
+  }
+}
+
+export async function archiveDailyWireSnapshotsToR2(
+  env: Env,
+  nowMs = Date.now(),
+): Promise<{ archived_days: string[] }> {
+  if (!env.R2_DATA) return { archived_days: [] }
+  const todayCst = cstDayFromMs(nowMs)
+  const yesterdayCst = addDaysCst(todayCst, -1)
+  const targetDays = [yesterdayCst, todayCst]
+  const archivedDays: string[] = []
+
+  let indexEntries: Array<{ day: string; total: number; high_count: number; updated_at: string }> = []
+  try {
+    const idxObj = await env.R2_DATA.get(WIRE_ARCHIVE_INDEX_KEY)
+    if (idxObj) {
+      const idxJson = (await idxObj.json()) as { days?: Array<{ day: string; total: number; high_count: number; updated_at: string }> }
+      if (Array.isArray(idxJson?.days)) {
+        indexEntries = idxJson.days.filter((e) => e && /^\d{4}-\d{2}-\d{2}$/.test(String(e.day || '')))
+      }
+    }
+  } catch {
+    indexEntries = []
+  }
+
+  const byDay = new Map(indexEntries.map((e) => [e.day, e]))
+  const updatedAt = `${new Date(nowMs + 8 * 3600_000).toISOString().slice(0, 19)}+08:00`
+
+  for (const day of targetDays) {
+    try {
+      const startIso = `${day}T00:00:00+08:00`
+      const endIso = `${addDaysCst(day, 1)}T00:00:00+08:00`
+      const res = await env.DB.prepare(
+        'SELECT * FROM live_wire_items WHERE published_at >= ?1 AND published_at < ?2 ORDER BY published_at DESC LIMIT 2000',
+      )
+        .bind(startIso, endIso)
+        .all<WireDbRow>()
+      const rows = res.results || []
+      if (rows.length === 0) continue
+
+      const items = mergeWireClusterItems(rows.map(mapWireRowToRaw))
+      const highCount = items.filter((it) => it.importance === 'high').length
+      const doc = {
+        schema_version: '5.2',
+        day,
+        updated_at: updatedAt,
+        total: items.length,
+        high_count: highCount,
+        items,
+      }
+      await env.R2_DATA.put(`${WIRE_ARCHIVE_PREFIX}${day}.json`, JSON.stringify(doc), {
+        httpMetadata: {
+          contentType: 'application/json; charset=utf-8',
+          cacheControl: day === todayCst ? 'public, max-age=120' : 'public, max-age=3600',
+        },
+      })
+      byDay.set(day, { day, total: items.length, high_count: highCount, updated_at: updatedAt })
+      archivedDays.push(day)
+    } catch {
+      // Non-fatal archive failure for a single day
+    }
+  }
+
+  if (archivedDays.length > 0) {
+    const cutoffDay = addDaysCst(todayCst, -WIRE_R2_ARCHIVE_DAYS)
+    const kept: Array<{ day: string; total: number; high_count: number; updated_at: string }> = []
+    for (const entry of byDay.values()) {
+      if (entry.day < cutoffDay) {
+        try {
+          if (typeof env.R2_DATA.delete === 'function') {
+            await env.R2_DATA.delete(`${WIRE_ARCHIVE_PREFIX}${entry.day}.json`)
+          }
+        } catch {
+          // Ignore delete errors during pruning
+        }
+      } else {
+        kept.push(entry)
+      }
+    }
+    kept.sort((a, b) => b.day.localeCompare(a.day))
+    try {
+      await env.R2_DATA.put(
+        WIRE_ARCHIVE_INDEX_KEY,
+        JSON.stringify({ schema_version: '1.0', updated_at: updatedAt, days: kept }),
+        {
+          httpMetadata: {
+            contentType: 'application/json; charset=utf-8',
+            cacheControl: 'public, max-age=120',
+          },
+        },
+      )
+    } catch {
+      // Ignore index write failure
+    }
+  }
+
+  return { archived_days: archivedDays }
+}
+
+export async function getWireHistoryDoc(
+  env: Env,
+  opts: {
+    day?: string
+    days?: number
+    importance?: string
+    before?: string
+    limit?: number
+    nowMs?: number
+  } = {},
+): Promise<Record<string, unknown>> {
+  const nowMs = typeof opts.nowMs === 'number' && Number.isFinite(opts.nowMs) ? opts.nowMs : Date.now()
+  const todayCst = cstDayFromMs(nowMs)
+  const limit = Math.max(1, Math.min(200, Math.round(Number(opts.limit || 80))))
+  const importance: 'all' | 'high' = opts.importance === 'high' ? 'high' : 'all'
+  const day = typeof opts.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(opts.day.trim()) ? opts.day.trim() : ''
+  const rangeDays =
+    typeof opts.days === 'number' && Number.isFinite(opts.days) && opts.days >= 1
+      ? Math.max(1, Math.min(WIRE_D1_RETENTION_DAYS, Math.round(opts.days)))
+      : 0
+  const before = typeof opts.before === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(opts.before.trim()) ? opts.before.trim() : ''
+
+  const availSet = new Set<string>()
+  try {
+    const dbDaysRes = await env.DB.prepare(
+      'SELECT DISTINCT substr(published_at, 1, 10) AS day FROM live_wire_items ORDER BY day DESC LIMIT 30',
+    ).all<{ day: string }>()
+    for (const r of dbDaysRes.results || []) {
+      if (r.day && /^\d{4}-\d{2}-\d{2}$/.test(r.day)) availSet.add(r.day)
+    }
+  } catch {
+    // Ignore
+  }
+  if (env.R2_DATA) {
+    try {
+      const idxObj = await env.R2_DATA.get(WIRE_ARCHIVE_INDEX_KEY)
+      if (idxObj) {
+        const idxDoc = (await idxObj.json()) as { days?: Array<{ day: string }> }
+        for (const e of idxDoc?.days || []) {
+          if (e?.day && /^\d{4}-\d{2}-\d{2}$/.test(e.day)) availSet.add(e.day)
+        }
+      }
+    } catch {
+      // Ignore
+    }
+  }
+  const availableDays = Array.from(availSet).sort((a, b) => b.localeCompare(a))
+
+  const fetchRawLimit = Math.min(1200, Math.max(limit * 3, limit + 80))
+  let clustered: ReturnType<typeof mergeWireClusterItems> = []
+  let source = 'd1'
+
+  if (day) {
+    const startIso = `${day}T00:00:00+08:00`
+    const endIso = `${addDaysCst(day, 1)}T00:00:00+08:00`
+    const params: unknown[] = [startIso, endIso]
+    let sql = 'SELECT * FROM live_wire_items WHERE published_at >= ?1 AND published_at < ?2'
+    if (importance === 'high') {
+      sql += " AND importance = 'high'"
+    }
+    if (before) {
+      params.push(before)
+      sql += ` AND published_at < ?${params.length}`
+    }
+    params.push(fetchRawLimit)
+    sql += ` ORDER BY published_at DESC LIMIT ?${params.length}`
+    const rowsRes = await env.DB.prepare(sql).bind(...params).all<WireDbRow>()
+    const rows = rowsRes.results || []
+    if (rows.length > 0) {
+      clustered = mergeWireClusterItems(rows.map(mapWireRowToRaw))
+    } else if (env.R2_DATA) {
+      try {
+        const r2Obj = await env.R2_DATA.get(`${WIRE_ARCHIVE_PREFIX}${day}.json`)
+        if (r2Obj) {
+          const parsed = (await r2Obj.json()) as { items?: ReturnType<typeof mergeWireClusterItems> }
+          if (Array.isArray(parsed?.items)) {
+            source = 'r2_archive'
+            clustered = parsed.items.filter((it) => {
+              if (importance === 'high' && it.importance !== 'high') return false
+              if (before && String(it.published_at || '') >= before) return false
+              return true
+            })
+          }
+        }
+      } catch {
+        // Leave empty
+      }
+    }
+  } else {
+    const effectiveDays = rangeDays || (before ? WIRE_D1_RETENTION_DAYS : 1)
+    const startDay = addDaysCst(todayCst, -(effectiveDays - 1))
+    const startIso = `${startDay}T00:00:00+08:00`
+    const params: unknown[] = [startIso]
+    let sql = 'SELECT * FROM live_wire_items WHERE published_at >= ?1'
+    if (importance === 'high') {
+      sql += " AND importance = 'high'"
+    }
+    if (before) {
+      params.push(before)
+      sql += ` AND published_at < ?${params.length}`
+    }
+    params.push(fetchRawLimit)
+    sql += ` ORDER BY published_at DESC LIMIT ?${params.length}`
+    const rowsRes = await env.DB.prepare(sql).bind(...params).all<WireDbRow>()
+    const rows = rowsRes.results || []
+    clustered = mergeWireClusterItems(rows.map(mapWireRowToRaw))
+  }
+
+  if (importance === 'high') {
+    clustered = clustered.filter((it) => it.importance === 'high')
+  }
+
+  const hasMore = clustered.length > limit
+  const items = clustered.slice(0, limit)
+  const nextBefore = hasMore && items.length > 0 ? items[items.length - 1].published_at : null
+
+  return {
+    schema_version: '5.2',
+    status: 'ok',
+    mode: 'history',
+    source,
+    day: day || null,
+    days: day ? 1 : rangeDays || 1,
+    importance,
+    total_returned: items.length,
+    has_more: hasMore,
+    next_before: nextBefore,
+    available_days: availableDays,
+    updated_at: nowShanghaiIso(),
+    items,
+  }
 }
 
 export async function runWireCron(
@@ -644,39 +923,11 @@ export async function publishWireSnapshotToR2(
 export async function getWireLatestDoc(env: Env): Promise<Record<string, unknown>> {
   const rows = await env.DB.prepare(
     'SELECT * FROM live_wire_items ORDER BY published_at DESC LIMIT 180',
-  ).all<{
-    id: string
-    dedup_key: string
-    source_id: string
-    source_name: string
-    category: string
-    title: string
-    excerpt: string
-    url: string
-    published_at: string
-    fetched_at: string
-    importance: string
-    severity_tier: string
-    heavy_reason_tag: string | null
-    metric_label: string | null
-  }>()
+  ).all<WireDbRow>()
 
   const results = rows.results || []
   if (results.length > 0) {
-    const rawItems = results.map((r) => ({
-      id: r.id,
-      title: r.title,
-      excerpt: r.excerpt || r.title,
-      category: r.category || 'finance',
-      source_name: r.source_name,
-      url: r.url,
-      published_at: r.published_at,
-      fetched_at: r.fetched_at,
-      severity_tier: r.severity_tier || 'B',
-      heavy_reason_tag: r.heavy_reason_tag,
-      importance: r.importance || 'normal',
-      tag: r.metric_label || CAT_TAG_MAP[r.category] || '实时快讯',
-    }))
+    const rawItems = results.map(mapWireRowToRaw)
 
     const items = mergeWireClusterItems(rawItems).slice(0, 80)
 

@@ -4635,10 +4635,11 @@ class V3PipelineRegressionTests(unittest.TestCase):
         from unittest import mock
         from pipeline import gemini_pool
 
-        self.assertEqual(len(gemini_pool.MODEL_QUOTA_SPECS), 8)
+        self.assertEqual(len(gemini_pool.MODEL_QUOTA_SPECS), 9)
         self.assertEqual(len(gemini_pool.TIER1_DEEP_MODELS), 8)
-        self.assertEqual(gemini_pool.TIER1_DEEP_MODELS[0], "gemini-4-hydrogen")
-        self.assertEqual(len(gemini_pool.TIER2_HIGH_THROUGHPUT_MODELS), 7)
+        self.assertEqual(gemini_pool.TIER1_DEEP_MODELS[0], "gemini-4-helium")
+        self.assertEqual(gemini_pool.TIER1_DEEP_MODELS[1], "gemini-4-hydrogen")
+        self.assertEqual(len(gemini_pool.TIER2_HIGH_THROUGHPUT_MODELS), 6)
         self.assertEqual(gemini_pool.TIER2_HIGH_THROUGHPUT_MODELS[:2], ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite"))
 
         called_models: list[str] = []
@@ -4686,7 +4687,7 @@ class V3PipelineRegressionTests(unittest.TestCase):
                     base_dir=td,
                 )
                 self.assertTrue(res1.ok)
-                self.assertEqual(res1.data, {"ok": True, "model": "gemini-3.8-flash-preview"})
+                self.assertEqual(res1.data, {"ok": True, "model": "gemini-4-hydrogen-exp"})
                 self.assertEqual(len(called_models), 2)
 
                 res2 = gemini_pool.call_gemini_json(
@@ -4827,7 +4828,7 @@ class V3PipelineRegressionTests(unittest.TestCase):
                     input_cutoff_at="2026-11-24T10:30:00+08:00",
                 )
                 self.assertTrue(ov_res["ok"])
-                self.assertEqual(m_mb.call_count, 1)
+                self.assertEqual(m_mb.call_count, 2)
                 self.assertTrue(cat_docs["finance"]["events"][0]["ai_overlaid"])
                 self.assertEqual(cat_docs["finance"]["events"][0]["deep_qa"][0]["question"], "为何金价快速反弹？")
 

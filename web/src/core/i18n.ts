@@ -74,14 +74,55 @@ export const I18N_DICTIONARY = {
   },
 } as const
 
+export function hasExplicitUserLang(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    const sp = new URLSearchParams(window.location?.search || '')
+    const q = sp.get('lang')
+    if (q === 'en' || q === 'zh') return true
+  } catch {
+    // ignore
+  }
+  try {
+    const saved = window.localStorage.getItem(LANG_KEY)
+    if (saved === 'en' || saved === 'zh') return true
+  } catch {
+    // ignore
+  }
+  return false
+}
+
 function readInitialLang(): AppLang {
   if (typeof window === 'undefined') return 'zh'
   try {
-    if (window.location?.search?.includes('lang=en')) return 'en'
+    const sp = new URLSearchParams(window.location?.search || '')
+    const q = sp.get('lang')
+    if (q === 'en') return 'en'
+    if (q === 'zh') return 'zh'
+  } catch {
+    // ignore
+  }
+  try {
+    const saved = window.localStorage.getItem(LANG_KEY)
+    if (saved === 'en') return 'en'
+    if (saved === 'zh') return 'zh'
+  } catch {
+    // ignore
+  }
+  try {
+    const navLang = (window.navigator?.language || '').toLowerCase()
+    if (navLang && !navLang.startsWith('zh')) return 'en'
   } catch {
     // ignore
   }
   return 'zh'
+}
+
+export function applyAutoDetectedLang(suggested: string | null | undefined): void {
+  if (suggested !== 'zh' && suggested !== 'en') return
+  if (hasExplicitUserLang()) return
+  appLang.value = suggested
+  syncHtmlLangAttr()
 }
 
 export const appLang = ref<AppLang>(readInitialLang())

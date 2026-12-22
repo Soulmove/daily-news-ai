@@ -24,7 +24,7 @@ _LAB_CATALOG: List[Dict[str, Any]] = [
         "company_name_en": "Google DeepMind",
         "region": "海外",
         "region_en": "Global",
-        "flagship_model": "Gemini 4 Carbon / Neon / Hydrogen · Omni · Project Genie 4",
+        "flagship_model": "Gemini Helium / Gemini 4 Carbon / Neon / Hydrogen · Omni · Project Genie 4",
         "open_source_line": "DiffusionGemma / Gemma 系列 / Modern Web Guidance 1.0",
         "access_limits": "Neon 定价 $3/$15 百万 Token，旗舰 Carbon 更高；免费 AI Studio 限频；Genie 4 仍为预览",
         "access_limits_en": "Neon API $3/$15 per 1M tokens; free AI Studio rate-limited; Genie 4 in preview",
@@ -1456,21 +1456,229 @@ def _is_within_recent_hours(date_str: str, gen_dt: Any, hours: int = 72) -> bool
     return -24.0 <= delta_h <= float(hours)
 
 
+_LAB_BRAND_ALLOWLIST: Dict[str, Tuple[str, ...]] = {
+    "google": ("gemini", "gemma", "diffusiongemma", "genie", "veo", "imagen", "lyria", "deepmind", "palm", "alpha"),
+    "anthropic": ("claude", "anthropic", "efs"),
+    "openai": ("gpt", "openai", "o1", "o3", "o4", "sora", "codex", "dall-e", "whisper"),
+    "deepseek": ("deepseek",),
+    "qwen": ("qwen", "wan", "通义", "千问", "qwq"),
+    "kimi": ("kimi", "moonshot", "k2", "k3"),
+    "tencent": ("hunyuan", "hy4", "混元"),
+    "microsoft": ("phi", "copilot", "mai-", "microsoft"),
+    "meta": ("llama", "meta ai", "sam ", "movie gen", "chameleon"),
+    "nvidia": ("nemotron", "cosmos", "alpamayo", "omniverse", "tensorrt", "gr00t", "cuda"),
+    "xai": ("grok", "xai", "colossus"),
+    "bytedance": ("doubao", "seed", "seedance", "seedream", "豆包", "ui-tars"),
+    "zhipu": ("glm", "cogvideo", "cogview", "autoglm", "chatglm"),
+    "minimax": ("minimax", "hailuo", "abab", "海螺"),
+    "baidu": ("ernie", "文心", "wenxin"),
+    "huawei": ("pangu", "openpangu", "盘古"),
+    "mistral": ("mistral", "mixtral", "codestral", "pixtral", "devstral", "magistral"),
+    "apple": ("apple", "mlx", "ferret", "afm"),
+    "amazon": ("nova", "titan", "olympus", "bedrock"),
+    "perplexity": ("sonar", "perplexity"),
+    "cursor": ("cursor", "composer"),
+    "stability": ("stable diffusion", "stable audio", "stable video", "sdxl", "sd3"),
+    "emerging": ("vllm", "llama.cpp", "sglang", "radixark", "edge0", "thinking machines"),
+}
+
+_LINEAGE_STOPWORDS = frozenset({
+    "is", "was", "are", "were", "has", "have", "had", "be", "been", "to", "for", "of",
+    "in", "on", "at", "by", "as", "an", "a", "the", "and", "or", "but", "not", "with",
+    "from", "into", "over", "now", "new", "its", "can", "may", "will", "just", "than",
+    "out", "up", "about", "after", "before", "that", "this", "it", "vs", "via", "per",
+    "all", "more", "most", "less", "very", "also", "only", "here", "how", "why", "what",
+    "when", "where", "who", "could", "would", "should", "launched", "launch", "releases",
+    "release", "released", "arrives", "brings", "makes", "sets", "takes", "gives", "runs",
+})
+
 _MODEL_VER_EXTRACT_RE = re.compile(
-    r"((?:\b(?:GPT-\d+(?:\.\d+)?(?:\s+[A-Za-z]+)?|Claude\s+[A-Za-z]*\s*\d+(?:\.\d+)?|Gemini\s+\d+(?:\.\d+)?(?:\s+[A-Za-z]+)?|"
-    r"DeepSeek-[A-Za-z0-9.-]+|Qwen\d+(?:\.\d+)?(?:-[A-Za-z]+)?|GLM-\d+(?:\.\d+)?(?:-[A-Za-z]+)?|"
-    r"Kimi[\s-]*K\d+(?:\.\d+)?|Grok[\s-]*\d+(?:\.\d+)?|Llama[\s-]*\d+(?:\.\d+)?|Mistral\s+[A-Za-z]+\s+\d+|MiniMax-[A-Za-z0-9]+|"
+    r"((?:\b(?:GPT-\d+(?:\.\d+)?(?:\s+(?:Astra|Sol|Cyber|Mini|Turbo|Pro|Omni|Nano))?|"
+    r"GPT-Images\s+\d+(?:\.\d+)?|"
+    r"Claude\s+(?:Opus|Sonnet|Haiku|Fable|Mythos)(?:\s+\d+(?:\.\d+)?)?|"
+    r"Gemini\s+(?:Helium|Neon|Argon|Hydrogen|Carbon|Krypton|Xenon|Boron|Lithium|Omni|Ultra|Pro|Flash|Nano)|"
+    r"Gemini\s+\d+(?:\.\d+)?(?:\s+(?:Pro|Flash|Ultra|Nano|Helium|Neon|Argon|Hydrogen|Carbon|Omni|Thinking|Preview|Lite))?|"
+    r"DeepSeek-[A-Za-z0-9.-]+|Qwen\d+(?:\.\d+)?(?:-[A-Za-z0-9]+)?|GLM-\d+(?:\.\d+)?(?:-[A-Za-z0-9]+)?|"
+    r"Kimi[\s-]*K\d+(?:\.\d+)?(?:\s+Pro)?|Grok[\s-]*\d+(?:\.\d+)?(?:\s+(?:Mini|Heavy|Fast|Beta))?|"
+    r"Llama[\s-]*\d+(?:\.\d+)?(?:\s+(?:Scout|Maverick|Behemoth))?|"
+    r"Mistral\s+(?:Large|Medium|Small|Next|Magistral)(?:\s+\d+(?:\.\d+)?)?|"
+    r"Codestral(?:\s+\d+(?:\.\d+)?)?|MiniMax-[A-Za-z0-9]+|"
     r"Alpamayo\s*\d+(?:\.\d+)?(?:\s+Edge\s+VLA|\s+VLA)?|Nemotron[\s-]*\d+(?:\.\d+)?|Cosmos[\s-]*\d+(?:\.\d+)?|"
-    r"Seed(?:ance|ream)?[\s-]*\d+(?:\.\d+)?|Hunyuan[\s-]*\d+(?:\.\d+)?|ERNIE[\s-]*\d+(?:\.\d+)?|"
-    r"Pangu[\s-]*\d+(?:\.\d+)?|Nova[\s-]*\d+(?:\.\d+)?|Gemma[\s-]*\d+(?:\.\d+)?|DiffusionGemma|Genie\s*\d+)\b|"
+    r"Seed(?:ance|ream)?[\s-]*\d+(?:\.\d+)?|Hunyuan[\s-]*\d+(?:\.\d+)?|Hy\d+(?:\.\d+)?(?:\s+Flash)?|"
+    r"ERNIE[\s-]*\d+(?:\.\d+)?|Pangu[\s-]*\d+(?:\.\d+)?|Nova[\s-]*\d+(?:\.\d+)?|"
+    r"Gemma[\s-]*\d+(?:\.\d+)?|DiffusionGemma|Genie\s*\d+|Sora\s*\d+(?:\.\d+)?)\b|"
     r"Anthropic\s+EFS|Claude\s+EFS|\bEFS\s*系统))",
     re.I,
 )
 
 
-def _auto_absorb_new_lineage_nodes(base_lineage: List[Dict[str, Any]], lab_items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Auto-absorb newly discovered major model releases into chronological lab lineage."""
-    nodes = [dict(n) for n in (base_lineage or []) if isinstance(n, dict)]
+def _is_valid_lineage_token(company_id: str, token: str) -> bool:
+    clean = re.sub(r"\s+", " ", str(token or "")).strip(" ·-:：,，。.!！?？")
+    if len(clean) < 4 or len(clean) > 64:
+        return False
+    words = [w.strip(".,:;!?()[]").lower() for w in clean.split() if w.strip()]
+    if not words:
+        return False
+    if words[-1] in _LINEAGE_STOPWORDS:
+        return False
+    if any(w in {"is", "was", "are", "were", "has", "have", "released", "launched"} for w in words[1:]):
+        return False
+    low = clean.lower()
+    allow = _LAB_BRAND_ALLOWLIST.get(company_id) or ()
+    if allow and not any(brand in low for brand in allow):
+        return False
+    return True
+
+
+def _sanitize_existing_lineage(company_id: str, lineage: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    cleaned: List[Dict[str, Any]] = []
+    for node in lineage or []:
+        if not isinstance(node, dict):
+            continue
+        gen = str(node.get("generation") or "").strip()
+        if not gen:
+            continue
+        # Keep curated baseline nodes that carry explicit status or multi-part descriptions unless obviously dirty
+        gen_words = [w.strip(".,:;!?()[]").lower() for w in gen.split() if w.strip()]
+        if gen_words and gen_words[-1] in _LINEAGE_STOPWORDS:
+            continue
+        allow = _LAB_BRAND_ALLOWLIST.get(company_id) or ()
+        if allow and not any(brand in gen.lower() for brand in allow) and company_id != "emerging":
+            # Guard against cross-lab pollution (e.g., Grok 4.8 under openai)
+            continue
+        cleaned.append(dict(node))
+    return cleaned
+
+
+def _evolve_lab_lineages_with_llm(
+    company_id: str,
+    company_name: str,
+    base_flagship: str,
+    nodes: List[Dict[str, Any]],
+    lab_items: List[Dict[str, Any]],
+    base_dir: Path,
+) -> Tuple[List[Dict[str, Any]], str]:
+    """Use Gemini (cached in data/ai_lineage_state.json) to promote verified new model launches into lab lineage."""
+    import hashlib
+
+    flagship = base_flagship
+    candidates = [
+        it
+        for it in lab_items[:15]
+        if not it.get("is_baseline_milestone")
+        and it.get("milestone_dim") in {"flagship_release", "open_source_eco"}
+        and re.search(r"发布|推出|上线|开源|launch|release|introduc|announc|model", f"{it.get('title') or ''} {it.get('title_en') or ''}", re.I)
+    ][:8]
+    if not candidates:
+        return nodes, flagship
+
+    state_path = base_dir / "data" / "ai_lineage_state.json"
+    state_doc = load_json_if_exists(state_path, default={}) or {}
+    if not isinstance(state_doc, dict):
+        state_doc = {}
+    labs_state = state_doc.setdefault("labs", {})
+    sig_raw = "|".join(f"{str(c.get('date') or '')[:10]}:{c.get('title') or ''}" for c in candidates)
+    sig_hash = hashlib.sha256(sig_raw.encode("utf-8")).hexdigest()[:16]
+    prev_entry = labs_state.get(company_id)
+    if isinstance(prev_entry, dict) and prev_entry.get("sig") == sig_hash:
+        merged = list(nodes)
+        existing_low = " ".join(str(n.get("generation") or "").lower() for n in merged)
+        for pn in prev_entry.get("extra_nodes") or []:
+            if isinstance(pn, dict) and _is_valid_lineage_token(company_id, str(pn.get("generation") or "")):
+                gl = str(pn.get("generation") or "").lower()
+                if gl not in existing_low:
+                    merged.append(dict(pn))
+                    existing_low += f" {gl}"
+        saved_flag = str(prev_entry.get("flagship_model") or "").strip()
+        if saved_flag and len(saved_flag) >= 4:
+            flagship = saved_flag
+        merged.sort(key=lambda n: str(n.get("release_date") or "9999-99"))
+        return merged, flagship
+
+    from .gemini_pool import call_gemini_json, collect_api_key_slots
+
+    if not collect_api_key_slots():
+        return nodes, flagship
+
+    existing_gens = [str(n.get("generation") or "") for n in nodes[-10:]]
+    brief_items = [
+        {"date": str(c.get("date") or "")[:10], "title": str(c.get("title") or "")[:100], "summary": str(c.get("what_it_does") or "")[:100]}
+        for c in candidates
+    ]
+    prompt = (
+        f"你是 AI 模型谱系核验编辑。实验室：{company_name} (company_id={company_id})。\n"
+        f"当前已知旗舰：{flagship}\n"
+        f"当前谱系节点：{json.dumps(existing_gens, ensure_ascii=False)}\n"
+        f"近期候选动态：\n{json.dumps(brief_items, ensure_ascii=False)}\n"
+        "严格要求：\n"
+        "1. 只提取确属该实验室正式发布/推出的新模型或重大架构版本，严禁混入其他公司的模型。\n"
+        "2. 若已有节点已覆盖，new_nodes 必须返回 []。\n"
+        "3. 严禁输出残缺句子或动词尾巴（如 'Gemini 4 is'），严禁使用任何彩色 Emoji。\n"
+        '输出严格 JSON：{"flagship_model":"若确有新旗舰则更新为简洁字符串，否则原样返回","new_nodes":[{"generation":"标准模型名","release_date":"YYYY-MM","status":"最新主力/开源权重/预览","specs":"<=24字规格","pricing_or_license":"<=24字定价或协议","highlight":"<=70字核心突破"}]}'
+    )
+    res = call_gemini_json(
+        scope="ai_lineage",
+        prompt=prompt,
+        models=("gemini-4-helium", "gemini-4-hydrogen", "gemini-3.5-flash-lite"),
+        temperature=0.1,
+        max_output_tokens=2048,
+        timeout_ms=35_000,
+        base_dir=base_dir,
+    )
+    if not res.ok or not isinstance(res.data, dict):
+        return nodes, flagship
+
+    existing_low = " ".join(str(n.get("generation") or "").lower() for n in nodes)
+    extras: List[Dict[str, Any]] = []
+    for cand in (res.data.get("new_nodes") or [])[:3]:
+        if not isinstance(cand, dict):
+            continue
+        gen = _clean_ai_text(cand.get("generation") or "")[:48]
+        if not _is_valid_lineage_token(company_id, gen):
+            continue
+        if gen.lower() in existing_low:
+            continue
+        rdate = str(cand.get("release_date") or "").strip()
+        if not re.fullmatch(r"202\d-\d{2}", rdate):
+            rdate = str(candidates[0].get("date") or "")[:7] or "2026-12"
+        existing_low += f" {gen.lower()}"
+        extras.append(
+            {
+                "generation": gen,
+                "release_date": rdate,
+                "status": _clean_ai_text(cand.get("status") or "最新动态")[:24],
+                "specs": _clean_ai_text(cand.get("specs") or "前沿迭代")[:36],
+                "pricing_or_license": _clean_ai_text(cand.get("pricing_or_license") or "商业 API / 预览")[:36],
+                "filter_keyword": gen,
+                "highlight": _clean_ai_text(cand.get("highlight") or "")[:90],
+            }
+        )
+    cand_flag = _clean_ai_text(res.data.get("flagship_model") or "")[:90]
+    allow = _LAB_BRAND_ALLOWLIST.get(company_id) or ()
+    if cand_flag and (not allow or any(b in cand_flag.lower() for b in allow) or company_id == "emerging"):
+        flagship = cand_flag
+
+    labs_state[company_id] = {
+        "sig": sig_hash,
+        "flagship_model": flagship,
+        "extra_nodes": extras,
+    }
+    try:
+        atomic_write_json(state_path, state_doc)
+    except Exception:
+        pass
+    merged = list(nodes) + extras
+    merged.sort(key=lambda n: str(n.get("release_date") or "9999-99"))
+    return merged, flagship
+
+
+def _auto_absorb_new_lineage_nodes(
+    base_lineage: List[Dict[str, Any]],
+    lab_items: List[Dict[str, Any]],
+    company_id: str = "",
+) -> List[Dict[str, Any]]:
+    """Auto-absorb newly discovered major model releases into chronological lab lineage with strict brand guards."""
+    nodes = _sanitize_existing_lineage(company_id, base_lineage)
     existing_blob = " ".join(
         f"{n.get('generation') or ''} {n.get('filter_keyword') or ''} {n.get('highlight') or ''}".lower()
         for n in nodes
@@ -1490,10 +1698,12 @@ def _auto_absorb_new_lineage_nodes(base_lineage: List[Dict[str, Any]], lab_items
         if not m:
             continue
         tok = re.sub(r"\s+", " ", m.group(1)).strip()
+        if company_id and not _is_valid_lineage_token(company_id, tok):
+            continue
         tok_low = tok.lower()
         if tok_low in existing_blob or len(tok_low) < 4:
             continue
-        date_ym = str(it.get("date") or "")[:7] or "2026-11"
+        date_ym = str(it.get("date") or "")[:7] or "2026-12"
         existing_blob += f" {tok_low}"
         nodes.append(
             {
@@ -1523,7 +1733,7 @@ def build_ai_progress_artifact(
     items: List[Dict[str, Any]] = []
     seen_title_map: Dict[str, Dict[str, Any]] = {}
     gen_dt = parse_iso_datetime(generated_at_iso) or now_shanghai()
-    cutoff_180d_iso = (gen_dt - timedelta(days=180)).strftime("%Y-%m-%d")
+    cutoff_365d_iso = (gen_dt - timedelta(days=365)).strftime("%Y-%m-%d")
 
     _LEGACY_BAD_PREFIXES = (
         "ai_google_gemini4_", "ai_openai_gpt62_", "ai_deepseek_v4_", "ai_google_diffusiongemma_",
@@ -1604,8 +1814,8 @@ def build_ai_progress_artifact(
         )
         pub_date = normalize_ai_timestamp(raw_it.get("date") or generated_at_iso, generated_at_iso)
 
-        # Keep archive bounded cleanly (baselines always kept; news items kept for 180d)
-        if not is_base and pub_date[:10] and pub_date[:10] < cutoff_180d_iso:
+        # Keep archive bounded cleanly (baselines always kept; news items kept for 365d)
+        if not is_base and pub_date[:10] and pub_date[:10] < cutoff_365d_iso:
             return
 
         cand = dict(raw_it)
@@ -1876,7 +2086,7 @@ def build_ai_progress_artifact(
     for base_m in HISTORICAL_BASELINE_MILESTONES:
         _add_or_merge_item(dict(base_m), drop_noisy_hf=False)
 
-    # Stage 4: Incremental merge with persistent archive (data/ai_progress_archive.json) & prior data/ai_progress.json
+    # Stage 4: Incremental merge with persistent archive, prior active view, and historical smart archives
     for prev_rel in ("data/ai_progress_archive.json", "data/ai_progress.json"):
         try:
             prev_doc = load_json_if_exists(root_p / prev_rel, default={})
@@ -1902,14 +2112,56 @@ def build_ai_progress_artifact(
         except Exception:
             pass
 
+    # Recover older AI milestones preserved inside historical batch archives (up to 365 days)
+    try:
+        smart_arch_root = root_p / "archives" / "smart"
+        if smart_arch_root.exists():
+            arch_tech_files = sorted(smart_arch_root.glob("*/*/analysis_tech.json"), reverse=True)[:120]
+            for tech_file in arch_tech_files:
+                tech_doc = load_json_if_exists(tech_file, default={})
+                if not isinstance(tech_doc, dict):
+                    continue
+                for ev in tech_doc.get("events") or []:
+                    if not isinstance(ev, dict):
+                        continue
+                    title = str(ev.get("title") or "").strip()
+                    summary = str(ev.get("fact_summary") or ev.get("summary") or "").strip()
+                    if not title:
+                        continue
+                    srcs = ev.get("sources") if isinstance(ev.get("sources"), list) else []
+                    src0 = srcs[0] if srcs and isinstance(srcs[0], dict) else {}
+                    url = str(src0.get("url") or ev.get("url") or "").strip()
+                    src_name = str(src0.get("source_name") or ev.get("source_name") or "").strip()
+                    if not title or not ai_kw_re.search(title) or AI_NOISE_RE.search(title) or is_foreign_subject_blocked(title):
+                        continue
+                    pub_ts = str(ev.get("latest_reported_at") or ev.get("first_discovered_at") or tech_doc.get("generated_at") or generated_at_iso)
+                    if pub_ts[:10] and pub_ts[:10] < cutoff_365d_iso:
+                        continue
+                    ev_id = str(ev.get("event_id") or "")
+                    _add_or_merge_item(
+                        {
+                            "id": f"ai_arch_{ev_id}" if ev_id else "",
+                            "title": title,
+                            "title_en": str(ev.get("title_en") or "").strip(),
+                            "what_it_does": summary[:220],
+                            "what_it_does_en": str(ev.get("summary_en") or "").strip()[:240],
+                            "source_url": url,
+                            "source_name": src_name,
+                            "date": pub_ts,
+                            "category": str(ev.get("category") or "tech"),
+                        }
+                    )
+    except Exception:
+        pass
+
     items.sort(key=_ai_item_sort_key, reverse=True)
 
-    # Build Archive view (up to 24 milestones per lab, up to 240 in archive timeline)
+    # Build Archive view (up to 200 milestones per lab, up to 2000 in archive timeline, 365-day window)
     archive_companies: List[Dict[str, Any]] = []
     archive_union: List[Dict[str, Any]] = []
     seen_arch_ids: set[str] = set()
 
-    # Build Active view (up to 8 deduplicated items per lab, recent-first with baseline coverage -> 0 empty labs!)
+    # Build Active view (up to 25 deduplicated items per lab, up to 300 in active timeline)
     active_companies: List[Dict[str, Any]] = []
     active_union: List[Dict[str, Any]] = []
     seen_active_ids: set[str] = set()
@@ -1918,13 +2170,26 @@ def build_ai_progress_artifact(
         cid = lab["company_id"]
         lab_all = sorted([it for it in items if it.get("company_id") == cid], key=_ai_item_sort_key, reverse=True)
 
-        lab_arch = lab_all[:24]
-        lab_active = lab_all[:24]
-        enriched_lineage = _auto_absorb_new_lineage_nodes(list(lab.get("model_lineage") or []), lab_all)
+        lab_arch = lab_all[:200]
+        lab_active = lab_all[:25]
+        enriched_lineage = _auto_absorb_new_lineage_nodes(list(lab.get("model_lineage") or []), lab_all, company_id=cid)
+        lab_flagship = str(lab.get("flagship_model") or "")
+        try:
+            enriched_lineage, lab_flagship = _evolve_lab_lineages_with_llm(
+                cid,
+                str(lab.get("company_name") or cid),
+                lab_flagship,
+                enriched_lineage,
+                lab_all,
+                root_p,
+            )
+        except Exception:
+            pass
 
         archive_companies.append(
             {
                 **lab,
+                "flagship_model": lab_flagship,
                 "model_lineage": enriched_lineage,
                 "recent_count": len(lab_arch),
                 "archive_count": len(lab_all),
@@ -1942,6 +2207,7 @@ def build_ai_progress_artifact(
         active_companies.append(
             {
                 **lab,
+                "flagship_model": lab_flagship,
                 "model_lineage": enriched_lineage,
                 "recent_count": len(lab_active),
                 "archive_count": len(lab_all),
@@ -2010,7 +2276,7 @@ def build_ai_progress_artifact(
             "period_label_en": f"Global AI Digest (as of {generated_at_iso[:10]})",
             "summary": (
                 f"追踪 23 家前沿实验室共 {len(pool)} 项独立 AI 进展（海外 {gl_c} · 国内 {cn_c} · 开源生态 {os_c} · 一手官方 {fh_c}）。"
-                "支持按代际演进谱系、5 大技术维度及 180 天完整历史归档库切换检索。"
+                "支持按代际演进谱系、5 大技术维度及 365 天完整历史归档库切换检索。"
             ),
             "summary_en": (
                 f"Tracking {len(pool)} deduplicated AI milestones across 23 frontier labs ({gl_c} global, {cn_c} China, {os_c} open-source, {fh_c} first-hand official)."
@@ -2019,14 +2285,20 @@ def build_ai_progress_artifact(
         }
 
     archive_doc = {
-        "schema_version": "4.2",
+        "schema_version": "4.3",
         "generated_at": generated_at_iso,
         "batch_id": batch_id,
-        "mode": "archive_180d",
-        "weekly_digest": _build_digest_block(archive_union, "全球 AI 机构 180 天完整历史演进库"),
+        "mode": "archive_365d",
+        "weekly_digest": _build_digest_block(archive_union, "全球 AI 机构 365 天完整历史演进库"),
         "companies": archive_companies,
-        "timeline": archive_union[:240],
+        "timeline": archive_union[:2000],
     }
+    try:
+        from .bilingual import enrich_en_ai_progress
+
+        enrich_en_ai_progress(archive_doc, base_dir=root_p)
+    except Exception:
+        pass
     try:
         if str(base_dir):
             atomic_write_json(root_p / "data/ai_progress_archive.json", archive_doc)
@@ -2042,14 +2314,14 @@ def build_ai_progress_artifact(
         model_matrix = []
 
     return {
-        "schema_version": "4.3",
+        "schema_version": "4.4",
         "generated_at": generated_at_iso,
         "batch_id": batch_id,
         "search_grounded": bool(grounded),
         "archive_path": "data/ai_progress_archive.json",
         "archive_total": len(archive_union),
-        "weekly_digest": _build_digest_block(active_union, "全球 AI 机构演进榜"),
+        "weekly_digest": _build_digest_block(active_union[:300], "全球 AI 机构演进榜"),
         "companies": active_companies,
-        "timeline": active_union,
+        "timeline": active_union[:300],
         "model_comparison_matrix": model_matrix,
     }

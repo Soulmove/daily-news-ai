@@ -4,7 +4,7 @@
 
 import { setRuntimeDataFallbackBaseUrl } from './dataBase'
 import { fetchJson } from './fetcher'
-import { t } from './i18n'
+import { applyAutoDetectedLang, t } from './i18n'
 
 export type UserRole = 'super_admin' | 'admin' | 'user'
 
@@ -822,6 +822,8 @@ export interface PublicAccessConfig {
   site_url?: string
   data_base_url?: string
   data_fallback_base_url?: string
+  visitor_country?: string
+  suggested_lang?: 'zh' | 'en' | null
 }
 
 let accessConfigInFlight: Promise<PublicAccessConfig | null> | null = null
@@ -833,6 +835,9 @@ export async function apiFetchPublicAccessConfig(): Promise<PublicAccessConfig |
       const cfg = await apiRequest<PublicAccessConfig>('/api/public/access-config', { method: 'GET' })
       if (cfg && typeof cfg.data_fallback_base_url === 'string') {
         setRuntimeDataFallbackBaseUrl(cfg.data_fallback_base_url)
+      }
+      if (cfg?.suggested_lang) {
+        applyAutoDetectedLang(cfg.suggested_lang)
       }
       return cfg
     } catch {
@@ -1279,9 +1284,47 @@ export interface AdminTrafficResponse {
   }
   hourly: AdminTrafficHourlyRow[]
   ip_rows: AdminTrafficIpRow[]
+  country_stats?: Array<{ country: string; unique_ips: number; total_visits: number; online_ips: number }>
   filtered_total: number
   active_sessions: AdminActiveSessionRow[]
   server_time_ms: number
+}
+
+export interface LiveWireHistoryResponse {
+  schema_version: string
+  status: string
+  mode: string
+  source: string
+  day: string | null
+  days: number
+  importance: 'all' | 'high'
+  total_returned: number
+  has_more: boolean
+  next_before: string | null
+  available_days: string[]
+  updated_at: string
+  items: import('./types').LiveWireItem[]
+}
+
+export async function apiFetchWireHistory(params: {
+  day?: string
+  days?: number
+  before?: string
+  limit?: number
+  importance?: 'all' | 'high'
+  cat?: string
+  q?: string
+} = {}): Promise<LiveWireHistoryResponse> {
+  const qs = new URLSearchParams()
+  if (params.day) qs.set('day', params.day)
+  if (params.days) qs.set('days', String(params.days))
+  if (params.before) qs.set('before', params.before)
+  if (params.limit) qs.set('limit', String(params.limit))
+  if (params.importance && params.importance !== 'all') qs.set('importance', params.importance)
+  if (params.cat && params.cat !== 'all') qs.set('cat', params.cat)
+  if (params.q && params.q.trim()) qs.set('q', params.q.trim())
+  const suffix = qs.toString() ? `?${qs.toString()}` : ''
+  return apiRequest<LiveWireHistoryResponse>(`/api/wire/history${suffix}`, { method: 'GET' })
 }
 
 export async function apiPresencePing(
@@ -1333,13 +1376,14 @@ export function apiPresenceLeave(): void {
 
 export async function apiAdminTraffic(
   token: string,
-  params: { day?: string; filter?: string; sort?: string; q?: string; limit?: number } = {},
+  params: { day?: string; filter?: string; sort?: string; q?: string; country?: string; limit?: number } = {},
 ): Promise<AdminTrafficResponse> {
   const qs = new URLSearchParams()
   if (params.day) qs.set('day', params.day)
   if (params.filter) qs.set('filter', params.filter)
   if (params.sort) qs.set('sort', params.sort)
   if (params.q) qs.set('q', params.q)
+  if (params.country) qs.set('country', params.country)
   if (params.limit) qs.set('limit', String(params.limit))
   const suffix = qs.toString() ? `?${qs.toString()}` : ''
   return apiRequest(`/api/admin/traffic${suffix}`, { method: 'GET' }, token)

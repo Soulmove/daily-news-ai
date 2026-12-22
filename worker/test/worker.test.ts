@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { resolve } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ensureLatest21hAiSnapshot, resolve21hSettlementWindow } from '../src/aiTelemetry'
+import { MODEL_CATALOG, canonicalizeModelSlug, ensureLatest21hAiSnapshot, resolve21hSettlementWindow } from '../src/aiTelemetry'
 import { decryptJson, encryptJson, hashPassword, signJwt, verifyJwt, verifyPassword } from '../src/crypto'
 import { purgeAccessModeCache, resetBootstrapCacheForTests } from '../src/db'
 import { createWorkerApp } from '../src/index'
@@ -13,6 +13,7 @@ import { buildMirrorCacheKey, extractRawMirrorKeyFromUrl, parseAndValidateR2Mirr
 import type { Env } from '../src/types'
 import {
   WIRE_R2_EDGE_KEY,
+  archiveDailyWireSnapshotsToR2,
   cleanupOldWireItems,
   getWireLatestDoc,
   inferSeverityAndTag,
@@ -142,6 +143,11 @@ class MockR2Bucket {
       httpEtag: `"${etag}"`,
       size,
     }
+  }
+
+  async delete(key: string) {
+    this.store.delete(key)
+    this.metadata.delete(key)
   }
 }
 
@@ -3005,5 +3011,184 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     expect(abortedSession).toBeNull()
     expect(errSpy).not.toHaveBeenCalled()
     errSpy.mockRestore()
+  })
+
+  it('supports v3.1.0 access-config visitor_country/suggested_lang, wire history archive + R2 fallback, traffic country_stats, and gemini-4-helium catalog', async () => {
+    const { env, r2, db } = createTestEnv({ SITE_ACCESS_MODE: 'public' })
+    const app = createWorkerApp()
+
+    // 1. Visitor IP country -> suggested_lang mapping
+    for (const [country, expectedLang, expectedCountry] of [
+      ['CN', 'zh', 'CN'],
+      ['HK', 'zh', 'HK'],
+      ['TW', 'zh', 'TW'],
+      ['US', 'en', 'US'],
+      ['JP', 'en', 'JP'],
+      ['', null, ''],
+    ] as const) {
+      const headers: Record<string, string> = country ? { 'cf-ipcountry': country } : {}
+      const cfgResp = await app.request('https://mirrorinfo.xyz/api/public/access-config', { headers }, env)
+      expect(cfgResp.status).toBe(200)
+      const cfgJson = (await cfgResp.json()) as { visitor_country: string; suggested_lang: string | null }
+      expect(cfgJson.suggested_lang).toBe(expectedLang)
+      expect(cfgJson.visitor_country).toBe(expectedCountry)
+    }
+
+    // 2. Wire daily R2 archiving, 90d pruning, and /api/wire/history (D1 + cursor + R2 fallback)
+    const nowMs = Date.parse('2026-12-22T12:00:00+08:00')
+    await r2.put('data/wire_archive/index.json', {
+      schema_version: '1.0',
+      updated_at: '2026-12-21T23:00:00+08:00',
+      days: [
+        { day: '2026-08-01', total: 2, high_count: 1, updated_at: '2026-08-01T23:00:00+08:00' },
+        { day: '2026-11-15', total: 1, high_count: 1, updated_at: '2026-11-15T23:00:00+08:00' },
+      ],
+    })
+    await r2.put('data/wire_archive/2026-08-01.json', { day: '2026-08-01', items: [] })
+    await r2.put('data/wire_archive/2026-11-15.json', {
+      day: '2026-11-15',
+      items: [
+        {
+          id: 'arch_1',
+          source_id: 'wscn-global-channel',
+          source_name: '华尔街见闻',
+          category: 'finance',
+          title: 'Archive high flash alert',
+          excerpt: 'From R2 archive',
+          url: 'https://example.com/arch1',
+          published_at: '2026-11-15T10:00:00+08:00',
+          fetched_at: '2026-11-15T10:01:00+08:00',
+          severity_tier: 'S',
+          heavy_reason_tag: '重磅',
+          importance: 'high',
+          tag: '宏观',
+        },
+      ],
+    })
+
+    for (const row of [
+      { id: 'w_today_h1', title: '央行宣布降准0.5个百分点', imp: 'high', tier: 'S', pub: '2026-12-22T11:30:00+08:00' },
+      { id: 'w_today_h2', title: '美联储发布紧急流动性声明', imp: 'high', tier: 'S', pub: '2026-12-22T10:15:00+08:00' },
+      { id: 'w_today_n1', title: '常规行业小动态', imp: 'normal', tier: 'B', pub: '2026-12-22T09:45:00+08:00' },
+      { id: 'w_yday_h1', title: '昨日重磅芯片出口细则落地', imp: 'high', tier: 'S', pub: '2026-12-21T16:00:00+08:00' },
+    ]) {
+      await db
+        .prepare(
+          'INSERT INTO live_wire_items (id, dedup_key, source_id, source_name, category, title, excerpt, url, published_at, fetched_at, severity_tier, heavy_reason_tag, importance, metric_label) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)',
+        )
+        .bind(
+          row.id,
+          row.id,
+          'wscn-global-channel',
+          '华尔街见闻 7×24',
+          'finance',
+          row.title,
+          row.title,
+          `https://example.com/${row.id}`,
+          row.pub,
+          row.pub,
+          row.tier,
+          row.imp === 'high' ? '重磅' : null,
+          row.imp,
+          '宏观',
+        )
+        .run()
+    }
+
+    const archRes = await archiveDailyWireSnapshotsToR2(env, nowMs)
+    expect(archRes.archived_days).toEqual(['2026-12-21', '2026-12-22'])
+    expect(r2.store.has('data/wire_archive/2026-12-22.json')).toBe(true)
+    expect(r2.store.has('data/wire_archive/2026-12-21.json')).toBe(true)
+    expect(r2.store.has('data/wire_archive/2026-08-01.json')).toBe(false)
+
+    // D1 high-importance pagination with cursor
+    const hPage1 = await app.request('https://mirrorinfo.xyz/api/wire/history?importance=high&days=3&limit=1', {}, env)
+    expect(hPage1.status).toBe(200)
+    const p1Json = (await hPage1.json()) as {
+      source: string
+      has_more: boolean
+      next_before: string | null
+      available_days: string[]
+      items: Array<{ id: string; importance: string }>
+    }
+    expect(p1Json.source).toBe('d1')
+    expect(p1Json.items).toHaveLength(1)
+    expect(p1Json.items[0].importance).toBe('high')
+    expect(p1Json.has_more).toBe(true)
+    expect(p1Json.next_before).toBe('2026-12-22T11:30:00+08:00')
+    expect(p1Json.available_days).toContain('2026-12-22')
+    expect(p1Json.available_days).toContain('2026-11-15')
+
+    const hPage2 = await app.request(
+      `https://mirrorinfo.xyz/api/wire/history?importance=high&days=3&limit=1&before=${encodeURIComponent(p1Json.next_before!)}`,
+      {},
+      env,
+    )
+    const p2Json = (await hPage2.json()) as { items: Array<{ id: string }> }
+    expect(p2Json.items[0].id).toBe('w_today_h2')
+
+    // R2 archive fallback for day absent from D1
+    const r2Hist = await app.request('https://mirrorinfo.xyz/api/wire/history?day=2026-11-15&importance=high', {}, env)
+    expect(r2Hist.status).toBe(200)
+    const r2Json = (await r2Hist.json()) as { source: string; items: Array<{ id: string }> }
+    expect(r2Json.source).toBe('r2_archive')
+    expect(r2Json.items.map((x) => x.id)).toEqual(['arch_1'])
+
+    // 3. Admin traffic country_stats aggregation + ?country= filter
+    await app.request(
+      'https://mirrorinfo.xyz/api/presence/ping',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '203.0.113.10', 'cf-ipcountry': 'US' },
+        body: JSON.stringify({ is_visit: true, device_id: 'country-us-dev-1', platform: 'desktop', tab: 'today' }),
+      },
+      env,
+    )
+    await app.request(
+      'https://mirrorinfo.xyz/api/presence/ping',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '203.0.113.20', 'cf-ipcountry': 'CN' },
+        body: JSON.stringify({ is_visit: true, device_id: 'country-cn-dev-2', platform: 'mobile', tab: 'wire' }),
+      },
+      env,
+    )
+    const adminLogin = await app.request(
+      'https://mirrorinfo.xyz/api/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'admin', password: 'AdminPass123!' }),
+      },
+      env,
+    )
+    const { token: adminToken } = (await adminLogin.json()) as { token: string }
+    const trafficAll = await app.request('https://mirrorinfo.xyz/api/admin/traffic', { headers: { Authorization: `Bearer ${adminToken}` } }, env)
+    expect(trafficAll.status).toBe(200)
+    const tAllJson = (await trafficAll.json()) as {
+      country_stats: Array<{ country: string; unique_ips: number; total_visits: number }>
+      ip_rows: Array<{ country: string }>
+    }
+    expect(tAllJson.country_stats.map((c) => c.country).sort()).toEqual(['CN', 'US'])
+
+    const trafficUs = await app.request(
+      'https://mirrorinfo.xyz/api/admin/traffic?country=US',
+      { headers: { Authorization: `Bearer ${adminToken}` } },
+      env,
+    )
+    const tUsJson = (await trafficUs.json()) as { ip_rows: Array<{ country: string }> }
+    expect(tUsJson.ip_rows.length).toBeGreaterThanOrEqual(1)
+    expect(tUsJson.ip_rows.every((r) => r.country === 'US')).toBe(true)
+
+    // 4. AI Telemetry MODEL_CATALOG includes gemini-4-helium & retires gemini-2.5-flash-lite
+    const helium = MODEL_CATALOG.find((m) => m.model === 'gemini-4-helium')
+    expect(helium).toBeDefined()
+    expect(helium?.tier).toBe('tier1')
+    expect(helium?.rpd_per_key).toBe(20)
+    expect(canonicalizeModelSlug('gemini-4-helium-preview')).toBe('gemini-4-helium')
+
+    const retiredLite = MODEL_CATALOG.find((m) => m.model === 'gemini-2.5-flash-lite')
+    expect(retiredLite).toBeDefined()
+    expect(retiredLite?.rpd_per_key).toBe(0)
   })
 })

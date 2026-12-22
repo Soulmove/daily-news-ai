@@ -13,13 +13,22 @@ export interface ModelSpecInfo {
 
 export const MODEL_CATALOG: ModelSpecInfo[] = [
   {
+    model: 'gemini-4-helium',
+    tier: 'tier1',
+    rpm: 5,
+    rpd_per_key: 20,
+    soft_rpd_per_key: 18,
+    role_label: '新一代旗舰主力 (独立池)',
+    duties: '财经/科技每小时深编、每周大事复盘与 AI 模型谱系自动演进首选；与 Hydrogen 额度完全独立互不挤占',
+  },
+  {
     model: 'gemini-4-hydrogen',
     tier: 'tier1',
     rpm: 5,
     rpd_per_key: 20,
     soft_rpd_per_key: 18,
-    role_label: '旗舰深度主模型',
-    duties: '每小时分类简报、每周大事复盘、AI科研前沿、长期专题脉络、事件QA与专题日历推理首选',
+    role_label: '双旗舰深度主模型 (独立池)',
+    duties: '国际/综合每小时分类简报主力，与 Helium 并发分工互为第一替补，单 Key 额度独立计算',
   },
   {
     model: 'gemini-3.8-flash',
@@ -27,8 +36,8 @@ export const MODEL_CATALOG: ModelSpecInfo[] = [
     rpm: 5,
     rpd_per_key: 20,
     soft_rpd_per_key: 18,
-    role_label: 'Tier1 第1顺位替补',
-    duties: 'gemini-4-hydrogen 限流/503/超时/日配额满后立即接棒，也是 Tier2 跨级兜底第一站',
+    role_label: '事件脉络主力 / Tier1 替补',
+    duties: '负责事件追踪多节点历史脉络与多方立场对比表，兼任双旗舰限流后的第一接棒引擎',
   },
   {
     model: 'gemini-3.6-flash',
@@ -36,8 +45,8 @@ export const MODEL_CATALOG: ModelSpecInfo[] = [
     rpm: 5,
     rpd_per_key: 20,
     soft_rpd_per_key: 18,
-    role_label: 'Tier1 第2顺位替补',
-    duties: '3.8-flash 拥塞或冷却时的续跑引擎，兼任高吞吐任务满额后的中层安全网',
+    role_label: '深度追问主力 / Tier1 替补',
+    duties: '负责全部 S/A 级事件 deep_qa 与专题简报对比表，兼任高并发中层安全网',
   },
   {
     model: 'gemini-3-flash',
@@ -45,8 +54,8 @@ export const MODEL_CATALOG: ModelSpecInfo[] = [
     rpm: 5,
     rpd_per_key: 20,
     soft_rpd_per_key: 18,
-    role_label: '经典全能 / 预览替补',
-    duties: '实际映射到 gemini-3-flash-preview；承担 Tier1 第3顺位替补及全能摘要兜底',
+    role_label: '多维观点评论主力',
+    duties: '实际映射到 gemini-3-flash-preview；负责增量缓存多维模拟观点评论与全能摘要兜底',
   },
   {
     model: 'gemini-2.5-flash',
@@ -55,7 +64,7 @@ export const MODEL_CATALOG: ModelSpecInfo[] = [
     rpd_per_key: 20,
     soft_rpd_per_key: 18,
     role_label: '边缘问答默认 / 稳定替补',
-    duties: 'Cloudflare Worker 在线「AI 证据问答」默认主模型；专题脉络/事件QA直连第1替补与 Tier1 核心兜底',
+    duties: 'Cloudflare Worker 在线「AI 证据问答」默认主模型；专题脉络/事件QA与 Tier1 核心兜底',
   },
   {
     model: 'gemini-3.5-flash-lite',
@@ -64,7 +73,7 @@ export const MODEL_CATALOG: ModelSpecInfo[] = [
     rpd_per_key: 500,
     soft_rpd_per_key: 475,
     role_label: '高吞吐主力 (500 RPD/Key)',
-    duties: '双语翻译、股市传导研判、AI 模型矩阵、GitHub 工具摘要、预测市场衍生与自动结算首选',
+    duties: '全站中英双语翻译（要闻/周记/股市/AI前沿/预测）与股市传导研判首选，13 Key 独立 6500 RPD',
   },
   {
     model: 'gemini-3.1-flash-lite',
@@ -73,16 +82,16 @@ export const MODEL_CATALOG: ModelSpecInfo[] = [
     rpd_per_key: 500,
     soft_rpd_per_key: 475,
     role_label: '高吞吐第2引擎 (500 RPD/Key)',
-    duties: '3.5-flash-lite 触发 15 RPM 间隔冷却、503 或 429 时的同级别高速替补',
+    duties: '开源工具摘要、模型对比矩阵、预测自动结算与双语翻译并发分流引擎',
   },
   {
     model: 'gemini-2.5-flash-lite',
     tier: 'tier1',
-    rpm: 10,
-    rpd_per_key: 20,
-    soft_rpd_per_key: 18,
-    role_label: 'Lite 末级安全网',
-    duties: 'Lite 系列双主力均冷却/受限，以及 Tier1 全链末尾时的最终兜底模型',
+    rpm: 0,
+    rpd_per_key: 0,
+    soft_rpd_per_key: 0,
+    role_label: '已下线 (404 停用)',
+    duties: 'Google 上游已对新项目返回 404 NOT_FOUND，已从默认活跃调用链移除（仅保留历史账本归类）',
   },
   {
     model: 'worker-grounded-rag',
@@ -129,43 +138,49 @@ export const MODEL_ROUTING_GUIDE: {
   modules: [
     {
       module_id: 'briefing_hourly',
-      module_name: '每小时四分类 AI 简报 & 模拟多维观点',
+      module_name: '每小时四分类 AI 简报（双旗舰并发拆批）',
       cadence: '每小时 (:15 CST)',
-      primary_model: 'gemini-4-hydrogen',
+      primary_model: 'gemini-4-helium',
       fallback_chain: [
+        'gemini-4-hydrogen',
         'gemini-3.8-flash',
         'gemini-3.6-flash',
         'gemini-3-flash',
         'gemini-2.5-flash',
         'gemini-3.5-flash-lite',
-        'gemini-3.1-flash-lite',
-        'gemini-2.5-flash-lite',
       ],
-      duties: '汇总财经/国际/科技/综合四路事实摘要、证据可信度核验与多视角评述。',
+      duties: '财经/科技优先调用 gemini-4-helium，国际/综合优先并发调用 gemini-4-hydrogen（单 Key 模型额度独立互不挤占），全量覆盖 48 条事件。',
+    },
+    {
+      module_id: 'comments_multi_view',
+      module_name: '多维模拟观点评论（增量缓存）',
+      cadence: '随简报主链对新事件增量生成',
+      primary_model: 'gemini-3-flash',
+      fallback_chain: ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
+      duties: '仅对尚未缓存的新事件调用多角色评述，命中缓存 0 Token 消耗。',
     },
     {
       module_id: 'storylines_qa_cal',
-      module_name: '事件追踪脉络 / 事件深度 QA / 专题日历',
+      module_name: '事件追踪脉络 / 深度 QA / 专题简报',
       cadence: '随简报主链每小时按需刷新',
-      primary_model: 'gemini-4-hydrogen',
-      fallback_chain: ['gemini-2.5-flash'],
-      duties: '双模型精简深研链，生成事件时间线、核查要点与催化剂预测日历。',
+      primary_model: 'gemini-3.8-flash',
+      fallback_chain: ['gemini-3.6-flash', 'gemini-4-helium', 'gemini-4-hydrogen', 'gemini-3-flash', 'gemini-2.5-flash'],
+      duties: '分散调用 3.8-flash 与 3.6-flash 独立日配额池，生成多节点时间线、对比表与 3 题深度追问。',
     },
     {
       module_id: 'ai_radar_weekly',
-      module_name: 'AI 前沿雷达 & 每周大事重磅复盘',
-      cadence: 'AI雷达每小时 / 周报每周一次 (默认周日18:00)',
-      primary_model: 'gemini-4-hydrogen',
+      module_name: 'AI 模型谱系自动演进 & 每周大事重磅复盘',
+      cadence: '谱系按新发布自动更新 / 周报每周一次',
+      primary_model: 'gemini-4-helium',
       fallback_chain: [
+        'gemini-4-hydrogen',
         'gemini-3.8-flash',
         'gemini-3.6-flash',
         'gemini-3-flash',
         'gemini-2.5-flash',
         'gemini-3.5-flash-lite',
-        'gemini-3.1-flash-lite',
-        'gemini-2.5-flash-lite',
       ],
-      duties: '追踪全球 23 家大模型实验室一线进展、筛选本周 S/A 级重大事件与下周前瞻。',
+      duties: '自动从前沿动态提取新模型节点并更新旗舰名称，周报输出大白话复盘与下周走向推演。',
     },
     {
       module_id: 'finance_impact',
@@ -174,7 +189,6 @@ export const MODEL_ROUTING_GUIDE: {
       primary_model: 'gemini-3.5-flash-lite',
       fallback_chain: [
         'gemini-3.1-flash-lite',
-        'gemini-2.5-flash-lite',
         'gemini-3.8-flash',
         'gemini-3.6-flash',
         'gemini-3-flash',
@@ -185,19 +199,18 @@ export const MODEL_ROUTING_GUIDE: {
     {
       module_id: 'bilingual_tools_matrix',
       module_name: '全站中英双语翻译 / GitHub 工具与模型矩阵',
-      cadence: '随每小时批次回填',
+      cadence: '随每小时批次回填（默认开启缓存）',
       primary_model: 'gemini-3.5-flash-lite',
-      fallback_chain: ['gemini-3.1-flash-lite', 'gemini-2.5-flash-lite'],
-      duties: '批量翻译标题/摘要、提炼开源 AI 工具与大模型评测对比表。',
+      fallback_chain: ['gemini-3.1-flash-lite', 'gemini-3-flash', 'gemini-2.5-flash'],
+      duties: '批量并发翻译今日要闻、周记、股市传导、AI 前沿与模型谱系英文版，并提炼开源工具摘要与对比矩阵。',
     },
     {
       module_id: 'predictions_arena',
       module_name: '预测市场出题 / 衍生研判 / 自动结算',
       cadence: '每日发题 + 盘后结算',
-      primary_model: 'gemini-3.5-flash-lite',
+      primary_model: 'gemini-3.1-flash-lite',
       fallback_chain: [
-        'gemini-3.1-flash-lite',
-        'gemini-2.5-flash-lite',
+        'gemini-3.5-flash-lite',
         'gemini-3.8-flash',
         'gemini-3.6-flash',
         'gemini-3-flash',
@@ -216,8 +229,14 @@ export const MODEL_ROUTING_GUIDE: {
   ],
   switch_rules: [
     {
+      trigger: '(Key, 模型) 独立额度隔离',
+      title: '同 Key 不同模型互不挤占额度',
+      behavior:
+        '同一把 API Key 上调用 gemini-4-helium（20 RPD / 5 RPM）不会扣减或冷却 gemini-4-hydrogen（20 RPD / 5 RPM）及其他任何模型额度，各模块可并行吃满独立池。',
+    },
+    {
       trigger: 'Soft-RPD 日配额防打爆保护',
-      title: '接近单 Key 日上限即跳过该模型',
+      title: '接近单 Key 单模型日上限即跳过该模型',
       behavior:
         'Tier1 模型达到 18/20 次/日、Tier2 模型达到 475/500 次/日，先轮换给当天剩余配额最宽裕的其他 Key；若 13 把 Key 均达上限，立即降级切换下一顺位模型。',
     },
@@ -229,9 +248,9 @@ export const MODEL_ROUTING_GUIDE: {
     },
     {
       trigger: '503 高负载 / 504 网关超时',
-      title: '一击即切（0 秒废重试）',
+      title: '503 一击即切 / 504 两振熔断',
       behavior:
-        '单次遇到 503 Unavailable/High Demand 或 504/Timeout，立即在本轮标记该模型不可用并无缝切换顺位下一模型，避免浪费 GitHub Actions 运行时长。',
+        '遇 503 High Demand 当轮立即切到下一顺位模型；遇单次 504/超时只在本请求内切流不误杀全站，连续 2 次超时才触发 3 分钟短冷却，避免旗舰模型长期 0 Token 假死。',
     },
     {
       trigger: '429 速率/日配额触顶',
@@ -241,15 +260,9 @@ export const MODEL_ROUTING_GUIDE: {
     },
     {
       trigger: '404 / 模型名不可用',
-      title: '动态校准 models.list 别名并跳过不可用名',
+      title: '动态校准 models.list 别名并跳过停用模型',
       behavior:
-        '每 6 小时自动拉取一次真实可用模型 slug（例如把 gemini-3-flash 映射到 gemini-3-flash-preview）；若仍遇 404，立刻跳至后续替代模型。',
-    },
-    {
-      trigger: 'Key 失效（401/403）或全池暂竭',
-      title: '隔离坏 Key + 全链无密钥/缓存保底',
-      behavior:
-        '鉴权失败的 Key 整把隔离 24 小时不阻塞其余 Key；即便所有 Key 暂不可用，流水线仍会自动沿用上一有效简报与规则降级，确保网站不断更。',
+        '每 6 小时自动拉取真实可用模型 slug（含 Helium/Hydrogen/3-flash 预览别名）；已下线模型（如 gemini-2.5-flash-lite）已移出活跃调用链。',
     },
   ],
 }
@@ -262,6 +275,9 @@ export function canonicalizeModelSlug(modelName: string): string {
   if (!slug) return 'unknown'
   if (MODEL_SPEC_MAP.has(slug)) return slug
   if (slug.includes('worker-grounded')) return 'worker-grounded-rag'
+  if (slug.includes('gemini') && slug.includes('helium') && !slug.includes('lite')) {
+    return 'gemini-4-helium'
+  }
   if (slug.includes('gemini') && slug.includes('4') && slug.includes('hydrogen') && !slug.includes('lite')) {
     return 'gemini-4-hydrogen'
   }

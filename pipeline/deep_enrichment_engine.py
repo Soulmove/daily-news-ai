@@ -88,6 +88,19 @@ def _extract_json_block(text: str, *, expect_list: bool = False) -> Any:
 def _baseline_model_comparison_matrix() -> List[Dict[str, str]]:
     return [
         {
+            "model_name": "Gemini Helium",
+            "org": "Google DeepMind",
+            "region": "海外",
+            "release_date": "2026-12",
+            "positioning": "高并发并行 Agent 与高能效编程新一代旗舰",
+            "context_window": "1M",
+            "pricing_input": "$1.50 / 1M",
+            "pricing_output": "按并发档位计费",
+            "weight_type": "闭源商用",
+            "strengths": "高并发工作流、并行子智能体速度与效率领先，部分编程任务成本最高降低 30%",
+            "weaknesses": "闭源云端 API；免费层单 Key 单模型配额独立受 RPM/RPD 约束",
+        },
+        {
             "model_name": "Gemini 4 Argon / Carbon",
             "org": "Google DeepMind",
             "region": "海外",
@@ -289,8 +302,8 @@ def build_model_comparison_matrix(root: Path, *, generated_at_iso: str = "") -> 
         return baseline
 
     prompt = (
-        f"当前日期 {generated_at_iso[:10] or '2026-11-23'}。请结合最新联网搜索结果，更新并返回全球 Top 14 款主推旗舰大模型的横向对比矩阵 JSON 数组。\n"
-        "必须包含：Google DeepMind (Gemini 4 Argon / Carbon / Neon), OpenAI (GPT-6.2 Astra / Sol), Anthropic (Claude Opus 5.5 / Mythos 5.2), "
+        f"当前日期 {generated_at_iso[:10] or '2026-12-22'}。请结合最新联网搜索结果，更新并返回全球 Top 14 款主推旗舰大模型的横向对比矩阵 JSON 数组。\n"
+        "必须包含：Google DeepMind (Gemini Helium / Gemini 4 Argon / Carbon / Neon), OpenAI (GPT-6.2 Astra / Sol), Anthropic (Claude Opus 5.5 / Mythos 5.2), "
         "DeepSeek (R2 / V4-Pro), 阿里千问 (Qwen4-Max / Qwen3.5), 智谱 (GLM-5.5/5.4), 腾讯混元 Hy4, Kimi K3.1 Pro, MiniMax-M2, 百度 ERNIE 5.0, xAI Grok 4, Meta Llama 4, 字节豆包 2.0。\n"
         "严禁使用任何彩色 Emoji。每条必须包含准确字段：\n"
         '{"model_name":"","org":"","region":"海外|国内","release_date":"YYYY-MM","positioning":"","context_window":"","pricing_input":"","pricing_output":"","weight_type":"闭源商用|开源权重","strengths":"","weaknesses":""}'
@@ -298,10 +311,10 @@ def build_model_comparison_matrix(root: Path, *, generated_at_iso: str = "") -> 
     res = call_gemini_raw(
         scope="deep_ai_matrix",
         prompt=prompt,
-        models=("gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"),
+        models=("gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"),
         temperature=0.15,
         max_output_tokens=16384,
-        timeout_ms=25_000,
+        timeout_ms=60_000,
         tools=_google_search_tools(),
         base_dir=root,
     )
@@ -450,10 +463,10 @@ def enrich_tools_with_ai_comparison(
         res = call_gemini_json(
             scope="deep_github_tools",
             prompt=prompt,
-            tier="tier2",
+            models=("gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"),
             temperature=0.2,
             max_output_tokens=16384,
-            timeout_ms=30_000,
+            timeout_ms=60_000,
             base_dir=root,
         )
         parsed = None
@@ -538,7 +551,7 @@ def _enrich_single_storyline_via_gemini(
     res = call_gemini_raw(
         scope="deep_storylines",
         prompt=prompt,
-        models=("gemini-4-hydrogen", "gemini-2.5-flash"),
+        models=("gemini-4-helium", "gemini-4-hydrogen", "gemini-2.5-flash"),
         temperature=0.15,
         tools=_google_search_tools(),
         base_dir=root,
@@ -750,7 +763,7 @@ def _build_event_deep_qa_via_gemini(ev: Dict[str, Any], root: Path) -> Optional[
     res = call_gemini_raw(
         scope="deep_event_qa",
         prompt=prompt,
-        models=("gemini-4-hydrogen", "gemini-2.5-flash"),
+        models=("gemini-4-helium", "gemini-4-hydrogen", "gemini-2.5-flash"),
         temperature=0.2,
         tools=_google_search_tools(),
         base_dir=root,
@@ -868,7 +881,7 @@ def _build_topic_deep_via_gemini(tp: Dict[str, Any], root: Path) -> Optional[Dic
     res = call_gemini_raw(
         scope="deep_topics_cal",
         prompt=prompt,
-        models=("gemini-4-hydrogen", "gemini-2.5-flash"),
+        models=("gemini-4-helium", "gemini-4-hydrogen", "gemini-2.5-flash"),
         temperature=0.15,
         tools=_google_search_tools(),
         base_dir=root,
@@ -978,10 +991,10 @@ def _run_mega_batch_2b_derivatives(
     res = call_gemini_json(
         scope="mega_derivative",
         prompt=prompt,
-        tier="tier2",
+        models=("gemini-3.8-flash", "gemini-3.6-flash", "gemini-4-helium", "gemini-4-hydrogen", "gemini-3-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite"),
         temperature=0.15,
         max_output_tokens=24576,
-        timeout_ms=25_000,
+        timeout_ms=65_000,
         base_dir=root,
     )
     topics_out: Dict[str, Any] = {}
@@ -1489,10 +1502,10 @@ def run_v12_deep_enrichment(
                 tp_cache.pop(tid_c, None)
 
     need_topics = [tp for tp in major_topics[:10] if isinstance(tp, dict) and str(tp.get("topic_id") or "") not in tp_cache]
-    need_st = [(sid, st) for sid, st in short_storylines[:12] if sid not in st_cache]
+    need_st = [(sid, st) for sid, st in short_storylines[:18] if sid not in st_cache]
     need_qa = [
         (cat_q, ev)
-        for cat_q, ev in top_events[:12]
+        for cat_q, ev in top_events[:20]
         if str(ev.get("event_id") or "")
         and str(ev.get("event_id") or "") not in qa_cache
         and not (isinstance(ev.get("deep_qa"), list) and ev.get("deep_qa") and not _is_bad_cached_event_qa(str(ev.get("title") or ""), cat_q, ev.get("deep_qa")))
@@ -1500,10 +1513,10 @@ def run_v12_deep_enrichment(
 
     if has_keys:
         enriched_tools = enrich_tools_with_ai_comparison(tech_tools, root, generated_at_iso=generated_at_iso)
-        if need_topics[:6] or need_st or need_qa:
+        if need_topics[:10] or need_st or need_qa:
             tp_new, st_new, qa_new = _run_mega_batch_2b_derivatives(
                 root,
-                need_topics=need_topics[:6],
+                need_topics=need_topics[:10],
                 need_storylines=need_st,
                 need_qa_events=need_qa,
             )

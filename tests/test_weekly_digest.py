@@ -613,3 +613,60 @@ class WeeklyDigestTests(unittest.TestCase):
                 )
             self.assertEqual(rc2, 0)
             self.assertIn("SCHEDULE_SKIP:", buf2.getvalue())
+
+    def test_enrich_weekly_digest_english_populates_all_fields(self) -> None:
+        from pipeline.weekly_digest import enrich_weekly_digest_english
+
+        doc = {
+            "week_theme": "全球宽松预期升温",
+            "executive_thesis": ["美联储释放偏鸽信号", "AI 旗舰进入并发竞争", "黄金波动加大"],
+            "keywords": ["美联储", "Gemini Helium"],
+            "sectors": [
+                {
+                    "sector_id": "macro_finance",
+                    "sector_takeaway": "资金面偏向宽松",
+                    "items": [
+                        {
+                            "id": "it1",
+                            "title": "美联储维持利率不变并 hints 降息路径",
+                            "plain_title": "美联储按兵不动但松口",
+                            "one_line_takeaway": "降息窗口未关死",
+                            "why_it_matters": "利好成长股与债市估值",
+                            "next_week_watch": "下周五非农数据",
+                        }
+                    ],
+                }
+            ],
+            "cross_sector_threads": [{"title": "利率与算力联动", "logic": "资金成本下行支撑资本开支"}],
+            "next_week_catalysts": [{"title": "非农公布", "why_watch": "核对就业降温幅度", "action_hint": "关注美债收益率"}],
+            "next_week_outlook": [
+                {
+                    "id": "o1",
+                    "topic": "纳指走势",
+                    "direction_label": "偏强震荡",
+                    "plain_forecast": "财报窗口期前仍有承接",
+                    "if_up_trigger": "通胀低于预期",
+                    "if_down_trigger": "收益率突破新高",
+                    "watch_time": "下周三",
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "pipeline.bilingual._translate_texts_with_pipeline",
+            side_effect=lambda texts, lang, **kw: ([f"Translated text {i}" for i in range(len(texts))], 1, None),
+        ):
+            ok = enrich_weekly_digest_english(doc, Path(tmp))
+            self.assertTrue(ok)
+            self.assertTrue(doc.get("week_theme_en", "").startswith("Translated text"))
+            self.assertEqual(len(doc.get("executive_thesis_en") or []), 3)
+            self.assertTrue(doc["sectors"][0].get("sector_takeaway_en"))
+            it = doc["sectors"][0]["items"][0]
+            self.assertTrue(it.get("plain_title_en"))
+            self.assertTrue(it.get("one_line_takeaway_en"))
+            self.assertTrue(it.get("why_it_matters_en"))
+            self.assertTrue(it.get("next_week_watch_en"))
+            out = doc["next_week_outlook"][0]
+            self.assertTrue(out.get("topic_en"))
+            self.assertTrue(out.get("plain_forecast_en"))
+            self.assertTrue(out.get("if_up_trigger_en"))
+            self.assertTrue(out.get("if_down_trigger_en"))

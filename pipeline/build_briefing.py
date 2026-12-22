@@ -67,7 +67,7 @@ from pipeline.time_utils import (
 from pipeline.v3_builder import build_v3_artifacts
 from pipeline.verifier import dedupe_attribution_prefixes, validate_published_briefing, verify_and_enrich_event
 
-PRIMARY_MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen")
+PRIMARY_MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-helium")
 FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-2.5-flash")
 SECONDARY_FALLBACK_MODEL = "gemini-flash-latest"
 _LAST_USED_MODEL = PRIMARY_MODEL
@@ -2285,26 +2285,28 @@ def _overlay_mega_batch_ai_analysis(
     for cat in CATEGORIES:
         evs = (cat_docs.get(cat) or {}).get("events") or []
         for idx_e, ev in enumerate(evs):
-            if idx_e >= 10:
+            if idx_e >= 12:
                 continue
             ck = _ev_cache_key(ev)
             norm_k = re.sub(r"[\s\W]+", "", str(ev.get("title") or "").lower())[:32]
             hit = cache_items.get(ck) or cache_items.get(norm_k)
             if isinstance(hit, dict) and _apply_overlay(ev, hit, cat):
                 cache_hits += 1
-            elif len(uncached) < 36:
+            elif len(uncached) < 48:
                 uncached.append((cat, ev))
 
     if not uncached or not collect_api_key_slots():
         if cache_hits:
-            print(f"⚡ [Mega-Batch 1] 100% cache hit ({cache_hits} events), 0 LLM calls.", flush=True)
+            print(f"[Mega-Batch 1] 100% cache hit ({cache_hits} events), 0 LLM calls.", flush=True)
         return {"ok": cache_hits > 0, "overlaid": cache_hits, "cache_hits": cache_hits, "model_used": None}
 
     def _run_batch_chunk(
         chunk_items: List[Tuple[str, dict]],
         *,
         max_tokens: int,
-        timeout_ms: int = 45_000,
+        timeout_ms: int = 80_000,
+        scope_name: str = "briefing:mega",
+        preferred_models: Optional[Sequence[str]] = None,
     ) -> Tuple[int, Optional[str], Optional[str]]:
         lines_by_cat: Dict[str, List[str]] = {}
         ev_map: Dict[str, Tuple[str, dict]] = {}
@@ -2356,9 +2358,10 @@ def _overlay_mega_batch_ai_analysis(
   }}
 }}"""
         res = call_gemini_json(
-            scope="briefing:mega",
+            scope=scope_name,
             prompt=prompt,
-            tier="tier1",
+            models=preferred_models,
+            tier=None if preferred_models else "tier1",
             temperature=0.2,
             max_output_tokens=max_tokens,
             timeout_ms=timeout_ms,
@@ -2426,31 +2429,69 @@ def _overlay_mega_batch_ai_analysis(
         return applied, res.model_used, res.key_slot
 
     t0 = time.monotonic()
-    overlaid, model_used, key_slot = _run_batch_chunk(uncached, max_tokens=32768, timeout_ms=45_000)
-    min_acceptable = min(len(uncached), max(1, len(uncached) // 4))
-    if overlaid < min_acceptable and len(uncached) >= 4:
-        # Half-batch split fallback ONLY if 1-shot Mega-Batch failed or returned sparse partial output
-        remaining = [(c, e) for (c, e) in uncached if not e.get("ai_overlaid")]
-        half1 = [pair for pair in remaining if pair[0] in ("finance", "global")]
-        half2 = [pair for pair in remaining if pair[0] in ("tech", "general")]
-        if half1:
-            o1, m1, k1 = _run_batch_chunk(half1, max_tokens=24576, timeout_ms=35_000)
-            overlaid += o1
-            model_used = model_used or m1
-            key_slot = key_slot or k1
-        if half2:
-            o2, m2, k2 = _run_batch_chunk(half2, max_tokens=24576, timeout_ms=35_000)
-            overlaid += o2
-            model_used = model_used or m2
-            key_slot = key_slot or k2
+    # Dual-flagship concurrent per-category dispatch (independent per-(key, model) quota pools: Helium vs Hydrogen)
+    helium_chain = (
+        "gemini-4-helium",
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3-flash",
+        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
+    )
+    hydrogen_chain = (
+        "gemini-4-hydrogen",
+        "gemini-4-helium",
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3-flash",
+        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
+    )
+    by_cat: Dict[str, List[Tuple[str, dict]]] = {}
+    for pair in uncached:
+        by_cat.setdefault(pair[0], []).append(pair)
+
+    overlaid = 0
+    model_used: Optional[str] = None
+    key_slot: Optional[str] = None
+    from concurrent.futures import ThreadPoolExecutor
+
+    def _run_cat(cat_k: str, pairs: List[Tuple[str, dict]]) -> Tuple[int, Optional[str], Optional[str]]:
+        chain = helium_chain if cat_k in ("finance", "tech") else hydrogen_chain
+        return _run_batch_chunk(
+            pairs,
+            max_tokens=16384,
+            timeout_ms=80_000,
+            scope_name=f"briefing:{cat_k}:mega",
+            preferred_models=chain,
+        )
+
+    if len(by_cat) > 1:
+        with ThreadPoolExecutor(max_workers=min(4, len(by_cat))) as ex:
+            futs = [ex.submit(_run_cat, ck, ps) for ck, ps in by_cat.items()]
+            for fut in futs:
+                try:
+                    o_c, m_c, k_c = fut.result()
+                    overlaid += o_c
+                    model_used = model_used or m_c
+                    key_slot = key_slot or k_c
+                except Exception:
+                    continue
+    else:
+        for ck, ps in by_cat.items():
+            o_c, m_c, k_c = _run_cat(ck, ps)
+            overlaid += o_c
+            model_used = model_used or m_c
+            key_slot = key_slot or k_c
 
     if cache_items:
         atomic_write_json(
             cache_path,
-            {"ts": now_ts, "updated_at": input_cutoff_at, "items": dict(list(cache_items.items())[-240:])},
+            {"ts": now_ts, "updated_at": input_cutoff_at, "items": dict(list(cache_items.items())[-360:])},
         )
     print(
-        f"🚀 [Mega-Batch 1] overlaid {overlaid}/{len(uncached)} uncached events in {time.monotonic() - t0:.1f}s "
+        f"[Mega-Batch Dual-Flagship] overlaid {overlaid}/{len(uncached)} uncached events in {time.monotonic() - t0:.1f}s "
         f"via model={model_used} key={key_slot} (cache_hits={cache_hits})",
         flush=True,
     )
@@ -2765,7 +2806,91 @@ def build_briefing_batch(
             if matched_ev:
                 kc["headline"] = matched_ev.get("title") or kc.get("headline")
                 kc["detail"] = _smart_truncate(matched_ev.get("fact_summary") or kc.get("detail") or "", 190)
+                if matched_ev.get("title_en"):
+                    kc["headline_en"] = matched_ev.get("title_en")
+                if matched_ev.get("summary_en"):
+                    kc["detail_en"] = _smart_truncate(matched_ev.get("summary_en") or "", 200)
     print(f"Finished enrich_bilingual_events in {time.monotonic() - bi_t0:.1f}s", flush=True)
+
+    # Cached incremental multi-perspective comments generation on new events when include_comments is enabled
+    if mode == "ai" and include_comments and cat_docs and collect_api_key_slots():
+        cc_path = root / "data" / "comments_cache.json"
+        cc_raw = load_json_if_exists(cc_path, default={}) or {}
+        cc_map: Dict[str, List[dict]] = dict(cc_raw.get("items") or {}) if isinstance(cc_raw, dict) else {}
+        cc_dirty = False
+        for cat, doc in cat_docs.items():
+            if (comment_docs.get(cat) or {}).get("comments"):
+                continue
+            ev_list = doc.get("events") or []
+            merged_comments: List[dict] = []
+            missing_evs: List[dict] = []
+            for ev in ev_list[:6]:
+                eid = str(ev.get("event_id") or "").strip()
+                if not eid:
+                    continue
+                if eid in cc_map and isinstance(cc_map[eid], list) and cc_map[eid]:
+                    merged_comments.extend(cc_map[eid])
+                else:
+                    missing_evs.append(ev)
+            if missing_evs:
+                try:
+                    ev_lines = [
+                        f"- event_id={e.get('event_id')} | 标题={e.get('title')} | 事实={str(e.get('fact_summary') or '')[:120]}"
+                        for e in missing_evs[:5]
+                    ]
+                    c_prompt = (
+                        "请为以下新闻事件各生成 1 条简洁的多视角简评（视角角色可选：宏观研究员/产业从业者/风险观察员/普通读者）。"
+                        "严禁编造事实、严禁八股套话、严禁彩色 Emoji。严格返回 JSON 数组：\n"
+                        '[{"event_id":"原样id","persona":"角色","stance":"bullish|bearish|neutral|cautious","comment":"45~85字理性点评。"}]\n\n'
+                        + "\n".join(ev_lines)
+                    )
+                    c_res = call_gemini_json(
+                        scope=f"comments:{cat}",
+                        prompt=c_prompt,
+                        models=("gemini-3-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"),
+                        temperature=0.35,
+                        max_output_tokens=8192,
+                        timeout_ms=60_000,
+                        base_dir=root,
+                    )
+                    if c_res.ok and isinstance(c_res.data, list):
+                        for row in c_res.data:
+                            if not isinstance(row, dict):
+                                continue
+                            eid = str(row.get("event_id") or "").strip()
+                            txt = str(row.get("comment") or "").strip()
+                            if not eid or len(txt) < 10:
+                                continue
+                            c_item = {
+                                "event_id": eid,
+                                "persona": str(row.get("persona") or "市场观察员").strip(),
+                                "stance": str(row.get("stance") or "neutral").strip(),
+                                "content": txt,
+                                "model": c_res.model_used or "gemini-3-flash",
+                                "is_ai_simulated": True,
+                            }
+                            cc_map[eid] = [c_item]
+                            merged_comments.append(c_item)
+                            cc_dirty = True
+                except Exception:
+                    pass
+            if merged_comments:
+                comment_docs[cat] = {
+                    "schema_version": "3.0",
+                    "batch_id": batch_id,
+                    "input_batch_id": input_batch_id,
+                    "generated_at": to_iso_shanghai(now_shanghai()),
+                    "category": cat,
+                    "is_ai_simulated": True,
+                    "status": "ok",
+                    "disclaimer": "以下多视角观点由 AI 基于公开事实生成，仅供推演参考，不构成投资建议。",
+                    "comments": merged_comments[:12],
+                }
+        if cc_dirty:
+            atomic_write_json(
+                cc_path,
+                {"updated_at": to_iso_shanghai(now_shanghai()), "items": dict(list(cc_map.items())[-300:])},
+            )
 
     published_iso = to_iso_shanghai(now_shanghai())
     if success_cats == 0:

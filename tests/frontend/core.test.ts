@@ -137,6 +137,7 @@ import {
 } from '../../web/src/core/urlState'
 import {
   appLang,
+  applyAutoDetectedLang,
   formatWireHeadline,
   pickBiText,
   sanitizeEnText,
@@ -2816,6 +2817,46 @@ describe('dataBase & fetcher weak-network fallback and audit fixes', () => {
     } finally {
       setAppLang('zh')
       vi.unstubAllGlobals()
+    }
+  })
+
+  it('respects URL > localStorage > IP suggested_lang precedence in applyAutoDetectedLang', () => {
+    const prevWin = (globalThis as Record<string, unknown>).window
+    const mem = new Map<string, string>()
+    const mockStorage = {
+      getItem: (k: string) => mem.get(k) ?? null,
+      setItem: (k: string, v: string) => { mem.set(k, v) },
+      removeItem: (k: string) => { mem.delete(k) },
+    }
+    try {
+      // 1. No URL or localStorage override -> IP suggestion applies cleanly
+      ;(globalThis as Record<string, unknown>).window = {
+        location: { search: '' },
+        localStorage: mockStorage,
+        navigator: { language: 'zh-CN' },
+      }
+      appLang.value = 'zh'
+      applyAutoDetectedLang('en')
+      expect(appLang.value).toBe('en')
+
+      // 2. Explicit user selection stored in localStorage overrides IP suggestion
+      setAppLang('zh')
+      applyAutoDetectedLang('en')
+      expect(appLang.value).toBe('zh')
+
+      // 3. Explicit URL ?lang=zh overrides IP suggestion even without localStorage
+      mem.clear()
+      ;(globalThis as Record<string, unknown>).window = {
+        location: { search: '?lang=zh' },
+        localStorage: mockStorage,
+        navigator: { language: 'en-US' },
+      }
+      appLang.value = 'zh'
+      applyAutoDetectedLang('en')
+      expect(appLang.value).toBe('zh')
+    } finally {
+      ;(globalThis as Record<string, unknown>).window = prevWin
+      setAppLang('zh')
     }
   })
 })

@@ -9,7 +9,7 @@ on:
       include_comments:
         description: 'Generate same-batch AI simulated perspectives'
         type: boolean
-        default: false
+        default: true
       max_raw_age_minutes:
         description: 'Auto-crawl if latest raw batch is older than N minutes'
         default: '75'
@@ -62,10 +62,11 @@ jobs:
           KEY_6: ${{ secrets.KEY_6 }}
           KEY_7: ${{ secrets.KEY_7 }}
           KEY_8: ${{ secrets.KEY_8 }}
+          ENABLE_LLM_BILINGUAL: '1'
         run: |
-          EXTRA_ARGS="--no-comments"
-          if [ "${{ github.event.inputs.include_comments }}" = "true" ]; then
-            EXTRA_ARGS=""
+          EXTRA_ARGS=""
+          if [ "${{ github.event.inputs.include_comments }}" = "false" ]; then
+            EXTRA_ARGS="--no-comments"
           fi
           python -u -m pipeline.build_briefing --mode ai $EXTRA_ARGS
 

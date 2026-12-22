@@ -673,9 +673,9 @@ def enrich_bilingual_events(
     from pipeline.gemini_pool import count_healthy_keys
 
     use_llm_en = (
-        os.environ.get("ENABLE_LLM_BILINGUAL", "0").strip() == "1"
+        os.environ.get("ENABLE_LLM_BILINGUAL", "1").strip() == "1"
         and _has_llm_translation_key()
-        and count_healthy_keys() >= 3
+        and count_healthy_keys() >= 1
     )
     combined_zh_items: List[Tuple[int, str, str]] = []
     for pos, ev_idx in enumerate(zh_titles_idx):
@@ -708,6 +708,37 @@ def enrich_bilingual_events(
             if val:
                 cleaned = sanitize_en_output(val)
                 ev[field_name] = "" if len(_CJK_RE.findall(cleaned)) >= 2 else cleaned
+
+    # Translate deep_qa questions/answers/historical parallels into English when LLM bilingual mode is enabled
+    if use_llm_en:
+        qa_refs: List[Tuple[dict, str, str]] = []
+        for ev in events:
+            for qa in ev.get("deep_qa") or []:
+                if not isinstance(qa, dict):
+                    continue
+                for zk, ek in (
+                    ("question", "question_en"),
+                    ("answer", "answer_en"),
+                    ("historical_parallel", "historical_parallel_en"),
+                ):
+                    zv = str(qa.get(zk) or "").strip()
+                    ev_en = str(qa.get(ek) or "").strip()
+                    if zv and _has_cjk_text(zv) and (not ev_en or _has_cjk_text(ev_en)):
+                        qa_refs.append((qa, ek, zv[:220]))
+        if qa_refs:
+            qa_en_list, _, _ = _translate_texts_with_pipeline(
+                [txt for _, _, txt in qa_refs[:120]],
+                "en",
+                max_retries=1,
+                backoff_base=0.3,
+                chunk_size=24,
+            )
+            if qa_en_list:
+                for pos, (qa_obj, ek, _src) in enumerate(qa_refs[:120]):
+                    if pos < len(qa_en_list) and qa_en_list[pos]:
+                        cleaned_qa = sanitize_en_output(qa_en_list[pos])
+                        if cleaned_qa and len(_CJK_RE.findall(cleaned_qa)) < 2:
+                            qa_obj[ek] = cleaned_qa
 
     # Translate English source headlines -> sources[*].title_zh for Desktop Context Rail citations
     src_title_refs: List[Tuple[dict, str]] = []
@@ -886,9 +917,9 @@ def enrich_bilingual_topics(
     from pipeline.gemini_pool import count_healthy_keys
 
     can_llm_en = (
-        os.environ.get("ENABLE_LLM_BILINGUAL", "0").strip() == "1"
+        os.environ.get("ENABLE_LLM_BILINGUAL", "1").strip() == "1"
         and _has_llm_translation_key()
-        and count_healthy_keys() >= 3
+        and count_healthy_keys() >= 1
     )
     if zh_topic_src:
         tp_en = (
@@ -946,9 +977,9 @@ def enrich_bilingual_v3_records(
 
     llm_out: Optional[List[str]] = None
     if (
-        os.environ.get("ENABLE_LLM_BILINGUAL", "0").strip() == "1"
+        os.environ.get("ENABLE_LLM_BILINGUAL", "1").strip() == "1"
         and _has_llm_translation_key()
-        and count_healthy_keys() >= 3
+        and count_healthy_keys() >= 1
     ):
         batch_texts = [t for _, _, t in pending_refs[:max_llm_items]]
         llm_out, _, _ = _translate_texts_with_pipeline(batch_texts, "en", max_retries=1, backoff_base=0.3)
@@ -1191,3 +1222,121 @@ def enrich_zh_storylines(storylines: Dict[str, Dict[str, Any]], *, base_dir: Pat
         zh = trans_map.get(orig) or _lookup_offline_phrase(orig) or ""
         if zh:
             holder[slot] = zh
+
+
+def enrich_en_ai_progress(doc: Dict[str, Any], *, base_dir: Path | str = ".") -> None:
+    """Populate English fields for AI Progress items and model_lineage nodes via cached Gemini translation."""
+    if not isinstance(doc, dict):
+        return
+    from pipeline.gemini_pool import count_healthy_keys
+
+    if (
+        os.environ.get("ENABLE_LLM_BILINGUAL", "1").strip() != "1"
+        or not _has_llm_translation_key()
+        or count_healthy_keys(base_dir=base_dir) < 1
+    ):
+        return
+
+    refs: List[Tuple[Dict[str, Any], str, str]] = []
+    seen_obj_fields: set[tuple[int, str]] = set()
+
+    def _queue_field(obj: Dict[str, Any], src_k: str, dst_k: str, max_len: int = 220) -> None:
+        raw = str(obj.get(src_k) or "").strip()
+        if not raw or not _has_cjk_text(raw):
+            return
+        cur_en = str(obj.get(dst_k) or "").strip()
+        if cur_en and not _has_cjk_text(cur_en):
+            return
+        sig = (id(obj), dst_k)
+        if sig not in seen_obj_fields:
+            seen_obj_fields.add(sig)
+            refs.append((obj, dst_k, raw[:max_len]))
+
+    def _collect_items(item_list: Any) -> None:
+        if not isinstance(item_list, list):
+            return
+        for it in item_list:
+            if not isinstance(it, dict):
+                continue
+            _queue_field(it, "title", "title_en", 160)
+            _queue_field(it, "what_it_does", "what_it_does_en", 240)
+            _queue_field(it, "limitations", "limitations_en", 200)
+
+    _collect_items(doc.get("timeline"))
+    for comp in doc.get("companies") or []:
+        if not isinstance(comp, dict):
+            continue
+        _collect_items(comp.get("items"))
+        for node in comp.get("model_lineage") or []:
+            if not isinstance(node, dict):
+                continue
+            _queue_field(node, "status", "status_en", 48)
+            _queue_field(node, "specs", "specs_en", 80)
+            _queue_field(node, "pricing_or_license", "pricing_or_license_en", 80)
+            _queue_field(node, "highlight", "highlight_en", 160)
+
+    if not refs:
+        return
+    translated, _, _ = _translate_texts_with_pipeline(
+        [txt for _, _, txt in refs[:160]],
+        "en",
+        max_retries=1,
+        backoff_base=0.3,
+        chunk_size=28,
+        base_dir=base_dir,
+    )
+    if not translated:
+        return
+    for pos, (obj, dst_k, _orig) in enumerate(refs[:160]):
+        if pos < len(translated) and translated[pos]:
+            cleaned = sanitize_en_output(translated[pos])
+            if cleaned and len(_CJK_RE.findall(cleaned)) < 2:
+                obj[dst_k] = cleaned
+
+
+def enrich_en_finance_impact(doc: Dict[str, Any], *, base_dir: Path | str = ".") -> None:
+    """Populate missing English fields on finance_impact event cards via cached Gemini translation."""
+    if not isinstance(doc, dict):
+        return
+    from pipeline.gemini_pool import count_healthy_keys
+
+    if (
+        os.environ.get("ENABLE_LLM_BILINGUAL", "1").strip() != "1"
+        or not _has_llm_translation_key()
+        or count_healthy_keys(base_dir=base_dir) < 1
+    ):
+        return
+
+    refs: List[Tuple[Dict[str, Any], str, str]] = []
+    for card in doc.get("event_impacts") or []:
+        if not isinstance(card, dict):
+            continue
+        for src_k, dst_k in (
+            ("title", "title_en"),
+            ("summary", "summary_en"),
+            ("tag", "tag_en"),
+            ("one_liner", "one_liner_en"),
+            ("analysis", "analysis_en"),
+        ):
+            raw = str(card.get(src_k) or "").strip()
+            cur_en = str(card.get(dst_k) or "").strip()
+            if raw and _has_cjk_text(raw) and (not cur_en or _has_cjk_text(cur_en)):
+                refs.append((card, dst_k, raw[:240]))
+
+    if not refs:
+        return
+    translated, _, _ = _translate_texts_with_pipeline(
+        [txt for _, _, txt in refs[:140]],
+        "en",
+        max_retries=1,
+        backoff_base=0.3,
+        chunk_size=28,
+        base_dir=base_dir,
+    )
+    if not translated:
+        return
+    for pos, (card, dst_k, _orig) in enumerate(refs[:140]):
+        if pos < len(translated) and translated[pos]:
+            cleaned = sanitize_en_output(translated[pos])
+            if cleaned and len(_CJK_RE.findall(cleaned)) < 2:
+                card[dst_k] = cleaned

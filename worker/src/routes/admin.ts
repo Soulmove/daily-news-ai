@@ -841,6 +841,7 @@ adminRoutes.get('/traffic', async (c) => {
   const report = await getAdminTrafficReport(c.env.DB, settings, {
     day: c.req.query('day') || undefined,
     filter: c.req.query('filter') || 'all',
+    country: c.req.query('country') || undefined,
     sort: c.req.query('sort') || 'visits',
     q: c.req.query('q') || '',
     limit: Number(c.req.query('limit') || 100),

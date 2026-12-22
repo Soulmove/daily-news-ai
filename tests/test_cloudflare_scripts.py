@@ -526,6 +526,159 @@ console.log("CRON_WORKER_JS_TEST_OK");
         self.assertEqual(proc.returncode, 0, f"Node test failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}")
         self.assertIn("CRON_WORKER_JS_TEST_OK", proc.stdout)
 
+    def test_v310_helium_independent_quota_lineage_and_bilingual(self) -> None:
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        from pipeline import gemini_pool, ai_radar_builder, ai_live_refresh, bilingual
+
+        # 1. gemini-4-helium registered independently of gemini-4-hydrogen & 2.5-flash-lite retired
+        self.assertIn("gemini-4-helium", gemini_pool.MODEL_QUOTA_SPECS)
+        self.assertEqual(gemini_pool.MODEL_QUOTA_SPECS["gemini-4-helium"]["rpm"], 5)
+        self.assertEqual(gemini_pool.MODEL_QUOTA_SPECS["gemini-4-helium"]["rpd"], 20)
+        self.assertEqual(gemini_pool.MODEL_QUOTA_SPECS["gemini-4-helium"]["soft_rpd"], 18)
+        self.assertTrue(gemini_pool.MODEL_QUOTA_SPECS["gemini-2.5-flash-lite"].get("retired"))
+        self.assertNotIn("gemini-2.5-flash-lite", gemini_pool.TIER1_DEEP_MODELS)
+        self.assertNotIn("gemini-2.5-flash-lite", gemini_pool.TIER2_HIGH_THROUGHPUT_MODELS)
+
+        # Exhausting Helium on a key must NOT block Hydrogen on the exact same key
+        now = datetime.now(timezone.utc)
+        rec = {"model_daily_calls": {"gemini-4-helium": 18, "gemini-4-hydrogen": 0}}
+        self.assertFalse(gemini_pool._is_slot_available_for_model(rec, "gemini-4-helium", now))
+        self.assertTrue(gemini_pool._is_slot_available_for_model(rec, "gemini-4-hydrogen", now))
+
+        # 2. Brand-guarded lineage rejects "Gemini 4 is" & cross-lab "Grok 4.8" under openai; accepts "Gemini Helium"
+        dirty_openai = [
+            {"generation": "GPT-6.2 Astra", "release_date": "2026-11", "highlight": "ok"},
+            {"generation": "Grok 4.8", "release_date": "2026-12", "highlight": "wrong lab"},
+        ]
+        clean_openai = ai_radar_builder._sanitize_existing_lineage("openai", dirty_openai)
+        self.assertEqual([n["generation"] for n in clean_openai], ["GPT-6.2 Astra"])
+
+        dirty_google = [
+            {"generation": "Gemini 4 is", "release_date": "2026-12", "highlight": "bad sentence fragment"},
+            {"generation": "Gemini 4 Neon", "release_date": "2026-11", "highlight": "ok"},
+        ]
+        google_absorbed = ai_radar_builder._auto_absorb_new_lineage_nodes(
+            dirty_google,
+            [
+                {
+                    "title": "Google releases Gemini Helium for parallel agent coding",
+                    "milestone_dim": "flagship_release",
+                    "date": "2026-12-19",
+                    "what_it_does": "Parallel agent flagship",
+                }
+            ],
+            company_id="google",
+        )
+        gens = [n["generation"] for n in google_absorbed]
+        self.assertNotIn("Gemini 4 is", gens)
+        self.assertTrue(any("helium" in g.lower() for g in gens), f"Expected Gemini Helium in {gens}")
+
+        # 3. ai_live_refresh retains >8 items, emits ZERO transient _ keys, preserves Gemini Helium, persists archive
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data_dir = root / "data"
+            data_dir.mkdir(parents=True)
+            distinct_topics = [
+                "AlphaFold protein folding update",
+                "Genie 4 interactive world engine",
+                "Veo cinema video generator release",
+                "Gemini Helium parallel agent launch",
+                "Gemma open weights benchmark card",
+                "SynthID watermark detector SDK",
+                "Lyria real-time music synthesizer",
+                "Imagen photorealistic diffusion model",
+                "Quantum error correction decoder",
+                "Robotics manipulation policy RT-X",
+                "TPU v7 pod interconnect announcement",
+                "MedLM clinical QA evaluation",
+                "GraphCast global weather forecast",
+                "NotebookLM audio studio expansion",
+            ]
+            seed_items = [
+                {
+                    "id": f"ai_seed_{i}",
+                    "company_id": "google",
+                    "company_name": "Google DeepMind",
+                    "region": "海外",
+                    "date": f"2026-12-{max(1, 22 - i // 2):02d}T10:00:00+08:00",
+                    "title": f"Google DeepMind: {topic}",
+                    "what_it_does": f"Distinct research milestone: {topic}",
+                    "source_name": "Google Blog",
+                    "source_url": f"https://blog.google/ai/{topic.lower().replace(' ', '-')}",
+                    "milestone_dim": "research_breakthrough",
+                }
+                for i, topic in enumerate(distinct_topics)
+            ]
+            merged_doc, _new_ids = ai_live_refresh.merge_live_ai_items_into_doc(
+                {
+                    "companies": [
+                        {
+                            "company_id": "google",
+                            "company_name": "Google DeepMind",
+                            "model_lineage": [{"generation": "Gemini 4 is", "release_date": "2026-12", "highlight": "dirty"}],
+                            "items": seed_items,
+                        }
+                    ],
+                    "timeline": seed_items,
+                },
+                [],
+                "2026-12-22T12:00:00+08:00",
+            )
+            self.assertNotIn("_archive_timeline", merged_doc)
+            g_comp = next(c for c in merged_doc["companies"] if c["company_id"] == "google")
+            self.assertNotIn("_full_items", g_comp)
+            self.assertGreater(len(g_comp["items"]), 8)
+            g_gens = [n["generation"] for n in g_comp["model_lineage"]]
+            self.assertNotIn("Gemini 4 is", g_gens)
+            self.assertTrue(any("helium" in g.lower() for g in g_gens))
+
+            # refresh_ai_progress_live writes data/ai_progress_archive.json without dropping older archive items
+            (data_dir / "ai_progress_archive.json").write_text(
+                json.dumps(
+                    {
+                        "companies": [{"company_id": "google", "items": [{"id": "old_g_1", "company_id": "google", "date": "2026-09-01T00:00:00+08:00", "title": "Old Gemini milestone", "source_url": "https://blog.google/old-1"}]}],
+                        "timeline": [{"id": "old_g_1", "company_id": "google", "date": "2026-09-01T00:00:00+08:00", "title": "Old Gemini milestone", "source_url": "https://blog.google/old-1"}],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            (data_dir / "live_wire.json").write_text(
+                json.dumps({"items": [{"id": "wire_ai_1", "title": "Google releases Gemini Helium update", "url": "https://blog.google/helium-2", "source_name": "Google Blog", "published_at": "2026-12-22T11:00:00+08:00"}]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            ai_live_refresh.refresh_ai_progress_live(root, include_remote_first_hand=False)
+            arch_after = json.loads((data_dir / "ai_progress_archive.json").read_text(encoding="utf-8"))
+            arch_ids = {x.get("id") for x in arch_after.get("timeline") or []}
+            self.assertIn("old_g_1", arch_ids)
+
+        # 4. Bilingual helpers populate *_en cleanly when mocked
+        with patch.object(bilingual, "_has_llm_translation_key", return_value=True), patch(
+            "pipeline.gemini_pool.count_healthy_keys", return_value=1
+        ), patch.object(
+            bilingual,
+            "_translate_texts_with_pipeline",
+            side_effect=lambda texts, lang, **kw: ([f"EN: {i}" for i in range(len(texts))], 1, None),
+        ):
+            ai_doc = {
+                "companies": [
+                    {
+                        "company_id": "google",
+                        "model_lineage": [{"generation": "Gemini Helium", "status": "最新旗舰", "specs": "1M 上下文", "pricing_or_license": "商业", "highlight": "高并发编程旗舰"}],
+                        "items": [{"id": "t1", "title": "谷歌发布新模型", "what_it_does": "提速三成", "limitations": "限频"}],
+                    }
+                ],
+                "timeline": [{"id": "t1", "title": "谷歌发布新模型", "what_it_does": "提速三成", "limitations": "限频"}],
+            }
+            bilingual.enrich_en_ai_progress(ai_doc)
+            self.assertEqual(ai_doc["timeline"][0]["title_en"], "EN: 0")
+            self.assertTrue(ai_doc["companies"][0]["model_lineage"][0].get("highlight_en"))
+
+            fin_doc = {"event_impacts": [{"title": "央行降准", "summary": "释放流动性", "tag": "宽松", "one_liner": "利好债市", "analysis": "银行受益"}]}
+            bilingual.enrich_en_finance_impact(fin_doc)
+            self.assertEqual(fin_doc["event_impacts"][0]["title_en"], "EN: 0")
+
 
 if __name__ == "__main__":
     unittest.main()

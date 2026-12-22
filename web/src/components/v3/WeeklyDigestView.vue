@@ -36,7 +36,7 @@ import {
   X,
 } from 'lucide-vue-next'
 import type { PublicSiteSettings } from '../../core/auth'
-import { appLang, t } from '../../core/i18n'
+import { appLang, pickBiText, t } from '../../core/i18n'
 import { isGoogleNewsRedirectUrl, normalizeExternalUrl, sortDirectSourcesFirst } from '../../core/legacyAdapter'
 import { formatShanghaiDateOnly, formatShanghaiDateTime, parseTimestampMs } from '../../core/time'
 import {
@@ -745,7 +745,10 @@ function getSectorName(sid: WeeklySectorId): string {
 }
 
 function getDisplayTitle(item: WeeklyDigestItem): string {
-  if (appLang.value === 'en' && item.title_en) return item.title_en
+  if (appLang.value === 'en') {
+    const enTitle = item.plain_title_en || item.title_en
+    if (enTitle) return enTitle
+  }
   return item.plain_title || item.title
 }
 
@@ -936,7 +939,7 @@ async function copyWeeklyDigestText() {
           <!-- Plain Theme Headline -->
           <div class="space-y-1">
             <h1 class="text-[17px] sm:text-[20px] font-bold tracking-tight text-zinc-950 dark:text-white leading-snug">
-              {{ doc.week_theme }}
+              {{ pickBiText(doc.week_theme, doc.week_theme_en) }}
             </h1>
             <div class="text-[11px] sm:text-[11.5px] text-zinc-500 dark:text-zinc-400">
               {{
@@ -1283,11 +1286,11 @@ async function copyWeeklyDigestText() {
                   </span>
                   <span class="jx-badge border font-semibold" :class="outlookDirectionMeta(item.direction).badgeClass">
                     <component :is="outlookDirectionMeta(item.direction).icon" class="w-3.5 h-3.5" />
-                    <span>{{ item.direction_label }}</span>
+                    <span>{{ pickBiText(item.direction_label, item.direction_label_en) }}</span>
                   </span>
                 </div>
                 <span class="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                  <span>{{ item.watch_time }}</span>
+                  <span>{{ pickBiText(item.watch_time, item.watch_time_en) }}</span>
                   <span
                     v-if="isWatchTimeExpired(item.watch_time)"
                     class="px-1.5 py-0.2 rounded bg-zinc-500/15 text-zinc-500 dark:text-zinc-400 font-sans text-[10px]"
@@ -1301,7 +1304,7 @@ async function copyWeeklyDigestText() {
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="text-[15.5px] font-bold text-zinc-950 dark:text-white leading-snug">
-                    {{ item.topic }}
+                    {{ pickBiText(item.topic, item.topic_en) }}
                   </h3>
                   <span class="text-xs font-mono font-bold text-zinc-700 dark:text-zinc-200 tabular-nums shrink-0">
                     {{ t(`把握 ${item.confidence_pct}%`, `${item.confidence_pct}%`) }}
@@ -1318,7 +1321,7 @@ async function copyWeeklyDigestText() {
 
               <!-- Plain Forecast -->
               <p class="text-[13px] text-zinc-800 dark:text-zinc-100 leading-relaxed font-medium">
-                {{ item.plain_forecast }}
+                {{ pickBiText(item.plain_forecast, item.plain_forecast_en) }}
               </p>
 
               <!-- 2 Concrete Triggers -->
@@ -1328,7 +1331,7 @@ async function copyWeeklyDigestText() {
                     <ArrowUpRight class="w-3.5 h-3.5" />
                     <span>{{ t('顺风剧本（出现就偏强）', 'Bullish Trigger') }}</span>
                   </div>
-                  <p class="text-zinc-700 dark:text-zinc-200 leading-relaxed">{{ item.if_up_trigger }}</p>
+                  <p class="text-zinc-700 dark:text-zinc-200 leading-relaxed">{{ pickBiText(item.if_up_trigger, item.if_up_trigger_en) }}</p>
                 </div>
 
                 <div class="rounded-xl bg-rose-500/[0.07] border border-rose-500/20 px-3 py-2 space-y-0.5">
@@ -1336,7 +1339,7 @@ async function copyWeeklyDigestText() {
                     <ShieldAlert class="w-3.5 h-3.5" />
                     <span>{{ t('逆风红线（踩到就小心）', 'Risk Redline') }}</span>
                   </div>
-                  <p class="text-zinc-700 dark:text-zinc-200 leading-relaxed">{{ item.if_down_trigger }}</p>
+                  <p class="text-zinc-700 dark:text-zinc-200 leading-relaxed">{{ pickBiText(item.if_down_trigger, item.if_down_trigger_en) }}</p>
                 </div>
               </div>
 
@@ -1578,7 +1581,7 @@ async function copyWeeklyDigestText() {
                   0{{ idx + 1 }}
                 </span>
                 <p class="text-xs leading-relaxed text-zinc-800 dark:text-zinc-100 font-medium">
-                  {{ line }}
+                  {{ pickBiText(line, (doc.executive_thesis_en || [])[idx]) }}
                 </p>
               </div>
             </div>
@@ -1644,7 +1647,7 @@ async function copyWeeklyDigestText() {
                     </span>
                   </div>
                   <p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                    {{ sec.sector_takeaway || sec.subtitle }}
+                    {{ pickBiText(sec.sector_takeaway, sec.sector_takeaway_en) || pickBiText(sec.subtitle, sec.subtitle_en) }}
                   </p>
                 </div>
               </div>
@@ -1712,7 +1715,7 @@ async function copyWeeklyDigestText() {
                       </h3>
 
                       <p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                        {{ item.one_line_takeaway }}
+                        {{ pickBiText(item.one_line_takeaway, item.one_line_takeaway_en) }}
                       </p>
                     </div>
 
@@ -1800,7 +1803,7 @@ async function copyWeeklyDigestText() {
                           <span>{{ t('说人话：这事有啥实际影响', 'Plain-Talk Impact') }}</span>
                         </div>
                         <p class="text-xs leading-relaxed text-zinc-700 dark:text-zinc-200">
-                          {{ item.why_it_matters }}
+                          {{ pickBiText(item.why_it_matters, item.why_it_matters_en) }}
                         </p>
                       </div>
 
@@ -1810,7 +1813,7 @@ async function copyWeeklyDigestText() {
                           <span>{{ t('下周盯紧哪个信号', 'Next-Week Signal') }}</span>
                         </div>
                         <p class="text-xs leading-relaxed text-zinc-700 dark:text-zinc-200">
-                          {{ item.next_week_watch }}
+                          {{ pickBiText(item.next_week_watch, item.next_week_watch_en) }}
                         </p>
                       </div>
                     </div>
@@ -1979,11 +1982,11 @@ async function copyWeeklyDigestText() {
               @click="viewMode = 'outlook'"
             >
               <div class="flex items-center justify-between gap-2 text-[11px]">
-                <span class="font-bold text-emerald-700 dark:text-emerald-300">{{ o.direction_label }}</span>
-                <span class="font-mono text-zinc-400">{{ o.watch_time }}</span>
+                <span class="font-bold text-emerald-700 dark:text-emerald-300">{{ pickBiText(o.direction_label, o.direction_label_en) }}</span>
+                <span class="font-mono text-zinc-400">{{ pickBiText(o.watch_time, o.watch_time_en) }}</span>
               </div>
-              <div class="text-xs font-bold text-zinc-900 dark:text-white">{{ o.topic }}</div>
-              <p class="text-xs text-zinc-600 dark:text-zinc-300 line-clamp-2 leading-relaxed">{{ o.plain_forecast }}</p>
+              <div class="text-xs font-bold text-zinc-900 dark:text-white">{{ pickBiText(o.topic, o.topic_en) }}</div>
+              <p class="text-xs text-zinc-600 dark:text-zinc-300 line-clamp-2 leading-relaxed">{{ pickBiText(o.plain_forecast, o.plain_forecast_en) }}</p>
             </div>
           </div>
         </div>
@@ -2024,10 +2027,10 @@ async function copyWeeklyDigestText() {
                   </button>
                 </div>
                 <div class="text-xs font-bold text-zinc-900 dark:text-white">
-                  {{ th.title }}
+                  {{ pickBiText(th.title, th.title_en) }}
                 </div>
                 <p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                  {{ th.logic }}
+                  {{ pickBiText(th.logic, th.logic_en) }}
                 </p>
               </div>
             </div>

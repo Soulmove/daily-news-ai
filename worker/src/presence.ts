@@ -5,6 +5,20 @@ export const ONLINE_WINDOW_MS = 180_000
 export const PRESENCE_POLL_INTERVAL_SEC = 90
 export const PRESENCE_STATUS_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/presence_status_v1'
 
+const ZH_COUNTRY_CODES = new Set(['CN', 'HK', 'MO', 'TW'])
+
+export function normalizeCountryCode(raw: string | null | undefined): string {
+  const cc = String(raw || '').trim().toUpperCase().slice(0, 8)
+  if (!cc || cc === 'XX') return ''
+  return cc
+}
+
+export function resolveSuggestedLangFromCountry(countryCode: string | null | undefined): 'zh' | 'en' | null {
+  const cc = normalizeCountryCode(countryCode)
+  if (!cc || cc === 'T1' || !/^[A-Z]{2}$/.test(cc)) return null
+  return ZH_COUNTRY_CODES.has(cc) ? 'zh' : 'en'
+}
+
 export async function purgePresenceStatusEdgeCache(): Promise<void> {
   const cache = getDefaultEdgeCache()
   if (!cache) return
@@ -347,6 +361,7 @@ export async function getAdminTrafficReport(
   opts: {
     day?: string
     filter?: string
+    country?: string
     sort?: string
     q?: string
     limit?: number
@@ -510,10 +525,28 @@ export async function getAdminTrafficReport(
     }
   })
 
+  const countryStatsMap = new Map<string, { country: string; unique_ips: number; total_visits: number; online_ips: number }>()
+  for (const row of parsedRows) {
+    const cc = normalizeCountryCode(row.country) || 'UNKNOWN'
+    const cur = countryStatsMap.get(cc) || { country: cc, unique_ips: 0, total_visits: 0, online_ips: 0 }
+    cur.unique_ips += 1
+    cur.total_visits += row.visit_count
+    if (row.is_online) cur.online_ips += 1
+    countryStatsMap.set(cc, cur)
+  }
+  const countryStats = Array.from(countryStatsMap.values()).sort(
+    (a, b) => b.total_visits - a.total_visits || b.unique_ips - a.unique_ips || a.country.localeCompare(b.country),
+  )
+
+  const countryFilter = (opts.country || '').trim().toUpperCase()
   const filtered = parsedRows.filter((row) => {
     if (filter === 'auth' && !row.has_auth) return false
     if (filter === 'guest' && row.has_auth) return false
     if (filter === 'online' && !row.is_online) return false
+    if (countryFilter && countryFilter !== 'ALL') {
+      const rowCc = normalizeCountryCode(row.country) || 'UNKNOWN'
+      if (rowCc !== countryFilter) return false
+    }
     if (q) {
       const hay = `${row.ip} ${row.country} ${row.last_username} ${row.usernames.join(' ')} ${row.last_tab}`.toLowerCase()
       if (!hay.includes(q)) return false
@@ -555,6 +588,7 @@ export async function getAdminTrafficReport(
       peak_hour: peakHour,
     },
     hourly,
+    country_stats: countryStats,
     ip_rows: filtered.slice(0, limit),
     filtered_total: filtered.length,
     active_sessions: activeSessions.map((s) => ({

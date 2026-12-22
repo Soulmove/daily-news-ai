@@ -2377,7 +2377,13 @@ def build_v3_artifacts(
 
     from .ai_radar_builder import build_ai_progress_artifact
     from .ai_live_refresh import merge_live_ai_items_into_doc
-    from .bilingual import enrich_bilingual_topics, enrich_zh_ai_progress, enrich_zh_tech_tools
+    from .bilingual import (
+        enrich_bilingual_topics,
+        enrich_en_ai_progress,
+        enrich_en_finance_impact,
+        enrich_zh_ai_progress,
+        enrich_zh_tech_tools,
+    )
     from .finance_impact_builder import build_finance_impact_artifact
 
     enrich_bilingual_topics(major_topics + archived_topics)
@@ -2409,6 +2415,7 @@ def build_v3_artifacts(
             pass
     try:
         enrich_zh_ai_progress(ai_progress_doc, base_dir=root)
+        enrich_en_ai_progress(ai_progress_doc, base_dir=root)
     except Exception:
         pass
 
@@ -2460,6 +2467,10 @@ def build_v3_artifacts(
         prev_doc=prev_finance_impact,
         base_dir=root,
     )
+    try:
+        enrich_en_finance_impact(finance_impact_doc, base_dir=root)
+    except Exception:
+        pass
 
     # Enrich entities_map (TSMC/Intel/SMIC/Brokers/Gold/SpaceX etc.) with matched storylines/events & recent_event_count
     for eid, ed in entities_map.items():
