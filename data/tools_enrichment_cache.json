@@ -1,6 +1,6 @@
 {
-  "ts": 1797902958.234615,
-  "updated_at": "2026-12-22T09:25:13+08:00",
+  "ts": 1797958616.1262221,
+  "updated_at": "2026-12-23T00:45:54+08:00",
   "profiles": {
     "tool_gh_anthropics_anthropic-sdk-python": {
       "pain_point": "简化与Claude API集成，处理复杂请求与错误。",
@@ -351,6 +351,11 @@
       "pain_point": "解决大参数模型在本地部署时显存占用过高与推理延迟问题。",
       "best_for": "对多模态分析有高精度要求且需本地化部署的工业场景。",
       "comparison_note": "采用FP4量化与MoE稀疏架构，在保持35B参数性能的同时，显著降低了硬件算力门槛。"
+    },
+    "tool_hf_nvidia_nvidia-nemotron-3_5-decision-8b-nvfp4": {
+      "pain_point": "解决边缘设备算力受限与高精度推理之间的矛盾。",
+      "best_for": "资源受限环境下的实时逻辑推理与代码生成任务。",
+      "comparison_note": "原生FP4量化技术显著降低显存占用，推理效率优于通用8B模型。"
     }
   }
 }
