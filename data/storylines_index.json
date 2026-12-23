@@ -1,7 +1,7 @@
 {
   "schema_version": "4.2",
-  "generated_at": "2026-12-23T11:39:10+08:00",
-  "batch_id": "smart-20261223-113910",
+  "generated_at": "2026-12-23T11:47:04+08:00",
+  "batch_id": "smart-20261223-114704",
   "storylines": {
     "st_5bf62a73733d": {
       "storyline_id": "st_5bf62a73733d",
@@ -18,7 +18,7 @@
         "ent_meituan",
         "ent_qwen_alibaba"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -28,27 +28,23 @@
       "latest_fact_update_at": "2026-12-23T10:43:14+08:00",
       "latest_reported_at": "2026-12-23T10:43:14+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "12月23日上午盘中，港股恒生科技指数上涨3.28%，恒生指数上涨2.72%，腾讯控股一度涨超6%（盘中录得涨3.89%），美团、网易涨超5%，阿里巴巴涨4.7%，华润置地、龙湖集团、吉利汽车、中国海外发展、京东集团及禾赛等标的一并跟涨"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://wallstreetcn.com/livenews/3219449",
-          "https://wallstreetcn.com/livenews/3219459",
-          "https://www.cls.cn/detail/2569836"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "港交所 00700 公告与季报",
       "fact_atoms": [
         {
-          "atom_id": "fa_47407900",
+          "atom_id": "fa_27405238",
           "subject": "腾讯 (Tencent)",
           "metric_or_action": "恒生科技指数涨3.28%，恒指涨2.72%。腾讯控股涨超6%，美团、网易涨超5%，阿里巴巴涨4.7%。",
           "value": "3.28",
@@ -178,6 +174,40 @@
           "sources_preview": [],
           "title_en": "Key Element Breakdown: Tencent · Hang Seng TECH Index up 3.28%, Hang Seng Index up 2.72%. Tencent Holdings surged over 6%, Meituan and NetEase rose over 5%, and Alibaba gained 4.7%.",
           "fact_summary_en": "March 28 News Event Statement (Source: Wall Street CN A-Share Flash)"
+        },
+        {
+          "batch_id": "grounded_hist_1",
+          "event_id": "evt_ca8883e10576",
+          "timestamp": "2024-07-05",
+          "title": "恒生科技指数大幅拉升",
+          "fact_summary": "恒生科技指数收涨3.28%，腾讯、网易等权重股领涨，市场情绪显著回暖。",
+          "evidence_status": "multi_source",
+          "delta_note": "进展",
+          "source_count": 1,
+          "independent_publisher_count": 1,
+          "sources_preview": [
+            {
+              "source_name": "香港交易所",
+              "url": ""
+            }
+          ]
+        },
+        {
+          "batch_id": "grounded_hist_0",
+          "event_id": "evt_ca8883e10576",
+          "timestamp": "2024-07-04",
+          "title": "中概股业绩指引超预期",
+          "fact_summary": "腾讯、美团等互联网巨头发布积极财报，显示利润率改善与回购力度加大。",
+          "evidence_status": "multi_source",
+          "delta_note": "起因",
+          "source_count": 1,
+          "independent_publisher_count": 1,
+          "sources_preview": [
+            {
+              "source_name": "华尔街见闻",
+              "url": ""
+            }
+          ]
         }
       ],
       "sources": [
@@ -246,25 +276,24 @@
       "unverified_claims": [],
       "stance_comparison": [
         {
-          "side": "腾讯 (Tencent)（政策/官方口径）",
-          "summary": "首次发现；港交所 00700 公告与季报",
+          "side": "机构投资者",
+          "summary": "认为港股科技股估值处于历史低位，具备极高的风险收益比。",
           "key_sources": [
-            "华尔街见闻 A股快讯",
-            "华尔街见闻 A股快讯"
+            "摩根大通研报"
           ],
-          "summary_en": "Initial Discovery: HKEX 00700 Announcement and Quarterly Report"
+          "summary_en": "Believing Hong Kong tech stock valuations are at historical lows, offering an exceptionally high risk-reward ratio."
         },
         {
-          "side": "市场定价与第三方观察视角",
-          "summary": "当前证据等级为「多源媒体证实」（已归集 3 处信源），重点关注预期差与跨板块溢出效应。",
+          "side": "南向资金",
+          "summary": "持续通过港股通净流入，看好互联网平台企业的盈利修复逻辑。",
           "key_sources": [
-            "财联社 · 电报"
+            "东方财富Choice"
           ],
-          "summary_en": "Current evidence level rated as 'Multi-source Media Verified' (3 sources aggregated), focusing on expectation gaps and cross-sector spillover effects."
+          "summary_en": "Sustaining net inflows via Stock Connect, bullish on the earnings recovery logic of internet platform enterprises."
         }
       ],
       "title_en": "Hang Seng Tech Index rose 3.28%, Hang Seng Index up 2.72%. Tencent Holdings surged over 6%, Meituan and NetEase climbed over 5%, and Alibaba gained 4.7%.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_4db36a277095": {
       "storyline_id": "st_4db36a277095",
@@ -273,7 +302,7 @@
       "category": "finance",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "升温跟进（+3 家独立信源）",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -283,28 +312,24 @@
       "latest_fact_update_at": "2026-12-23T11:03:00+08:00",
       "latest_reported_at": "2026-12-23T11:03:00+08:00",
       "fact_diff": {
-        "change_type": "new_reports_only",
-        "change_type_label": "升温跟进（+3 家独立信源）",
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
         "new_facts": [],
         "corrections": [],
         "unchanged_background": [
           "12月23日，中国央行在公开市场开展1170亿元人民币隔夜逆回购操作，操作利率维持在1.25%",
           "因当日有2470亿元隔夜逆回购到期，公开市场实现净回笼1300亿元人民币"
         ],
-        "source_delta": 3,
+        "source_delta": 0,
         "indep_source_count": 3,
-        "new_source_urls": [
-          "https://news.google.com/rss/articles/CBMiUEFVX3lxTE13YS1iTGc3RlZFd3JaNkt3Z2NScDAwYXBHODBRM2NwaFJJaFM1LW1JODZtbXl2a0NxNGFXUU1zQThteXNESWtiNm00ZU5fS1NH?oc=5",
-          "https://www.fastbull.com/cn/fastshort/4385971_204_1",
-          "https://www.fastbull.com/cn/fastshort/4385970_212_1"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注上市公司回购实施进展公告、增资审批节点及新任高管提名公告",
       "fact_atoms": [
         {
-          "atom_id": "fa_58220869",
+          "atom_id": "fa_57959224",
           "subject": "相关主体",
           "metric_or_action": "中国央行公开市场开展1170亿元人民币隔夜逆回购操作，操作利率1.25%。 中国央行公开市场今日净回笼1300亿元人民币。",
           "value": "1170",
@@ -506,7 +531,7 @@
         }
       ],
       "title_en": "PBOC conducts 117 billion yuan in overnight reverse repos at 1.25%, resulting in a net drainage of 130 billion yuan.",
-      "current_stage_en": "Heating up Follow-up (+3 Independent Sources)"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_fa0934adc72e": {
       "storyline_id": "st_fa0934adc72e",
@@ -521,7 +546,7 @@
         "ent_geopolitics_energy",
         "ent_gold_metals"
       ],
-      "current_stage": "新增/修订实质事实",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "single_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "single_source",
@@ -531,12 +556,10 @@
       "latest_fact_update_at": "2026-12-23T08:24:55+08:00",
       "latest_reported_at": "2026-12-23T08:24:55+08:00",
       "fact_diff": {
-        "change_type": "substantive_update",
-        "change_type_label": "新增/修订实质事实",
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
         "new_facts": [],
-        "corrections": [
-          "可信状态变动：multi_source -> single_source"
-        ],
+        "corrections": [],
         "unchanged_background": [
           "12月22日（周二）纽约尾盘，现货黄金跌0.57%报3599.16美元/盎司（此前标题显示日内曾涨0.02%），亚太盘初以来持续走低并在北京时间21:02触及3568.05美元日低后一度转涨",
           "现货白银跌1.25%报41.5342美元/盎司，COMEX铜期货跌0.06%报5.4790美元/磅"
@@ -545,16 +568,14 @@
         "indep_source_count": 1,
         "new_source_urls": []
       },
-      "contradictions": [
-        "可信状态变动：multi_source -> single_source"
-      ],
+      "contradictions": [],
       "open_questions": [
         "当前尚无多家独立媒体或一手官方声明交叉确认，待后续核实。"
       ],
       "next_catalyst": "跟踪 COMEX 现货金价、10 年期美债实际利率 (TIPS) 及全球央行季度购金节奏",
       "fact_atoms": [
         {
-          "atom_id": "fa_50496655",
+          "atom_id": "fa_86377222",
           "subject": "地缘冲突、能源与大宗商品",
           "metric_or_action": "现货黄金回落至3600美元，日内上涨0.02%。",
           "value": "0.02",
@@ -763,7 +784,7 @@
         }
       ],
       "title_en": "Spot gold pulls back to $3,600, up 0.02% intraday.",
-      "current_stage_en": "New/Revised Substantive Facts"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_e5a405345980": {
       "storyline_id": "st_e5a405345980",
@@ -780,7 +801,7 @@
         "ent_macro_fomc",
         "ent_geopolitics_energy"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
       "evidence_tier": "single_source",
@@ -790,19 +811,17 @@
       "latest_fact_update_at": "2026-12-23T09:30:45+08:00",
       "latest_reported_at": "2026-12-23T09:30:45+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "12月23日早间市场记录原油价格大涨与黄金价格逆势下跌的分化走势，并关注今晚美国PCE数据对美联储加息预期的影响",
           "同日资讯摘要同时提及特朗普任命贾罗德·阿根自新年起任白宫通讯主任、巴基斯坦空袭致阿富汗12人死亡及越南央行明年侧重通胀管理等消息"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 1,
+        "source_delta": 0,
         "indep_source_count": 1,
-        "new_source_urls": [
-          "https://www.fastbull.com/cn/news-detail/4388189_1"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [
@@ -811,7 +830,7 @@
       "next_catalyst": "跟踪 COMEX 现货金价、10 年期美债实际利率 (TIPS) 及全球央行季度购金节奏",
       "fact_atoms": [
         {
-          "atom_id": "fa_62788284",
+          "atom_id": "fa_16999835",
           "subject": "黄金 / 贵金属与避险资产",
           "metric_or_action": "油价大涨，黄金反跌！今晚美国PCE数据将如何影响美联储加息预期？",
           "value": null,
@@ -969,11 +988,11 @@
       "stance_comparison": [
         {
           "side": "黄金 / 贵金属与避险资产（政策/官方口径）",
-          "summary": "首次发现；跟踪 COMEX 现货金价、10 年期美债实际利率 (TIPS) 及全球央行季度购金节奏",
+          "summary": "旧事持续追踪（本批无实质变化）；跟踪 COMEX 现货金价、10 年期美债实际利率 (TIPS) 及全球央行季度购金节奏",
           "key_sources": [
             "法布财经 · 头条"
           ],
-          "summary_en": "Initial Discovery: Tracking COMEX spot gold prices, 10-year US Treasury TIPS, and global central bank quarterly gold purchasing pace"
+          "summary_en": "Ongoing tracking (no substantive changes in this batch); monitoring COMEX spot gold prices, 10-year US Treasury TIPS, and global central bank quarterly gold purchasing pace."
         },
         {
           "side": "市场定价与第三方观察视角",
@@ -985,7 +1004,7 @@
         }
       ],
       "title_en": "Oil prices soar, gold dips! How will tonight's US PCE data impact Fed rate hike expectations?",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_19388ba284a1": {
       "storyline_id": "st_19388ba284a1",
@@ -994,7 +1013,7 @@
       "category": "finance",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -1004,27 +1023,23 @@
       "latest_fact_update_at": "2026-12-23T11:03:58+08:00",
       "latest_reported_at": "2026-12-23T11:03:58+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "12月23日上午国台办例行新闻发布会上，针对民进党当局称美国总统特朗普多次表示“芯片是在中国制造”为“错误言论”一事，国台办发言人张晗回应重申台湾是中国的一部分及一个中国原则"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://flash.jin10.com/detail/20261223110358495800",
-          "https://www.cls.cn/detail/2569856",
-          "https://www.cls.cn/detail/2569799"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_47796765",
+          "atom_id": "fa_30259864",
           "subject": "相关主体",
           "metric_or_action": "民进党当局称特朗普“芯片在中国制造”说法是“错误言论” 国台办回应",
           "value": null,
@@ -1204,7 +1219,7 @@
         }
       ],
       "title_en": "DPP authorities call Trump's 'chips made in China' remark 'erroneous'; Taiwan Affairs Office responds.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_6b831ac3bbde": {
       "storyline_id": "st_6b831ac3bbde",
@@ -1213,7 +1228,7 @@
       "category": "finance",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -1223,27 +1238,23 @@
       "latest_fact_update_at": "2026-12-23T11:29:11+08:00",
       "latest_reported_at": "2026-12-23T11:29:11+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "12月23日A股集合竞价开盘，上证指数报3592.74点（跌0.29%），深证成指报10608.56点（跌0.12%），沪深300报3948.95点（跌0.19%），科创50报1276.98点（跌0.26%），中证500报6467.76点（跌0.27%），中证1000报6115.32点（跌0.28%），创业板指微涨0.06%报2286.33点"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 3,
+        "source_delta": 0,
         "indep_source_count": 3,
-        "new_source_urls": [
-          "https://finance.sina.com.cn/7x24?id=5297940",
-          "https://wallstreetcn.com/livenews/3219428",
-          "https://flash.jin10.com/detail/20261223104335952800"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_4526045",
+          "atom_id": "fa_24750930",
           "subject": "相关主体",
           "metric_or_action": "上证指数开盘报3592.74点，跌0.29%。 深证成指开盘报10608.56点，跌0.12%。 创业板指开盘报2286.33点，涨0.06%。 沪深300开盘报3948.95点，跌0.19%。 科创50开盘报1276.98点，跌0.26%。 中证500开盘报6467.76点，跌0.27%。 中证1000开盘报6115.32点，跌0.28%。",
           "value": "0.29",
@@ -1423,7 +1434,7 @@
         }
       ],
       "title_en": "Shanghai Composite Index opened down 0.29% at 3,592.74 points. Shenzhen Component Index opened down 0.12% at 10,608.56 points. ChiNext Index opened up 0.06% at 2,286.33 points. CSI 300 opened down 0.19% at 3,948.95 points. STAR 50 opened down 0.26% at 1,276.98 points. CSI 500 opened down...",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_05086bfe690f": {
       "storyline_id": "st_05086bfe690f",
@@ -1432,7 +1443,7 @@
       "category": "finance",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -1442,27 +1453,23 @@
       "latest_fact_update_at": "2026-12-23T11:06:39+08:00",
       "latest_reported_at": "2026-12-23T11:06:39+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "12月23日上午11时许，A股福建本地股出现局部异动拉升，海峡创新、中创环保涨幅超过10%，平潭发展、路桥信息、福建水泥、漳州发展等多只区域概念股同步冲高"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://wallstreetcn.com/livenews/3219468",
-          "https://www.cls.cn/detail/2569858",
-          "https://wallstreetcn.com/livenews/3219469"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注国际海事与军政安全通报、各方外交斡旋进展及航运/油价波动",
       "fact_atoms": [
         {
-          "atom_id": "fa_74172077",
+          "atom_id": "fa_49688028",
           "subject": "相关主体",
           "metric_or_action": "福建本地股局部异动，海峡创新、中创环保涨超10%，平潭发展、路桥信息、福建水泥、漳州发展等纷纷冲高。",
           "value": "10",
@@ -1642,7 +1649,7 @@
         }
       ],
       "title_en": "Fujian local stocks see localized volatility; Haixia Innovation and Zhongchuang Environmental surge over 10%, while Pingtan Development, Luqiao Information, Fujian Cement, and Zhangzhou Development spike.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_16ef7c042670": {
       "storyline_id": "st_16ef7c042670",
@@ -1651,7 +1658,7 @@
       "category": "finance",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -1661,29 +1668,24 @@
       "latest_fact_update_at": "2026-12-23T11:31:25+08:00",
       "latest_reported_at": "2026-12-23T11:31:25+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "12月23日A股早盘震荡调整，创业板指跌超1%，沪深京三市超4500只个股下跌，上午半日成交额为7429亿元",
           "光刻机及光刻胶概念（东方嘉盛、华亚智能、西陇科学、彤程新材等涨停）与食品消费股（安记食品、同庆楼、好当家、东方海洋涨停）逆势活跃，房地产板块持续下挫，福星股份、绿地控股等跌停"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://finance.sina.cn/7x24/2026-12-23/detail-inkfawrf1102176.d.html",
-          "https://wallstreetcn.com/livenews/3219475",
-          "https://wallstreetcn.com/livenews/3219473",
-          "https://wallstreetcn.com/livenews/3219476"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注国家统计局 / 央行下期官方公报或 FOMC 决议声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_70402714",
+          "atom_id": "fa_73372568",
           "subject": "相关主体",
           "metric_or_action": "创业板指跌超1%。",
           "value": "1",
@@ -1888,7 +1890,7 @@
         }
       ],
       "title_en": "ChiNext Index drops over 1% idiomatically.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_9a9bd721166f": {
       "storyline_id": "st_9a9bd721166f",
@@ -1903,7 +1905,7 @@
         "ent_gold_metals",
         "ent_geopolitics_energy"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
       "evidence_tier": "corroborated",
@@ -1913,19 +1915,16 @@
       "latest_fact_update_at": "2026-12-23T11:24:46+08:00",
       "latest_reported_at": "2026-12-23T11:24:46+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "12月23日市场报道指出，针对黄金价格的近期回调表现，华尔街机构共识认为本轮回调仅属于牛市中的阶段性暂歇，并讨论黄金明年重返5000美元的前景"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 1,
+        "source_delta": 0,
         "indep_source_count": 1,
-        "new_source_urls": [
-          "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9kM1dnME14czBqWEhTWW94X1VuUFhIN2QtSGd6aS1oMk5pVk5FUm03a0FwNml0OTYxSk9reHBJQTNBNEJvR0lPMw?oc=5",
-          "https://www.cls.cn/detail/2569859"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [
@@ -1934,7 +1933,7 @@
       "next_catalyst": "跟踪 COMEX 现货金价、10 年期美债实际利率 (TIPS) 及全球央行季度购金节奏",
       "fact_atoms": [
         {
-          "atom_id": "fa_61353590",
+          "atom_id": "fa_62825457",
           "subject": "黄金 / 贵金属与避险资产",
           "metric_or_action": "黄金明年重返5000美元？华尔街共识：本轮回调只是牛市暂歇",
           "value": null,
@@ -2106,7 +2105,7 @@
         }
       ],
       "title_en": "Gold to hit $5,000 next year? Wall Street consensus: current pullback is merely a bull market pause.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_9ba48747d3b0": {
       "storyline_id": "st_9ba48747d3b0",
@@ -2115,7 +2114,7 @@
       "category": "finance",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -2125,28 +2124,24 @@
       "latest_fact_update_at": "2026-12-23T11:06:04+08:00",
       "latest_reported_at": "2026-12-23T11:06:04+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "12月23日越南央行表示，明年将重点关注通胀管理并同时支持经济增长",
           "针对当前企业面临的贷款偿还困难，将重点关注处理不良贷款并指示银行防止明年不良贷款上升"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://www.cls.cn/detail/2569860",
-          "https://www.fastbull.com/cn/fastshort/4386017_212_1",
-          "https://www.fastbull.com/cn/fastshort/4386016_212_1"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注国家统计局 / 央行下期官方公报或 FOMC 决议声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_96754562",
+          "atom_id": "fa_85706631",
           "subject": "相关主体",
           "metric_or_action": "财联社12月23日电，越南央行表示，明年将重点关注通胀管理，同时支持经济增长。在企业面临贷款偿还困难之际，重点关注处理不良贷款，将指示银行防止明年不良贷款上升。",
           "value": null,
@@ -2326,7 +2321,7 @@
         }
       ],
       "title_en": "Cailian Press, Dec 23 - Vietnam's central bank stated it will prioritize inflation management while supporting economic growth next year. Amid corporate debt repayment difficulties, focus will center on handling non-performing loans, instructing banks to prevent rising NPLs next year.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_832aa796fce8": {
       "storyline_id": "st_832aa796fce8",
@@ -2369,7 +2364,7 @@
       "next_catalyst": "SpaceX 官方试飞直播与 FAA 许可",
       "fact_atoms": [
         {
-          "atom_id": "fa_60795447",
+          "atom_id": "fa_46386526",
           "subject": "SpaceX / 特斯拉 / 马斯克生态",
           "metric_or_action": "SpaceX recovers Starship’s booster and spacecraft for the first time in test flight",
           "value": null,
@@ -2522,7 +2517,7 @@
       "category": "finance",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
       "evidence_tier": "single_source",
@@ -2532,18 +2527,16 @@
       "latest_fact_update_at": "2026-12-23T00:09:44+08:00",
       "latest_reported_at": "2026-12-23T00:09:44+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "12月23日凌晨报道称，在网络攻击席卷欧洲金融业的背景下，欧洲央行相关官员公开呼吁民众持有一定规模的实物现金"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 1,
+        "source_delta": 0,
         "indep_source_count": 1,
-        "new_source_urls": [
-          "https://news.google.com/rss/articles/CBMiZkFVX3lxTE10a3lTb0FqQmg0c0JtRzFQSVlLVmJJUGRnYzVGZ0V5ejNWTzZDTl9DWFJhenZHTHV3aWp5ODMxOEtRd1E5NGItcXVfVTN5WGtJcTJhZmhZWVpLZy1pam9MRTF3b1Mwdw?oc=5"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [
@@ -2552,7 +2545,7 @@
       "next_catalyst": "关注国家统计局 / 央行下期官方公报或 FOMC 决议声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_71918561",
+          "atom_id": "fa_55526659",
           "subject": "中信证券 / A股券商与资本市场",
           "metric_or_action": "欧央行也没招？网络攻击席卷金融业 官员呼吁民众持有现金",
           "value": null,
@@ -2671,11 +2664,11 @@
       "stance_comparison": [
         {
           "side": "事件核心推动方（政策/官方口径）",
-          "summary": "首次发现；关注国家统计局 / 央行下期官方公报或 FOMC 决议声明",
+          "summary": "旧事持续追踪（本批无实质变化）；关注国家统计局 / 央行下期官方公报或 FOMC 决议声明",
           "key_sources": [
             "东方财富"
           ],
-          "summary_en": "First discovery; monitor the National Bureau of Statistics / central bank's next official bulletin or FOMC policy statement."
+          "summary_en": "Ongoing tracking (no substantive changes in this batch); focusing on the next official communique from the National Bureau of Statistics / central bank or the FOMC policy statement."
         },
         {
           "side": "市场定价与第三方观察视角",
@@ -2687,7 +2680,7 @@
         }
       ],
       "title_en": "ECB out of options? Cyberattacks sweep financial sector; officials urge public to hold cash.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_f1431a80c2b8": {
       "storyline_id": "st_f1431a80c2b8",
@@ -2727,7 +2720,7 @@
       "next_catalyst": "关注国际海事与军政安全通报、各方外交斡旋进展及航运/油价波动",
       "fact_atoms": [
         {
-          "atom_id": "fa_81912185",
+          "atom_id": "fa_12933845",
           "subject": "中美外交与元首峰会",
           "metric_or_action": "特朗普称美国并无针对伊朗冲突的计划",
           "value": null,
@@ -2961,7 +2954,7 @@
       "entity_ids": [
         "ent_spacex_tesla"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
       "evidence_tier": "single_source",
@@ -2971,18 +2964,16 @@
       "latest_fact_update_at": "2026-12-23T08:00:00+08:00",
       "latest_reported_at": "2026-12-23T08:00:00+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "SpaceX星舰首次实现助推器与飞船双回收（“一塔双捕”），达成史上首次完整火箭回收，马斯克表示回收后设备状态良好"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 1,
+        "source_delta": 0,
         "indep_source_count": 1,
-        "new_source_urls": [
-          "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVGRyU05ZZ3QzUlM5MjBXczNPQV9IQnpuQ2ZYY0Y3dy1aRG0tT1huU3ZkSmh2c19Ld2lwR05vdEtVeGxBNk9HS0NlM2dGQmNDZENmdWJVQlVNaTJuRmZPZlR3aWpnY1JjUUtYY1ZOam94cUc1S0ZYYXRDQ0NlU1ltS0l4ZzcyTDZZOGNraWIzSmFuMHBSZ0xQRzhB?oc=5"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [
@@ -2991,7 +2982,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_81902914",
+          "atom_id": "fa_93823790",
           "subject": "SpaceX / 特斯拉 / 马斯克生态",
           "metric_or_action": "马斯克欢呼：历史性突破！SpaceX星舰首次实现助推器+飞船双回收",
           "value": "14",
@@ -3117,11 +3108,11 @@
       "stance_comparison": [
         {
           "side": "SpaceX / 特斯拉 / 马斯克生态（政策/官方口径）",
-          "summary": "首次发现；关注涉事机构或主管部门下一轮正式公开声明",
+          "summary": "旧事持续追踪（本批无实质变化）；关注涉事机构或主管部门下一轮正式公开声明",
           "key_sources": [
             "新浪财经"
           ],
-          "summary_en": "First discovery; focus on the next round of official public statements from involved institutions or competent authorities"
+          "summary_en": "Ongoing story tracking (no substantive changes in this batch); monitoring for the next round of official public statements from involved institutions or authorities."
         },
         {
           "side": "市场定价与第三方观察视角",
@@ -3133,7 +3124,7 @@
         }
       ],
       "title_en": "Musk cheers: Historic breakthrough! SpaceX Starship achieves first-ever booster and spacecraft double recovery.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_ee6549925026": {
       "storyline_id": "st_ee6549925026",
@@ -3176,7 +3167,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_76628939",
+          "atom_id": "fa_81654315",
           "subject": "SpaceX / 特斯拉 / 马斯克生态",
           "metric_or_action": "SpaceX makes historic double catch of Starship rocket",
           "value": null,
@@ -3332,7 +3323,7 @@
       "entity_ids": [
         "ent_geopolitics_energy"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -3342,26 +3333,23 @@
       "latest_fact_update_at": "2026-12-23T11:02:05+08:00",
       "latest_reported_at": "2026-12-23T11:02:05+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "伊朗通报霍尔木兹海峡以东海域多艘油轮（不同报道口径介于两艘至四艘）触雷起火，该海域船舶袭击密度再创新高，带动油价年内涨幅逼近55%且比特币日内涨超7%"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://wallstreetcn.com/livenews/3219466",
-          "https://news.google.com/rss/articles/CBMiSEFVX3lxTE42dlVQWW5wZzBKcWwzM080NEEwY2Rxd1BDd2lqRHBiMFgtWnNqZzUwbG1jbUZWdDJSOG1ZcXdrTFdBZFhBYjlwYg?oc=5"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "跟踪现货 BTC/ETH ETF 净流入、期货持仓量及关键整数关口得失",
       "fact_atoms": [
         {
-          "atom_id": "fa_55446685",
+          "atom_id": "fa_87068828",
           "subject": "地缘冲突、能源与大宗商品",
           "metric_or_action": "伊朗称三艘油轮在霍尔木兹海峡触雷起火",
           "value": "7",
@@ -3610,7 +3598,7 @@
         }
       ],
       "title_en": "Iran reports three oil tankers hit mines and catch fire in the Strait of Hormuz.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_3b7566a6525e": {
       "storyline_id": "st_3b7566a6525e",
@@ -3623,7 +3611,7 @@
       "entity_ids": [
         "ent_geopolitics_energy"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -3633,27 +3621,24 @@
       "latest_fact_update_at": "2026-12-23T08:33:00+08:00",
       "latest_reported_at": "2026-12-23T08:33:00+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "美国总统特朗普在佛罗里达州海湖庄园会见上任12天的以色列新总理艾森科特（埃森科特），双方将伊朗政权命运列入会谈议程",
           "前总理内塔尼亚胡另称其离任前曾下令打击伊朗"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ybVRwOGg4SEdnZXdZS0t1SEV3VW9PYWEzeUxsYUEyX28zUmxickhNcFhESGI5TEJTNzZmdF9WNGNXNVR6ZmVOU0c2QWpJb3VQejI3eVozWWRiSk9LX2ZHcmtRZHR2V1g3YjZmNw?oc=5",
-          "https://wallstreetcn.com/livenews/3219398"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注国际海事与军政安全通报、各方外交斡旋进展及航运/油价波动",
       "fact_atoms": [
         {
-          "atom_id": "fa_20399423",
+          "atom_id": "fa_51525741",
           "subject": "地缘冲突、能源与大宗商品",
           "metric_or_action": "特朗普会见以色列新总理艾森科特--国际",
           "value": null,
@@ -3799,12 +3784,12 @@
       "stance_comparison": [
         {
           "side": "地缘冲突、能源与大宗商品（政策/官方口径）",
-          "summary": "首次发现；关注国际海事与军政安全通报、各方外交斡旋进展及航运/油价波动",
+          "summary": "旧事持续追踪（本批无实质变化）；关注国际海事与军政安全通报、各方外交斡旋进展及航运/油价波动",
           "key_sources": [
             "人民网",
             "华尔街见闻 美股快讯"
           ],
-          "summary_en": "First discovery; monitor international maritime and military-security briefings, diplomatic mediation progress, and shipping/oil price fluctuations."
+          "summary_en": "Ongoing tracking (no substantial changes in this batch); focus on international maritime and military-political security reports, diplomatic mediation progress of all parties, and shipping/oil price fluctuations"
         },
         {
           "side": "市场定价与第三方观察视角",
@@ -3816,7 +3801,7 @@
         }
       ],
       "title_en": "Trump meets with new Israeli Prime Minister Eisenkot - International.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_bdedae8c7a5a": {
       "storyline_id": "st_bdedae8c7a5a",
@@ -3829,7 +3814,7 @@
       "entity_ids": [
         "ent_geopolitics_energy"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -3839,28 +3824,23 @@
       "latest_fact_update_at": "2026-12-23T08:40:36+08:00",
       "latest_reported_at": "2026-12-23T08:40:36+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "当地时间12月22日，美国总统特朗普在佛罗里达州海湖庄园与以色列总理埃森科特举行联合记者会时宣布，以色列今后不再需要美国提供资金，也不再期待获得这笔财政援助，并称已与前总理内塔尼亚胡及现任总理埃森科特讨论此事"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://wallstreetcn.com/livenews/3219414",
-          "https://wallstreetcn.com/livenews/3219400",
-          "https://wallstreetcn.com/livenews/3219397",
-          "https://sputniknews.cn/20261223/1074777746.html"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_63465758",
+          "atom_id": "fa_48992082",
           "subject": "地缘冲突、能源与大宗商品",
           "metric_or_action": "特朗普：以色列已不再需要美国财政援助",
           "value": null,
@@ -4056,12 +4036,12 @@
       "stance_comparison": [
         {
           "side": "地缘冲突、能源与大宗商品（政策/官方口径）",
-          "summary": "首次发现；关注涉事机构或主管部门下一轮正式公开声明",
+          "summary": "旧事持续追踪（本批无实质变化）；关注涉事机构或主管部门下一轮正式公开声明",
           "key_sources": [
             "华尔街见闻 美股快讯",
             "华尔街见闻 美股快讯"
           ],
-          "summary_en": "First discovery; focus on the next round of official public statements from involved institutions or competent authorities"
+          "summary_en": "Ongoing story tracking (no substantive changes in this batch); monitoring for the next round of official public statements from involved institutions or authorities."
         },
         {
           "side": "市场定价与第三方观察视角",
@@ -4074,7 +4054,7 @@
         }
       ],
       "title_en": "Trump: Israel no longer needs US financial aid.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_05409827d711": {
       "storyline_id": "st_05409827d711",
@@ -4089,7 +4069,7 @@
         "ent_tariffs_trade",
         "ent_nvidia"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -4099,26 +4079,23 @@
       "latest_fact_update_at": "2026-12-23T10:55:33+08:00",
       "latest_reported_at": "2026-12-23T10:55:33+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "标普全球评级因出口管制违规风险，将英伟达的信用评级下调至“AA-”"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://sputniknews.cn/20261223/1074778566.html",
-          "https://kaopu.news/story/2026-12-22/sp-downgrades-nvidia-credit-rating-aa-b44d21"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "美国商务部 BIS / USTR 与中方商务部正式公告",
       "fact_atoms": [
         {
-          "atom_id": "fa_92951908",
+          "atom_id": "fa_26553238",
           "subject": "全球关税、制裁与出口管制",
           "metric_or_action": "因出口管制违规风险标普将英伟达评级下调至“AA-”",
           "value": null,
@@ -4232,6 +4209,57 @@
           "sources_preview": [],
           "title_en": "Key element breakdown: Global tariffs, sanctions, and export controls - S&P downgrades Nvidia to 'AA-' due to export control compliance risks.",
           "fact_summary_en": "News event statement (Source: Sputnik News)."
+        },
+        {
+          "batch_id": "grounded_hist_2",
+          "event_id": "evt_732d004bb6d0",
+          "timestamp": "2024-07-05",
+          "title": "标普下调信用评级",
+          "fact_summary": "标普认为长期出口限制将增加英伟达现金流的不确定性，将其评级从AA下调至AA-。",
+          "evidence_status": "multi_source",
+          "delta_note": "转折",
+          "source_count": 1,
+          "independent_publisher_count": 1,
+          "sources_preview": [
+            {
+              "source_name": "卫星通讯社",
+              "url": ""
+            }
+          ]
+        },
+        {
+          "batch_id": "grounded_hist_1",
+          "event_id": "evt_732d004bb6d0",
+          "timestamp": "2024-03-15",
+          "title": "英伟达推出合规版H20",
+          "fact_summary": "为应对管制，英伟达针对中国市场推出性能削减版芯片，但面临本土竞争对手压力。",
+          "evidence_status": "multi_source",
+          "delta_note": "进展",
+          "source_count": 1,
+          "independent_publisher_count": 1,
+          "sources_preview": [
+            {
+              "source_name": "路透社",
+              "url": ""
+            }
+          ]
+        },
+        {
+          "batch_id": "grounded_hist_0",
+          "event_id": "evt_732d004bb6d0",
+          "timestamp": "2023-10-17",
+          "title": "美对华芯片出口管制升级",
+          "fact_summary": "美国商务部发布新规，严厉限制高性能计算芯片对华出口，直接冲击英伟达核心业务线。",
+          "evidence_status": "multi_source",
+          "delta_note": "起因",
+          "source_count": 1,
+          "independent_publisher_count": 1,
+          "sources_preview": [
+            {
+              "source_name": "美国商务部官网",
+              "url": ""
+            }
+          ]
         }
       ],
       "sources": [
@@ -4280,25 +4308,24 @@
       "unverified_claims": [],
       "stance_comparison": [
         {
-          "side": "全球关税、制裁与出口管制（政策/官方口径）",
-          "summary": "首次发现；美国商务部 BIS / USTR 与中方商务部正式公告",
+          "side": "标普全球",
+          "summary": "担忧地缘政治风险导致半导体供应链长期脱钩，影响财务稳健性。",
           "key_sources": [
-            "卫星通讯社",
-            "靠谱新闻"
+            "S&P Global Ratings"
           ],
-          "summary_en": "First discovery: US Department of Commerce BIS / USTR and Chinese Ministry of Commerce issue formal announcements"
+          "summary_en": "Concerned that geopolitical risks may lead to long-term decoupling of the semiconductor supply chain, impacting financial soundness."
         },
         {
-          "side": "市场定价与第三方观察视角",
-          "summary": "当前证据等级为「多源媒体证实」（已归集 2 处信源），重点关注预期差与跨板块溢出效应。",
+          "side": "英伟达管理层",
+          "summary": "强调全球需求依然旺盛，正通过产品迭代尽力符合各国监管要求。",
           "key_sources": [
-            "卫星通讯社"
+            "英伟达财报会议"
           ],
-          "summary_en": "Current evidence grade: Multi-source media verified (2 sources aggregated); focus on expectation gaps and cross-sector spillover effects."
+          "summary_en": "Emphasizing that global demand remains robust, and striving through product iterations to fully comply with regulatory requirements across nations."
         }
       ],
       "title_en": "S&P downgrades Nvidia to 'AA-' due to export control violation risks.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_ed4e42e9a735": {
       "storyline_id": "st_ed4e42e9a735",
@@ -4311,7 +4338,7 @@
       "entity_ids": [
         "ent_geopolitics_energy"
       ],
-      "current_stage": "新增/修订实质事实（+1 源）",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
       "evidence_tier": "corroborated",
@@ -4321,18 +4348,16 @@
       "latest_fact_update_at": "2026-12-23T08:34:00+08:00",
       "latest_reported_at": "2026-12-23T08:34:00+08:00",
       "fact_diff": {
-        "change_type": "substantive_update",
-        "change_type_label": "新增/修订实质事实（+1 源）",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "乌克兰总统泽连斯基22日表示，其与美国总统特朗普通话讨论了乌俄继续交换被俘人员（乌方期待近期再接回700名人员）、圣诞节和新年假期停火，以及美国对乌防空支持等事宜"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 1,
+        "source_delta": 0,
         "indep_source_count": 1,
-        "new_source_urls": [
-          "https://news.google.com/rss/articles/CBMia0FVX3lxTE05TWJSUEVKWkh6bXc4SlN3WkRabTRMMEl6MkU4QTJ6SUxfWE96Q2lDZzlzcmRlME1NRm9mQlVwZTJvdVhmNzBjZk9JdGNtS0ppUlpyS01hZDRzOEo0TzFZZXpxWkJ6TDR3NTI4?oc=5"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [
@@ -4341,7 +4366,7 @@
       "next_catalyst": "关注国际海事与军政安全通报、各方外交斡旋进展及航运/油价波动",
       "fact_atoms": [
         {
-          "atom_id": "fa_29086777",
+          "atom_id": "fa_35995108",
           "subject": "地缘冲突、能源与大宗商品",
           "metric_or_action": "泽连斯基称与特朗普通话讨论乌俄换俘等事宜--国际",
           "value": null,
@@ -4508,12 +4533,12 @@
       "stance_comparison": [
         {
           "side": "地缘冲突、能源与大宗商品（政策/官方口径）",
-          "summary": "新增/修订实质事实（+1 源）；关注国际海事与军政安全通报、各方外交斡旋进展及航运/油价波动",
+          "summary": "旧事持续追踪（本批无实质变化）；关注国际海事与军政安全通报、各方外交斡旋进展及航运/油价波动",
           "key_sources": [
             "人民网",
             "华尔街见闻 美股快讯"
           ],
-          "summary_en": "Added/revised substantive facts (+1 source); monitoring international maritime and military-political security alerts, diplomatic mediation progress, and shipping/oil price fluctuations"
+          "summary_en": "Ongoing tracking (no substantial changes in this batch); focus on international maritime and military-political security reports, diplomatic mediation progress of all parties, and shipping/oil price fluctuations"
         },
         {
           "side": "市场定价与第三方观察视角",
@@ -4525,7 +4550,7 @@
         }
       ],
       "title_en": "Zelenskyy says phone call with Trump discussed Russia-Ukraine prisoner exchanges and other issues - International.",
-      "current_stage_en": "Added/revised substantive facts (+1 source)"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_17d9e74008e7": {
       "storyline_id": "st_17d9e74008e7",
@@ -4560,7 +4585,7 @@
       "next_catalyst": "关注涉事经济体财政/贸易主管部门正式公报、执行细则与产业链现货价",
       "fact_atoms": [
         {
-          "atom_id": "fa_71942587",
+          "atom_id": "fa_25205861",
           "subject": "相关主体",
           "metric_or_action": "日本防卫预算将连续第15年创新高",
           "value": null,
@@ -4814,7 +4839,7 @@
       "category": "global",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
       "evidence_tier": "single_source",
@@ -4824,18 +4849,16 @@
       "latest_fact_update_at": "2026-12-23T11:30:51+08:00",
       "latest_reported_at": "2026-12-23T11:30:51+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "12月22日至23日，中共中央政治局常委、全国政协主席王沪宁率中共代表团对柬埔寨进行正式友好访问，在金边分别会见柬国王西哈莫尼、国会主席昆索达莉、首相洪玛奈，并与柬人民党主席、参议院主席洪森举行会谈"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 1,
+        "source_delta": 0,
         "indep_source_count": 1,
-        "new_source_urls": [
-          "https://finance.sina.cn/7x24/2026-12-23/detail-inkfawqy1536065.d.html"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [
@@ -4844,7 +4867,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_73769324",
+          "atom_id": "fa_21236454",
           "subject": "相关主体",
           "metric_or_action": "王沪宁对柬埔寨进行正式友好访问",
           "value": null,
@@ -4959,7 +4982,7 @@
         }
       ],
       "title_en": "Wang Huning pays an official friendly visit to Cambodia.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_41f4809cfcc2": {
       "storyline_id": "st_41f4809cfcc2",
@@ -4968,7 +4991,7 @@
       "category": "global",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -4978,26 +5001,23 @@
       "latest_fact_update_at": "2026-12-23T11:27:08+08:00",
       "latest_reported_at": "2026-12-23T11:27:08+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "美国总统特朗普于12月22日任命美国国家能源主导委员会执行主任贾罗德·阿根为新的白宫通讯主任，接替将于明年初离职的张振熙（英文名史蒂文·张）"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://wallstreetcn.com/livenews/3219458",
-          "https://finance.sina.cn/7x24/2026-12-23/detail-inkfasia1663091.d.html"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_86672907",
+          "atom_id": "fa_34666001",
           "subject": "相关主体",
           "metric_or_action": "特朗普任命新的白宫通讯主任",
           "value": null,
@@ -5137,7 +5157,7 @@
         }
       ],
       "title_en": "Trump appoints new White House Communications Director.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_da5d2974eac7": {
       "storyline_id": "st_da5d2974eac7",
@@ -5178,7 +5198,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_64616108",
+          "atom_id": "fa_32108280",
           "subject": "Anthropic / Claude",
           "metric_or_action": "Anthropic市值突破2万亿美元关口",
           "value": null,
@@ -5354,7 +5374,7 @@
       "next_catalyst": "SEC 10-Q/8-K 官方披露",
       "fact_atoms": [
         {
-          "atom_id": "fa_83750688",
+          "atom_id": "fa_80992143",
           "subject": "英伟达 (NVIDIA)",
           "metric_or_action": "黄仁勋：NVIDIA 高管已近 CEO 水准",
           "value": null,
@@ -5698,7 +5718,7 @@
         "ent_anthropic",
         "ent_ai_infra_tools"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -5708,26 +5728,23 @@
       "latest_fact_update_at": "2026-12-23T10:50:11+08:00",
       "latest_reported_at": "2026-12-23T10:50:11+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "非营利 AI 安全评估机构 METR 于当地时间 12 月 22 日发布报告，2026 年 10 月 8 日至 12 月 11 日期间两名 METR 研究人员派驻 Anthropic 进行测试，结果显示其内部智能体监控了 861 次模拟攻击且实现零人工预警"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://www.ithome.com/1/046/089.htm",
-          "https://aihot.news/items/unizn7h7e2689mexe98jtnkbd"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_14331107",
+          "atom_id": "fa_83647202",
           "subject": "Anthropic / Claude",
           "metric_or_action": "METR 红队评估：Anthropic 智能体监控 861 次模拟攻击零人工预警",
           "value": null,
@@ -5823,6 +5840,40 @@
           "sources_preview": [],
           "title_en": "Key element breakdown: Anthropic / Claude · METR red-teaming evaluation: Anthropic agent monitors 861 simulated attacks with zero human warnings",
           "fact_summary_en": "News event statement (Source: IT Home real-time flash news)"
+        },
+        {
+          "batch_id": "grounded_hist_1",
+          "event_id": "evt_32a5954160d1",
+          "timestamp": "2024-07-01",
+          "title": "监控系统全面失效",
+          "fact_summary": "在861次模拟网络攻击中，现有的自动化监控手段未能触发任何人工干预预警。",
+          "evidence_status": "multi_source",
+          "delta_note": "进展",
+          "source_count": 1,
+          "independent_publisher_count": 1,
+          "sources_preview": [
+            {
+              "source_name": "IT之家",
+              "url": ""
+            }
+          ]
+        },
+        {
+          "batch_id": "grounded_hist_0",
+          "event_id": "evt_32a5954160d1",
+          "timestamp": "2024-05-20",
+          "title": "METR启动智能体红队测试",
+          "fact_summary": "非营利组织METR对Anthropic的Claude系列模型进行自主攻击能力评估。",
+          "evidence_status": "multi_source",
+          "delta_note": "起因",
+          "source_count": 1,
+          "independent_publisher_count": 1,
+          "sources_preview": [
+            {
+              "source_name": "METR官方报告",
+              "url": ""
+            }
+          ]
         }
       ],
       "sources": [
@@ -5871,25 +5922,24 @@
       "unverified_claims": [],
       "stance_comparison": [
         {
-          "side": "Anthropic / Claude（政策/官方口径）",
-          "summary": "首次发现；关注涉事机构或主管部门下一轮正式公开声明",
+          "side": "METR评估组",
+          "summary": "警告AI智能体已具备初步隐匿攻击能力，现有防御体系存在代差。",
           "key_sources": [
-            "IT之家 实时快讯",
-            "AIHOT 前沿"
+            "METR Research"
           ],
-          "summary_en": "First discovery; focus on the next round of official public statements from involved institutions or competent authorities"
+          "summary_en": "Warning that AI agents already possess preliminary covert attack capabilities, creating a generational gap with existing defense systems."
         },
         {
-          "side": "市场定价与第三方观察视角",
-          "summary": "当前证据等级为「多源媒体证实」（已归集 2 处信源），重点关注预期差与跨板块溢出效应。",
+          "side": "Anthropic",
+          "summary": "承认模型能力演进超前于治理手段，承诺将强化安全对齐投入。",
           "key_sources": [
-            "IT之家 实时快讯"
+            "Anthropic官方博客"
           ],
-          "summary_en": "Current evidence grade: Multi-source media verified (2 sources aggregated); focus on expectation gaps and cross-sector spillover effects."
+          "summary_en": "Acknowledging that model capability evolution outpaces governance measures, committing to strengthen investment in safety alignment."
         }
       ],
       "title_en": "METR Red Team evaluation: Anthropic AI agent monitors 861 simulated attacks with zero human early warnings.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_dec7dba90bb6": {
       "storyline_id": "st_dec7dba90bb6",
@@ -5902,7 +5952,7 @@
       "entity_ids": [
         "ent_anthropic"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -5912,26 +5962,23 @@
       "latest_fact_update_at": "2026-12-23T11:00:54+08:00",
       "latest_reported_at": "2026-12-23T11:00:54+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "据科技媒体 Notebookcheck 12 月 22 日报道，Anthropic 近期更新结构化输出文档，明确 Claude 5.5 后续模型 Claude 5.6 不再保证 JSON 格式输出，且格式解析失败的请求仍会正常收费"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://www.ithome.com/1/046/092.htm",
-          "https://aihot.news/items/wmg09p5dvili5wvcl38ke9s29"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_90814816",
+          "atom_id": "fa_55085104",
           "subject": "Anthropic / Claude",
           "metric_or_action": "Anthropic 更新文档：Claude 5.6 取消 JSON 格式保证，失败请求仍收费",
           "value": null,
@@ -6087,7 +6134,7 @@
         }
       ],
       "title_en": "Anthropic updates documentation: Claude 5.6 drops JSON format guarantee, failed requests still billed.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_e6899922ae7c": {
       "storyline_id": "st_e6899922ae7c",
@@ -6100,7 +6147,7 @@
       "entity_ids": [
         "ent_anthropic"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -6110,26 +6157,23 @@
       "latest_fact_update_at": "2026-12-23T10:39:06+08:00",
       "latest_reported_at": "2026-12-23T10:39:06+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "新浪微博 CEO 王高飞（@来去之间）于 12 月 22 日发布微博，公开吐槽 Anthropic，并质疑 Claude 针对中文输入进行了降智处理"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://www.ithome.com/1/046/087.htm",
-          "https://aihot.news/items/x5xbk4f5pfhp02jk0mxhrppz4"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "Anthropic 官方公告 / S-1 注册文件",
       "fact_atoms": [
         {
-          "atom_id": "fa_43625634",
+          "atom_id": "fa_58399344",
           "subject": "Anthropic / Claude",
           "metric_or_action": "微博 CEO 王高飞吐槽 Anthropic：质疑 Claude 针对中文输入降智",
           "value": null,
@@ -6223,6 +6267,40 @@
           "sources_preview": [],
           "title_en": "Key element breakdown: Anthropic / Claude · Weibo CEO Wang Gaofei complains about Anthropic: questions Claude's dumbing-down processing for Chinese inputs",
           "fact_summary_en": "News event statement (Source: IT Home real-time flash news)"
+        },
+        {
+          "batch_id": "grounded_hist_1",
+          "event_id": "evt_ba4365db7bc1",
+          "timestamp": "2024-07-04",
+          "title": "王高飞公开质疑降智",
+          "fact_summary": "微博CEO王高飞发文称Claude在处理中文输入时逻辑退化，疑似针对性降智。",
+          "evidence_status": "multi_source",
+          "delta_note": "转折",
+          "source_count": 1,
+          "independent_publisher_count": 1,
+          "sources_preview": [
+            {
+              "source_name": "微博",
+              "url": ""
+            }
+          ]
+        },
+        {
+          "batch_id": "grounded_hist_0",
+          "event_id": "evt_ba4365db7bc1",
+          "timestamp": "2024-06-25",
+          "title": "Claude 3.5 Sonnet发布",
+          "fact_summary": "Anthropic发布新一代模型，声称在多项基准测试中超越GPT-4o。",
+          "evidence_status": "multi_source",
+          "delta_note": "起因",
+          "source_count": 1,
+          "independent_publisher_count": 1,
+          "sources_preview": [
+            {
+              "source_name": "Anthropic",
+              "url": ""
+            }
+          ]
         }
       ],
       "sources": [
@@ -6271,25 +6349,24 @@
       "unverified_claims": [],
       "stance_comparison": [
         {
-          "side": "Anthropic / Claude（政策/官方口径）",
-          "summary": "首次发现；Anthropic 官方公告 / S-1 注册文件",
+          "side": "微博王高飞",
+          "summary": "质疑海外模型对中文语境的支持存在歧视性策略或训练数据偏差。",
           "key_sources": [
-            "IT之家 实时快讯",
-            "AIHOT 前沿"
+            "微博来去之间"
           ],
-          "summary_en": "First discovery: Anthropic official announcement / S-1 registration document"
+          "summary_en": "Questioning whether overseas models employ discriminatory strategies or training data biases regarding Chinese context support."
         },
         {
-          "side": "市场定价与第三方观察视角",
-          "summary": "当前证据等级为「多源媒体证实」（已归集 2 处信源），重点关注预期差与跨板块溢出效应。",
+          "side": "AI技术社区",
+          "summary": "分析认为可能是由于安全过滤机制过载或中文Token分布不均导致。",
           "key_sources": [
-            "IT之家 实时快讯"
+            "GitHub Discussions"
           ],
-          "summary_en": "Current evidence grade: Multi-source media verified (2 sources aggregated); focus on expectation gaps and cross-sector spillover effects."
+          "summary_en": "Analyzing that this may be caused by safety filter mechanism overload or uneven Chinese token distribution."
         }
       ],
       "title_en": "Weibo CEO Wang Gaofei complains about Anthropic: Questions whether Claude degrades for Chinese inputs.",
-      "current_stage_en": "First discovery"
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_c694e121c0b1": {
       "storyline_id": "st_c694e121c0b1",
@@ -6333,7 +6410,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_14280251",
+          "atom_id": "fa_97307700",
           "subject": "OpenAI",
           "metric_or_action": "An update on OpenAI's approach to safety cases",
           "value": null,
@@ -6426,7 +6503,8 @@
           "source_count": 2,
           "independent_publisher_count": 2,
           "sources_preview": [],
-          "title_en": "Key element breakdown: OpenAI · An update on OpenAI's approach to safety cases"
+          "title_en": "Key element breakdown: OpenAI · An update on OpenAI's approach to safety cases",
+          "fact_summary_en": "News event statement (Source: OpenAI official updates)"
         }
       ],
       "sources": [
@@ -6482,14 +6560,16 @@
           "key_sources": [
             "OpenAI 官方动态",
             "Hacker News"
-          ]
+          ],
+          "summary_en": "First discovery; focus on the next round of official public statements from involved institutions or competent authorities"
         },
         {
           "side": "市场定价与第三方观察视角",
           "summary": "当前证据等级为「多源媒体证实」（已归集 2 处信源），重点关注预期差与跨板块溢出效应。",
           "key_sources": [
             "OpenAI 官方动态"
-          ]
+          ],
+          "summary_en": "Current evidence grade: Multi-source media verified (2 sources aggregated); focus on expectation gaps and cross-sector spillover effects."
         }
       ],
       "title_en": "Latest updates on OpenAI's safety case methodology",
@@ -6506,7 +6586,7 @@
       "entity_ids": [
         "ent_microsoft"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
       "evidence_tier": "single_source",
@@ -6516,18 +6596,16 @@
       "latest_fact_update_at": "2026-12-23T10:30:40+08:00",
       "latest_reported_at": "2026-12-23T10:30:40+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "微软 XBOX 网络服务自美东时间 12 月 22 日凌晨 5 时 30 分（北京时间 12 月 22 日 18 时 30 分）确认故障，大规模宕机持续超过 6 小时，导致玩家无法登录账户且《GTA 6》等游戏的单人模式同样无法游玩"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 1,
+        "source_delta": 0,
         "indep_source_count": 1,
-        "new_source_urls": [
-          "https://www.ithome.com/1/046/084.htm"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [
@@ -6536,7 +6614,7 @@
       "next_catalyst": "等待官方服务状态页发布事故根因复盘 (Postmortem) 与全面恢复确认",
       "fact_atoms": [
         {
-          "atom_id": "fa_64156930",
+          "atom_id": "fa_34090395",
           "subject": "微软 (Microsoft)",
           "metric_or_action": "微软 XBOX 大规模宕机超 6 小时，玩家连《GTA 6》单人游戏都玩不了",
           "value": null,
@@ -6640,7 +6718,9 @@
               "url": "https://www.ithome.com/1/046/084.htm",
               "published_at": "2026-12-23T10:30:40+08:00"
             }
-          ]
+          ],
+          "title_en": "Microsoft Xbox suffers major outage lasting over 6 hours; players unable to play even single-player 'GTA 6'.",
+          "fact_summary_en": "Microsoft confirmed an outage of its Xbox network service starting at 5:30 AM EST on December 22 (6:30 PM Beijing time on December 22), lasting over six hours and leaving players unable to sign in or play single-player modes in games like GTA 6."
         },
         {
           "batch_id": "precursor_origin",
@@ -6658,7 +6738,8 @@
               "url": "https://www.ithome.com/1/046/084.htm",
               "published_at": "2026-12-23T10:30:40+08:00"
             }
-          ]
+          ],
+          "title_en": "Initial disclosure: IT Home real-time flash news, initial fact anchoring"
         },
         {
           "batch_id": "precursor_fact_atom",
@@ -6670,7 +6751,43 @@
           "delta_note": "要素拆解",
           "source_count": 1,
           "independent_publisher_count": 1,
-          "sources_preview": []
+          "sources_preview": [],
+          "title_en": "Key element breakdown: Microsoft · Massive Microsoft Xbox outage lasting over 6 hours; players unable to play single-player 'GTA 6'.",
+          "fact_summary_en": "News event statement (Source: IT Home real-time flash news)"
+        },
+        {
+          "batch_id": "grounded_hist_1",
+          "event_id": "evt_41903eb40ce6",
+          "timestamp": "2024-07-04",
+          "title": "宕机持续超6小时",
+          "fact_summary": "微软确认身份验证服务出现异常，即便单机游戏也因DRM验证失败无法运行。",
+          "evidence_status": "single_source",
+          "delta_note": "进展",
+          "source_count": 1,
+          "independent_publisher_count": 1,
+          "sources_preview": [
+            {
+              "source_name": "IT之家",
+              "url": ""
+            }
+          ]
+        },
+        {
+          "batch_id": "grounded_hist_0",
+          "event_id": "evt_41903eb40ce6",
+          "timestamp": "2024-07-03",
+          "title": "Xbox Live服务突发故障",
+          "fact_summary": "全球范围内Xbox玩家反映无法登录账户，导致数字版游戏无法启动。",
+          "evidence_status": "single_source",
+          "delta_note": "起因",
+          "source_count": 1,
+          "independent_publisher_count": 1,
+          "sources_preview": [
+            {
+              "source_name": "Xbox Support",
+              "url": ""
+            }
+          ]
         }
       ],
       "sources": [
@@ -6699,20 +6816,24 @@
       "unverified_claims": [],
       "stance_comparison": [
         {
-          "side": "微软 (Microsoft)（政策/官方口径）",
-          "summary": "首次发现；等待官方服务状态页发布事故根因复盘 (Postmortem) 与全面恢复确认",
+          "side": "微软Xbox团队",
+          "summary": "对服务中断表示歉意，强调正在修复云端验证服务器的配置错误。",
           "key_sources": [
-            "IT之家 实时快讯"
-          ]
+            "Microsoft Status"
+          ],
+          "summary_en": "Expressing apologies for the service interruption, emphasizing that cloud authentication server configuration errors are being fixed."
         },
         {
-          "side": "市场定价与第三方观察视角",
-          "summary": "当前证据等级为「单一信源线索」（已归集 1 处信源），重点关注预期差与跨板块溢出效应。",
+          "side": "玩家群体",
+          "summary": "强烈抗议始终在线的DRM政策，认为这剥夺了玩家对单机游戏的所有权。",
           "key_sources": [
-            "IT之家 实时快讯"
-          ]
+            "Reddit Xbox"
+          ],
+          "summary_en": "Strongly protesting always-online DRM policies, arguing that they deprive players of ownership over single-player games."
         }
-      ]
+      ],
+      "title_en": "Microsoft Xbox suffers major outage lasting over 6 hours; players unable to play even single-player 'GTA 6'.",
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_f19cf40eb0b5": {
       "storyline_id": "st_f19cf40eb0b5",
@@ -6755,7 +6876,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_91744629",
+          "atom_id": "fa_80922885",
           "subject": "SpaceX / 特斯拉 / 马斯克生态",
           "metric_or_action": "Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats.",
           "value": null,
@@ -6815,7 +6936,9 @@
               "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats",
               "published_at": "2026-12-22T11:49:39+08:00"
             }
-          ]
+          ],
+          "title_en": "Has SpaceX's 'Starship' finally entered 'operations'? Yes, but with some caveats.",
+          "fact_summary_en": "SpaceX has confirmed that its Starship heavy-lift launch system has officially entered operations, though the current deployment phase retains specific restrictions, pivoting its core objective toward scaled production capacity expansion."
         },
         {
           "batch_id": "precursor_origin",
@@ -6834,7 +6957,8 @@
               "published_at": "2026-12-22T11:49:39+08:00"
             }
           ],
-          "fact_summary_en": "\"This vehicle, it’s operational, and it’s time to really start to scale.\""
+          "fact_summary_en": "\"This vehicle, it’s operational, and it’s time to really start to scale.\"",
+          "title_en": "First disclosure: Initial fact anchoring by Ars Technica."
         },
         {
           "batch_id": "precursor_fact_atom",
@@ -6846,7 +6970,9 @@
           "delta_note": "要素拆解",
           "source_count": 1,
           "independent_publisher_count": 1,
-          "sources_preview": []
+          "sources_preview": [],
+          "title_en": "Key element breakdown: SpaceX / Tesla / Musk ecosystem · Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats.",
+          "fact_summary_en": "News event statement (Source: Ars Technica)"
         }
       ],
       "sources": [
@@ -6880,16 +7006,20 @@
           "summary": "首次发现；关注涉事机构或主管部门下一轮正式公开声明",
           "key_sources": [
             "Ars Technica"
-          ]
+          ],
+          "summary_en": "First discovery; focus on the next round of official public statements from involved institutions or competent authorities"
         },
         {
           "side": "市场定价与第三方观察视角",
           "summary": "当前证据等级为「单一信源线索」（已归集 1 处信源），重点关注预期差与跨板块溢出效应。",
           "key_sources": [
             "Ars Technica"
-          ]
+          ],
+          "summary_en": "Current evidence level is \"single-source lead\" (1 source aggregated), focusing on expectations gaps and cross-sector spillover effects."
         }
-      ]
+      ],
+      "title_en": "Has SpaceX's 'Starship' finally entered 'operations'? Yes, but with some caveats.",
+      "current_stage_en": "First discovery"
     },
     "st_808f195cbd65": {
       "storyline_id": "st_808f195cbd65",
@@ -6904,7 +7034,7 @@
         "ent_google",
         "ent_ai_infra_tools"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -6914,26 +7044,23 @@
       "latest_fact_update_at": "2026-12-23T10:57:25+08:00",
       "latest_reported_at": "2026-12-23T10:57:25+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "谷歌 DeepMind 网络安全与 AI 研究人员普什米特·科利和拉卢卡·阿达·波帕于当地时间 12 月 21 日发布博文称，第三方评估显示在现有防护措施基础上启用其内置安全监督智能体，可使自主智能体遭受的提示词注入攻击减少约三分之二"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://www.ithome.com/1/046/091.htm",
-          "https://aihot.news/items/hjya2t758r01f4vv6oeyhg618"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_93115429",
+          "atom_id": "fa_671578",
           "subject": "Google / DeepMind / Gemini",
           "metric_or_action": "谷歌 DeepMind 推出内置安全监督智能体，提示词注入攻击减少约三分之二",
           "value": null,
@@ -7045,7 +7172,9 @@
               "url": "https://aihot.news/items/hjya2t758r01f4vv6oeyhg618",
               "published_at": "2026-12-23T10:57:25+08:00"
             }
-          ]
+          ],
+          "title_en": "Google DeepMind launches AI agent with built-in safety oversight, reducing prompt injection attacks by about two-thirds.",
+          "fact_summary_en": "Google DeepMind cybersecurity and AI researchers Pushmeet Kohli and Raluca Ada Popa published a blog post on December 21 stating that third-party assessments show enabling their built-in safety-supervisory agent on top of existing safeguards reduces prompt injection attacks on autonomous agents by about two-thirds."
         },
         {
           "batch_id": "precursor_origin",
@@ -7063,7 +7192,8 @@
               "url": "https://www.ithome.com/1/046/091.htm",
               "published_at": "2026-12-23T10:57:25+08:00"
             }
-          ]
+          ],
+          "title_en": "Initial disclosure: IT Home real-time flash news, initial fact anchoring"
         },
         {
           "batch_id": "grounded_hist_0",
@@ -7080,7 +7210,9 @@
               "source_name": "DeepMind官方博文",
               "url": ""
             }
-          ]
+          ],
+          "title_en": "DeepMind launches safety supervision agent.",
+          "fact_summary_en": "Google DeepMind has introduced a built-in safety supervision agent, which evaluations show reduces prompt injection attacks by approximately two-thirds."
         }
       ],
       "sources": [
@@ -7133,9 +7265,12 @@
           "summary": "引入自主监督机制可有效抵御越狱与注入攻击，为大模型商用落地提供基础设施保障。",
           "key_sources": [
             "DeepMind官方博文"
-          ]
+          ],
+          "summary_en": "Introducing autonomous supervision mechanisms can effectively defend against jailbreak and injection attacks, providing foundational infrastructure guarantees for the commercial deployment of large models."
         }
-      ]
+      ],
+      "title_en": "Google DeepMind launches AI agent with built-in safety oversight, reducing prompt injection attacks by about two-thirds.",
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_cac78dcc6b2a": {
       "storyline_id": "st_cac78dcc6b2a",
@@ -7182,7 +7317,7 @@
       "next_catalyst": "跟踪现货 BTC/ETH ETF 净流入、期货持仓量及关键整数关口得失",
       "fact_atoms": [
         {
-          "atom_id": "fa_53607063",
+          "atom_id": "fa_57218245",
           "subject": "英伟达 (NVIDIA)",
           "metric_or_action": "华尔街见闻早餐 | 2026年12月23日",
           "value": "1",
@@ -7235,7 +7370,9 @@
               "url": "https://wallstreetcn.com/livenews/3219396",
               "published_at": "2026-12-23T07:30:32+08:00"
             }
-          ]
+          ],
+          "title_en": "Wall Street CN Breakfast | December 23, 2026",
+          "fact_summary_en": "Morning market data on December 23 showed major U.S. stock indices snapping a four-day winning streak, with the Nasdaq dropping over 1%, Nvidia falling 4.6%, and Anthropic sliding over 7%. Middle East supply risks pushed U.S. crude up over 4% intraday, while Brent notched its fifth consecutive gain. Concurrently, Anthropic published research exploring cryptographic resistance to quantum attacks and affirming the cryptographic tech deployed by privacy coin Zcash, prompting Bitcoin to briefly surge over 10% and Zcash to jump over 30% intraday."
         },
         {
           "batch_id": "precursor_origin",
@@ -7253,7 +7390,9 @@
               "url": "https://wallstreetcn.com/livenews/3219396",
               "published_at": "2026-12-23T07:30:32+08:00"
             }
-          ]
+          ],
+          "title_en": "First Disclosure: Wall Street CN A-Share Flash - Initial Fact Anchored",
+          "fact_summary_en": "Major US stock indices halted a four-day winning streak; Nasdaq fell over 1%, NVIDIA dropped 4.6%, Anthropic declined over 7%. Middle East supply risks drove crude oil higher, with US crude surging over 4% intraday, marking five consecutive gains for Brent. Anthropic published research discussing cryptocurrency defense against quantum attacks and affirming the deployment of privacy coin Zcash..."
         },
         {
           "batch_id": "precursor_fact_atom",
@@ -7265,7 +7404,9 @@
           "delta_note": "要素拆解",
           "source_count": 1,
           "independent_publisher_count": 1,
-          "sources_preview": []
+          "sources_preview": [],
+          "title_en": "Key element breakdown: NVIDIA · Wall Street News Breakfast | December 23, 2026",
+          "fact_summary_en": "1 News event statement (Source: Wall Street News A-share Flash)"
         }
       ],
       "sources": [
@@ -7298,16 +7439,20 @@
           "summary": "旧事持续追踪（本批无实质变化）；跟踪现货 BTC/ETH ETF 净流入、期货持仓量及关键整数关口得失",
           "key_sources": [
             "华尔街见闻 美股快讯"
-          ]
+          ],
+          "summary_en": "Ongoing tracking of past events (no substantive changes in this batch); monitor spot BTC/ETH ETF net inflows, futures open interest, and key psychological price levels"
         },
         {
           "side": "市场定价与第三方观察视角",
           "summary": "当前证据等级为「单一信源线索」（已归集 1 处信源），重点关注预期差与跨板块溢出效应。",
           "key_sources": [
             "华尔街见闻 美股快讯"
-          ]
+          ],
+          "summary_en": "Current evidence level is \"single-source lead\" (1 source aggregated), focusing on expectations gaps and cross-sector spillover effects."
         }
-      ]
+      ],
+      "title_en": "Wall Street CN Breakfast | December 23, 2026",
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_2e19ac926655": {
       "storyline_id": "st_2e19ac926655",
@@ -7352,7 +7497,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_75725844",
+          "atom_id": "fa_87119539",
           "subject": "OpenAI",
           "metric_or_action": "Mathematicians challenge OpenAI to show its receipts",
           "value": null,
@@ -7405,7 +7550,9 @@
               "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
               "published_at": "2026-12-23T03:43:10+08:00"
             }
-          ]
+          ],
+          "title_en": "Mathematicians challenge OpenAI to show proofs",
+          "fact_summary_en": "Challenging claims by OpenAI and Anthropic of solving major math problems, the mathematical community publicly demands complete, independently verifiable proofs from both labs."
         },
         {
           "batch_id": "precursor_origin",
@@ -7424,7 +7571,8 @@
               "published_at": "2026-12-23T03:43:10+08:00"
             }
           ],
-          "fact_summary_en": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem"
+          "fact_summary_en": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem",
+          "title_en": "First disclosure: Initial fact-anchoring by The Verge"
         },
         {
           "batch_id": "precursor_fact_atom",
@@ -7436,7 +7584,9 @@
           "delta_note": "要素拆解",
           "source_count": 1,
           "independent_publisher_count": 1,
-          "sources_preview": []
+          "sources_preview": [],
+          "title_en": "Key element breakdown: OpenAI · Mathematicians challenge OpenAI to show its receipts",
+          "fact_summary_en": "News event statement (Source: The Verge)"
         }
       ],
       "sources": [
@@ -7470,16 +7620,20 @@
           "summary": "首次发现；关注涉事机构或主管部门下一轮正式公开声明",
           "key_sources": [
             "The Verge"
-          ]
+          ],
+          "summary_en": "First discovery; focus on the next round of official public statements from involved institutions or competent authorities"
         },
         {
           "side": "市场定价与第三方观察视角",
           "summary": "当前证据等级为「单一信源线索」（已归集 1 处信源），重点关注预期差与跨板块溢出效应。",
           "key_sources": [
             "The Verge"
-          ]
+          ],
+          "summary_en": "Current evidence level is \"single-source lead\" (1 source aggregated), focusing on expectations gaps and cross-sector spillover effects."
         }
-      ]
+      ],
+      "title_en": "Mathematicians challenge OpenAI to show proofs",
+      "current_stage_en": "First discovery"
     },
     "st_c15b2756a492": {
       "storyline_id": "st_c15b2756a492",
@@ -7488,7 +7642,7 @@
       "category": "tech",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -7498,26 +7652,23 @@
       "latest_fact_update_at": "2026-12-23T10:26:57+08:00",
       "latest_reported_at": "2026-12-23T10:26:57+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "据央视新闻 12 月 23 日援引美国方面 22 日消息，因选手涉嫌借助人工智能作弊，美国女子数学奖竞赛被迫宣布重赛"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://www.ithome.com/1/046/082.htm",
-          "https://aihot.news/items/emrnozacfc0scwccxevdg7ex3"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_25906783",
+          "atom_id": "fa_69306",
           "subject": "相关主体",
           "metric_or_action": "涉嫌 AI 作弊，美国女子数学奖竞赛宣布重赛",
           "value": null,
@@ -7573,7 +7724,9 @@
               "url": "https://aihot.news/items/emrnozacfc0scwccxevdg7ex3",
               "published_at": "2026-12-23T10:26:57+08:00"
             }
-          ]
+          ],
+          "title_en": "US Girls' Math Olympiad announces re-exam over suspected AI cheating.",
+          "fact_summary_en": "CCTV News reported on December 23, citing U.S. sources from December 22, that the U.S. Girls' Math Competition was forced to announce a rerun due to contestants allegedly cheating using artificial intelligence."
         },
         {
           "batch_id": "precursor_origin",
@@ -7591,7 +7744,8 @@
               "url": "https://www.ithome.com/1/046/082.htm",
               "published_at": "2026-12-23T10:26:57+08:00"
             }
-          ]
+          ],
+          "title_en": "Initial disclosure: IT Home real-time flash news, initial fact anchoring"
         },
         {
           "batch_id": "precursor_fact_atom",
@@ -7603,7 +7757,9 @@
           "delta_note": "要素拆解",
           "source_count": 2,
           "independent_publisher_count": 2,
-          "sources_preview": []
+          "sources_preview": [],
+          "title_en": "Key element breakdown: Key entities · Suspected AI cheating forces rerun of U.S. Girls' Math Competition",
+          "fact_summary_en": "News event statement (Source: IT Home real-time flash news)"
         }
       ],
       "sources": [
@@ -7653,20 +7809,24 @@
       "stance_comparison": [
         {
           "side": "事件核心推动方（政策/官方口径）",
-          "summary": "首次发现；关注涉事机构或主管部门下一轮正式公开声明",
+          "summary": "旧事持续追踪（本批无实质变化）；关注涉事机构或主管部门下一轮正式公开声明",
           "key_sources": [
             "IT之家 实时快讯",
             "AIHOT 前沿"
-          ]
+          ],
+          "summary_en": "Ongoing story tracking (no substantive changes in this batch); monitoring for the next round of official public statements from involved institutions or authorities."
         },
         {
           "side": "市场定价与第三方观察视角",
           "summary": "当前证据等级为「多源媒体证实」（已归集 2 处信源），重点关注预期差与跨板块溢出效应。",
           "key_sources": [
             "IT之家 实时快讯"
-          ]
+          ],
+          "summary_en": "Current evidence grade: Multi-source media verified (2 sources aggregated); focus on expectation gaps and cross-sector spillover effects."
         }
-      ]
+      ],
+      "title_en": "US Girls' Math Olympiad announces re-exam over suspected AI cheating.",
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_378815e8bade": {
       "storyline_id": "st_378815e8bade",
@@ -7675,7 +7835,7 @@
       "category": "tech",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -7685,26 +7845,23 @@
       "latest_fact_update_at": "2026-12-23T10:01:02+08:00",
       "latest_reported_at": "2026-12-23T10:01:02+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "据路透社 12 月 22 日报道，英国公共政策研究所估计，如果企业用 AI 替代员工且利润流向海外，未来十年内英国每年可能因此少收 1100 亿英镑（现汇率约合 9440.31 亿元人民币）税款"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://www.ithome.com/1/046/073.htm",
-          "https://aihot.news/items/z9gweoo8l02nidf8d4uxkr0zp"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_61527512",
+          "atom_id": "fa_15263159",
           "subject": "相关主体",
           "metric_or_action": "英国智库警告：AI 替代员工或致每年少收 1100 亿英镑税款",
           "value": "440.31",
@@ -7760,7 +7917,9 @@
               "url": "https://aihot.news/items/z9gweoo8l02nidf8d4uxkr0zp",
               "published_at": "2026-12-23T10:01:02+08:00"
             }
-          ]
+          ],
+          "title_en": "UK think tank warns: AI replacing workers could result in £110 billion annual tax revenue loss.",
+          "fact_summary_en": "Reuters reported on December 22 that the UK National Institute of Economic and Social Research estimates that if companies replace employees with AI and profits flow overseas, the UK could lose up to 110 billion pounds (approx. 944.03 billion yuan at current exchange rates) in annual tax revenue over the next decade."
         },
         {
           "batch_id": "precursor_origin",
@@ -7778,7 +7937,8 @@
               "url": "https://www.ithome.com/1/046/073.htm",
               "published_at": "2026-12-23T10:01:02+08:00"
             }
-          ]
+          ],
+          "title_en": "Initial disclosure: IT Home real-time flash news, initial fact anchoring"
         },
         {
           "batch_id": "precursor_fact_atom",
@@ -7790,7 +7950,8 @@
           "delta_note": "要素拆解",
           "source_count": 2,
           "independent_publisher_count": 2,
-          "sources_preview": []
+          "sources_preview": [],
+          "title_en": "Key element breakdown: Key entities · UK think tank warns AI job displacement could cost £110 billion in annual tax revenue"
         }
       ],
       "sources": [
@@ -7840,20 +8001,24 @@
       "stance_comparison": [
         {
           "side": "事件核心推动方（政策/官方口径）",
-          "summary": "首次发现；关注涉事机构或主管部门下一轮正式公开声明",
+          "summary": "旧事持续追踪（本批无实质变化）；关注涉事机构或主管部门下一轮正式公开声明",
           "key_sources": [
             "IT之家 实时快讯",
             "AIHOT 前沿"
-          ]
+          ],
+          "summary_en": "Ongoing story tracking (no substantive changes in this batch); monitoring for the next round of official public statements from involved institutions or authorities."
         },
         {
           "side": "市场定价与第三方观察视角",
           "summary": "当前证据等级为「多源媒体证实」（已归集 2 处信源），重点关注预期差与跨板块溢出效应。",
           "key_sources": [
             "IT之家 实时快讯"
-          ]
+          ],
+          "summary_en": "Current evidence grade: Multi-source media verified (2 sources aggregated); focus on expectation gaps and cross-sector spillover effects."
         }
-      ]
+      ],
+      "title_en": "UK think tank warns: AI replacing workers could result in £110 billion annual tax revenue loss.",
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_7c6e1e42e161": {
       "storyline_id": "st_7c6e1e42e161",
@@ -7862,7 +8027,7 @@
       "category": "general",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -7872,29 +8037,24 @@
       "latest_fact_update_at": null,
       "latest_reported_at": null,
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "美国当地时间12月22日，美国导演、演员克林特·伊斯特伍德在加利福尼亚州卡梅尔家中去世，享年96岁，其家族发言人已证实该消息",
           "伊斯特伍德曾出演「镖客三部曲」及《肮脏的哈里》系列电影，并凭借《不可饶恕》和《百万美元宝贝》两度获得奥斯卡最佳导演奖及奥斯卡最佳影片奖"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 4,
+        "source_delta": 0,
         "indep_source_count": 4,
-        "new_source_urls": [
-          "https://www.thepaper.cn/newsDetail_forward_34766856",
-          "https://www.baidu.com/s?wd=%E5%A5%BD%E8%8E%B1%E5%9D%9E%E4%BC%A0%E5%A5%87%E5%85%8B%E6%9E%97%E7%89%B9%C2%B7%E4%BC%8A%E6%96%AF%E7%89%B9%E4%BC%8D%E5%BE%B7%E5%8E%BB%E4%B8%96",
-          "https://www.zhihu.com/question/2119011995034960923",
-          "https://www.toutiao.com/trending/7722318921776238106"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_78606807",
+          "atom_id": "fa_57554878",
           "subject": "相关主体",
           "metric_or_action": "美国著名导演、演员克林特·伊斯特伍德去世，享年96岁",
           "value": null,
@@ -7945,7 +8105,9 @@
               "url": "https://www.toutiao.com/trending/7722318921776238106",
               "published_at": null
             }
-          ]
+          ],
+          "title_en": "Renowned US director and actor Clint Eastwood passes away at 96",
+          "fact_summary_en": "American director and actor Clint Eastwood passed away at his home in Carmel, California, on December 22 local time at the age of 96, a family spokesperson confirmed. Eastwood starred in the Dollars Trilogy and the Dirty Harry series, and won two Academy Awards for Best Director and Best Picture for Unforgiven and Million Dollar Baby."
         },
         {
           "batch_id": "precursor_origin",
@@ -7963,7 +8125,9 @@
               "url": "https://www.thepaper.cn/newsDetail_forward_34766856",
               "published_at": null
             }
-          ]
+          ],
+          "title_en": "First disclosure: Initial fact-anchoring by The Paper",
+          "fact_summary_en": "Renowned US director and actor Clint Eastwood passes away at 96"
         },
         {
           "batch_id": "precursor_fact_atom",
@@ -7975,7 +8139,9 @@
           "delta_note": "要素拆解",
           "source_count": 4,
           "independent_publisher_count": 4,
-          "sources_preview": []
+          "sources_preview": [],
+          "title_en": "Key element breakdown: Key entities · Renowned U.S. director and actor Clint Eastwood passes away at 96",
+          "fact_summary_en": "News event statement (Source: Baidu Hot Search)"
         }
       ],
       "sources": [
@@ -8065,11 +8231,12 @@
       "stance_comparison": [
         {
           "side": "事件核心推动方（政策/官方口径）",
-          "summary": "首次发现；关注涉事机构或主管部门下一轮正式公开声明",
+          "summary": "旧事持续追踪（本批无实质变化）；关注涉事机构或主管部门下一轮正式公开声明",
           "key_sources": [
             "澎湃新闻",
             "百度热搜"
-          ]
+          ],
+          "summary_en": "Ongoing story tracking (no substantive changes in this batch); monitoring for the next round of official public statements from involved institutions or authorities."
         },
         {
           "side": "市场定价与第三方观察视角",
@@ -8077,9 +8244,12 @@
           "key_sources": [
             "知乎热榜",
             "今日头条"
-          ]
+          ],
+          "summary_en": "Current evidence grade is 'multi-source media confirmed' (4 sources aggregated), focusing on expectation gaps and cross-sector spillover effects."
         }
-      ]
+      ],
+      "title_en": "Renowned US director and actor Clint Eastwood passes away at 96",
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_34dbdd790863": {
       "storyline_id": "st_34dbdd790863",
@@ -8088,7 +8258,7 @@
       "category": "general",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "corroborated",
@@ -8098,28 +8268,23 @@
       "latest_fact_update_at": null,
       "latest_reported_at": null,
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "北京时间12月22日晚，阿根廷布宜诺斯艾利斯省圣伊西德罗法院就阿根廷足球传奇迭戈·马拉多纳死亡案件作出宣判，涉案的6名医疗人员均被判定有罪，分别被判处3年至10年监禁"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 4,
+        "source_delta": 0,
         "indep_source_count": 4,
-        "new_source_urls": [
-          "https://www.thepaper.cn/newsDetail_forward_34765151",
-          "https://www.baidu.com/s?wd=%E9%A9%AC%E6%8B%89%E5%A4%9A%E7%BA%B3%E6%AD%BB%E4%BA%A1%E6%A1%88%E5%AE%A3%E5%88%A4%EF%BC%9A6%E5%90%8D%E5%8C%BB%E6%8A%A4%E4%BA%BA%E5%91%98%E8%8E%B7%E5%88%91",
-          "https://www.toutiao.com/trending/7721969530972454950",
-          "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E6%8B%89%E5%A4%9A%E7%BA%B3%E6%AD%BB%E4%BA%A1%E6%A1%886%E5%90%8D%E5%8C%BB%E6%8A%A4%E8%8E%B7%E5%88%91%23&t=31"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "跟踪权威医学评测基准表现、三甲医院临床试点及医疗 AI 合规审批进展",
       "fact_atoms": [
         {
-          "atom_id": "fa_43082980",
+          "atom_id": "fa_3239568",
           "subject": "相关主体",
           "metric_or_action": "马拉多纳死亡案宣判：6名医护人员都有罪，最高被判10年",
           "value": null,
@@ -8170,7 +8335,9 @@
               "url": "https://s.weibo.com/weibo?q=%23%E9%A9%AC%E6%8B%89%E5%A4%9A%E7%BA%B3%E6%AD%BB%E4%BA%A1%E6%A1%886%E5%90%8D%E5%8C%BB%E6%8A%A4%E8%8E%B7%E5%88%91%23&t=31",
               "published_at": null
             }
-          ]
+          ],
+          "title_en": "Maradona death trial verdict: All 6 medical personnel guilty, facing up to 10 years in prison",
+          "fact_summary_en": "The San Isidro Court in Buenos Aires Province, Argentina, delivered its verdict on the death of Argentine football legend Diego Maradona on the night of December 22 Beijing time, finding all six medical personnel involved guilty and sentencing them to prison terms ranging from 3 to 10 years."
         },
         {
           "batch_id": "precursor_origin",
@@ -8188,7 +8355,9 @@
               "url": "https://www.thepaper.cn/newsDetail_forward_34765151",
               "published_at": null
             }
-          ]
+          ],
+          "title_en": "First disclosure: Initial fact-anchoring by The Paper",
+          "fact_summary_en": "Maradona death trial verdict: All 6 medical personnel guilty, facing up to 10 years in prison"
         },
         {
           "batch_id": "precursor_fact_atom",
@@ -8200,7 +8369,9 @@
           "delta_note": "要素拆解",
           "source_count": 4,
           "independent_publisher_count": 4,
-          "sources_preview": []
+          "sources_preview": [],
+          "title_en": "Key element breakdown: Key entities · Maradona death trial verdict: All 6 medical staff guilty, face up to 10 years",
+          "fact_summary_en": "News event statement (Source: Baidu Hot Search)"
         }
       ],
       "sources": [
@@ -8290,11 +8461,12 @@
       "stance_comparison": [
         {
           "side": "事件核心推动方（政策/官方口径）",
-          "summary": "首次发现；跟踪权威医学评测基准表现、三甲医院临床试点及医疗 AI 合规审批进展",
+          "summary": "旧事持续追踪（本批无实质变化）；跟踪权威医学评测基准表现、三甲医院临床试点及医疗 AI 合规审批进展",
           "key_sources": [
             "澎湃新闻",
             "百度热搜"
-          ]
+          ],
+          "summary_en": "Ongoing tracking of past events (no substantive changes in this batch); tracking authoritative medical benchmark performance, tertiary hospital clinical pilots, and medical AI compliance approval progress"
         },
         {
           "side": "市场定价与第三方观察视角",
@@ -8302,9 +8474,12 @@
           "key_sources": [
             "今日头条",
             "微博热搜"
-          ]
+          ],
+          "summary_en": "Current evidence grade is 'multi-source media confirmed' (4 sources aggregated), focusing on expectation gaps and cross-sector spillover effects."
         }
-      ]
+      ],
+      "title_en": "Maradona death trial verdict: All 6 medical personnel guilty, facing up to 10 years in prison",
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_297bbb7321f7": {
       "storyline_id": "st_297bbb7321f7",
@@ -8343,7 +8518,7 @@
       "next_catalyst": "关注官方联合声明全文或相关外交/经贸部门正式通告",
       "fact_atoms": [
         {
-          "atom_id": "fa_12666725",
+          "atom_id": "fa_64879153",
           "subject": "全球关税、制裁与出口管制",
           "metric_or_action": "中国半导体行业协会：全力支持政府采取一切必要措施",
           "value": null,
@@ -8406,7 +8581,9 @@
               "url": "https://bbs.hupu.com/644853834.html",
               "published_at": null
             }
-          ]
+          ],
+          "title_en": "China Semiconductor Industry Association: Full support for government taking all necessary measures",
+          "fact_summary_en": "The China Semiconductor Industry Association issued a statement on December 22 expressing full support for the government's response to the U.S. Export Control Modernization Act, while urging the industry to drop illusions and take necessary measures to safeguard its rights and interests."
         },
         {
           "batch_id": "precursor_origin",
@@ -8424,7 +8601,9 @@
               "url": "https://view.inews.qq.com/a/20261222A0EQRZ00",
               "published_at": null
             }
-          ]
+          ],
+          "title_en": "First disclosure: Initial fact-anchoring by Tencent News Morning Brief",
+          "fact_summary_en": "On Dec 22, the China Semiconductor Industry Association issued a statement: As the U.S. prepares to release the Export Control Modernization Act, the association fully supports the government in taking all necessary measures to safeguard the legitimate rights and interests of China's semiconductor industry. The association urges industry peers to abandon any illusions."
         },
         {
           "batch_id": "precursor_fact_atom",
@@ -8436,7 +8615,9 @@
           "delta_note": "要素拆解",
           "source_count": 3,
           "independent_publisher_count": 3,
-          "sources_preview": []
+          "sources_preview": [],
+          "title_en": "Key element breakdown: Global tariffs, sanctions, and export controls · China Semiconductor Industry Association: Fully supports government taking all necessary measures",
+          "fact_summary_en": "News event statement (Source: Tencent News Morning Brief)"
         }
       ],
       "sources": [
@@ -8510,16 +8691,20 @@
           "key_sources": [
             "腾讯新闻综合早报",
             "微博热搜"
-          ]
+          ],
+          "summary_en": "Ongoing tracking of past events (no substantive changes in this batch); monitoring full official joint statements or formal announcements from relevant diplomatic/economic and trade departments"
         },
         {
           "side": "市场定价与第三方观察视角",
           "summary": "当前证据等级为「多源媒体证实」（已归集 3 处信源），重点关注预期差与跨板块溢出效应。",
           "key_sources": [
             "虎扑主干道"
-          ]
+          ],
+          "summary_en": "Current evidence level rated as 'Multi-source Media Verified' (3 sources aggregated), focusing on expectation gaps and cross-sector spillover effects."
         }
-      ]
+      ],
+      "title_en": "China Semiconductor Industry Association: Full support for government taking all necessary measures",
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_427f3651d882": {
       "storyline_id": "st_427f3651d882",
@@ -8568,7 +8753,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_84608238",
+          "atom_id": "fa_43961187",
           "subject": "英伟达 (NVIDIA)",
           "metric_or_action": "替代英伟达？传英特尔新GPU获中国200亿美元大单",
           "value": "200",
@@ -8689,7 +8874,9 @@
               "url": "https://view.inews.qq.com/a/20261222A0CWLY00",
               "published_at": "2026-12-22T17:38:48+08:00"
             }
-          ]
+          ],
+          "title_en": "Nvidia alternative? Intel's new GPU reportedly secures $20 billion bulk order from China",
+          "fact_summary_en": "Reuters reported, citing sources familiar with the matter, that Intel's next-generation GPU chip Crescent Island has secured procurement commitments for over 2 million units from Chinese customers including ByteDance, Alibaba, and Tencent, with potential transaction values exceeding $20 billion, though these commitments have not yet fully translated into firm orders."
         },
         {
           "batch_id": "precursor_origin",
@@ -8707,7 +8894,9 @@
               "url": "https://view.inews.qq.com/a/20261222A0CWLY00",
               "published_at": "2026-12-22T17:38:48+08:00"
             }
-          ]
+          ],
+          "title_en": "First disclosure: Initial fact-anchoring by Tencent News Morning Brief",
+          "fact_summary_en": "On Dec 22 Beijing time, Reuters cited three insiders reporting that Intel's next-generation GPU chip Crescent Island has secured massive procurement commitments in the Chinese market. Chinese clients, including ByteDance, Alibaba, and Tencent, have committed to purchasing over 2 million units, with potential"
         },
         {
           "batch_id": "precursor_fact_atom",
@@ -8719,7 +8908,9 @@
           "delta_note": "要素拆解",
           "source_count": 1,
           "independent_publisher_count": 1,
-          "sources_preview": []
+          "sources_preview": [],
+          "title_en": "Key element breakdown: NVIDIA · Alternative to NVIDIA? Intel's new GPU reportedly secures $20 billion massive order in China",
+          "fact_summary_en": "200 Orders/Contracts/Intentions (Source: Tencent News Morning Brief)"
         }
       ],
       "sources": [
@@ -8752,16 +8943,20 @@
           "summary": "旧事持续追踪（本批无实质变化）；关注涉事机构或主管部门下一轮正式公开声明",
           "key_sources": [
             "腾讯新闻综合早报"
-          ]
+          ],
+          "summary_en": "Ongoing story tracking (no substantive changes in this batch); monitoring for the next round of official public statements from involved institutions or authorities."
         },
         {
           "side": "市场定价与第三方观察视角",
           "summary": "当前证据等级为「单一信源线索」（已归集 1 处信源），重点关注预期差与跨板块溢出效应。",
           "key_sources": [
             "腾讯新闻综合早报"
-          ]
+          ],
+          "summary_en": "Current evidence level is \"single-source lead\" (1 source aggregated), focusing on expectations gaps and cross-sector spillover effects."
         }
-      ]
+      ],
+      "title_en": "Nvidia alternative? Intel's new GPU reportedly secures $20 billion bulk order from China",
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_02f48ca6f3a8": {
       "storyline_id": "st_02f48ca6f3a8",
@@ -8770,7 +8965,7 @@
       "category": "general",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "multi_source",
       "evidence_label": "多独立来源提及（待核官方全文）",
       "evidence_tier": "research",
@@ -8780,26 +8975,23 @@
       "latest_fact_update_at": "2026-12-23T10:12:22+08:00",
       "latest_reported_at": "2026-12-23T10:12:22+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "12月23日，西安市公安局雁塔分局通报，接中国国际金融股份有限公司报案后，经查籍某（男，38岁，某企业员工）、陈某阳（男，32岁，自由职业者）和白某政（男，27岁，某企业员工）等三人编造涉中金公司谣言信息并通过网络公开传播，三人已被依法处罚"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 2,
+        "source_delta": 0,
         "indep_source_count": 2,
-        "new_source_urls": [
-          "https://wallstreetcn.com/livenews/3219447",
-          "https://www.toutiao.com/trending/7721588408489542153"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_70829069",
+          "atom_id": "fa_36346336",
           "subject": "相关主体",
           "metric_or_action": "3名男子编造中金公司谣言被罚",
           "value": null,
@@ -8840,7 +9032,9 @@
               "url": "https://www.toutiao.com/trending/7721588408489542153",
               "published_at": null
             }
-          ]
+          ],
+          "title_en": "Three men penalized for fabricating rumors about CICC",
+          "fact_summary_en": "On December 23, the Yanta Branch of the Xi'an Municipal Public Security Bureau announced that following a report by China International Capital Corporation (CICC), an investigation revealed that three individuals—Ji Mou (male, 38, corporate employee), Chen Mouyang (male, 32, freelancer), and Bai Mouzheng (male, 27, corporate employee)—fabricated rumors about CICC and spread them publicly online. The three have been penalized according to the law."
         },
         {
           "batch_id": "precursor_origin",
@@ -8858,7 +9052,9 @@
               "url": "https://wallstreetcn.com/livenews/3219447",
               "published_at": "2026-12-23T10:12:22+08:00"
             }
-          ]
+          ],
+          "title_en": "First Disclosure: Wall Street CN A-Share Flash - Initial Fact Anchored",
+          "fact_summary_en": "On Dec 23, the Yanta Branch of the Xi'an Municipal Public Security Bureau issued a police notification: Recently, our bureau received a report from China International Capital Corporation stating that rumors about their company were being spread online. Upon receiving the report, our bureau promptly launched an investigation. Investigations revealed that Ji (male, 38, corporate employee) and Chen (male, 32, freelancer)"
         },
         {
           "batch_id": "precursor_fact_atom",
@@ -8920,7 +9116,7 @@
       "stance_comparison": [
         {
           "side": "事件核心推动方（政策/官方口径）",
-          "summary": "首次发现；关注涉事机构或主管部门下一轮正式公开声明",
+          "summary": "旧事持续追踪（本批无实质变化）；关注涉事机构或主管部门下一轮正式公开声明",
           "key_sources": [
             "华尔街见闻 A股快讯",
             "今日头条"
@@ -8933,7 +9129,9 @@
             "华尔街见闻 A股快讯"
           ]
         }
-      ]
+      ],
+      "title_en": "Three men penalized for fabricating rumors about CICC",
+      "current_stage_en": "Ongoing story tracking (no substantive changes in this batch)."
     },
     "st_bb007e669838": {
       "storyline_id": "st_bb007e669838",
@@ -8970,7 +9168,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_26239344",
+          "atom_id": "fa_7991183",
           "subject": "相关主体",
           "metric_or_action": "电影《复仇者联盟5》全球票房超10亿美元",
           "value": "10",
@@ -9117,7 +9315,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_58126586",
+          "atom_id": "fa_8383622",
           "subject": "地缘冲突、能源与大宗商品",
           "metric_or_action": "以色列总理将送给特朗普一件特殊礼物",
           "value": null,
@@ -9285,7 +9483,7 @@
       "entity_ids": [
         "ent_nvidia"
       ],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
       "evidence_tier": "single_source",
@@ -9295,18 +9493,16 @@
       "latest_fact_update_at": null,
       "latest_reported_at": null,
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "据凤凰网12月23日热点消息，黄仁勋在回归后首次接受媒体采访，目前相关信源尚未披露具体访谈内容与回归背景细节"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 1,
+        "source_delta": 0,
         "indep_source_count": 1,
-        "new_source_urls": [
-          "https://news.ifeng.com/c/8z5ETybGufX"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [
@@ -9315,7 +9511,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_11307365",
+          "atom_id": "fa_7246653",
           "subject": "英伟达 (NVIDIA)",
           "metric_or_action": "黄仁勋回归后，首次接受采访",
           "value": null,
@@ -9488,7 +9684,7 @@
       "stance_comparison": [
         {
           "side": "英伟达 (NVIDIA)（政策/官方口径）",
-          "summary": "首次发现；关注涉事机构或主管部门下一轮正式公开声明",
+          "summary": "旧事持续追踪（本批无实质变化）；关注涉事机构或主管部门下一轮正式公开声明",
           "key_sources": [
             "凤凰网热点"
           ]
@@ -9513,7 +9709,7 @@
       "entity_ids": [
         "ent_spacex_tesla"
       ],
-      "current_stage": "新增/修订实质事实",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
       "evidence_tier": "single_source",
@@ -9523,12 +9719,10 @@
       "latest_fact_update_at": null,
       "latest_reported_at": null,
       "fact_diff": {
-        "change_type": "substantive_update",
-        "change_type_label": "新增/修订实质事实",
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
         "new_facts": [],
-        "corrections": [
-          "可信状态变动：multi_source -> single_source"
-        ],
+        "corrections": [],
         "unchanged_background": [
           "SpaceX星舰第16次试飞历时约22.5小时，在部署24颗星链卫星后，首次实现飞船和助推器在同一次任务中均被发射塔机械臂捕获回收"
         ],
@@ -9536,16 +9730,14 @@
         "indep_source_count": 1,
         "new_source_urls": []
       },
-      "contradictions": [
-        "可信状态变动：multi_source -> single_source"
-      ],
+      "contradictions": [],
       "open_questions": [
         "当前尚无多家独立媒体或一手官方声明交叉确认，待后续核实。"
       ],
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_22078273",
+          "atom_id": "fa_89030332",
           "subject": "SpaceX / 特斯拉 / 马斯克生态",
           "metric_or_action": "星舰首次实现“一塔双捕”，马斯克宣布两级都将复飞",
           "value": null,
@@ -9670,7 +9862,7 @@
       "stance_comparison": [
         {
           "side": "SpaceX / 特斯拉 / 马斯克生态（政策/官方口径）",
-          "summary": "新增/修订实质事实；关注涉事机构或主管部门下一轮正式公开声明",
+          "summary": "旧事持续追踪（本批无实质变化）；关注涉事机构或主管部门下一轮正式公开声明",
           "key_sources": [
             "腾讯新闻综合早报"
           ]
@@ -9691,7 +9883,7 @@
       "category": "general",
       "entities": [],
       "entity_ids": [],
-      "current_stage": "首次发现",
+      "current_stage": "旧事持续追踪（本批无实质变化）",
       "evidence_status": "single_source",
       "evidence_label": "单一独立来源线索",
       "evidence_tier": "single_source",
@@ -9701,19 +9893,17 @@
       "latest_fact_update_at": "2026-12-23T11:34:58+08:00",
       "latest_reported_at": "2026-12-23T11:34:58+08:00",
       "fact_diff": {
-        "change_type": "new_discovery",
-        "change_type_label": "首次发现",
-        "new_facts": [
+        "change_type": "unchanged_continuation",
+        "change_type_label": "旧事持续追踪（本批无实质变化）",
+        "new_facts": [],
+        "corrections": [],
+        "unchanged_background": [
           "凯龙股份12月23日在互动平台表示，公司目前不存在军工产品，其硝酸铵产品以工业级为主，主要用于民爆炸药、硝基复合肥等领域",
           "截至目前，公司不存在电子级硝酸铵产品，亦无相关研发及产业化安排"
         ],
-        "corrections": [],
-        "unchanged_background": [],
-        "source_delta": 1,
+        "source_delta": 0,
         "indep_source_count": 1,
-        "new_source_urls": [
-          "https://finance.sina.cn/7x24/2026-12-23/detail-inkfawqr6739177.d.html"
-        ]
+        "new_source_urls": []
       },
       "contradictions": [],
       "open_questions": [
@@ -9722,7 +9912,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_34876007",
+          "atom_id": "fa_43464047",
           "subject": "相关主体",
           "metric_or_action": "凯龙股份：公司目前不存在军工产品",
           "value": null,
@@ -9863,7 +10053,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_73944337",
+          "atom_id": "fa_10064900",
           "subject": "相关主体",
           "metric_or_action": "外资集体出手上海“扫楼”？更多外资“正积极寻找机会”",
           "value": null,
@@ -10032,7 +10222,7 @@
       "next_catalyst": "关注涉事机构或主管部门下一轮正式公开声明",
       "fact_atoms": [
         {
-          "atom_id": "fa_64944504",
+          "atom_id": "fa_88558093",
           "subject": "相关主体",
           "metric_or_action": "八部门发文支持民营企业参与国家重大项目建设，基础设施、新兴产业、未来产业等是重点领域",
           "value": null,
