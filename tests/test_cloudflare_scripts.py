@@ -906,6 +906,46 @@ console.log("CRON_WORKER_JS_TEST_OK");
             self.assertNotIn("跑分曝光", all_zh)
             self.assertNotIn("全力支持", all_zh)
 
+            # LLM curation path exercises GeminiCallResult.error_message cleanly without AttributeError
+            from unittest.mock import patch
+            from pipeline.gemini_pool import GeminiCallResult
+            fake_res = GeminiCallResult(
+                ok=True,
+                model_used="gemini-4-helium",
+                data={
+                    "items": [
+                        {
+                            "primary_id": spx[0]["id"],
+                            "merged_ids": [],
+                            "entity": "SpaceX",
+                            "region": "global",
+                            "highlight_token": "Starship",
+                            "domain": "aerospace",
+                            "importance": "milestone",
+                            "headline_zh": "SpaceX「Starship」首次实现一塔双捕",
+                            "headline_en": "SpaceX Starship completes first tower double catch",
+                            "detail_zh": "助推器与飞船先后被发射塔机械臂接住回收。",
+                            "detail_en": "Both booster and ship were caught by the launch tower arms.",
+                            "breakthrough_zh": "轨道级火箭首次实现两级完整回收。",
+                            "breakthrough_en": "First full recovery of an orbital-class rocket stack.",
+                        }
+                    ]
+                },
+            )
+            with patch.object(tech_daily_builder, "collect_api_key_slots", return_value=[object()]), patch.object(
+                tech_daily_builder, "call_gemini_json", return_value=fake_res
+            ):
+                doc_llm = tech_daily_builder.build_tech_daily_artifact(
+                    batch_id="batch-v331",
+                    generated_at_iso="2026-12-23T11:45:00+08:00",
+                    cat_docs=cat_docs,
+                    ai_progress_doc={"timeline": []},
+                    live_wire_doc={"items": []},
+                    base_dir=root,
+                )
+            self.assertEqual(doc_llm["generation_mode"], "llm_curated")
+            self.assertEqual(doc_llm["model_used"], "gemini-4-helium")
+
 
 if __name__ == "__main__":
     unittest.main()

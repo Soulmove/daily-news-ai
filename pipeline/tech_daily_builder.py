@@ -564,7 +564,7 @@ def _curate_with_llm(
         item_list = res.data.get("items") if (res.ok and isinstance(res.data, dict) and isinstance(res.data.get("items"), list)) else None
         print(
             f"[tech_daily] chunk {c_idx + 1}/{total_chunks} ok={res.ok} model={res.model_used} "
-            f"items={len(item_list) if item_list is not None else 0} err={res.error or 'none'}",
+            f"items={len(item_list) if item_list is not None else 0} err={res.error_message or 'none'}",
             flush=True,
         )
         used_ids: Set[str] = set()
