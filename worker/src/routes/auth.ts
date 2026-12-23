@@ -149,6 +149,7 @@ authRoutes.post('/register', async (c) => {
     code?: string
     invite_code?: string
     inviteCode?: string
+    preferred_lang?: string
   }
 
   const uname = (body.username || '').trim()
@@ -246,6 +247,7 @@ authRoutes.post('/register', async (c) => {
     }
   }
 
+  const preferredLang = body.preferred_lang === 'en' ? 'en' : 'zh'
   const user = await createUser(c.env, {
     username: uname,
     password: pw,
@@ -253,6 +255,7 @@ authRoutes.post('/register', async (c) => {
     email,
     phone,
     role: 'user',
+    preferredLang,
     ip,
   })
 
@@ -437,10 +440,22 @@ authRoutes.get('/me', requireUser, async (c) => {
 
 authRoutes.patch('/preferences', requireUser, async (c) => {
   const user = c.get('user')!
-  const body = (await c.req.json().catch(() => ({}))) as { email_digest_enabled?: boolean }
+  const body = (await c.req.json().catch(() => ({}))) as {
+    email_digest_enabled?: boolean
+    preferred_lang?: string
+  }
+  const hasDigest = typeof body.email_digest_enabled === 'boolean'
+  const hasLang = body.preferred_lang !== undefined
+  if (hasLang && body.preferred_lang !== 'zh' && body.preferred_lang !== 'en') {
+    return c.json({ detail: '无效的语言选项' }, 400)
+  }
+  if (!hasDigest && !hasLang) {
+    return c.json({ detail: '未提供可更新的偏好项' }, 400)
+  }
   const updated = await updateUserPreferences(c.env.DB, {
     userId: user.id,
-    emailDigestEnabled: Boolean(body.email_digest_enabled),
+    emailDigestEnabled: hasDigest ? body.email_digest_enabled : undefined,
+    preferredLang: hasLang ? (body.preferred_lang as 'zh' | 'en') : undefined,
     ip: c.get('clientIp'),
   })
   return c.json({ ok: true, user: toPublicUser(updated) })

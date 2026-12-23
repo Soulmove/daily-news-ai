@@ -1553,3 +1553,49 @@ def enrich_en_tech_tools(tools: List[Dict[str, Any]], *, base_dir: Path | str = 
             cleaned = sanitize_en_output(translated[pos])
             if cleaned and len(_CJK_RE.findall(cleaned)) < 2:
                 obj[dst_k] = cleaned
+
+
+def enrich_en_live_wire(doc: Dict[str, Any], *, base_dir: Path | str = ".") -> None:
+    """Backup translator populating `title_en` on data/live_wire.json items missing clean English."""
+    if not isinstance(doc, dict):
+        return
+    items = doc.get("items")
+    if not isinstance(items, list) or not items:
+        return
+    from pipeline.gemini_pool import count_healthy_keys
+
+    if (
+        os.environ.get("ENABLE_LLM_BILINGUAL", "1").strip() != "1"
+        or not _has_llm_translation_key()
+        or count_healthy_keys(base_dir=base_dir) < 1
+    ):
+        return
+
+    refs: List[Tuple[Dict[str, Any], str]] = []
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        raw = str(it.get("title") or "").strip()
+        cur_en = str(it.get("title_en") or "").strip()
+        if raw and _has_cjk_text(raw) and (not cur_en or _has_cjk_text(cur_en)):
+            refs.append((it, raw[:220]))
+
+    if not refs:
+        return
+    cap = refs[:80]
+    translated, _, _ = _translate_texts_with_pipeline(
+        [txt for _, txt in cap],
+        "en",
+        max_retries=1,
+        backoff_base=0.3,
+        chunk_size=28,
+        base_dir=base_dir,
+    )
+    if not translated:
+        return
+    for pos, (obj, _orig) in enumerate(cap):
+        if pos < len(translated) and translated[pos]:
+            cleaned = sanitize_en_output(translated[pos])
+            if cleaned and len(_CJK_RE.findall(cleaned)) < 2:
+                obj["title_en"] = cleaned
+

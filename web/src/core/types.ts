@@ -1382,6 +1382,7 @@ export interface TechDailyItem {
   id: string
   occurred_at: string
   entity: string
+  region?: 'china' | 'global' | string
   highlight_token?: string
   domain: TechDailyDomain | string
   importance: 'milestone' | 'notable' | string

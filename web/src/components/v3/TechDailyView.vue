@@ -15,8 +15,8 @@ import { appLang, pickBiText, t } from '../../core/i18n'
 import { normalizeExternalUrl } from '../../core/legacyAdapter'
 import {
   detectedVisitorCountry,
+  explicitTechTz,
   formatInTechTz,
-  hasExplicitUserTechTz,
   setTechPulseTz,
   techPulseTz,
   type TechPulseTz,
@@ -35,9 +35,11 @@ const emit = defineEmits<{
 }>()
 
 type WindowPreset = '24h' | 'today' | 'yesterday' | '3d' | '7d'
+type RegionPreset = 'all' | 'china' | 'global'
 type DomainPreset = 'all' | 'ai_model' | 'agent_oss' | 'aerospace_robotics' | 'chips_hw'
 
 const windowPreset = ref<WindowPreset>('24h')
+const regionPreset = ref<RegionPreset>('all')
 const domainPreset = ref<DomainPreset>('all')
 const chronologicalAsc = ref(false)
 const hoveredId = ref<string | null>(null)
@@ -53,7 +55,22 @@ onUnmounted(() => {
 })
 
 const effectiveNowMs = computed(() => props.nowMs ?? Date.now())
-const isAutoTz = computed(() => !hasExplicitUserTechTz() && Boolean(detectedVisitorCountry.value))
+const isAutoTz = computed(() => !explicitTechTz.value && Boolean(detectedVisitorCountry.value))
+
+const CHINA_ENTITY_SET = new Set([
+  'DeepSeek', 'Qwen', 'Zhipu', 'Kimi', 'MiniMax', 'ByteDance', 'Tencent',
+  'Baidu', 'Huawei', 'Unitree', 'Xiaomi', 'DJI', 'SenseTime', 'Cambricon',
+  'SMIC', 'LandSpace', 'Alibaba', 'Ant', 'StepFun', '01.AI',
+])
+const CHINA_TEXT_RE = /中国|国产|华为|昇腾|阿里|通义|千问|字节|豆包|腾讯|混元|百度|文心|智谱|月之暗面|宇树|智元|小米|大疆|寒武纪|中芯|蓝箭|逆矩阵|蚂蚁|中科院|清华|北大|深度求索/i
+
+function resolveItemRegion(item: TechDailyItem): 'china' | 'global' {
+  if (item.region === 'china') return 'china'
+  if (item.region === 'global') return 'global'
+  if (CHINA_ENTITY_SET.has(item.entity)) return 'china'
+  if (CHINA_TEXT_RE.test(`${item.headline_zh} ${item.detail_zh}`)) return 'china'
+  return 'global'
+}
 
 function onSelectTz(tz: TechPulseTz) {
   setTechPulseTz(tz)
@@ -79,30 +96,45 @@ function matchesDomain(item: TechDailyItem, filter: DomainPreset): boolean {
   return item.domain === filter
 }
 
-const filteredItems = computed<TechDailyItem[]>(() => {
-  const list = props.doc?.items || []
+function matchesWindowAndSearch(it: TechDailyItem): boolean {
+  if (!matchesDomain(it, domainPreset.value)) return false
   const nowMs = effectiveNowMs.value
   const q = (props.searchQuery || '').trim().toLowerCase()
+  const tm = Date.parse(it.occurred_at)
+  const meta = getTimeMeta(it.occurred_at)
+  if (windowPreset.value === '24h') {
+    if (!Number.isNaN(tm) && nowMs - tm > 28 * 3600_000) return false
+  } else if (windowPreset.value === 'today') {
+    if (meta.dateKey !== todayKeyInTz.value) return false
+  } else if (windowPreset.value === 'yesterday') {
+    if (meta.dateKey !== yesterdayKeyInTz.value) return false
+  } else if (windowPreset.value === '3d') {
+    if (!Number.isNaN(tm) && nowMs - tm > 3.5 * 86_400_000) return false
+  } else if (windowPreset.value === '7d') {
+    if (!Number.isNaN(tm) && nowMs - tm > 7.5 * 86_400_000) return false
+  }
+  if (q) {
+    const hay = `${it.headline_zh} ${it.headline_en || ''} ${it.entity} ${it.highlight_token || ''} ${it.detail_zh} ${it.detail_en || ''}`.toLowerCase()
+    if (!hay.includes(q)) return false
+  }
+  return true
+}
 
-  const out = list.filter((it) => {
-    if (!matchesDomain(it, domainPreset.value)) return false
-    const tm = Date.parse(it.occurred_at)
-    const meta = getTimeMeta(it.occurred_at)
-    if (windowPreset.value === '24h') {
-      if (!Number.isNaN(tm) && nowMs - tm > 28 * 3600_000) return false
-    } else if (windowPreset.value === 'today') {
-      if (meta.dateKey !== todayKeyInTz.value) return false
-    } else if (windowPreset.value === 'yesterday') {
-      if (meta.dateKey !== yesterdayKeyInTz.value) return false
-    } else if (windowPreset.value === '3d') {
-      if (!Number.isNaN(tm) && nowMs - tm > 3.5 * 86_400_000) return false
-    } else if (windowPreset.value === '7d') {
-      if (!Number.isNaN(tm) && nowMs - tm > 7.5 * 86_400_000) return false
-    }
-    if (q) {
-      const hay = `${it.headline_zh} ${it.headline_en || ''} ${it.entity} ${it.highlight_token || ''} ${it.detail_zh} ${it.detail_en || ''}`.toLowerCase()
-      if (!hay.includes(q)) return false
-    }
+const windowScopedItems = computed<TechDailyItem[]>(() => (props.doc?.items || []).filter(matchesWindowAndSearch))
+
+const regionCounts = computed(() => {
+  let china = 0
+  let global = 0
+  for (const it of windowScopedItems.value) {
+    if (resolveItemRegion(it) === 'china') china += 1
+    else global += 1
+  }
+  return { all: china + global, china, global }
+})
+
+const filteredItems = computed<TechDailyItem[]>(() => {
+  const out = windowScopedItems.value.filter((it) => {
+    if (regionPreset.value !== 'all' && resolveItemRegion(it) !== regionPreset.value) return false
     return true
   })
 
@@ -112,14 +144,16 @@ const filteredItems = computed<TechDailyItem[]>(() => {
   })
 })
 
-// Fallback: if 24h has fewer than 3 items, show the latest 12 items when user hasn't clicked a strict day preset
+// Fallback: if 24h has zero items, show the latest matching-region items when user hasn't clicked a strict day preset
 const displayedItems = computed<TechDailyItem[]>(() => {
   if (filteredItems.value.length > 0) return filteredItems.value
   if (windowPreset.value === '24h' && !props.searchQuery?.trim() && domainPreset.value === 'all') {
-    const all = [...(props.doc?.items || [])].sort((a, b) => {
-      const cmp = String(b.occurred_at || '').localeCompare(String(a.occurred_at || ''))
-      return chronologicalAsc.value ? -cmp : cmp
-    })
+    const all = [...(props.doc?.items || [])]
+      .filter((it) => regionPreset.value === 'all' || resolveItemRegion(it) === regionPreset.value)
+      .sort((a, b) => {
+        const cmp = String(b.occurred_at || '').localeCompare(String(a.occurred_at || ''))
+        return chronologicalAsc.value ? -cmp : cmp
+      })
     return all.slice(0, 16)
   }
   return []
@@ -166,9 +200,11 @@ const summaryHeadline = computed(() => {
     '7d': { zh: '近 7 天', en: 'Past 7 Days' },
   }
   const w = winMap[windowPreset.value]
+  const regZh = regionPreset.value === 'china' ? '中国' : regionPreset.value === 'global' ? '国外' : ''
+  const regEn = regionPreset.value === 'china' ? 'China ' : regionPreset.value === 'global' ? 'Global ' : ''
   return appLang.value === 'en'
-    ? `${tzNameEn} · ${w.en}: ${n} tech breakthrough${n === 1 ? '' : 's'}`
-    : `${tzNameZh}${w.zh}，科技圈发生了 ${n} 件核心突破：`
+    ? `${tzNameEn} · ${w.en}: ${n} ${regEn}tech breakthrough${n === 1 ? '' : 's'}`
+    : `${tzNameZh}${w.zh}，${regZh}科技圈发生了 ${n} 件核心突破：`
 })
 
 function domainLabel(dom: string): { label: string; cls: string } {
@@ -353,6 +389,32 @@ async function copySummary() {
       <!-- Filters Bar -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/[0.06] dark:border-white/[0.08]">
         <div class="flex flex-wrap items-center gap-1.5">
+          <!-- Region Toggle: All / China / Global -->
+          <div
+            class="ios-segmented inline-flex items-center"
+            role="group"
+            :aria-label="t('地区筛选', 'Region Filter')"
+            data-testid="tech-daily-region-filter"
+          >
+            <button
+              v-for="reg in ([
+                { id: 'all', label: t('全看', 'All'), count: regionCounts.all },
+                { id: 'china', label: t('中国', 'China'), count: regionCounts.china },
+                { id: 'global', label: t('国外', 'Global'), count: regionCounts.global },
+              ] as const)"
+              :key="reg.id"
+              type="button"
+              @click="regionPreset = reg.id"
+              class="ios-segmented-btn min-h-[28px] px-2.5 text-[11px] font-semibold whitespace-nowrap inline-flex items-center gap-1"
+              :class="regionPreset === reg.id ? 'ios-segmented-btn-active' : 'text-zinc-600 dark:text-zinc-400'"
+            >
+              <span>{{ reg.label }}</span>
+              <span class="font-mono text-[10px] opacity-70 tabular-nums">{{ reg.count }}</span>
+            </button>
+          </div>
+
+          <span class="hidden sm:inline-block w-px h-4 bg-black/[0.08] dark:bg-white/[0.1] mx-0.5" />
+
           <button
             v-for="w in ([
               { id: '24h', label: t('近 24h', '24h') },
@@ -489,6 +551,16 @@ async function copySummary() {
 
               <!-- Compact Metadata Pills -->
               <div class="hidden sm:flex items-center gap-1.5 shrink-0 text-[10.5px]">
+                <span
+                  class="px-1.5 py-0.5 rounded-md font-semibold whitespace-nowrap"
+                  :class="
+                    resolveItemRegion(item) === 'china'
+                      ? 'bg-rose-500/12 text-rose-700 dark:text-rose-300'
+                      : 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300'
+                  "
+                >
+                  {{ resolveItemRegion(item) === 'china' ? t('中国', 'CN') : t('海外', 'Global') }}
+                </span>
                 <span
                   v-if="item.entity && item.entity !== 'Tech'"
                   class="px-1.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-semibold whitespace-nowrap"

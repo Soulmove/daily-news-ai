@@ -2909,4 +2909,54 @@ describe('dataBase & fetcher weak-network fallback and audit fixes', () => {
       setAppLang('zh')
     }
   })
+
+  it('v3.3.0: enforces account-locked language over IP region, updates lock on manual switch, reverts on logout, and tracks explicitTechTz', async () => {
+    const timeMod = await import('../../web/src/core/time')
+    const i18nMod = await import('../../web/src/core/i18n')
+    const prevWin = (globalThis as Record<string, unknown>).window
+    const mem = new Map<string, string>()
+    const mockStorage = {
+      getItem: (k: string) => mem.get(k) ?? null,
+      setItem: (k: string, v: string) => { mem.set(k, v) },
+      removeItem: (k: string) => { mem.delete(k) },
+    }
+    const events: string[] = []
+    try {
+      ;(globalThis as Record<string, unknown>).window = {
+        location: { search: '' },
+        localStorage: mockStorage,
+        navigator: { language: 'en-US' },
+      }
+      i18nMod.registerManualLangChangeListener((lang) => events.push(lang))
+
+      // IP suggests EN for guest
+      i18nMod.applyAutoDetectedLang('en')
+      expect(appLang.value).toBe('en')
+
+      // Sign into Chinese account from US IP -> locked strictly to ZH
+      i18nMod.setAccountLockedLang('zh')
+      expect(appLang.value).toBe('zh')
+      i18nMod.applyAutoDetectedLang('en')
+      expect(appLang.value).toBe('zh')
+
+      // Manual toggle updates account lock & fires listener
+      i18nMod.setAppLang('en')
+      expect(i18nMod.accountLockedLang.value).toBe('en')
+      expect(events).toEqual(['en'])
+
+      // Logout clears account lock & reverts to IP suggestion ('en' in this mock)
+      i18nMod.setAccountLockedLang(null)
+      expect(i18nMod.accountLockedLang.value).toBeNull()
+      expect(appLang.value).toBe('en')
+
+      // Explicit tech timezone reactivity
+      timeMod.setTechPulseTz('America/Los_Angeles')
+      expect(timeMod.explicitTechTz.value).toBe(true)
+    } finally {
+      i18nMod.registerManualLangChangeListener(null)
+      i18nMod.setAccountLockedLang(null)
+      ;(globalThis as Record<string, unknown>).window = prevWin
+      setAppLang('zh')
+    }
+  })
 })

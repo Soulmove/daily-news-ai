@@ -22,7 +22,7 @@ import {
   type SiteAccessMode,
 } from '../core/auth'
 import { useDialogBehavior } from '../core/dialog'
-import { t } from '../core/i18n'
+import { appLang, setAccountLockedLang, t, type AppLang } from '../core/i18n'
 import type { MorningBriefSummary } from '../core/v3Logic'
 
 const props = withDefaults(
@@ -358,6 +358,7 @@ async function submitAuth() {
         email: isEmail ? c : '',
         phone: c && !isEmail ? c : '',
         invite_code: inviteCode.value.trim(),
+        preferred_lang: appLang.value,
       })
       emit('authenticated', sess)
       emit('close')
@@ -428,6 +429,27 @@ async function submitChangePassword() {
 }
 
 const digestBusy = ref(false)
+const langBusy = ref(false)
+async function selectAccountLang(nextLang: AppLang) {
+  if (!props.session || langBusy.value) return
+  if (props.session.user.preferred_lang === nextLang && appLang.value === nextLang) return
+  langBusy.value = true
+  errorMsg.value = ''
+  okMsg.value = ''
+  try {
+    setAccountLockedLang(nextLang)
+    const res = await apiUpdatePreferences(props.session.token, { preferred_lang: nextLang })
+    emit('authenticated', { token: props.session.token, user: res.user })
+    okMsg.value = nextLang === 'en'
+      ? 'Account language locked to English (ignores IP region).'
+      : '已将账号默认语言锁定为中文（跨地区 IP 不会自动切换）。'
+  } catch (err) {
+    errorMsg.value = err instanceof Error ? err.message : t('更新语言偏好失败', 'Failed to update language preference')
+  } finally {
+    langBusy.value = false
+  }
+}
+
 async function toggleEmailDigest() {
   if (!props.session || digestBusy.value) return
   const nextVal = !(props.session.user.email_digest_enabled ?? true)
@@ -551,6 +573,47 @@ async function toggleEmailDigest() {
             <div class="flex items-center justify-between">
               <span class="inline-flex items-center gap-1 text-slate-500"><Mail class="w-3.5 h-3.5" /> {{ t('绑定邮箱：', 'Email: ') }}</span>
               <span class="font-mono">{{ session.user.email || t('未绑定', 'Unbound') }}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div class="min-w-0">
+                <div class="text-slate-600 dark:text-slate-300">{{ t('账号默认语言', 'Account Language') }}</div>
+                <div class="text-[10.5px] text-slate-400">
+                  {{ t('已锁定到账号，跨地区 IP 登录不会自动切换', 'Locked to account — ignores IP region on sign-in') }}
+                </div>
+              </div>
+              <div
+                class="inline-flex rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5 shrink-0"
+                role="group"
+                :aria-label="t('账号默认语言', 'Account Language')"
+                data-testid="account-lang-lock-toggle"
+              >
+                <button
+                  type="button"
+                  :disabled="langBusy"
+                  @click="selectAccountLang('zh')"
+                  class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-colors disabled:opacity-50"
+                  :class="
+                    (session.user.preferred_lang || appLang) === 'zh'
+                      ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs'
+                      : 'text-slate-500 dark:text-slate-400'
+                  "
+                >
+                  中文
+                </button>
+                <button
+                  type="button"
+                  :disabled="langBusy"
+                  @click="selectAccountLang('en')"
+                  class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-colors disabled:opacity-50"
+                  :class="
+                    (session.user.preferred_lang || appLang) === 'en'
+                      ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs'
+                      : 'text-slate-500 dark:text-slate-400'
+                  "
+                >
+                  English
+                </button>
+              </div>
             </div>
             <div class="flex items-center justify-between gap-2 pt-1">
               <span class="text-slate-600 dark:text-slate-300">

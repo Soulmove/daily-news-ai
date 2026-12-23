@@ -192,7 +192,8 @@ function createTestEnv(overrides: Partial<Env> = {}): { env: Env; r2: MockR2Buck
   const schemaPath4 = resolve(__dirname, '../migrations/0004_presence_and_traffic.sql')
   const schemaPath5 = resolve(__dirname, '../migrations/0005_ai_usage_telemetry.sql')
   const schemaPath6 = resolve(__dirname, '../migrations/0006_drop_redundant_indexes.sql')
-  const schemaSql = `${readFileSync(schemaPath1, 'utf-8')}\n${readFileSync(schemaPath2, 'utf-8')}\n${readFileSync(schemaPath3, 'utf-8')}\n${readFileSync(schemaPath4, 'utf-8')}\n${readFileSync(schemaPath5, 'utf-8')}\n${readFileSync(schemaPath6, 'utf-8')}`
+  const schemaPath7 = resolve(__dirname, '../migrations/0007_user_preferred_lang.sql')
+  const schemaSql = `${readFileSync(schemaPath1, 'utf-8')}\n${readFileSync(schemaPath2, 'utf-8')}\n${readFileSync(schemaPath3, 'utf-8')}\n${readFileSync(schemaPath4, 'utf-8')}\n${readFileSync(schemaPath5, 'utf-8')}\n${readFileSync(schemaPath6, 'utf-8')}\n${readFileSync(schemaPath7, 'utf-8')}`
   const db = new MockD1Database(schemaSql)
   const r2 = new MockR2Bucket()
   const env: Env = {
@@ -3273,5 +3274,102 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     expect(firstPred.win_rule_en).toBeTruthy()
     expect(firstPred.lose_rule_en).toBeTruthy()
     expect(firstPred.latest_progress_en).toBeTruthy()
+  })
+
+  it('v3.3.0: persists account-locked preferred_lang without clobbering email_digest_enabled and self-heals untranslated wire edge snapshots', async () => {
+    const { env, r2 } = createTestEnv({ SITE_ACCESS_MODE: 'public', GEMINI_API_KEY: 'test-key-v330' })
+    const app = createWorkerApp()
+
+    const loginRes = await app.request(
+      'https://mirrorinfo.xyz/api/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'admin', password: 'AdminPass123!' }),
+      },
+      env,
+    )
+    const { token } = (await loginRes.json()) as { token: string }
+
+    // Turn off email digest first
+    const digestRes = await app.request(
+      'https://mirrorinfo.xyz/api/auth/preferences',
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ email_digest_enabled: false }),
+      },
+      env,
+    )
+    expect(digestRes.status).toBe(200)
+    expect(((await digestRes.json()) as { user: { email_digest_enabled: boolean } }).user.email_digest_enabled).toBe(false)
+
+    // Update preferred_lang only -> must NOT clobber email_digest_enabled
+    const langRes = await app.request(
+      'https://mirrorinfo.xyz/api/auth/preferences',
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ preferred_lang: 'zh' }),
+      },
+      env,
+    )
+    expect(langRes.status).toBe(200)
+    const langBody = (await langRes.json()) as { user: { preferred_lang: string; email_digest_enabled: boolean } }
+    expect(langBody.user.preferred_lang).toBe('zh')
+    expect(langBody.user.email_digest_enabled).toBe(false)
+
+    // Invalid preferred_lang rejected with 400
+    const badRes = await app.request(
+      'https://mirrorinfo.xyz/api/auth/preferences',
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ preferred_lang: 'fr' }),
+      },
+      env,
+    )
+    expect(badRes.status).toBe(400)
+
+    // /api/auth/me returns preferred_lang
+    const meRes = await app.request('https://mirrorinfo.xyz/api/auth/me', { headers: { Authorization: `Bearer ${token}` } }, env)
+    expect(((await meRes.json()) as { user: { preferred_lang: string } }).user.preferred_lang).toBe('zh')
+
+    // Self-heal untranslated R2 wire edge snapshot during runWireCron even with 0 new items
+    const nowIso = new Date().toISOString()
+    await env.DB.prepare(
+      `INSERT INTO live_wire_items (id, dedup_key, source_id, source_name, category, title, excerpt, url, published_at, fetched_at, importance, severity_tier)
+       VALUES ('w_heal_1', 'dk_heal_1', 'cls-telegraph', '财联社', 'finance', '央行宣布开展公开市场逆回购操作', '', 'https://cls.cn/heal1', ?1, ?1, 'high', 'S')`,
+    )
+      .bind(nowIso)
+      .run()
+    await r2.put(
+      WIRE_R2_EDGE_KEY,
+      JSON.stringify({
+        status: 'ok',
+        items: [{ id: 'w_heal_1', title: '央行宣布开展公开市场逆回购操作', importance: 'high' }],
+      }),
+    )
+
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const urlStr = String(input)
+      if (urlStr.includes('generativelanguage.googleapis.com')) {
+        return new Response(
+          JSON.stringify({
+            candidates: [{ content: { parts: [{ text: JSON.stringify(['PBOC launches open market reverse repo']) }] } }],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        )
+      }
+      return new Response(JSON.stringify({ data: { items: [] } }), { status: 200, headers: { 'Content-Type': 'application/json' } })
+    })
+    try {
+      await runWireCron(env)
+      const healedObj = await r2.get(WIRE_R2_EDGE_KEY)
+      const healed = (await healedObj?.json()) as { items: Array<{ title_en?: string }> }
+      expect(healed.items[0]?.title_en).toBe('PBOC launches open market reverse repo')
+    } finally {
+      fetchSpy.mockRestore()
+    }
   })
 })

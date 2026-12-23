@@ -8,6 +8,25 @@ import { ref } from 'vue'
 export type AppLang = 'zh' | 'en'
 
 const LANG_KEY = 'mirrorbrief_lang_v1'
+const AUTH_SESSION_KEY = 'insight_auth_session_v1'
+
+export const accountLockedLang = ref<AppLang | null>(null)
+const lastIpSuggestedLang = ref<AppLang | null>(null)
+let userLangChangeListener: ((lang: AppLang) => void) | null = null
+
+export function registerManualLangChangeListener(cb: ((lang: AppLang) => void) | null): void {
+  userLangChangeListener = cb
+}
+
+function hasStoredAuthSession(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    const raw = window.localStorage.getItem(AUTH_SESSION_KEY)
+    return Boolean(raw && raw.includes('"token"'))
+  } catch {
+    return false
+  }
+}
 
 export const I18N_DICTIONARY = {
   brand: {
@@ -121,14 +140,48 @@ function readInitialLang(): AppLang {
 
 export function applyAutoDetectedLang(suggested: string | null | undefined): void {
   if (suggested !== 'zh' && suggested !== 'en') return
+  lastIpSuggestedLang.value = suggested
+  if (accountLockedLang.value !== null) return
+  if (hasStoredAuthSession()) return
   if (hasExplicitUserLang()) return
   appLang.value = suggested
   syncHtmlLangAttr()
 }
 
+export function setAccountLockedLang(lang: AppLang | null): void {
+  if (lang === 'zh' || lang === 'en') {
+    accountLockedLang.value = lang
+    appLang.value = lang
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(LANG_KEY, lang)
+      } catch {
+        // ignore
+      }
+    }
+    syncHtmlLangAttr()
+    return
+  }
+  accountLockedLang.value = null
+  let hasUrlLang = false
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.removeItem(LANG_KEY)
+      const q = new URLSearchParams(window.location?.search || '').get('lang')
+      hasUrlLang = q === 'zh' || q === 'en'
+    } catch {
+      // ignore
+    }
+  }
+  if (!hasUrlLang && lastIpSuggestedLang.value) {
+    appLang.value = lastIpSuggestedLang.value
+    syncHtmlLangAttr()
+  }
+}
+
 export const appLang = ref<AppLang>(readInitialLang())
 
-export function setAppLang(next: AppLang): void {
+export function setAppLang(next: AppLang, opts?: { notifyAccount?: boolean }): void {
   appLang.value = next
   if (typeof window !== 'undefined') {
     try {
@@ -138,6 +191,12 @@ export function setAppLang(next: AppLang): void {
     }
   }
   syncHtmlLangAttr()
+  if (opts?.notifyAccount !== false) {
+    if (accountLockedLang.value !== null) {
+      accountLockedLang.value = next
+    }
+    userLangChangeListener?.(next)
+  }
 }
 
 export function syncHtmlLangAttr(): void {

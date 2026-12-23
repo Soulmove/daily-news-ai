@@ -72,61 +72,67 @@ export async function enrichWireItemsWithEnglish(
   const apiKey = allowLlm ? String(env.GEMINI_API_KEY || '').trim() : ''
   if (!apiKey || uncached.length === 0) return
 
-  // Prioritize breaking/high-importance wire items first, max 16 per cron tick
+  // Prioritize breaking/high-importance wire items first, max 40 per tick in 20-item chunks
   uncached.sort((a, b) => (a.importance === 'high' ? 0 : 1) - (b.importance === 'high' ? 0 : 1))
-  const batch = uncached.slice(0, 16)
-  const prompt =
-    'Translate each Chinese breaking-news wire headline below into concise, accurate journalistic English. ' +
-    'Return ONLY a JSON array of strings matching the exact input length and order. No markdown fences.\n' +
-    JSON.stringify(batch.map((b) => b.title))
-
-  let translated: string[] | null = null
-  for (const model of ['gemini-3.5-flash-lite', 'gemini-2.5-flash']) {
-    try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
-      const resp = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(8000),
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.1, maxOutputTokens: 1024 },
-        }),
-      })
-      if (!resp.ok) continue
-      const payload = (await resp.json()) as {
-        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>
-      }
-      const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text || ''
-      const m = rawText.match(/\[[\s\S]*\]/)
-      if (!m) continue
-      const arr = JSON.parse(m[0]) as unknown
-      if (Array.isArray(arr) && arr.length === batch.length) {
-        translated = arr.map((x) => {
-          if (typeof x === 'string') return x.trim()
-          if (x && typeof x === 'object') {
-            const rec = x as Record<string, unknown>
-            const v = rec.title_en ?? rec.en ?? rec.text
-            return typeof v === 'string' ? v.trim() : ''
-          }
-          return ''
-        })
-        break
-      }
-    } catch {
-      // Fail silently; try fallback model or exit cleanly without slowing wire cron
-    }
-  }
-
-  if (!translated) return
+  const targets = uncached.slice(0, 40)
   let cacheDirty = false
-  for (let i = 0; i < batch.length; i += 1) {
-    const enVal = translated[i]
-    if (isCleanEnglish(enVal)) {
-      cacheMap[batch[i].key] = enVal
-      cacheDirty = true
+
+  for (let start = 0; start < targets.length; start += 20) {
+    const batch = targets.slice(start, start + 20)
+    const prompt =
+      'Translate each Chinese breaking-news wire headline below into concise, accurate journalistic English. ' +
+      'Return ONLY a JSON array of strings matching the exact input length and order. No markdown fences.\n' +
+      JSON.stringify(batch.map((b) => b.title))
+
+    let translated: string[] | null = null
+    for (const model of ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash']) {
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(10000),
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.1, maxOutputTokens: 2048 },
+          }),
+        })
+        if (!resp.ok) continue
+        const payload = (await resp.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>
+        }
+        const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text || ''
+        const m = rawText.match(/\[[\s\S]*\]/)
+        if (!m) continue
+        const arr = JSON.parse(m[0]) as unknown
+        if (Array.isArray(arr) && arr.length === batch.length) {
+          translated = arr.map((x) => {
+            if (typeof x === 'string') return x.trim()
+            if (x && typeof x === 'object') {
+              const rec = x as Record<string, unknown>
+              const v = rec.title_en ?? rec.en ?? rec.text
+              return typeof v === 'string' ? v.trim() : ''
+            }
+            return ''
+          })
+          break
+        }
+      } catch {
+        // Fail silently; try fallback model or exit cleanly without slowing wire cron
+      }
+    }
+
+    if (!translated) continue
+    for (let i = 0; i < batch.length; i += 1) {
+      const enVal = translated[i]
+      if (isCleanEnglish(enVal)) {
+        cacheMap[batch[i].key] = enVal
+        cacheDirty = true
+      }
     }
   }
+
+  if (!cacheDirty) return
   for (const it of items) {
     if (!isCleanEnglish(it.title_en)) {
       const ck = normalizeWireCacheKey(it.title)
@@ -1011,17 +1017,41 @@ export async function runWireCron(
     }
     await publishWireSnapshotToR2(env)
   } else if (env.R2_DATA) {
-    let hasEdgeSnapshot = true
+    let needsRepublish = false
+    const hasGeminiKey = Boolean(String(env.GEMINI_API_KEY || '').trim())
     try {
-      const existingObj =
-        typeof env.R2_DATA.head === 'function'
-          ? await env.R2_DATA.head(WIRE_R2_EDGE_KEY)
-          : await env.R2_DATA.get(WIRE_R2_EDGE_KEY)
-      hasEdgeSnapshot = existingObj !== null
+      if (hasGeminiKey) {
+        const existingObj = await env.R2_DATA.get(WIRE_R2_EDGE_KEY)
+        if (!existingObj) {
+          needsRepublish = true
+        } else {
+          const parsed = (await existingObj.json()) as { items?: Array<{ title?: string; title_en?: string }> }
+          const arr = Array.isArray(parsed?.items) ? parsed.items : []
+          const zhItems = arr.filter((x) => WIRE_CJK_RE.test(String(x?.title || '')))
+          const missingEn = zhItems.filter((x) => !isCleanEnglish(x?.title_en))
+          if (zhItems.length > 0 && missingEn.length / zhItems.length > 0.1) {
+            needsRepublish = true
+          }
+        }
+      } else {
+        const existingHead =
+          typeof env.R2_DATA.head === 'function'
+            ? await env.R2_DATA.head(WIRE_R2_EDGE_KEY)
+            : await env.R2_DATA.get(WIRE_R2_EDGE_KEY)
+        needsRepublish = existingHead === null
+      }
     } catch {
-      hasEdgeSnapshot = true
+      needsRepublish = false
     }
-    if (!hasEdgeSnapshot) {
+    if (needsRepublish) {
+      const cache = getDefaultEdgeCache()
+      if (cache) {
+        try {
+          await cache.delete(new Request(WIRE_CACHE_KEY))
+        } catch {
+          // Ignore cache delete failures
+        }
+      }
       await publishWireSnapshotToR2(env)
     }
   }

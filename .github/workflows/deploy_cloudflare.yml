@@ -157,7 +157,7 @@ jobs:
           DATA_ENCRYPTION_KEY: ${{ secrets.DATA_ENCRYPTION_KEY }}
           ADMIN_BOOTSTRAP_USER: ${{ secrets.ADMIN_BOOTSTRAP_USER }}
           ADMIN_BOOTSTRAP_PASS: ${{ secrets.ADMIN_BOOTSTRAP_PASS }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.KEY_8 || secrets.GOOGLE_API_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_FROM: ${{ secrets.RESEND_FROM }}
           SMS_WEBHOOK_URL: ${{ secrets.SMS_WEBHOOK_URL }}

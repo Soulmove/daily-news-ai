@@ -36,6 +36,7 @@ export interface UserRow {
   is_active: number
   token_version: number
   email_digest_enabled: number
+  preferred_lang?: string
   digest_last_sent_date: string
   avatar: string
   created_at: string
@@ -55,6 +56,7 @@ export interface PublicUser {
   email: string
   phone: string
   email_digest_enabled: boolean
+  preferred_lang?: 'zh' | 'en' | ''
   avatar: string
   role: UserRole
   is_active: boolean

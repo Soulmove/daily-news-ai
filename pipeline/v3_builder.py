@@ -2382,6 +2382,7 @@ def build_v3_artifacts(
         enrich_en_ai_progress,
         enrich_en_calendar,
         enrich_en_finance_impact,
+        enrich_en_live_wire,
         enrich_en_storylines,
         enrich_en_tech_tools,
         enrich_zh_ai_progress,
@@ -2409,6 +2410,10 @@ def build_v3_artifacts(
             wire_disk = json.loads(wire_json_path.read_text(encoding="utf-8"))
             if isinstance(wire_disk, dict):
                 wire_disk = sync_today_heavy_into_live_wire(cat_docs, wire_disk, generated_dt, max_total=165)
+                try:
+                    enrich_en_live_wire(wire_disk, base_dir=root)
+                except Exception:
+                    pass
                 atomic_write_json(wire_json_path, wire_disk)
             ai_progress_doc, _ = merge_live_ai_items_into_doc(
                 ai_progress_doc,

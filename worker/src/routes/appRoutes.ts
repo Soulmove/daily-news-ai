@@ -58,6 +58,7 @@ import {
   WIRE_HISTORY_CACHE_PREFIX,
   getWireHistoryDoc,
   getWireLatestDoc,
+  publishWireSnapshotToR2,
 } from '../wireCron'
 
 export const publicAndCoreRoutes = new Hono<{ Bindings: Env; Variables: HonoVariables }>()
@@ -334,6 +335,10 @@ publicAndCoreRoutes.get('/wire/latest', async (c) => {
 
   const doc = await getWireLatestDoc(c.env)
   const bodyStr = JSON.stringify(doc)
+
+  if (doc.status === 'ok' && c.env.R2_DATA) {
+    await safeWaitUntil(c, publishWireSnapshotToR2(c.env, doc))
+  }
 
   if (cache && doc.status === 'ok') {
     const cacheResp = new Response(bodyStr, {

@@ -58,7 +58,17 @@ import LoadingSkeleton from '../components/LoadingSkeleton.vue'
 import ShareCardModal, { type ShareCardPayload } from '../components/ShareCardModal.vue'
 import SmartTime from '../components/SmartTime.vue'
 import SoftAuthPromptModal, { type SoftAuthScenario } from '../components/SoftAuthPromptModal.vue'
-import { appLang, pickBiText, syncHtmlLangAttr, t, toggleAppLang, translateEntityName } from '../core/i18n'
+import {
+  appLang,
+  pickBiText,
+  registerManualLangChangeListener,
+  setAccountLockedLang,
+  syncHtmlLangAttr,
+  t,
+  toggleAppLang,
+  translateEntityName,
+  type AppLang,
+} from '../core/i18n'
 import { useDialogBehavior } from '../core/dialog'
 import { lockBodyScroll, triggerHaptic, unlockBodyScroll } from '../core/uiPrefs'
 import {
@@ -110,6 +120,7 @@ import {
   apiPushCloudState,
   apiSubmitPredictionProposal,
   apiSubmitPredictionVote,
+  apiUpdatePreferences,
   clearAuthSession,
   isAdminRole,
   loadAuthSession,
@@ -3846,6 +3857,56 @@ watch(manifest, (m) => {
 
 // Cloud Account & Encrypted Auto-Sync State
 const authSession = ref<AuthSession | null>(loadAuthSession())
+
+function applyAccountLanguageLock(sess: AuthSession | null) {
+  if (!sess) return
+  const pref = sess.user.preferred_lang
+  if (pref === 'zh' || pref === 'en') {
+    setAccountLockedLang(pref)
+    return
+  }
+  // Legacy account without preferred_lang: lock to current explicit local lang or default 'zh', never IP override
+  let lockLang: AppLang = 'zh'
+  if (typeof window !== 'undefined') {
+    try {
+      const saved = window.localStorage.getItem('mirrorbrief_lang_v1')
+      if (saved === 'en' || saved === 'zh') lockLang = saved
+    } catch {
+      // ignore
+    }
+  }
+  setAccountLockedLang(lockLang)
+  void apiUpdatePreferences(sess.token, { preferred_lang: lockLang })
+    .then((res) => {
+      if (authSession.value?.token === sess.token) {
+        authSession.value = { token: sess.token, user: res.user }
+        saveAuthSession(authSession.value)
+      }
+    })
+    .catch(() => {})
+}
+
+if (authSession.value) {
+  applyAccountLanguageLock(authSession.value)
+}
+
+registerManualLangChangeListener((nextLang) => {
+  const sess = authSession.value
+  if (!sess) return
+  void apiUpdatePreferences(sess.token, { preferred_lang: nextLang })
+    .then((res) => {
+      if (authSession.value?.token === sess.token) {
+        authSession.value = { token: sess.token, user: res.user }
+        saveAuthSession(authSession.value)
+      }
+      notifyToast(
+        nextLang === 'en'
+          ? 'Account default language locked to English'
+          : '已将账号默认语言锁定为中文',
+      )
+    })
+    .catch(() => {})
+})
 const authModalOpen = ref(false)
 const authModalSection = ref<'profile' | 'security' | undefined>(undefined)
 const authModalMode = ref<'login' | 'register' | null>(null)
@@ -4041,6 +4102,7 @@ function scheduleCloudPush() {
 async function handleAuthenticated(sess: AuthSession) {
   authSession.value = sess
   saveAuthSession(sess)
+  applyAccountLanguageLock(sess)
   if (sess.user.avatar) {
     userAvatar.value = saveUserAvatar(sess.user.avatar)
   }
@@ -4090,6 +4152,7 @@ async function handleAuthenticated(sess: AuthSession) {
 function executeLogoutNow() {
   clearAuthSession()
   authSession.value = null
+  setAccountLockedLang(null)
   arenaProfile.value = null
   predictionBonusQaQuota.value = 0
   lastSyncedAt.value = null
@@ -4297,6 +4360,7 @@ onMounted(async () => {
       if (authSession.value) {
         authSession.value = { token: authSession.value.token, user: res.user }
         saveAuthSession(authSession.value)
+        applyAccountLanguageLock(authSession.value)
         predictionBonusQaQuota.value = Math.max(0, Number(res.prediction_bonus_qa_quota ?? 0))
         if (res.user.avatar) {
           userAvatar.value = saveUserAvatar(res.user.avatar)
@@ -4339,6 +4403,7 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
+  registerManualLangChangeListener(null)
   stopPresenceTracking()
   saveDailyReadingState(dailyReading.value)
   syncDailyStateToHistory(dailyReading.value, Date.now())

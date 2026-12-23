@@ -787,6 +787,125 @@ console.log("CRON_WORKER_JS_TEST_OK");
             bilingual.enrich_en_tech_tools(tools_list)
             self.assertTrue(tools_list[0].get("pain_point_en"))
 
+    def test_v330_tech_daily_timestamps_region_and_dedup(self) -> None:
+        from pipeline import tech_daily_builder
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cat_docs = {
+                "global": {
+                    "events": [
+                        {
+                            "event_id": "ev_bbc_spx",
+                            "published_at": "2026-12-23T04:13:34+08:00",
+                            "first_reported_at": "2026-12-23T04:13:34+08:00",
+                            "title": "SpaceX 历史性地实现双重捕获星舰火箭",
+                            "fact_summary": "星舰助推器与飞船首次在同一任务中被塔臂接住",
+                            "sources": [{"source_name": "BBC News World", "published_at": "2026-12-23T04:13:34+08:00", "url": "https://bbc.com/news/spacex-catch"}],
+                        }
+                    ]
+                },
+                "finance": {
+                    "events": [
+                        {
+                            "event_id": "ev_cnbc_spx",
+                            "published_at": "2026-12-23T05:20:44+08:00",
+                            "title": "SpaceX 在试飞中首次回收星舰助推器与飞船",
+                            "fact_summary": "SpaceX 完成星舰完整回收",
+                            "sources": [{"source_name": "CNBC", "published_at": "2026-12-23T05:20:44+08:00", "url": "https://cnbc.com/spacex-catch"}],
+                        }
+                    ]
+                },
+                "general": {
+                    "events": [
+                        {
+                            "event_id": "ev_qq_spx_undated",
+                            "published_at": None,
+                            "title": "星舰首次实现“一塔双捕”，马斯克宣布两级都将复飞",
+                            "fact_summary": "腾讯早报",
+                            "sources": [{"source_name": "腾讯新闻综合早报", "published_at": None, "url": "https://view.inews.qq.com/a/20261223A03Y"}],
+                        }
+                    ]
+                },
+                "tech": {
+                    "events": [
+                        {
+                            "event_id": "ev_grok_1",
+                            "published_at": "2026-12-23T09:00:14+08:00",
+                            "title": "马斯克旗下 Grok Bot 接入苹果 iMessage，支持加入群聊",
+                            "fact_summary": "支持群聊投票",
+                            "sources": [{"source_name": "IT之家", "published_at": "2026-12-23T09:00:14+08:00", "url": "https://www.ithome.com/1/046/041.htm"}],
+                        },
+                        {
+                            "event_id": "ev_grok_2",
+                            "published_at": "2026-12-23T09:00:14+08:00",
+                            "title": "Grok Bot 接入苹果 iMessage，支持群聊投票与行程预订",
+                            "fact_summary": "支持行程预订",
+                            "sources": [{"source_name": "IT之家", "published_at": "2026-12-23T09:00:14+08:00", "url": "https://www.ithome.com/1/046/041.htm"}],
+                        },
+                        {
+                            "event_id": "ev_cn_1",
+                            "published_at": "2026-12-23T09:30:52+08:00",
+                            "title": "逆矩阵发布用 AI 设计芯片的框架 PhysisSilicon",
+                            "fact_summary": "国产 AI 芯片设计框架突破",
+                            "sources": [{"source_name": "IT之家", "published_at": "2026-12-23T09:30:52+08:00", "url": "https://www.ithome.com/1/046/051.htm"}],
+                        },
+                        {
+                            "event_id": "ev_noise_1",
+                            "published_at": "2026-12-23T07:30:32+08:00",
+                            "title": "华尔街见闻早餐 | 2026年12月23日",
+                            "fact_summary": "AI 与芯片早间资讯汇总",
+                            "sources": [{"source_name": "华尔街见闻", "url": "https://wallstreetcn.com/livenews/321939"}],
+                        },
+                        {
+                            "event_id": "ev_noise_2",
+                            "published_at": "2026-12-23T08:49:08+08:00",
+                            "title": "摩托罗拉 Moto G68 跑分曝光：高通骁龙 6 Gen 5 芯片",
+                            "fact_summary": "跑分曝光",
+                            "sources": [{"source_name": "IT之家", "url": "https://www.ithome.com/1/046/036.htm"}],
+                        },
+                        {
+                            "event_id": "ev_noise_3",
+                            "published_at": "2026-12-23T10:19:59+08:00",
+                            "title": "中国半导体行业协会：全力支持政府采取一切必要措施",
+                            "fact_summary": "行业协会表态",
+                            "sources": [{"source_name": "腾讯新闻", "url": "https://view.inews.qq.com/a/20261222A0EQ"}],
+                        },
+                    ]
+                },
+            }
+            doc = tech_daily_builder.build_tech_daily_artifact(
+                batch_id="batch-v330",
+                generated_at_iso="2026-12-23T10:58:52+08:00",
+                cat_docs=cat_docs,
+                ai_progress_doc={"timeline": []},
+                live_wire_doc={"items": []},
+                base_dir=root,
+            )
+            self.assertEqual(doc["schema_version"], "1.1")
+            items = doc["items"]
+            # SpaceX collapsed to ONE entry at earliest BBC 04:13, NEVER 10:58
+            spx = [x for x in items if x.get("entity") == "SpaceX"]
+            self.assertEqual(len(spx), 1)
+            self.assertTrue(spx[0]["occurred_at"].startswith("2026-12-23T04:13"))
+            self.assertEqual(spx[0]["region"], "global")
+            self.assertGreaterEqual(spx[0]["source_count"], 2)
+
+            # Duplicate Grok Bot URLs merged into ONE entry
+            grok = [x for x in items if "Grok" in x.get("headline_zh", "")]
+            self.assertEqual(len(grok), 1)
+
+            # Chinese AI chip framework tagged china
+            cn = [x for x in items if "PhysisSilicon" in x.get("headline_zh", "")]
+            self.assertEqual(len(cn), 1)
+            self.assertEqual(cn[0]["region"], "china")
+
+            # Noise rejected
+            all_zh = " | ".join(x.get("headline_zh", "") for x in items)
+            self.assertNotIn("早餐", all_zh)
+            self.assertNotIn("跑分曝光", all_zh)
+            self.assertNotIn("全力支持", all_zh)
+
 
 if __name__ == "__main__":
     unittest.main()

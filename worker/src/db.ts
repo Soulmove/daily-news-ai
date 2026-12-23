@@ -48,6 +48,7 @@ export function toPublicUser(u: UserRow): PublicUser {
     email: u.email || '',
     phone: u.phone || '',
     email_digest_enabled: Boolean(u.email_digest_enabled ?? 1),
+    preferred_lang: u.preferred_lang === 'zh' || u.preferred_lang === 'en' ? u.preferred_lang : '',
     avatar: u.avatar || '',
     role: (u.role || 'user') as UserRole,
     is_active: Boolean(u.is_active),
@@ -150,6 +151,7 @@ export async function createUser(
     email?: string
     phone?: string
     role?: UserRole
+    preferredLang?: 'zh' | 'en' | ''
     ip?: string
   },
 ): Promise<UserRow> {
@@ -159,13 +161,14 @@ export async function createUser(
   const role = opts.role || 'user'
   const email = (opts.email || '').trim()
   const phone = (opts.phone || '').trim()
+  const prefLang = opts.preferredLang === 'en' ? 'en' : 'zh'
 
   const inserted = await env.DB.prepare(
     `INSERT INTO users (
        username, display_name, email, phone, role,
        password_hash, encrypted_password, is_active, token_version,
-       created_at, last_login_at, last_login_ip, login_count
-     ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 1, 1, ?8, ?8, ?9, 1)
+       preferred_lang, created_at, last_login_at, last_login_ip, login_count
+     ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 1, 1, ?8, ?9, ?9, ?10, 1)
      RETURNING *`,
   )
     .bind(
@@ -176,6 +179,7 @@ export async function createUser(
       role,
       pwHash,
       encPw,
+      prefLang,
       ts,
       (opts.ip || '').slice(0, 64),
     )
@@ -291,18 +295,37 @@ export async function bindUserContact(
 
 export async function updateUserPreferences(
   db: D1Database,
-  opts: { userId: number; emailDigestEnabled: boolean; ip?: string },
+  opts: { userId: number; emailDigestEnabled?: boolean; preferredLang?: 'zh' | 'en'; ip?: string },
 ): Promise<UserRow> {
+  const sets: string[] = []
+  const binds: unknown[] = []
+  const details: string[] = []
+  if (typeof opts.emailDigestEnabled === 'boolean') {
+    binds.push(opts.emailDigestEnabled ? 1 : 0)
+    sets.push(`email_digest_enabled = ?${binds.length}`)
+    details.push(`email_digest_enabled=${opts.emailDigestEnabled}`)
+  }
+  if (opts.preferredLang === 'zh' || opts.preferredLang === 'en') {
+    binds.push(opts.preferredLang)
+    sets.push(`preferred_lang = ?${binds.length}`)
+    details.push(`preferred_lang=${opts.preferredLang}`)
+  }
+  if (sets.length === 0) {
+    const existing = await getUserById(db, opts.userId)
+    if (!existing) throw new Error('用户不存在')
+    return existing
+  }
+  binds.push(opts.userId)
   const updated = await db
-    .prepare('UPDATE users SET email_digest_enabled = ?1 WHERE id = ?2 RETURNING *')
-    .bind(opts.emailDigestEnabled ? 1 : 0, opts.userId)
+    .prepare(`UPDATE users SET ${sets.join(', ')} WHERE id = ?${binds.length} RETURNING *`)
+    .bind(...binds)
     .first<UserRow>()
   if (!updated) throw new Error('用户不存在')
   await logAudit(db, {
     action: 'update_preferences',
     userId: opts.userId,
     username: updated.username,
-    detail: `email_digest_enabled=${Boolean(opts.emailDigestEnabled)}`,
+    detail: details.join(', '),
     ip: opts.ip || '',
   })
   return updated

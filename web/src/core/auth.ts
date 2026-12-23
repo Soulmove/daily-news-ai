@@ -4,7 +4,7 @@
 
 import { setRuntimeDataFallbackBaseUrl } from './dataBase'
 import { fetchJson } from './fetcher'
-import { applyAutoDetectedLang, t } from './i18n'
+import { applyAutoDetectedLang, appLang, t } from './i18n'
 import { applyAutoDetectedTechTz } from './time'
 
 export type UserRole = 'super_admin' | 'admin' | 'user'
@@ -21,6 +21,7 @@ export interface AuthUser {
   email: string
   phone: string
   email_digest_enabled?: boolean
+  preferred_lang?: 'zh' | 'en' | ''
   avatar?: string
   role: UserRole
   is_active: boolean
@@ -203,7 +204,7 @@ export async function apiRegister(
   username: string,
   password: string,
   displayName = '',
-  opts: { email?: string; phone?: string; code?: string; invite_code?: string } = {},
+  opts: { email?: string; phone?: string; code?: string; invite_code?: string; preferred_lang?: 'zh' | 'en' } = {},
 ): Promise<AuthSession> {
   return apiRequest<AuthSession>('/api/auth/register', {
     method: 'POST',
@@ -218,6 +219,7 @@ export async function apiRegister(
       phone: opts.phone || '',
       code: opts.code || '',
       invite_code: opts.invite_code || '',
+      preferred_lang: opts.preferred_lang || appLang.value,
     }),
   })
 }
@@ -265,7 +267,7 @@ export async function apiFetchMe(token: string): Promise<{
 
 export async function apiUpdatePreferences(
   token: string,
-  prefs: { email_digest_enabled: boolean },
+  prefs: { email_digest_enabled?: boolean; preferred_lang?: 'zh' | 'en' },
 ): Promise<{ ok: boolean; user: AuthUser }> {
   return apiRequest(
     '/api/auth/preferences',

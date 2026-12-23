@@ -34,9 +34,11 @@ function readInitialTechPulseTz(): TechPulseTz {
 }
 
 export const techPulseTz = ref<TechPulseTz>(readInitialTechPulseTz())
+export const explicitTechTz = ref<boolean>(hasExplicitUserTechTz())
 
 export function setTechPulseTz(tz: TechPulseTz): void {
   techPulseTz.value = tz
+  explicitTechTz.value = true
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.setItem(TECH_TZ_KEY, tz)
@@ -49,7 +51,7 @@ export function setTechPulseTz(tz: TechPulseTz): void {
 export function applyAutoDetectedTechTz(visitorCountry: string | null | undefined): void {
   const cc = String(visitorCountry || '').trim().toUpperCase()
   if (cc && cc !== 'XX') detectedVisitorCountry.value = cc
-  if (hasExplicitUserTechTz()) return
+  if (explicitTechTz.value || hasExplicitUserTechTz()) return
   if (!cc || cc === 'T1' || !/^[A-Z]{2}$/.test(cc)) return
   techPulseTz.value = ZH_REGION_CODES.has(cc) ? SHANGHAI_TZ : PACIFIC_TZ
 }
