@@ -2,7 +2,7 @@ import type { CategoryKey, EvidenceStatus, WorkbenchTab } from './types'
 
 const VALID_CATEGORIES = new Set<CategoryKey>(['finance', 'global', 'tech', 'general'])
 const VALID_EVIDENCE = new Set<string>(['all', 'official_confirmed', 'multi_source', 'single_source', 'needs_verification'])
-const VALID_TABS = new Set<WorkbenchTab>(['today', 'wire', 'briefing', 'ai_progress', 'finance', 'tracking', 'calendar', 'predictions', 'weekly', 'tools', 'me'])
+const VALID_TABS = new Set<WorkbenchTab>(['today', 'wire', 'tech_daily', 'briefing', 'ai_progress', 'finance', 'tracking', 'calendar', 'predictions', 'weekly', 'tools', 'me'])
 const VALID_FRESH = new Set<string>(['all', 'unread', 'first_discovery', 'old_progress'])
 
 export type FreshnessBucket = 'all' | 'unread' | 'first_discovery' | 'old_progress'

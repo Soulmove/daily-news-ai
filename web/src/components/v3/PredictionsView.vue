@@ -34,7 +34,7 @@ import OdometerNumber from '../OdometerNumber.vue'
 import SmartTime from '../SmartTime.vue'
 import UserAvatar from '../UserAvatar.vue'
 import type { ArenaLeaderboardRow, UserPredictionProfile } from '../../core/auth'
-import { pickBiText, t } from '../../core/i18n'
+import { pickBiText, t, translateRankTier } from '../../core/i18n'
 import { normalizeExternalUrl } from '../../core/legacyAdapter'
 import { globalQuotesStore } from '../../core/quotesStore'
 import { getReactionSummary, loadReactionsBatch, toggleStructuredReaction } from '../../core/reactionsStore'
@@ -485,7 +485,7 @@ function humanVsAiOutcome(rec: PredictionRecord): 'human_win' | 'ai_win' | 'tie'
 
 function formatLatestProgress(rec: PredictionRecord): string {
   if (rec.latest_progress && rec.latest_progress.trim()) {
-    return cleanPredText(rec.latest_progress)
+    return cleanPredText(pickBiText(rec.latest_progress, (rec as any).latest_progress_en))
   }
   if (rec.settlement?.note && (rec.status === 'settled' || Boolean(rec.settlement))) {
     return cleanPredText(rec.settlement.note)
@@ -933,7 +933,7 @@ function submitSettle(id: string) {
             <span>{{ t('我的校准战绩与特权', 'Calibration Rank') }}</span>
           </div>
           <span v-if="seasonKey" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono text-[10.5px] text-slate-500">
-            {{ seasonKey }} 赛季
+            {{ t(`${seasonKey} 赛季`, `Season ${seasonKey}`) }}
           </span>
         </div>
 
@@ -941,7 +941,7 @@ function submitSettle(id: string) {
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold text-xs">
-                {{ arenaProfile.rank_tier || '见习观察员' }}
+                {{ translateRankTier(arenaProfile.rank_tier || '见习观察员') }}
               </span>
               <span class="ml-2 text-slate-500 tabular-nums">
                 {{ t(`洞察分 ${arenaProfile.insight_points}`, `${arenaProfile.insight_points} Pts`) }}
@@ -959,13 +959,13 @@ function submitSettle(id: string) {
             <div class="rounded-xl bg-[#F5F5F7] dark:bg-slate-800/80 px-2.5 py-1.5">
               <div class="text-slate-500">{{ t('连胜 AI 加成', 'AI Bonus') }}</div>
               <div class="font-bold text-[#007AFF] dark:text-[#0A84FF] mt-0.5">
-                {{ arenaProfile.bonus_qa_quota > 0 ? `+${arenaProfile.bonus_qa_quota} 次/日` : t('3 连胜解锁 +10/日', '3-streak -> +10/day') }}
+                {{ arenaProfile.bonus_qa_quota > 0 ? t(`+${arenaProfile.bonus_qa_quota} 次/日`, `+${arenaProfile.bonus_qa_quota}/day`) : t('3 连胜解锁 +10/日', '3-streak -> +10/day') }}
               </div>
             </div>
             <div class="rounded-xl bg-[#F5F5F7] dark:bg-slate-800/80 px-2.5 py-1.5">
               <div class="text-slate-500">{{ t('荣誉邀请码', 'Invites') }}</div>
               <div class="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
-                {{ arenaProfile.unlocked_referral_bonus > 0 ? `+${arenaProfile.unlocked_referral_bonus} 枚` : t('升段解锁 +2 枚', 'Tier 2 -> +2') }}
+                {{ arenaProfile.unlocked_referral_bonus > 0 ? t(`+${arenaProfile.unlocked_referral_bonus} 枚`, `+${arenaProfile.unlocked_referral_bonus}`) : t('升段解锁 +2 枚', 'Tier 2 -> +2') }}
               </div>
             </div>
           </div>
@@ -1127,14 +1127,14 @@ function submitSettle(id: string) {
                     {{ row.display_name || row.username }}
                   </div>
                   <div class="text-[10.5px] text-slate-500 truncate">
-                    {{ row.rank_tier }} · {{ row.hit_rate_pct != null ? `胜率 ${row.hit_rate_pct}%` : '追踪中' }}
+                    {{ translateRankTier(row.rank_tier) }} · {{ row.hit_rate_pct != null ? t(`胜率 ${row.hit_rate_pct}%`, `Win ${row.hit_rate_pct}%`) : t('追踪中', 'Tracking') }}
                   </div>
                 </div>
               </div>
               <div class="text-right shrink-0">
-                <div class="font-mono font-bold text-amber-600 dark:text-amber-400">{{ row.insight_points }}分</div>
+                <div class="font-mono font-bold text-amber-600 dark:text-amber-400">{{ t(`${row.insight_points}分`, `${row.insight_points} Pts`) }}</div>
                 <div v-if="row.current_streak > 0" class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                  {{ row.current_streak }} 连胜
+                  {{ t(`${row.current_streak} 连胜`, `${row.current_streak} streak`) }}
                 </div>
               </div>
             </div>
@@ -1559,10 +1559,10 @@ function submitSettle(id: string) {
 
             <div class="space-y-1 text-[12px] leading-relaxed pt-0.5">
               <div class="text-emerald-800 dark:text-emerald-300">
-                <strong>{{ t('达成条件（是）：', 'Win Rule (Yes): ') }}</strong>{{ cleanPredText(rec.win_rule) }}
+                <strong>{{ t('达成条件（是）：', 'Win Rule (Yes): ') }}</strong>{{ cleanPredText(pickBiText(rec.win_rule, (rec as any).win_rule_en)) }}
               </div>
               <div class="text-rose-700 dark:text-rose-300">
-                <strong>{{ t('落空条件（猜错）：', 'Lose Rule (No): ') }}</strong>{{ cleanPredText(rec.lose_rule) }}
+                <strong>{{ t('落空条件（猜错）：', 'Lose Rule (No): ') }}</strong>{{ cleanPredText(pickBiText(rec.lose_rule, (rec as any).lose_rule_en)) }}
               </div>
               <div class="text-slate-700 dark:text-slate-200">
                 <strong>{{ t('当前最新进展：', 'Latest Update: ') }}</strong>{{ formatLatestProgress(rec) }}

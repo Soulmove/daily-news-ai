@@ -710,6 +710,18 @@ export async function fetchAiProgressArchive(manifest?: ManifestV2 | null, force
   }
 }
 
+export async function fetchTechDaily(manifest?: ManifestV2 | null, forceFresh = false): Promise<import('./types').TechDailyDoc | null> {
+  const path = manifest?.v3?.tech_daily_path || 'data/tech_daily.json'
+  try {
+    return await fetchJson<import('./types').TechDailyDoc>(path, {
+      noStore: true,
+      cacheBust: forceFresh,
+    })
+  } catch {
+    return null
+  }
+}
+
 export async function fetchFinanceImpact(manifest?: ManifestV2 | null, forceFresh = false): Promise<FinanceImpactDoc | null> {
   const path = manifest?.v3?.finance_impact_path || 'data/finance_impact.json'
   try {

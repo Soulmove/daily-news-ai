@@ -972,14 +972,19 @@ async function toggleEmailDigest() {
                   />
                   <div class="flex flex-wrap gap-1.5">
                     <button
-                      v-for="area in ['宏观央行', 'A股/美股', 'AI前沿', '地缘跟踪']"
-                      :key="area"
+                      v-for="area in [
+                        { id: '宏观央行', en: 'Macro & Central Banks' },
+                        { id: 'A股/美股', en: 'A-Shares / US Equities' },
+                        { id: 'AI前沿', en: 'AI Frontier' },
+                        { id: '地缘跟踪', en: 'Geopolitics' },
+                      ]"
+                      :key="area.id"
                       type="button"
-                      @click="toggleWaitlistFocus(area)"
+                      @click="toggleWaitlistFocus(area.id)"
                       class="px-2 py-0.5 rounded-full border text-[11px]"
-                      :class="waitlistFocusAreas.includes(area) ? 'bg-[#007AFF] text-white border-[#007AFF]' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'"
+                      :class="waitlistFocusAreas.includes(area.id) ? 'bg-[#007AFF] text-white border-[#007AFF]' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'"
                     >
-                      {{ area }}
+                      {{ t(area.id, area.en) }}
                     </button>
                   </div>
                   <input

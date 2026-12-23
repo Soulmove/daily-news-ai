@@ -6,10 +6,152 @@ export const WIRE_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/wire_latest_v
 export const WIRE_HISTORY_CACHE_PREFIX = 'https://mirrorinfo.xyz/__edge_cache/wire_history_v1?'
 export const AI_PROGRESS_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/ai_progress_latest_v1'
 export const WIRE_R2_EDGE_KEY = 'data/live_wire_edge.json'
+export const WIRE_EN_CACHE_KEY = 'data/wire_en_cache.json'
 export const WIRE_ARCHIVE_PREFIX = 'data/wire_archive/'
 export const WIRE_ARCHIVE_INDEX_KEY = 'data/wire_archive/index.json'
 const WIRE_D1_RETENTION_DAYS = 14
 const WIRE_R2_ARCHIVE_DAYS = 90
+const WIRE_EN_CACHE_MAX_ENTRIES = 600
+const WIRE_CJK_RE = /[\u4e00-\u9fff]/
+
+function normalizeWireCacheKey(title: string): string {
+  return String(title || '').replace(/\s+/g, ' ').trim().slice(0, 180)
+}
+
+function isCleanEnglish(val: unknown): val is string {
+  if (typeof val !== 'string') return false
+  const s = val.trim()
+  if (!s) return false
+  const cjkCount = (s.match(/[\u4e00-\u9fff]/g) || []).length
+  return cjkCount < 2
+}
+
+export async function enrichWireItemsWithEnglish(
+  env: Env,
+  items: Array<WireMergeInput & { title_en?: string }>,
+  opts: { allowLlm?: boolean } = {},
+): Promise<void> {
+  if (!items.length || !env.R2_DATA) return
+  let cacheMap: Record<string, string> = {}
+  try {
+    const cacheObj = await env.R2_DATA.get(WIRE_EN_CACHE_KEY)
+    if (cacheObj) {
+      const parsed = (await cacheObj.json()) as Record<string, unknown>
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        for (const [k, v] of Object.entries(parsed)) {
+          if (isCleanEnglish(v)) cacheMap[k] = v.trim()
+        }
+      }
+    }
+  } catch {
+    cacheMap = {}
+  }
+
+  const uncached: Array<{ key: string; title: string; importance: string }> = []
+  const seenKeys = new Set<string>()
+  for (const it of items) {
+    if (isCleanEnglish(it.title_en)) continue
+    const rawTitle = String(it.title || '').trim()
+    if (!rawTitle || !WIRE_CJK_RE.test(rawTitle)) {
+      if (rawTitle) it.title_en = rawTitle
+      continue
+    }
+    const ck = normalizeWireCacheKey(rawTitle)
+    const cached = cacheMap[ck]
+    if (cached) {
+      it.title_en = cached
+      continue
+    }
+    if (!seenKeys.has(ck)) {
+      seenKeys.add(ck)
+      uncached.push({ key: ck, title: rawTitle, importance: it.importance || 'normal' })
+    }
+  }
+
+  const allowLlm = opts.allowLlm !== false
+  const apiKey = allowLlm ? String(env.GEMINI_API_KEY || '').trim() : ''
+  if (!apiKey || uncached.length === 0) return
+
+  // Prioritize breaking/high-importance wire items first, max 16 per cron tick
+  uncached.sort((a, b) => (a.importance === 'high' ? 0 : 1) - (b.importance === 'high' ? 0 : 1))
+  const batch = uncached.slice(0, 16)
+  const prompt =
+    'Translate each Chinese breaking-news wire headline below into concise, accurate journalistic English. ' +
+    'Return ONLY a JSON array of strings matching the exact input length and order. No markdown fences.\n' +
+    JSON.stringify(batch.map((b) => b.title))
+
+  let translated: string[] | null = null
+  for (const model of ['gemini-3.5-flash-lite', 'gemini-2.5-flash']) {
+    try {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.1, maxOutputTokens: 1024 },
+        }),
+      })
+      if (!resp.ok) continue
+      const payload = (await resp.json()) as {
+        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>
+      }
+      const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text || ''
+      const m = rawText.match(/\[[\s\S]*\]/)
+      if (!m) continue
+      const arr = JSON.parse(m[0]) as unknown
+      if (Array.isArray(arr) && arr.length === batch.length) {
+        translated = arr.map((x) => {
+          if (typeof x === 'string') return x.trim()
+          if (x && typeof x === 'object') {
+            const rec = x as Record<string, unknown>
+            const v = rec.title_en ?? rec.en ?? rec.text
+            return typeof v === 'string' ? v.trim() : ''
+          }
+          return ''
+        })
+        break
+      }
+    } catch {
+      // Fail silently; try fallback model or exit cleanly without slowing wire cron
+    }
+  }
+
+  if (!translated) return
+  let cacheDirty = false
+  for (let i = 0; i < batch.length; i += 1) {
+    const enVal = translated[i]
+    if (isCleanEnglish(enVal)) {
+      cacheMap[batch[i].key] = enVal
+      cacheDirty = true
+    }
+  }
+  for (const it of items) {
+    if (!isCleanEnglish(it.title_en)) {
+      const ck = normalizeWireCacheKey(it.title)
+      if (cacheMap[ck]) it.title_en = cacheMap[ck]
+    }
+  }
+
+  if (cacheDirty) {
+    const entries = Object.entries(cacheMap)
+    const bounded =
+      entries.length > WIRE_EN_CACHE_MAX_ENTRIES
+        ? Object.fromEntries(entries.slice(entries.length - WIRE_EN_CACHE_MAX_ENTRIES))
+        : cacheMap
+    try {
+      await env.R2_DATA.put(WIRE_EN_CACHE_KEY, JSON.stringify(bounded), {
+        httpMetadata: {
+          contentType: 'application/json; charset=utf-8',
+          cacheControl: 'public, max-age=120',
+        },
+      })
+    } catch {
+      // Ignore R2 cache write failures
+    }
+  }
+}
 
 const HTML_RE = /<[^>]+>/g
 const URL_TAIL_RE = /https?:\/\/\S+/gi
@@ -775,6 +917,7 @@ export async function getWireHistoryDoc(
 
   const hasMore = clustered.length > limit
   const items = clustered.slice(0, limit)
+  await enrichWireItemsWithEnglish(env, items, { allowLlm: false })
   const nextBefore = hasMore && items.length > 0 ? items[items.length - 1].published_at : null
 
   return {
@@ -930,6 +1073,7 @@ export async function getWireLatestDoc(env: Env): Promise<Record<string, unknown
     const rawItems = results.map(mapWireRowToRaw)
 
     const items = mergeWireClusterItems(rawItems).slice(0, 80)
+    await enrichWireItemsWithEnglish(env, items, { allowLlm: true })
 
     const breaking = items
       .filter((it) => it.severity_tier === 'S' || it.severity_tier === 'A' || it.importance === 'high')
@@ -937,6 +1081,7 @@ export async function getWireLatestDoc(env: Env): Promise<Record<string, unknown
       .map((it) => ({
         id: it.id,
         title: it.title,
+        title_en: (it as { title_en?: string }).title_en || undefined,
         excerpt: it.excerpt,
         category: it.category,
         severity_tier: it.severity_tier,

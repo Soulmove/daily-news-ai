@@ -99,6 +99,7 @@ import {
   type UserRole,
   type WaitlistEntryRow,
 } from '../core/auth'
+import { t } from '../core/i18n'
 import type { EditorialOverridesDoc } from '../core/overrides'
 import { readDarkMode, writeDarkMode } from '../core/storage'
 import { formatFriendlyBatchId } from '../core/time'
@@ -1739,8 +1740,8 @@ onBeforeUnmount(() => {
             <Shield class="w-5 h-5" />
           </div>
           <div>
-            <h1 class="text-lg font-bold text-slate-900 dark:text-white">镜信 · 管理员后台</h1>
-            <p class="text-xs text-slate-500">支持超级管理员与运营管理员分级权限登录</p>
+            <h1 class="text-lg font-bold text-slate-900 dark:text-white">{{ t('镜信 · 管理员后台', 'MirrorBrief · Admin Console') }}</h1>
+            <p class="text-xs text-slate-500">{{ t('支持超级管理员与运营管理员分级权限登录', 'Role-based sign-in for super admins and operators') }}</p>
           </div>
         </div>
 
@@ -1748,13 +1749,13 @@ onBeforeUnmount(() => {
           v-if="session && !isAdminRole(session.user.role)"
           class="rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 p-3 text-xs text-amber-900 dark:text-amber-200 flex items-center justify-between gap-2"
         >
-          <span>当前登录账号 @{{ session.user.username }} 为普通用户，无后台权限。</span>
-          <button type="button" @click="handleLogout" class="font-semibold underline shrink-0">切换管理员</button>
+          <span>{{ t(`当前登录账号 @${session.user.username} 为普通用户，无后台权限。`, `Signed in as @${session.user.username} (standard user, no admin access).`) }}</span>
+          <button type="button" @click="handleLogout" class="font-semibold underline shrink-0">{{ t('切换管理员', 'Switch Account') }}</button>
         </div>
 
         <form @submit.prevent="handleAdminLogin" class="space-y-3">
           <div>
-            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">管理员账号</label>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">{{ t('管理员账号', 'Admin Username') }}</label>
             <input
               v-model="loginUser"
               type="text"
@@ -1763,7 +1764,7 @@ onBeforeUnmount(() => {
             />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">管理员密码</label>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">{{ t('管理员密码', 'Admin Password') }}</label>
             <input
               v-model="loginPass"
               type="password"
@@ -1777,7 +1778,7 @@ onBeforeUnmount(() => {
             :disabled="busyAction"
             class="w-full h-10 rounded-xl bg-slate-900 dark:bg-blue-600 text-white text-sm font-semibold hover:opacity-95 disabled:opacity-60"
           >
-            {{ busyAction ? '验证中...' : '进入管理员控制台' }}
+            {{ busyAction ? t('验证中...', 'Signing in...') : t('进入管理员控制台', 'Enter Admin Console') }}
           </button>
         </form>
       </section>

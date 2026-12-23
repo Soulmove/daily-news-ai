@@ -12,9 +12,11 @@ import { QUOTES_R2_EDGE_KEY, publishMarketQuotesEdgeToR2 } from '../src/quotes'
 import { buildMirrorCacheKey, extractRawMirrorKeyFromUrl, parseAndValidateR2MirrorKey } from '../src/r2Mirror'
 import type { Env } from '../src/types'
 import {
+  WIRE_EN_CACHE_KEY,
   WIRE_R2_EDGE_KEY,
   archiveDailyWireSnapshotsToR2,
   cleanupOldWireItems,
+  enrichWireItemsWithEnglish,
   getWireLatestDoc,
   inferSeverityAndTag,
   mergeWireClusterItems,
@@ -3190,5 +3192,86 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     const retiredLite = MODEL_CATALOG.find((m) => m.model === 'gemini-2.5-flash-lite')
     expect(retiredLite).toBeDefined()
     expect(retiredLite?.rpd_per_key).toBe(0)
+  })
+
+  it('v3.2.0: enriches wire items with cached English titles and attaches deterministic EN fields to arena daily_predictions', async () => {
+    const { env, r2 } = createTestEnv({ SITE_ACCESS_MODE: 'public', GEMINI_API_KEY: 'test-key-v320' })
+    const app = createWorkerApp()
+
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [{ text: JSON.stringify(['OpenAI unveils GPT-Live-1.2 real-time model']) }],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      ),
+    )
+
+    try {
+      const firstItems = [{ id: 'w_en_1', title: 'OpenAI放出实时对话模型「GPT-Live-1.2」', importance: 'high' }]
+      await enrichWireItemsWithEnglish(env, firstItems, { allowLlm: true })
+      expect(firstItems[0]).toHaveProperty('title_en', 'OpenAI unveils GPT-Live-1.2 real-time model')
+      expect(fetchSpy).toHaveBeenCalledTimes(1)
+      const cacheObj = await r2.get(WIRE_EN_CACHE_KEY)
+      expect(cacheObj).not.toBeNull()
+
+      // Second pass must hit R2 cache without calling Gemini again
+      const secondItems = [{ id: 'w_en_1', title: 'OpenAI放出实时对话模型「GPT-Live-1.2」', importance: 'high' }]
+      await enrichWireItemsWithEnglish(env, secondItems, { allowLlm: false })
+      expect(secondItems[0]).toHaveProperty('title_en', 'OpenAI unveils GPT-Live-1.2 real-time model')
+      expect(fetchSpy).toHaveBeenCalledTimes(1)
+    } finally {
+      fetchSpy.mockRestore()
+    }
+
+    // Daily predictions arena returns deterministic EN fields
+    await r2.put(
+      'data/market_quotes.json',
+      JSON.stringify({
+        generated_at: new Date().toISOString(),
+        quotes: {
+          '000001.SH': { ticker: '000001.SH', name: '上证指数', price: 3350.0, pct_change: 0.6 },
+        },
+      }),
+    )
+    const adminLogin = await app.request(
+      'https://mirrorinfo.xyz/api/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'admin', password: 'AdminPass123!' }),
+      },
+      env,
+    )
+    const superSess = (await adminLogin.json()) as { token: string }
+    await app.request(
+      'https://mirrorinfo.xyz/api/admin/predictions/run-daily-cron',
+      { method: 'POST', headers: { Authorization: `Bearer ${superSess.token}` } },
+      env,
+    )
+    const arenaRes = await app.request('https://mirrorinfo.xyz/api/predictions/arena', {}, env)
+    expect(arenaRes.status).toBe(200)
+    const arenaJson = (await arenaRes.json()) as {
+      daily_predictions: Array<{
+        title_en?: string
+        question_en?: string
+        win_rule_en?: string
+        lose_rule_en?: string
+        latest_progress_en?: string
+      }>
+    }
+    expect(arenaJson.daily_predictions.length).toBeGreaterThan(0)
+    const firstPred = arenaJson.daily_predictions[0]
+    expect(firstPred.title_en).toBeTruthy()
+    expect(firstPred.question_en).toBeTruthy()
+    expect(firstPred.win_rule_en).toBeTruthy()
+    expect(firstPred.lose_rule_en).toBeTruthy()
+    expect(firstPred.latest_progress_en).toBeTruthy()
   })
 })

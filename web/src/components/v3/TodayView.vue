@@ -852,7 +852,7 @@ const cocoonDiversityPanel = computed(() => {
       class="mobile-sticky-subbar flex items-center justify-between gap-x-1 px-0.5"
       data-testid="today-sticky-subbar"
     >
-      <div class="flex items-center gap-0.5 sm:gap-1 min-w-0 flex-1 overflow-x-auto no-scrollbar pr-1">
+      <div class="flex items-center gap-0.5 sm:gap-1 min-w-0 flex-1 overflow-x-auto sm:flex-wrap sm:overflow-visible no-scrollbar pr-1">
         <button
           v-for="sec in ([
             { id: 'feed', label: t('精选', 'Top'), show: true },
@@ -913,7 +913,7 @@ const cocoonDiversityPanel = computed(() => {
           :aria-label="t('全部标为已读', 'Mark all read')"
         >
           <CheckCheck class="w-4 h-4 shrink-0" :stroke-width="1.5" />
-          <span class="hidden sm:inline">{{ t('全已读', 'Read All') }}</span>
+          <span class="hidden sm:inline">{{ t('全已读', 'All Read') }}</span>
         </button>
 
         <!-- Compact / Standard Density Segmented Toggle (Desktop toolbar; on mobile lives inside Filter Sheet & Me) -->

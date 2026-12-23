@@ -733,7 +733,7 @@ watch(
                 : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
             "
           >
-            {{ portfolio.sectors.includes(sec) ? '已选 ' : '+ ' }}{{ translatePortfolioSector(sec) }}
+            {{ portfolio.sectors.includes(sec) ? t('已选 ', 'Selected ') : '+ ' }}{{ translatePortfolioSector(sec) }}
           </button>
         </div>
 
@@ -825,7 +825,7 @@ watch(
           <div v-if="compactExpandedId === item.id" class="mt-2.5 pt-2.5 border-t border-black/[0.05] dark:border-white/[0.06] space-y-2 text-xs">
             <p class="text-zinc-600 dark:text-zinc-300 leading-relaxed">{{ pickBiText(item.one_liner, item.one_liner_en) }}</p>
             <div v-if="item.priced_in_analysis?.expectation_gap" class="rounded-xl bg-[#F5F7FA] dark:bg-[#252528] px-2.5 py-2 text-zinc-700 dark:text-zinc-200">
-              <strong>{{ t('预期差：', 'Expectation Gap: ') }}</strong>{{ item.priced_in_analysis.expectation_gap }}
+              <strong>{{ t('预期差：', 'Expectation Gap: ') }}</strong>{{ pickBiText(item.priced_in_analysis.expectation_gap, (item.priced_in_analysis as any).expectation_gap_en) }}
             </div>
             <button
               type="button"
@@ -924,7 +924,7 @@ watch(
               class="rounded-xl bg-[#F5F7FA] dark:bg-[#252528] border border-black/[0.05] dark:border-white/[0.07] px-2.5 py-2 text-[12px] text-zinc-700 dark:text-zinc-200 leading-relaxed"
             >
               <span class="font-semibold text-[#007AFF] dark:text-[#64D2FF]">{{ t('预期差拆解：', 'Expectation Gap: ') }}</span>
-              <span>{{ item.priced_in_analysis.expectation_gap }}</span>
+              <span>{{ pickBiText(item.priced_in_analysis.expectation_gap, (item.priced_in_analysis as any).expectation_gap_en) }}</span>
             </div>
 
             <!-- ② Tier-1 Direct Stock Exposure Chips (prioritizing active market filter) -->
@@ -1189,7 +1189,7 @@ watch(
                               : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-200'
                         "
                       >{{ stk.name }} {{ stk.code }}</span>
-                      <span>{{ stk.exposure_logic }}</span>
+                      <span>{{ pickBiText(stk.exposure_logic, (stk as any).exposure_logic_en) }}</span>
                     </li>
                   </ul>
                 </div>
@@ -1210,7 +1210,7 @@ watch(
                 >
                   <div class="flex flex-wrap items-baseline gap-1.5">
                     <span class="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-mono text-[10.5px] font-bold text-zinc-700 dark:text-zinc-200">{{ prec.date }}</span>
-                    <span class="font-semibold text-zinc-900 dark:text-white">{{ prec.event_title }}</span>
+                    <span class="font-semibold text-zinc-900 dark:text-white">{{ pickBiText(prec.event_title, (prec as any).event_title_en) }}</span>
                   </div>
                   <div class="text-[11.5px] text-zinc-600 dark:text-zinc-300 space-y-0.5">
                     <div><strong>T+1：</strong>{{ prec.t1_reaction }}</div>

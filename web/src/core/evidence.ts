@@ -1,4 +1,5 @@
 import { stripEmoji, type IconName } from './icons'
+import { t } from './i18n'
 
 export type UnifiedEvidenceTier = 'official' | 'research' | 'corroborated' | 'single_source'
 
@@ -99,9 +100,18 @@ export function resolveEvidenceTierBadge(input: EvidenceInput | null | undefined
   }
 
   const base = TIER_MAP[tier]
+  const tierLabelsEn: Record<UnifiedEvidenceTier, { label: string; shortLabel: string }> = {
+    official: { label: 'Official Filing / Regulatory', shortLabel: 'Official' },
+    research: { label: 'Institutional Research', shortLabel: 'Research' },
+    corroborated: { label: 'Multi-Source Corroborated', shortLabel: 'Multi-Source' },
+    single_source: { label: 'Single Source Lead', shortLabel: 'Single Source' },
+  }
+  const enMeta = tierLabelsEn[tier]
+  const labelZh = stripEmoji(obj.evidence_tier_label) || base.label
   return {
     ...base,
-    label: stripEmoji(obj.evidence_tier_label) || base.label,
+    label: t(labelZh, enMeta.label),
+    shortLabel: t(base.shortLabel, enMeta.shortLabel),
     isUnverifiedOrResearch: tier === 'single_source' || tier === 'research',
   }
 }
@@ -117,27 +127,29 @@ export function extractHeadlineQualifiers(
   const m1 = blob.match(/自\s*(?:(202[6-9])年)?\s*(\d{1,2})月(\d{1,2})日起(?:正式)?(?:施行|生效|实施|减免|执行)/)
   if (m1) {
     const yr = m1[1] && m1[1] !== '2026' ? `${m1[1]}年` : ''
-    effectiveDateLabel = `${yr}${m1[2]}月${m1[3]}日起正式生效`
+    const yrEn = m1[1] && m1[1] !== '2026' ? `${m1[1]}-` : ''
+    effectiveDateLabel = t(`${yr}${m1[2]}月${m1[3]}日起正式生效`, `Effective ${yrEn}${m1[2]}/${m1[3]}`)
   } else {
     const m2 = blob.match(/(?:(202[6-9])年)?(\d{1,2})月(\d{1,2})日(?:起|起正式|正式)(?:生效|施行|实施|启用|减免|免收|执行)/)
     if (m2) {
       const yr = m2[1] && m2[1] !== '2026' ? `${m2[1]}年` : ''
-      effectiveDateLabel = `${yr}${m2[2]}月${m2[3]}日生效`
+      const yrEn = m2[1] && m2[1] !== '2026' ? `${m2[1]}-` : ''
+      effectiveDateLabel = t(`${yr}${m2[2]}月${m2[3]}日生效`, `Effective ${yrEn}${m2[2]}/${m2[3]}`)
     } else if (blob.includes('下周一') && /(保证金|两融|施行|实施)/.test(blob)) {
-      effectiveDateLabel = '下周一起正式实施'
+      effectiveDateLabel = t('下周一起正式实施', 'Effective Next Monday')
     }
   }
 
   let qualifierBadge: string | null = null
   const mUp = blob.match(/(?:最高(?:提价|涨价|涨幅|调价|上调)|(?:涨幅|提价|涨价|报价|调价)最高(?:达|至|为)?)\s*(\d+(?:\.\d+)?)\s*%/)
   if (mUp) {
-    qualifierBadge = `要价上限 ${mUp[1]}% · 关注客户实际接受率`
+    qualifierBadge = t(`要价上限 ${mUp[1]}% · 关注客户实际接受率`, `Price cap ${mUp[1]}% · Watch adoption`)
   } else if (/(?:削减|减少).*?(?:100万|20%).*?(?:联发科|TPU\s*8t)/i.test(blob)) {
-    qualifierBadge = '供应商切换：减博通 8i / 增联发科 8t'
+    qualifierBadge = t('供应商切换：减博通 8i / 增联发科 8t', 'Vendor shift: -Broadcom 8i / +MediaTek 8t')
   } else if (/(遴选|接班|外部.*?CEO)/i.test(blob) && !blob.includes('8-K')) {
-    qualifierBadge = '未获董事会正式确认'
+    qualifierBadge = t('未获董事会正式确认', 'Unconfirmed by Board')
   } else if (/(传闻|据传|洽购|磋商|意向)/.test(blob)) {
-    qualifierBadge = '尚在磋商阶段 · 关注正式签约'
+    qualifierBadge = t('尚在磋商阶段 · 关注正式签约', 'In talks · Pending formal deal')
   }
 
   return { effectiveDateLabel, qualifierBadge }

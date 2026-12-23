@@ -27,6 +27,7 @@ export const I18N_DICTIONARY = {
   tabs: {
     today: { zh: '今日要闻', en: 'Today' },
     wire: { zh: '7×24 快讯', en: 'Live Wire' },
+    tech_daily: { zh: '科技圈速览', en: 'Tech Daily' },
     ai_progress: { zh: 'AI 前沿', en: 'AI Frontier' },
     finance: { zh: '股市传导', en: 'Markets' },
     briefing: { zh: '新闻简报', en: 'Briefings' },
@@ -132,16 +133,39 @@ export function setAppLang(next: AppLang): void {
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.setItem(LANG_KEY, next)
-      document.documentElement.lang = next === 'en' ? 'en' : 'zh-CN'
     } catch {
       // ignore
     }
   }
+  syncHtmlLangAttr()
 }
 
 export function syncHtmlLangAttr(): void {
   if (typeof document !== 'undefined') {
     document.documentElement.lang = appLang.value === 'en' ? 'en' : 'zh-CN'
+    try {
+      const path = (typeof window !== 'undefined' ? window.location?.pathname || '' : '').toLowerCase()
+      const isEn = appLang.value === 'en'
+      if (path.includes('admin')) {
+        document.title = isEn ? 'MirrorBrief · Admin Console' : '镜信 · 管理员后台'
+      } else if (path.includes('help')) {
+        document.title = isEn ? 'MirrorBrief · Help & Guide' : '镜信 · 使用帮助'
+      } else if (path.includes('about')) {
+        document.title = isEn ? 'MirrorBrief · About' : '镜信 · 关于我们'
+      } else if (path.includes('privacy')) {
+        document.title = isEn ? 'MirrorBrief · Privacy Policy' : '镜信 · 隐私政策'
+      } else if (path.includes('terms')) {
+        document.title = isEn ? 'MirrorBrief · Terms of Service' : '镜信 · 用户协议'
+      } else if (path.includes('monitor')) {
+        document.title = isEn ? 'MirrorBrief · Intelligence Monitor' : '镜信 · 情报监控'
+      } else {
+        document.title = isEn
+          ? 'MirrorBrief · Global Real-Time Intelligence'
+          : '镜信 · 一镜照见全球真实大事'
+      }
+    } catch {
+      // ignore
+    }
   }
 }
 
@@ -300,6 +324,16 @@ const ENTITY_EN_GLOSSARY: Record<string, string> = {
   '黄金': 'Gold',
   '原油 (Crude Oil / Brent / WTI)': 'Crude Oil (Brent / WTI)',
   '原油': 'Crude Oil',
+  '美联储 FOMC 与全球流动性': 'Fed FOMC & Global Liquidity',
+  '全球关税、制裁与出口管制': 'Global Tariffs, Sanctions & Export Controls',
+  '地缘冲突、能源与大宗商品': 'Geopolitics, Energy & Commodities',
+  '黄金 / 贵金属与避险资产': 'Gold & Safe-Haven Metals',
+  'AI 推理与框架生态 (vLLM / llama.cpp / Transformers)': 'AI Inference & Frameworks (vLLM / llama.cpp)',
+  'SpaceX / 特斯拉 / 马斯克生态': 'SpaceX / Tesla / Musk Ecosystem',
+  'APEC / 亚太经贸与多边峰会': 'APEC & Asia-Pacific Summits',
+  '美股核心科技': 'US Mega-Cap Tech',
+  'A股': 'A-Share',
+  '中概股': 'China ADRs',
 }
 
 export function translateEntityName(name: string | null | undefined): string {
@@ -331,6 +365,51 @@ export function translateTagLabel(label: string | null | undefined): string {
   const raw = String(label || '').trim()
   if (!raw || appLang.value !== 'en') return raw
   return TAG_EN_GLOSSARY[raw] || raw
+}
+
+const HEAVY_REASON_EN_MAP: Record<string, string> = {
+  '巨头重大变动': 'Major Tech Shift',
+  '央行政策': 'Central Bank Policy',
+  '宏观/央行': 'Macro / Fed',
+  '央行/利率': 'Central Bank / Rates',
+  '大宗与市场剧震': 'Market Shock',
+  '大宗剧震': 'Commodity Shock',
+  '市场异动': 'Market Move',
+  '地缘突发': 'Geopolitical Flash',
+  '地缘冲突': 'Geopolitics',
+  '政策监管': 'Policy / Regulation',
+  '监管重磅': 'Regulation',
+  '模型发布': 'Model Launch',
+  '重磅': 'Major',
+  '突发': 'Breaking',
+  '突发急电': 'Flash Alert',
+  '重要快讯': 'Key Alert',
+  '重大财报': 'Earnings',
+}
+
+export function translateHeavyReasonTag(tag: string | null | undefined): string {
+  const raw = String(tag || '').trim()
+  if (!raw || appLang.value !== 'en') return raw
+  if (HEAVY_REASON_EN_MAP[raw]) return HEAVY_REASON_EN_MAP[raw]
+  for (const [zh, en] of Object.entries(HEAVY_REASON_EN_MAP)) {
+    if (raw.includes(zh)) return en
+  }
+  return raw
+}
+
+const RANK_TIER_EN_MAP: Record<string, string> = {
+  '见习观察员': 'Novice Observer',
+  '进阶研究员': 'Research Analyst',
+  '资深预言家': 'Senior Forecaster',
+  '首席洞察官': 'Chief Strategist',
+  '量化大师': 'Quant Master',
+}
+
+export function translateRankTier(tier: string | null | undefined): string {
+  const raw = String(tier || '').trim()
+  if (!raw) return appLang.value === 'en' ? 'Novice Observer' : '见习观察员'
+  if (appLang.value !== 'en') return raw
+  return RANK_TIER_EN_MAP[raw] || raw
 }
 
 export function translateMarketTag(market: string | null | undefined): string {

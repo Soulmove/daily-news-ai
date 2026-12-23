@@ -10,7 +10,7 @@ import type { WireTransportMode } from '../../core/wireStream'
 import { apiFetchWireHistory } from '../../core/auth'
 import { extractHeadlineQualifiers, resolveEvidenceTierBadge } from '../../core/evidence'
 import { centerPillIntoView } from '../../core/dom'
-import { formatWireHeadline, pickBiText, stripMarkdownArtifacts, t, translateSourceName, truncateAtSentence } from '../../core/i18n'
+import { formatWireHeadline, pickBiText, stripMarkdownArtifacts, t, translateHeavyReasonTag, translateSourceName, truncateAtSentence } from '../../core/i18n'
 import { normalizeExternalUrl } from '../../core/legacyAdapter'
 import { matchesSmartQuery } from '../../core/search'
 import { markAllWireRead, markWireRead, wireReadIdSet } from '../../core/uiPrefs'
@@ -565,7 +565,7 @@ function clearAll() {
                     data-testid="wire-heavy-badge"
                   >
                     <span class="jx-sonar-dot jx-sonar-white" />
-                    <span>{{ t('突发急电', 'FLASH') }}{{ row.item.heavy_reason_tag ? ` · ${row.item.heavy_reason_tag}` : '' }}</span>
+                    <span>{{ t('突发急电', 'FLASH') }}{{ row.item.heavy_reason_tag ? ` · ${translateHeavyReasonTag(row.item.heavy_reason_tag)}` : '' }}</span>
                   </span>
                   {{ pickBiText(formatWireHeadline(row.item.title), row.item.title_en || formatWireHeadline(row.item.title)) }}
                 </p>

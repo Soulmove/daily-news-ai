@@ -59,6 +59,7 @@ _SCOPE_PRIORITY: Dict[str, Tuple[str, ...]] = {
     "briefing:global:mega": ("KEY_GLOBAL", "KEY_3", "KEY_4", "GOOGLE_API_KEY", "KEY_7"),
     "briefing:general:mega": ("KEY_GENERAL", "KEY_7", "KEY_8", "GOOGLE_API_KEY", "KEY_3"),
     "ai_lineage": ("KEY_TECH", "KEY_1", "KEY_5", "KEY_3", "GOOGLE_API_KEY", "KEY_7"),
+    "tech_daily": ("KEY_TECH", "KEY_5", "KEY_1", "KEY_7", "GOOGLE_API_KEY", "KEY_3"),
     "bilingual:en": ("KEY_2", "KEY_4", "KEY_6", "KEY_8", "GOOGLE_API_KEY", "KEY_GLOBAL"),
     "wire_bilingual": ("KEY_4", "KEY_6", "KEY_8", "KEY_2", "GOOGLE_API_KEY", "KEY_FINANCE"),
     "search_hunter": ("KEY_6", "KEY_7", "KEY_8", "GOOGLE_API_KEY", "KEY_4", "KEY_2"),

@@ -727,14 +727,14 @@ def enrich_bilingual_events(
                         qa_refs.append((qa, ek, zv[:220]))
         if qa_refs:
             qa_en_list, _, _ = _translate_texts_with_pipeline(
-                [txt for _, _, txt in qa_refs[:120]],
+                [txt for _, _, txt in qa_refs[:240]],
                 "en",
                 max_retries=1,
                 backoff_base=0.3,
-                chunk_size=24,
+                chunk_size=28,
             )
             if qa_en_list:
-                for pos, (qa_obj, ek, _src) in enumerate(qa_refs[:120]):
+                for pos, (qa_obj, ek, _src) in enumerate(qa_refs[:240]):
                     if pos < len(qa_en_list) and qa_en_list[pos]:
                         cleaned_qa = sanitize_en_output(qa_en_list[pos])
                         if cleaned_qa and len(_CJK_RE.findall(cleaned_qa)) < 2:
@@ -942,6 +942,39 @@ def enrich_bilingual_topics(
                 (nd_en[pos] if nd_en and nd_en[pos] else None)
                 or _translate_zh_to_en_glossary(zh_node_src[pos], topic_list[ti].get("entities"))
             )
+
+    if can_llm_en:
+        extra_refs: List[Tuple[Dict[str, Any], str, str]] = []
+        for tp in topic_list:
+            for src_k, dst_k, mlen in (
+                ("subtitle", "subtitle_en", 160),
+                ("brief_overview", "brief_overview_en", 240),
+            ):
+                sv = str(tp.get(src_k) or "").strip()
+                ev_en = str(tp.get(dst_k) or "").strip()
+                if sv and _has_cjk_text(sv) and (not ev_en or _has_cjk_text(ev_en)):
+                    extra_refs.append((tp, dst_k, sv[:mlen]))
+            for node in tp.get("timeline") or []:
+                if not isinstance(node, dict):
+                    continue
+                nv = str(node.get("summary") or "").strip()
+                nev_en = str(node.get("summary_en") or "").strip()
+                if nv and _has_cjk_text(nv) and (not nev_en or _has_cjk_text(nev_en)):
+                    extra_refs.append((node, "summary_en", nv[:200]))
+        if extra_refs:
+            ex_en, _, _ = _translate_texts_with_pipeline(
+                [txt for _, _, txt in extra_refs[:180]],
+                "en",
+                max_retries=1,
+                backoff_base=0.3,
+                chunk_size=28,
+            )
+            if ex_en:
+                for pos, (obj, dst_k, _orig) in enumerate(extra_refs[:180]):
+                    if pos < len(ex_en) and ex_en[pos]:
+                        cleaned = sanitize_en_output(ex_en[pos])
+                        if cleaned and len(_CJK_RE.findall(cleaned)) < 2:
+                            obj[dst_k] = cleaned
 
 
 def enrich_bilingual_v3_records(
@@ -1275,10 +1308,18 @@ def enrich_en_ai_progress(doc: Dict[str, Any], *, base_dir: Path | str = ".") ->
             _queue_field(node, "pricing_or_license", "pricing_or_license_en", 80)
             _queue_field(node, "highlight", "highlight_en", 160)
 
+    for row in doc.get("model_comparison_matrix") or []:
+        if not isinstance(row, dict):
+            continue
+        _queue_field(row, "positioning", "positioning_en", 140)
+        _queue_field(row, "strengths", "strengths_en", 180)
+        _queue_field(row, "weaknesses", "weaknesses_en", 180)
+        _queue_field(row, "weight_type", "weight_type_en", 60)
+
     if not refs:
         return
     translated, _, _ = _translate_texts_with_pipeline(
-        [txt for _, _, txt in refs[:160]],
+        [txt for _, _, txt in refs[:220]],
         "en",
         max_retries=1,
         backoff_base=0.3,
@@ -1287,7 +1328,7 @@ def enrich_en_ai_progress(doc: Dict[str, Any], *, base_dir: Path | str = ".") ->
     )
     if not translated:
         return
-    for pos, (obj, dst_k, _orig) in enumerate(refs[:160]):
+    for pos, (obj, dst_k, _orig) in enumerate(refs[:220]):
         if pos < len(translated) and translated[pos]:
             cleaned = sanitize_en_output(translated[pos])
             if cleaned and len(_CJK_RE.findall(cleaned)) < 2:
@@ -1295,7 +1336,7 @@ def enrich_en_ai_progress(doc: Dict[str, Any], *, base_dir: Path | str = ".") ->
 
 
 def enrich_en_finance_impact(doc: Dict[str, Any], *, base_dir: Path | str = ".") -> None:
-    """Populate missing English fields on finance_impact event cards via cached Gemini translation."""
+    """Populate missing English fields on finance_impact event cards (matching real schema keys)."""
     if not isinstance(doc, dict):
         return
     from pipeline.gemini_pool import count_healthy_keys
@@ -1308,20 +1349,192 @@ def enrich_en_finance_impact(doc: Dict[str, Any], *, base_dir: Path | str = ".")
         return
 
     refs: List[Tuple[Dict[str, Any], str, str]] = []
+
+    def _q(obj: Dict[str, Any], src_k: str, dst_k: str, mlen: int = 240) -> None:
+        raw = str(obj.get(src_k) or "").strip()
+        cur_en = str(obj.get(dst_k) or "").strip()
+        if raw and _has_cjk_text(raw) and (not cur_en or _has_cjk_text(cur_en)):
+            refs.append((obj, dst_k, raw[:mlen]))
+
     for card in doc.get("event_impacts") or []:
         if not isinstance(card, dict):
             continue
         for src_k, dst_k in (
+            ("event_title", "event_title_en"),
+            ("event_summary", "event_summary_en"),
             ("title", "title_en"),
             ("summary", "summary_en"),
             ("tag", "tag_en"),
             ("one_liner", "one_liner_en"),
             ("analysis", "analysis_en"),
         ):
-            raw = str(card.get(src_k) or "").strip()
-            cur_en = str(card.get(dst_k) or "").strip()
+            _q(card, src_k, dst_k, 240)
+        pia = card.get("priced_in_analysis")
+        if isinstance(pia, dict):
+            _q(pia, "expectation_gap", "expectation_gap_en", 220)
+            _q(pia, "status_label", "status_label_en", 80)
+        for bar in card.get("bars") or []:
+            if isinstance(bar, dict):
+                _q(bar, "logic", "logic_en", 180)
+                _q(bar, "sector", "sector_en", 80)
+        for stk in card.get("tiered_stocks") or []:
+            if isinstance(stk, dict):
+                _q(stk, "exposure_logic", "exposure_logic_en", 180)
+        for prec in card.get("historical_precedents") or []:
+            if isinstance(prec, dict):
+                _q(prec, "event_title", "event_title_en", 140)
+                _q(prec, "market_reaction", "market_reaction_en", 180)
+
+    if not refs:
+        return
+    translated, _, _ = _translate_texts_with_pipeline(
+        [txt for _, _, txt in refs[:240]],
+        "en",
+        max_retries=1,
+        backoff_base=0.3,
+        chunk_size=28,
+        base_dir=base_dir,
+    )
+    if not translated:
+        return
+    for pos, (card, dst_k, _orig) in enumerate(refs[:240]):
+        if pos < len(translated) and translated[pos]:
+            cleaned = sanitize_en_output(translated[pos])
+            if cleaned and len(_CJK_RE.findall(cleaned)) < 2:
+                card[dst_k] = cleaned
+
+
+def enrich_en_storylines(storylines: Dict[str, Dict[str, Any]], *, base_dir: Path | str = ".") -> None:
+    """Populate English fields for storylines (title, stage, summary, top timeline nodes, stances)."""
+    if not isinstance(storylines, dict) or not storylines:
+        return
+    from pipeline.gemini_pool import count_healthy_keys
+
+    if (
+        os.environ.get("ENABLE_LLM_BILINGUAL", "1").strip() != "1"
+        or not _has_llm_translation_key()
+        or count_healthy_keys(base_dir=base_dir) < 1
+    ):
+        return
+
+    refs: List[Tuple[Dict[str, Any], str, str]] = []
+
+    def _q(obj: Dict[str, Any], src_k: str, dst_k: str, mlen: int = 220) -> None:
+        raw = str(obj.get(src_k) or "").strip()
+        cur_en = str(obj.get(dst_k) or "").strip()
+        if raw and _has_cjk_text(raw) and (not cur_en or _has_cjk_text(cur_en)):
+            refs.append((obj, dst_k, raw[:mlen]))
+
+    for st in storylines.values():
+        if not isinstance(st, dict):
+            continue
+        _q(st, "title", "title_en", 140)
+        _q(st, "current_stage", "current_stage_en", 60)
+        _q(st, "summary", "summary_en", 220)
+        _q(st, "latest_summary", "latest_summary_en", 220)
+        for node in (st.get("timeline") or [])[:3]:
+            if isinstance(node, dict):
+                _q(node, "title", "title_en", 120)
+                _q(node, "fact_summary", "fact_summary_en", 180)
+        for sc in (st.get("stance_comparison") or [])[:3]:
+            if isinstance(sc, dict):
+                _q(sc, "party", "party_en", 60)
+                _q(sc, "stance", "stance_en", 160)
+                _q(sc, "impact", "impact_en", 160)
+                _q(sc, "summary", "summary_en", 180)
+
+    if not refs:
+        return
+    translated, _, _ = _translate_texts_with_pipeline(
+        [txt for _, _, txt in refs[:220]],
+        "en",
+        max_retries=1,
+        backoff_base=0.3,
+        chunk_size=28,
+        base_dir=base_dir,
+    )
+    if not translated:
+        return
+    for pos, (obj, dst_k, _orig) in enumerate(refs[:220]):
+        if pos < len(translated) and translated[pos]:
+            cleaned = sanitize_en_output(translated[pos])
+            if cleaned and len(_CJK_RE.findall(cleaned)) < 2:
+                obj[dst_k] = cleaned
+
+
+def enrich_en_calendar(events: List[Dict[str, Any]], *, base_dir: Path | str = ".") -> None:
+    """Populate missing English fields for calendar events."""
+    if not isinstance(events, list) or not events:
+        return
+    from pipeline.gemini_pool import count_healthy_keys
+
+    if (
+        os.environ.get("ENABLE_LLM_BILINGUAL", "1").strip() != "1"
+        or not _has_llm_translation_key()
+        or count_healthy_keys(base_dir=base_dir) < 1
+    ):
+        return
+
+    refs: List[Tuple[Dict[str, Any], str, str]] = []
+    for ev in events:
+        if not isinstance(ev, dict):
+            continue
+        for src_k, dst_k, mlen in (
+            ("title", "title_en", 140),
+            ("watch_variable", "watch_variable_en", 180),
+            ("location_display", "location_display_en", 60),
+            ("event_type_label", "event_type_label_en", 60),
+        ):
+            raw = str(ev.get(src_k) or "").strip()
+            cur_en = str(ev.get(dst_k) or "").strip()
             if raw and _has_cjk_text(raw) and (not cur_en or _has_cjk_text(cur_en)):
-                refs.append((card, dst_k, raw[:240]))
+                refs.append((ev, dst_k, raw[:mlen]))
+
+    if not refs:
+        return
+    translated, _, _ = _translate_texts_with_pipeline(
+        [txt for _, _, txt in refs[:180]],
+        "en",
+        max_retries=1,
+        backoff_base=0.3,
+        chunk_size=28,
+        base_dir=base_dir,
+    )
+    if not translated:
+        return
+    for pos, (obj, dst_k, _orig) in enumerate(refs[:180]):
+        if pos < len(translated) and translated[pos]:
+            cleaned = sanitize_en_output(translated[pos])
+            if cleaned and len(_CJK_RE.findall(cleaned)) < 2:
+                obj[dst_k] = cleaned
+
+
+def enrich_en_tech_tools(tools: List[Dict[str, Any]], *, base_dir: Path | str = ".") -> None:
+    """Populate English fields for tech tools comparison notes."""
+    if not isinstance(tools, list) or not tools:
+        return
+    from pipeline.gemini_pool import count_healthy_keys
+
+    if (
+        os.environ.get("ENABLE_LLM_BILINGUAL", "1").strip() != "1"
+        or not _has_llm_translation_key()
+        or count_healthy_keys(base_dir=base_dir) < 1
+    ):
+        return
+
+    refs: List[Tuple[Dict[str, Any], str, str]] = []
+    for tool in tools:
+        if not isinstance(tool, dict):
+            continue
+        for src_k, dst_k, mlen in (
+            ("pain_point", "pain_point_en", 180),
+            ("best_for", "best_for_en", 160),
+            ("comparison_note", "comparison_note_en", 180),
+        ):
+            raw = str(tool.get(src_k) or "").strip()
+            cur_en = str(tool.get(dst_k) or "").strip()
+            if raw and _has_cjk_text(raw) and (not cur_en or _has_cjk_text(cur_en)):
+                refs.append((tool, dst_k, raw[:mlen]))
 
     if not refs:
         return
@@ -1335,8 +1548,8 @@ def enrich_en_finance_impact(doc: Dict[str, Any], *, base_dir: Path | str = ".")
     )
     if not translated:
         return
-    for pos, (card, dst_k, _orig) in enumerate(refs[:140]):
+    for pos, (obj, dst_k, _orig) in enumerate(refs[:140]):
         if pos < len(translated) and translated[pos]:
             cleaned = sanitize_en_output(translated[pos])
             if cleaned and len(_CJK_RE.findall(cleaned)) < 2:
-                card[dst_k] = cleaned
+                obj[dst_k] = cleaned

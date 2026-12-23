@@ -139,6 +139,7 @@ import MobileMeView from '../components/v3/MobileMeView.vue'
 import PredictionsView from '../components/v3/PredictionsView.vue'
 import ReadingWeeklyReportModal from '../components/v3/ReadingWeeklyReportModal.vue'
 import OnboardingGuideModal from '../components/v3/OnboardingGuideModal.vue'
+import TechDailyView from '../components/v3/TechDailyView.vue'
 import TechToolsView from '../components/v3/TechToolsView.vue'
 import TodayView from '../components/v3/TodayView.vue'
 import TrackingView from '../components/v3/TrackingView.vue'
@@ -156,6 +157,7 @@ import {
   fetchSimulatedComments,
   fetchSmartCategory,
   fetchStorylinesIndex,
+  fetchTechDaily,
   fetchTechTools,
   fetchWeeklyDigest,
   fetchWeeklyDigestsIndex,
@@ -223,10 +225,12 @@ import {
 import {
   evaluateSmartHealth,
   formatFriendlyBatchId,
+  formatInTechTz,
   formatShanghaiDateOnly,
   formatShanghaiDateTime,
   formatShanghaiHhMm,
   parseTimestampMs,
+  techPulseTz,
 } from '../core/time'
 import {
   type AiProgressDoc,
@@ -250,6 +254,7 @@ import {
   type SmartCategoryDoc,
   type SmartEvent,
   type StorylineDossier,
+  type TechDailyDoc,
   type TechToolEntry,
   type WatchlistItem,
   type WeeklyDigestDoc,
@@ -420,6 +425,9 @@ const financeImpactDoc = ref<FinanceImpactDoc | null>(null)
 const financeImpactLoaded = ref(false)
 const liveWireDoc = ref<LiveWireDoc | null>(null)
 const liveWireLoaded = ref(false)
+const techDailyDoc = ref<TechDailyDoc | null>(null)
+const techDailyLoaded = ref(false)
+const techDailyLoading = ref(false)
 const WEEKLY_LAST_SEEN_KEY = 'mirrorbrief_last_seen_week_v1'
 const weeklyDigestDoc = ref<WeeklyDigestDoc | null>(null)
 const weeklyDigestsIndexDoc = ref<WeeklyDigestsIndexDoc | null>(null)
@@ -1764,6 +1772,27 @@ async function loadLiveWire(forceFresh = false) {
   liveWireLoaded.value = true
 }
 
+async function loadTechDaily(forceFresh = false) {
+  if (!forceFresh && techDailyLoaded.value) return
+  techDailyLoading.value = true
+  try {
+    const res = await fetchTechDaily(manifest.value, forceFresh)
+    if (res) techDailyDoc.value = res
+    techDailyLoaded.value = true
+  } finally {
+    techDailyLoading.value = false
+  }
+}
+
+const techDailyTodayCount = computed(() => {
+  const items = techDailyDoc.value?.items || []
+  if (!items.length) return manifest.value?.v3?.tech_daily_count || 0
+  const tz = techPulseTz.value
+  const todayKey = formatInTechTz(new Date(nowMs.value).toISOString(), tz, nowMs.value).dateKey
+  const todayCount = items.filter((it) => formatInTechTz(it.occurred_at, tz, nowMs.value).dateKey === todayKey).length
+  return todayCount || items.length
+})
+
 async function loadWeeklyDigest(weekId?: string | null, forceFresh = false) {
   const targetWeek = weekId ?? selectedWeekId.value ?? null
   const seq = ++weeklyLoadSeq
@@ -1811,6 +1840,8 @@ async function ensureDataForTab(tab: WorkbenchTab, forceFresh = false) {
     ])
   } else if (tab === 'wire') {
     await loadLiveWire(forceFresh)
+  } else if (tab === 'tech_daily') {
+    await loadTechDaily(forceFresh)
   } else if (tab === 'weekly') {
     const needsWeekly =
       forceFresh ||
@@ -2410,6 +2441,7 @@ function openLibraryModal(subTab: 'saved' | 'read_later' | 'notes' = 'saved') {
 const desktopNavItems = computed(() => [
   { id: 'today' as WorkbenchTab, label: t('今日要闻', 'Today'), shortLabel: t('要闻', 'Today'), icon: Compass, count: !loadingAllCats.value && allCatsReady.value ? visibleTodayEvents.value.length : 0 },
   { id: 'wire' as WorkbenchTab, label: t('7×24 快讯', 'Live Wire'), shortLabel: t('快讯', 'Live'), icon: Radio, count: effectiveLiveWireDoc.value?.total || 0 },
+  { id: 'tech_daily' as WorkbenchTab, label: t('科技圈速览', 'Tech Daily'), shortLabel: t('科技速览', 'Tech'), icon: Zap, count: techDailyTodayCount.value },
   { id: 'finance' as WorkbenchTab, label: t('股市传导', 'Markets'), shortLabel: t('股市', 'Markets'), icon: TrendingUp, count: financeImpactDoc.value?.event_impacts?.length || 0 },
   { id: 'ai_progress' as WorkbenchTab, label: t('AI 前沿', 'AI Frontier'), shortLabel: t('AI前沿', 'AI'), icon: Bot, count: aiProgressDoc.value?.timeline.length || manifest.value?.v3?.ai_progress_count || 0 },
   { id: 'predictions' as WorkbenchTab, label: t('预测日程', 'Forecasts'), shortLabel: t('预测', 'Pred'), icon: Target, count: predictionsLoaded.value ? mergedPredictions.value.length : 0 },
@@ -2575,6 +2607,7 @@ function handleDesktopKeyboardShortcuts(e: KeyboardEvent) {
     const map: Record<string, WorkbenchTab> = {
       t: 'today',
       w: 'wire',
+      d: 'tech_daily',
       a: 'ai_progress',
       f: 'finance',
       b: 'briefing',
@@ -4406,6 +4439,14 @@ onBeforeUnmount(() => {
       <div class="flex flex-wrap gap-1.5">
         <button
           type="button"
+          @click="close(); switchTab('tech_daily')"
+          class="inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-xl text-xs font-semibold bg-[#007AFF]/10 text-[#007AFF] dark:text-[#0A84FF]"
+        >
+          <Zap class="w-3.5 h-3.5" :stroke-width="1.5" />
+          <span>{{ t('科技速览', 'Tech Daily') }}</span>
+        </button>
+        <button
+          type="button"
           @click="close(); switchTab('calendar')"
           class="inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-xl text-xs font-semibold bg-[#007AFF]/10 text-[#007AFF] dark:text-[#0A84FF]"
         >
@@ -5344,6 +5385,17 @@ onBeforeUnmount(() => {
           :transport-mode="wireTransportMode"
           :just-arrived-ids="justArrivedWireIds"
           @clear-search="clearFilters"
+        />
+      </template>
+
+      <!-- TAB TECH DAILY: Daily Tech Pulse Chronological Summary -->
+      <template v-else-if="activeTab === 'tech_daily'">
+        <TechDailyView
+          :doc="techDailyDoc"
+          :search-query="searchQuery"
+          :now-ms="nowMs"
+          :loading="techDailyLoading && !techDailyDoc"
+          @jump-event-id="handleJumpToEventId"
         />
       </template>
 
@@ -6623,7 +6675,7 @@ onBeforeUnmount(() => {
                   class="w-full text-left px-3.5 py-3 text-xs font-medium text-zinc-800 dark:text-zinc-200 active:bg-black/[0.04]"
                 >
                   <div class="flex items-center justify-between gap-2 mb-0.5 text-[11px] text-indigo-600 dark:text-indigo-400">
-                    <span>{{ cal.location_display || cal.region_label || '全球' }} · {{ cal.event_type_label || '日程' }}</span>
+                    <span>{{ cal.location_display || cal.region_label || t('全球', 'Global') }} · {{ cal.event_type_label || t('日程', 'Event') }}</span>
                     <span>{{ cal.scheduled_at ? cal.scheduled_at.slice(0, 10) : 'TBD' }}</span>
                   </div>
                   <div class="line-clamp-2">{{ pickBiText(cal.title, cal.title_en || cal.title) }}</div>
@@ -6825,8 +6877,8 @@ onBeforeUnmount(() => {
               <kbd class="font-mono text-[11px] text-zinc-500">Esc</kbd>
             </div>
             <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[#F5F5F7] dark:bg-[#2C2C2E]">
-              <span>{{ t('跳至今日 / 快讯 / 股市', 'Today / Wire / Markets') }}</span>
-              <kbd class="font-mono text-[11px] text-zinc-500">g t · g w · g f</kbd>
+              <span>{{ t('跳至今日 / 快讯 / 科技速览 / 股市', 'Today / Wire / Tech Daily / Markets') }}</span>
+              <kbd class="font-mono text-[11px] text-zinc-500">g t · g w · g d · g f</kbd>
             </div>
             <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[#F5F5F7] dark:bg-[#2C2C2E]">
               <span>{{ t('跳至 AI / 日程 / 追踪', 'AI / Outlook / Track') }}</span>
@@ -6840,7 +6892,7 @@ onBeforeUnmount(() => {
     <!-- iOS-Grade Frosted 6-Tab Bottom Navigation Bar (<768px mobile, plus Android shell / phone landscape) -->
     <nav
       class="md:hidden mobile-shell-nav fixed bottom-0 inset-x-0 z-40 ios-glass border-t border-black/[0.07] dark:border-white/[0.1] px-1 pt-1 pb-[max(0.35rem,env(safe-area-inset-bottom))]"
-      aria-label="移动端底部导航"
+      :aria-label="t('移动端底部导航', 'Mobile bottom navigation')"
     >
       <div class="grid grid-cols-6 items-center text-[10px] font-semibold">
         <button

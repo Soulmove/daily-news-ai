@@ -369,7 +369,7 @@ function stageBadgeClass(tag: string): string {
                 {{ org }}
               </span>
             </div>
-            <span class="tabular-nums opacity-75 shrink-0">{{ tp.source_count }} 源 · {{ tp.timeline.length }} 条</span>
+            <span class="tabular-nums opacity-75 shrink-0">{{ t(`${tp.source_count} 源 · ${tp.timeline.length} 条`, `${tp.source_count} src · ${tp.timeline.length}`) }}</span>
           </div>
           <div class="text-xs font-semibold leading-snug line-clamp-2">{{ pickBiText(tp.title, tp.title_en) }}</div>
         </button>
@@ -485,7 +485,7 @@ function stageBadgeClass(tag: string): string {
             </h2>
           </div>
           <p class="text-xs text-zinc-500 dark:text-zinc-400">
-            {{ activeTopic.subtitle }}
+            {{ pickBiText(activeTopic.subtitle, (activeTopic as any).subtitle_en) }}
             <template v-if="!showSourceRepeatInSubtitle(activeTopic.subtitle)">
               · <span class="tabular-nums">{{ t(`${activeTopic.source_count} 家信源 · ${activeTopic.timeline.length} 个脉络节点`, `${activeTopic.source_count} sources · ${activeTopic.timeline.length} nodes`) }}</span>
             </template>
@@ -515,7 +515,7 @@ function stageBadgeClass(tag: string): string {
         <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
           <div v-if="activeTopic.brief_overview" class="flex items-start gap-2 text-zinc-700 dark:text-zinc-200 leading-relaxed min-w-0 flex-1">
             <FileText class="w-3.5 h-3.5 text-[#007AFF] shrink-0 mt-0.5" :stroke-width="1.75" />
-            <p :class="overviewExpanded ? '' : 'line-clamp-2'">{{ activeTopic.brief_overview }}</p>
+            <p :class="overviewExpanded ? '' : 'line-clamp-2'">{{ pickBiText(activeTopic.brief_overview, (activeTopic as any).brief_overview_en) }}</p>
           </div>
           <button
             v-if="activeTopic.comparison_table && activeTopic.comparison_table.rows?.length"

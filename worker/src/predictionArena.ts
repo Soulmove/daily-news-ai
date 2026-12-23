@@ -332,6 +332,102 @@ export function buildDailyPredictionProgress(
   }
 }
 
+export function buildDailyPredictionEnglish(
+  row: DailyPredictionRow,
+  progress: {
+    latest_progress: string
+    current_price: number | null
+    quote_time_hhmm: string | null
+    distance_to_target_pct: number | null
+  },
+  quotesMap: Record<string, MarketQuoteEntry>,
+  nowMs = Date.now(),
+): {
+  title_en: string
+  question_en: string
+  win_rule_en: string
+  lose_rule_en: string
+  latest_progress_en: string
+} {
+  const ticker = String(row.ticker || '').trim()
+  const baseVal = row.base_price !== null && row.base_price !== undefined ? Number(row.base_price) : null
+  const targetVal = row.target_price !== null && row.target_price !== undefined ? Number(row.target_price) : baseVal
+  const q = ticker ? quotesMap[ticker] : undefined
+  const tickerNameEn = q?.name_en || (ticker === '000001.SH' ? 'SSE Composite' : ticker || 'Target')
+  const dueDate = String(row.due_at || '').slice(0, 10)
+
+  let titleEn = row.title
+  let questionEn = row.question
+  let winRuleEn = row.win_rule
+  let loseRuleEn = row.lose_rule
+
+  if (ticker === '000001.SH' && baseVal !== null) {
+    titleEn = `T+1 Daily: Will SSE Composite (${dueDate}) close above ${baseVal}?`
+    questionEn = `By ${dueDate} 15:00 CST A-Share close, will SSE Composite (000001.SH) finish above the ${baseVal} baseline?`
+    winRuleEn = `Official ${dueDate} close for 000001.SH > ${baseVal}`
+    loseRuleEn = `Official ${dueDate} close for 000001.SH <= ${baseVal}`
+  } else if (row.category === 'commodity' || ticker === 'GC=F' || /大宗|黄金/.test(row.title)) {
+    const tgt = targetVal ?? baseVal ?? ''
+    titleEn = `Commodity Daily: Will ${tickerNameEn} (${dueDate}) break above ${tgt}?`
+    questionEn = `By ${dueDate} 16:00 CST, will ${tickerNameEn} (${ticker}) trade above ${tgt} (baseline ${baseVal ?? tgt})?`
+    winRuleEn = `Live quote for ${ticker} > ${tgt} at ${dueDate} 16:00 CST`
+    loseRuleEn = `Live quote for ${ticker} <= ${tgt} at ${dueDate} 16:00 CST`
+  } else if (ticker && baseVal !== null && /美股/.test(row.title)) {
+    titleEn = `US Daily: Will ${tickerNameEn} close above ${baseVal} tonight?`
+    questionEn = `By ${dueDate} 05:00 CST US regular-hours close, will ${tickerNameEn} (${ticker}) finish strictly above ${baseVal}?`
+    winRuleEn = `US regular close quote for ${ticker} > ${baseVal}`
+    loseRuleEn = `US regular close quote for ${ticker} <= ${baseVal}`
+  }
+
+  let progressEn = progress.latest_progress
+  const refPrice = targetVal
+  if (row.status === 'settled') {
+    const outEn =
+      row.outcome === 'yes'
+        ? 'Hit (Yes)'
+        : row.outcome === 'no'
+          ? 'Missed (No)'
+          : row.outcome === 'void'
+            ? 'Voided & Refunded'
+            : 'Settled'
+    progressEn =
+      row.settled_value !== null && row.settled_value !== undefined
+        ? `${outEn} · Settled at ${row.settled_value}`
+        : outEn
+  } else if (isPredictionLocked(row.due_at, row.status, row.lock_at, nowMs)) {
+    if (progress.current_price !== null && refPrice !== null) {
+      const diff =
+        progress.distance_to_target_pct !== null
+          ? ` (${progress.distance_to_target_pct >= 0 ? '+' : ''}${progress.distance_to_target_pct}%)`
+          : ''
+      const tTag = progress.quote_time_hhmm ? ` (${progress.quote_time_hhmm})` : ''
+      progressEn = `Locked · Pending settlement · ${ticker} ${progress.current_price} vs ${refPrice}${diff}${tTag}`
+    } else {
+      progressEn = 'Locked · Awaiting objective resolution'
+    }
+  } else if (progress.current_price !== null && refPrice !== null) {
+    const diff =
+      progress.distance_to_target_pct !== null
+        ? ` ${progress.distance_to_target_pct >= 0 ? '+' : ''}${progress.distance_to_target_pct}%`
+        : ''
+    const posWord = progress.current_price > refPrice ? 'above target' : 'below target'
+    const tTag = progress.quote_time_hhmm ? ` (${progress.quote_time_hhmm})` : ''
+    progressEn = `Ref ${ticker} ${progress.current_price} (target ${refPrice}, ${posWord}${diff})${tTag}`
+  } else if (ticker && refPrice !== null) {
+    progressEn = `Active · Baseline ${ticker} ${refPrice}, awaiting close verification`
+  } else {
+    progressEn = 'Open for voting · Verified via primary sources after expiry'
+  }
+
+  return {
+    title_en: titleEn,
+    question_en: questionEn,
+    win_rule_en: winRuleEn,
+    lose_rule_en: loseRuleEn,
+    latest_progress_en: progressEn,
+  }
+}
+
 function pickQuote(quotes: Record<string, MarketQuoteEntry>, candidates: string[]): MarketQuoteEntry | null {
   for (const ticker of candidates) {
     const q = quotes[ticker]
@@ -1163,10 +1259,15 @@ export async function buildPredictionArenaPayload(
     }
   }
 
-  const enrichedDailyRows = dailyRows.map((row) => ({
-    ...row,
-    ...buildDailyPredictionProgress(row, quotesMap, nowMs),
-  }))
+  const enrichedDailyRows = dailyRows.map((row) => {
+    const progress = buildDailyPredictionProgress(row, quotesMap, nowMs)
+    const enFields = buildDailyPredictionEnglish(row, progress, quotesMap, nowMs)
+    return {
+      ...row,
+      ...progress,
+      ...enFields,
+    }
+  })
 
   return {
     season_key: seasonKey,

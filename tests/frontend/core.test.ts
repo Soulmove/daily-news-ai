@@ -2859,4 +2859,54 @@ describe('dataBase & fetcher weak-network fallback and audit fixes', () => {
       setAppLang('zh')
     }
   })
+
+  it('v3.2.0: handles Tech Daily dual timezone (CST/PT only), URL tab, reason tags, rank tiers, and EN evidence badges', async () => {
+    const timeMod = await import('../../web/src/core/time')
+    const i18nMod = await import('../../web/src/core/i18n')
+    const prevWin = (globalThis as Record<string, unknown>).window
+    const mem = new Map<string, string>()
+    const mockStorage = {
+      getItem: (k: string) => mem.get(k) ?? null,
+      setItem: (k: string, v: string) => { mem.set(k, v) },
+      removeItem: (k: string) => { mem.delete(k) },
+    }
+    try {
+      ;(globalThis as Record<string, unknown>).window = {
+        location: { search: '' },
+        localStorage: mockStorage,
+        navigator: { language: 'en-US' },
+      }
+      timeMod.applyAutoDetectedTechTz('CN')
+      expect(timeMod.techPulseTz.value).toBe('Asia/Shanghai')
+
+      timeMod.applyAutoDetectedTechTz('TW')
+      expect(timeMod.techPulseTz.value).toBe('Asia/Shanghai')
+
+      timeMod.applyAutoDetectedTechTz('US')
+      expect(timeMod.techPulseTz.value).toBe('America/Los_Angeles')
+
+      // Manual override persists against subsequent IP updates
+      timeMod.setTechPulseTz('Asia/Shanghai')
+      timeMod.applyAutoDetectedTechTz('JP')
+      expect(timeMod.techPulseTz.value).toBe('Asia/Shanghai')
+
+      const sampleIso = '2026-12-22T22:08:00+08:00'
+      const cstMeta = timeMod.formatInTechTz(sampleIso, 'Asia/Shanghai', Date.parse('2026-12-23T10:00:00+08:00'))
+      const pstMeta = timeMod.formatInTechTz(sampleIso, 'America/Los_Angeles', Date.parse('2026-12-23T10:00:00+08:00'))
+      expect(cstMeta.hhmm).toBe('22:08')
+      expect(pstMeta.hhmm).toBe('06:08')
+
+      expect(parseBriefingUrlState('?tab=tech_daily').tab).toBe('tech_daily')
+
+      setAppLang('en')
+      expect(i18nMod.translateHeavyReasonTag('突发急电')).toBe('Flash Alert')
+      expect(i18nMod.translateHeavyReasonTag('重大财报')).toBe('Earnings')
+      expect(i18nMod.translateRankTier('见习观察员')).toBe('Novice Observer')
+      const badge = resolveEvidenceTierBadge({ evidence_status: 'multi_source', independent_publisher_count: 3 })
+      expect(badge.label).not.toMatch(/[\u4e00-\u9fff]/)
+    } finally {
+      ;(globalThis as Record<string, unknown>).window = prevWin
+      setAppLang('zh')
+    }
+  })
 })

@@ -679,6 +679,114 @@ console.log("CRON_WORKER_JS_TEST_OK");
             bilingual.enrich_en_finance_impact(fin_doc)
             self.assertEqual(fin_doc["event_impacts"][0]["title_en"], "EN: 0")
 
+    def test_v320_tech_daily_and_bilingual_coverage(self) -> None:
+        from unittest.mock import patch
+        from pipeline import bilingual, tech_daily_builder
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ai_doc = {
+                "timeline": [
+                    {
+                        "id": "ai_1",
+                        "date": "2026-12-22T22:08:00+08:00",
+                        "company_name": "OpenAI",
+                        "title": "OpenAI发布实时对话模型「GPT-Live-1.2」",
+                        "what_it_does": "延迟低于200ms，支持多模态打断",
+                        "source_name": "OpenAI Blog",
+                        "source_url": "https://openai.com/blog/gpt-live-1-2",
+                    },
+                    {
+                        "id": "ai_1_dup",
+                        "date": "2026-12-22T22:15:00+08:00",
+                        "company_name": "OpenAI",
+                        "title": "OpenAI发布实时对话模型「GPT-Live-1.2」",
+                        "what_it_does": "支持多模态实时语音对话",
+                        "source_name": "TechCrunch",
+                        "source_url": "https://techcrunch.com/gpt-live-1-2",
+                    },
+                    {
+                        "id": "noise_stock",
+                        "date": "2026-12-22T23:00:00+08:00",
+                        "company_name": "Alphabet",
+                        "title": "Alphabet股价上涨，美联储降息预期升温",
+                        "what_it_does": "市场关注美股与关税谈判",
+                        "source_name": "Reuters",
+                        "source_url": "https://reuters.com/goog-stock",
+                    },
+                ]
+            }
+            cat_docs = {
+                "tech": {
+                    "events": [
+                        {
+                            "event_id": "ev_spx",
+                            "published_at": "2026-12-22T05:20:00+08:00",
+                            "title": "SpaceX V3助推器首次被塔臂接住",
+                            "fact_summary": "星舰第16次试飞完成完整回收里程碑",
+                            "sources": [{"source_name": "SpaceX", "url": "https://spacex.com/flight-16"}],
+                        }
+                    ]
+                }
+            }
+            doc = tech_daily_builder.build_tech_daily_artifact(
+                batch_id="batch-v320",
+                generated_at_iso="2026-12-23T10:00:00+08:00",
+                cat_docs=cat_docs,
+                ai_progress_doc=ai_doc,
+                live_wire_doc={"items": []},
+                base_dir=root,
+            )
+            headlines = " ".join(it.get("headline_zh", "") for it in doc["items"])
+            self.assertIn("GPT-Live-1.2", headlines)
+            self.assertIn("SpaceX", headlines)
+            self.assertNotIn("股价上涨", headlines)
+            # Duplicate OpenAI items collapsed with merged sources
+            openai_items = [it for it in doc["items"] if "GPT-Live-1.2" in it.get("headline_zh", "")]
+            self.assertEqual(len(openai_items), 1)
+            self.assertGreaterEqual(openai_items[0]["source_count"], 2)
+
+        # Bilingual helpers on real v3.2.0 schema keys
+        with patch.object(bilingual, "_has_llm_translation_key", return_value=True), patch(
+            "pipeline.gemini_pool.count_healthy_keys", return_value=1
+        ), patch.object(
+            bilingual,
+            "_translate_texts_with_pipeline",
+            side_effect=lambda texts, lang, **kw: ([f"EN_{i}" for i in range(len(texts))], 1, None),
+        ):
+            fin_doc = {
+                "event_impacts": [
+                    {
+                        "event_title": "芯片出口管制升级",
+                        "event_summary": "影响先进制程供应链",
+                        "tag": "半导体",
+                        "one_liner": "国产替代预期升温",
+                        "priced_in_analysis": {"expectation_gap": "市场已计价部分利空", "status_label": "部分计价"},
+                        "bars": [{"sector": "GPU", "logic": "上游受限"}],
+                        "tiered_stocks": [{"name": "NVDA", "exposure_logic": "算力受限"}],
+                        "historical_precedents": [{"event_title": "2023管制", "market_reaction": "短跌后反弹"}],
+                    }
+                ]
+            }
+            bilingual.enrich_en_finance_impact(fin_doc)
+            imp = fin_doc["event_impacts"][0]
+            self.assertTrue(imp.get("event_title_en"))
+            self.assertTrue(imp["priced_in_analysis"].get("expectation_gap_en"))
+            self.assertTrue(imp["tiered_stocks"][0].get("exposure_logic_en"))
+            self.assertTrue(imp["historical_precedents"][0].get("event_title_en"))
+
+            storylines = {"s1": {"title": "中美关税博弈", "ai_analysis": {"core_fact": "双方重启谈判"}}}
+            bilingual.enrich_en_storylines(storylines)
+            self.assertTrue(storylines["s1"].get("title_en"))
+
+            cal_events = [{"calendar_id": "c1", "title": "FOMC议息", "watch_variable": "点阵图"}]
+            bilingual.enrich_en_calendar(cal_events)
+            self.assertTrue(cal_events[0].get("watch_variable_en"))
+
+            tools_list = [{"id": "t1", "summary": "开源推理引擎", "pain_point": "显存占用高", "best_for": "本地部署"}]
+            bilingual.enrich_en_tech_tools(tools_list)
+            self.assertTrue(tools_list[0].get("pain_point_en"))
+
 
 if __name__ == "__main__":
     unittest.main()

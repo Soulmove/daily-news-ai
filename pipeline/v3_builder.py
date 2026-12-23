@@ -2380,11 +2380,15 @@ def build_v3_artifacts(
     from .bilingual import (
         enrich_bilingual_topics,
         enrich_en_ai_progress,
+        enrich_en_calendar,
         enrich_en_finance_impact,
+        enrich_en_storylines,
+        enrich_en_tech_tools,
         enrich_zh_ai_progress,
         enrich_zh_tech_tools,
     )
     from .finance_impact_builder import build_finance_impact_artifact
+    from .tech_daily_builder import build_tech_daily_artifact
 
     enrich_bilingual_topics(major_topics + archived_topics)
     try:
@@ -2815,6 +2819,20 @@ def build_v3_artifacts(
     atomic_write_json(root / "data/ai_progress.json", ai_progress_doc)
     atomic_write_json(root / "data/finance_impact.json", finance_impact_doc)
 
+    tech_daily_doc: Dict[str, Any] = {"schema_version": "1.0", "generated_at": generated_at_iso, "items": []}
+    try:
+        tech_daily_doc = build_tech_daily_artifact(
+            batch_id=batch_id,
+            generated_at_iso=generated_at_iso,
+            cat_docs=cat_docs,
+            ai_progress_doc=ai_progress_doc,
+            live_wire_doc=wire_disk if isinstance(wire_disk, dict) else None,
+            base_dir=root,
+        )
+        atomic_write_json(root / "data/tech_daily.json", tech_daily_doc)
+    except Exception as td_exc:
+        print(f"[v3_builder] Warning: tech_daily build skipped ({td_exc})", flush=True)
+
     sorted_entities = sorted(
         entities_map.values(),
         key=lambda x: (
@@ -2838,6 +2856,7 @@ def build_v3_artifacts(
         from .bilingual import enrich_zh_storylines
 
         enrich_zh_storylines(storylines, base_dir=root)
+        enrich_en_storylines(storylines, base_dir=root)
     except Exception:
         pass
     for _st_obj in storylines.values():
@@ -2852,6 +2871,10 @@ def build_v3_artifacts(
         },
     )
 
+    try:
+        enrich_en_calendar(calendar_items[:90], base_dir=root)
+    except Exception:
+        pass
     atomic_write_json(
         root / "data/calendar.json",
         {
@@ -2871,6 +2894,10 @@ def build_v3_artifacts(
         return obj
 
     final_tools = _scrub_tool_emojis(final_tools)
+    try:
+        enrich_en_tech_tools(final_tools, base_dir=root)
+    except Exception:
+        pass
     atomic_write_json(
         root / "data/tech_tools.json",
         {
@@ -2958,6 +2985,8 @@ def build_v3_artifacts(
         "storylines_count": len(storylines),
         "topics_count": len(major_topics),
         "ai_progress_count": len(ai_progress_doc.get("timeline") or []),
+        "tech_daily_path": "data/tech_daily.json",
+        "tech_daily_count": len(tech_daily_doc.get("items") or []),
         "finance_impact_count": len(finance_impact_doc.get("event_impacts") or finance_impact_doc.get("cards") or []),
         "market_quotes_path": "data/market_quotes.json",
         "calendar_count": len(calendar_items[:90]),

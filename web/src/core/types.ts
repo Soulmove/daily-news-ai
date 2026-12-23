@@ -54,6 +54,7 @@ export type EvidenceStatus = 'official_confirmed' | 'multi_source' | 'single_sou
 export type WorkbenchTab =
   | 'today'
   | 'wire'
+  | 'tech_daily'
   | 'briefing'
   | 'ai_progress'
   | 'finance'
@@ -446,6 +447,7 @@ export interface ManifestV2 {
     topics_path?: string
     live_wire_path?: string
     ai_progress_path?: string
+    tech_daily_path?: string
     finance_impact_path?: string
     calendar_path: string
     tech_tools_path: string
@@ -458,6 +460,7 @@ export interface ManifestV2 {
     storylines_count?: number
     topics_count?: number
     ai_progress_count?: number
+    tech_daily_count?: number
     finance_impact_count?: number
     calendar_count?: number
     calendar_ics_path?: string
@@ -1366,4 +1369,40 @@ export interface WeeklyDigestsIndexDoc {
   updated_at: string
   latest_week_id: string
   issues: WeeklyDigestIssueSummary[]
+}
+
+export type TechDailyDomain = 'ai_model' | 'agent_oss' | 'aerospace' | 'robotics' | 'chips_hw' | 'science'
+
+export interface TechDailySourceRef {
+  name: string
+  url: string
+}
+
+export interface TechDailyItem {
+  id: string
+  occurred_at: string
+  entity: string
+  highlight_token?: string
+  domain: TechDailyDomain | string
+  importance: 'milestone' | 'notable' | string
+  headline_zh: string
+  headline_en?: string
+  detail_zh: string
+  detail_en?: string
+  breakthrough_zh?: string
+  breakthrough_en?: string
+  source_count: number
+  sources: TechDailySourceRef[]
+  event_id?: string | null
+}
+
+export interface TechDailyDoc {
+  schema_version: string
+  generated_at: string
+  batch_id: string
+  generation_mode?: string
+  model_used?: string | null
+  total_items: number
+  days_covered: string[]
+  items: TechDailyItem[]
 }

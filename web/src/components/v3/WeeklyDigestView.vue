@@ -1752,7 +1752,7 @@ async function copyWeeklyDigestText() {
                           v-if="item.priority_reason"
                           class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-zinc-600 dark:text-zinc-300"
                         >
-                          {{ item.priority_reason }}
+                          {{ pickBiText(item.priority_reason, (item as any).priority_reason_en) }}
                         </span>
                         <span
                           v-if="getMatchedPersonalTags(item).length > 0"
@@ -1792,7 +1792,7 @@ async function copyWeeklyDigestText() {
 
                     <p class="text-[13px] text-zinc-700 dark:text-zinc-200 leading-relaxed">
                       <span class="font-semibold text-zinc-900 dark:text-white mr-1">{{ t('发生了什么：', 'Core Fact:') }}</span>
-                      {{ item.fact_summary }}
+                      {{ pickBiText(item.fact_summary, (item as any).fact_summary_en) }}
                     </p>
 
                     <!-- Two Plain-Language Analysis Boxes -->

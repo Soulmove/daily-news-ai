@@ -5,6 +5,7 @@
 import { setRuntimeDataFallbackBaseUrl } from './dataBase'
 import { fetchJson } from './fetcher'
 import { applyAutoDetectedLang, t } from './i18n'
+import { applyAutoDetectedTechTz } from './time'
 
 export type UserRole = 'super_admin' | 'admin' | 'user'
 
@@ -838,6 +839,9 @@ export async function apiFetchPublicAccessConfig(): Promise<PublicAccessConfig |
       }
       if (cfg?.suggested_lang) {
         applyAutoDetectedLang(cfg.suggested_lang)
+      }
+      if (cfg?.visitor_country) {
+        applyAutoDetectedTechTz(cfg.visitor_country)
       }
       return cfg
     } catch {

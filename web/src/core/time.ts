@@ -1,7 +1,129 @@
+import { ref } from 'vue'
 import { t } from './i18n'
 import type { HealthBadgeInfo } from './types'
 
 const SHANGHAI_TZ = 'Asia/Shanghai'
+const PACIFIC_TZ = 'America/Los_Angeles'
+const TECH_TZ_KEY = 'mirrorbrief_tech_tz_v1'
+const ZH_REGION_CODES = new Set(['CN', 'HK', 'MO', 'TW'])
+
+export type TechPulseTz = 'Asia/Shanghai' | 'America/Los_Angeles'
+
+export const detectedVisitorCountry = ref<string>('')
+
+export function hasExplicitUserTechTz(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    const saved = window.localStorage.getItem(TECH_TZ_KEY)
+    return saved === SHANGHAI_TZ || saved === PACIFIC_TZ
+  } catch {
+    return false
+  }
+}
+
+function readInitialTechPulseTz(): TechPulseTz {
+  if (typeof window !== 'undefined') {
+    try {
+      const saved = window.localStorage.getItem(TECH_TZ_KEY)
+      if (saved === SHANGHAI_TZ || saved === PACIFIC_TZ) return saved
+    } catch {
+      // ignore
+    }
+  }
+  return SHANGHAI_TZ
+}
+
+export const techPulseTz = ref<TechPulseTz>(readInitialTechPulseTz())
+
+export function setTechPulseTz(tz: TechPulseTz): void {
+  techPulseTz.value = tz
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(TECH_TZ_KEY, tz)
+    } catch {
+      // ignore
+    }
+  }
+}
+
+export function applyAutoDetectedTechTz(visitorCountry: string | null | undefined): void {
+  const cc = String(visitorCountry || '').trim().toUpperCase()
+  if (cc && cc !== 'XX') detectedVisitorCountry.value = cc
+  if (hasExplicitUserTechTz()) return
+  if (!cc || cc === 'T1' || !/^[A-Z]{2}$/.test(cc)) return
+  techPulseTz.value = ZH_REGION_CODES.has(cc) ? SHANGHAI_TZ : PACIFIC_TZ
+}
+
+export function formatInTechTz(
+  isoOrDate: string | null | undefined,
+  tz: TechPulseTz,
+  nowMs = Date.now(),
+): {
+  dateKey: string
+  hhmm: string
+  monthDayZh: string
+  monthDayEn: string
+  dayBadgeZh: string
+  dayBadgeEn: string
+  tzShort: string
+  fullLabelZh: string
+  fullLabelEn: string
+} {
+  const ms = parseTimestampMs(isoOrDate)
+  const tzShort = tz === PACIFIC_TZ ? 'PT' : 'CST'
+  if (ms === null) {
+    return {
+      dateKey: '',
+      hhmm: '--:--',
+      monthDayZh: '日期未知',
+      monthDayEn: 'Unknown',
+      dayBadgeZh: '',
+      dayBadgeEn: '',
+      tzShort,
+      fullLabelZh: '时间未知',
+      fullLabelEn: 'Unknown time',
+    }
+  }
+  const extract = (tsMs: number) => {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: tz,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date(tsMs))
+    const map: Record<string, string> = {}
+    for (const p of parts) map[p.type] = p.value
+    const hh = map.hour === '24' ? '00' : map.hour
+    return { year: map.year, month: map.month, day: map.day, hhmm: `${hh}:${map.minute}` }
+  }
+  const cur = extract(ms)
+  const today = extract(nowMs)
+  const yday = extract(nowMs - 86_400_000)
+  const dateKey = `${cur.year}-${cur.month}-${cur.day}`
+  const todayKey = `${today.year}-${today.month}-${today.day}`
+  const ydayKey = `${yday.year}-${yday.month}-${yday.day}`
+  const dayBadgeZh = dateKey === todayKey ? '今天' : dateKey === ydayKey ? '昨天' : ''
+  const dayBadgeEn = dateKey === todayKey ? 'Today' : dateKey === ydayKey ? 'Yesterday' : ''
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  const moIdx = Math.max(0, Math.min(11, Number(cur.month) - 1))
+  const monthDayZh = `${Number(cur.month)}月${Number(cur.day)}日`
+  const monthDayEn = `${monthNames[moIdx]} ${Number(cur.day)}`
+  const fullTzZh = tz === PACIFIC_TZ ? '太平洋时间' : '北京时间'
+  return {
+    dateKey,
+    hhmm: cur.hhmm,
+    monthDayZh,
+    monthDayEn,
+    dayBadgeZh,
+    dayBadgeEn,
+    tzShort,
+    fullLabelZh: `${fullTzZh} ${monthDayZh} ${cur.hhmm}`,
+    fullLabelEn: `${monthDayEn}, ${cur.hhmm} ${tzShort}`,
+  }
+}
 
 export function parseTimestampMs(isoOrDate: string | null | undefined): number | null {
   if (!isoOrDate || typeof isoOrDate !== 'string') return null

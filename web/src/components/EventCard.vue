@@ -27,6 +27,7 @@ import {
   stripMarkdownArtifacts,
   t,
   translateEntityName,
+  translateHeavyReasonTag,
   translateMarketTag,
   translateSourceName,
   truncateAtSentence,
@@ -500,7 +501,7 @@ function runSheetAction(fn: () => void) {
           >
             <span class="jx-sonar-dot jx-sonar-white" />
             <Flame class="w-3 h-3 shrink-0" :stroke-width="2" />
-            <span>{{ event.severity_tier === 'S' ? t('S级重磅', 'S-TIER') : t('重磅', 'HEAVY') }}{{ event.heavy_reason_tag ? ` · ${event.heavy_reason_tag}` : '' }}</span>
+            <span>{{ event.severity_tier === 'S' ? t('S级重磅', 'S-TIER') : t('重磅', 'HEAVY') }}{{ event.heavy_reason_tag ? ` · ${translateHeavyReasonTag(event.heavy_reason_tag)}` : '' }}</span>
           </span>
         </div>
         <div
@@ -513,7 +514,7 @@ function runSheetAction(fn: () => void) {
           >
             <span class="jx-sonar-dot jx-sonar-white" />
             <Flame class="w-3 h-3 shrink-0" :stroke-width="2" />
-            <span>{{ event.severity_tier === 'S' ? t('S级重磅', 'S-TIER') : t('重磅', 'HEAVY') }}{{ event.heavy_reason_tag ? ` · ${event.heavy_reason_tag}` : '' }}</span>
+            <span>{{ event.severity_tier === 'S' ? t('S级重磅', 'S-TIER') : t('重磅', 'HEAVY') }}{{ event.heavy_reason_tag ? ` · ${translateHeavyReasonTag(event.heavy_reason_tag)}` : '' }}</span>
           </span>
         </div>
 

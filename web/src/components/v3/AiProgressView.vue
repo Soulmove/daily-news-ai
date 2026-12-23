@@ -879,7 +879,7 @@ function resetLocalFilters() {
                       :class="rs.is_first_hand ? 'text-emerald-700 dark:text-emerald-300 font-semibold' : 'text-zinc-600 dark:text-zinc-300'"
                     >
                       <span>{{ translateSourceName(rs.source_name, item.title) }}</span>
-                      <span v-if="rs.is_first_hand" class="text-[9px]">(一手)</span>
+                      <span v-if="rs.is_first_hand" class="text-[9px]">({{ t('一手', '1st-Hand') }})</span>
                       <span v-else-if="isGoogleNewsRedirectUrl(rs.url)" class="text-[9px] text-amber-600 dark:text-amber-400">({{ t('外媒聚合', 'Aggregator') }})</span>
                       <ExternalLink class="w-2.5 h-2.5" />
                     </a>

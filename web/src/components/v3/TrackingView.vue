@@ -16,7 +16,7 @@ import {
 import EmptySearchState from '../EmptySearchState.vue'
 import LoadingSkeleton from '../LoadingSkeleton.vue'
 import SmartTime from '../SmartTime.vue'
-import { pickBiText, t, translateEntityName, translateSourceName, truncateAtSentence } from '../../core/i18n'
+import { appLang, pickBiText, t, translateEntityName, translateSourceName, truncateAtSentence } from '../../core/i18n'
 import { centerPillIntoView } from '../../core/dom'
 import { resolveEvidenceTierBadge } from '../../core/evidence'
 import { normalizeExternalUrl } from '../../core/legacyAdapter'
@@ -166,6 +166,9 @@ function isPlaceholderOrEnglishText(raw?: string | null): boolean {
 }
 
 function getDossierFallbackPreview(st: StorylineDossier): { text: string; untranslated: boolean } {
+  if (appLang.value === 'en' && (st.summary_en || '').trim()) {
+    return { text: truncateAtSentence(String(st.summary_en).trim(), 120), untranslated: false }
+  }
   const hasCjk = (s: string) => /[\u4e00-\u9fff]/.test(s)
   const newFacts = cleanBullets(st.fact_diff?.new_facts)
   const bgFacts = cleanBullets(st.fact_diff?.unchanged_background)

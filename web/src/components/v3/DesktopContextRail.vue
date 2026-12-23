@@ -468,7 +468,7 @@ onUnmounted(() => {
               {{ t('关注词新事件 / 专题', 'Watchlist New Stories') }}
             </span>
             <span class="inline-flex items-center gap-1 font-semibold text-[#007AFF] dark:text-[#0A84FF] tabular-nums shrink-0">
-              <span>{{ watchMatchesSummary.events }} 条 · {{ watchMatchesSummary.topics }} 专题</span>
+              <span>{{ t(`${watchMatchesSummary.events} 条 · ${watchMatchesSummary.topics} 专题`, `${watchMatchesSummary.events} stories · ${watchMatchesSummary.topics} topics`) }}</span>
               <ChevronRight class="w-3.5 h-3.5 text-zinc-400" />
             </span>
           </button>
@@ -483,7 +483,7 @@ onUnmounted(() => {
               <span class="truncate">{{ t('命中持仓股市传导', 'Portfolio Impact Hits') }}</span>
             </span>
             <span class="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 tabular-nums shrink-0">
-              <span>{{ portfolioHitCount }} 条</span>
+              <span>{{ t(`${portfolioHitCount} 条`, `${portfolioHitCount}`) }}</span>
               <ChevronRight class="w-3.5 h-3.5 text-zinc-400" />
             </span>
           </button>
@@ -499,7 +499,7 @@ onUnmounted(() => {
                 <span>{{ t('未来 48h 催化提醒', 'Next 48h Catalysts') }}</span>
               </span>
               <span class="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400 tabular-nums shrink-0">
-                <span>{{ upcoming48hCatalysts.length }} 项</span>
+                <span>{{ t(`${upcoming48hCatalysts.length} 项`, `${upcoming48hCatalysts.length}`) }}</span>
                 <ChevronRight class="w-3.5 h-3.5 text-zinc-400" />
               </span>
             </div>

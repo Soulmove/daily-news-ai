@@ -1221,6 +1221,8 @@ def enrich_weekly_digest_english(doc: Dict[str, Any], base_path: Path) -> bool:
                 continue
             _queue(it, "plain_title_en", it.get("plain_title") or it.get("title"), 120)
             _queue(it, "title_en", it.get("title"), 140)
+            _queue(it, "fact_summary_en", it.get("fact_summary"), 260)
+            _queue(it, "priority_reason_en", it.get("priority_reason"), 80)
             _queue(it, "one_line_takeaway_en", it.get("one_line_takeaway"), 180)
             _queue(it, "why_it_matters_en", it.get("why_it_matters"), 240)
             _queue(it, "next_week_watch_en", it.get("next_week_watch"), 160)
