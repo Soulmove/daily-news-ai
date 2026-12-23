@@ -882,7 +882,7 @@ console.log("CRON_WORKER_JS_TEST_OK");
                 live_wire_doc={"items": []},
                 base_dir=root,
             )
-            self.assertEqual(doc["schema_version"], "1.1")
+            self.assertEqual(doc["schema_version"], "1.2")
             items = doc["items"]
             # SpaceX collapsed to ONE entry at earliest BBC 04:13, NEVER 10:58
             spx = [x for x in items if x.get("entity") == "SpaceX"]

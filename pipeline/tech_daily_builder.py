@@ -19,7 +19,7 @@ from .gemini_pool import call_gemini_json, collect_api_key_slots
 from .manifest import atomic_write_json, load_json_if_exists
 from .time_utils import now_shanghai, parse_iso_datetime, to_iso_shanghai
 
-SCHEMA_VERSION = "1.1"
+SCHEMA_VERSION = "1.2"
 _EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]+")
 
 _TECH_ALLOW_RE = re.compile(
@@ -56,6 +56,7 @@ _FINANCE_NOISE_RE = re.compile(
 _ROUNDUP_NOISE_RE = re.compile(
     r"(?:早报|早餐|晚报|午报|热搜|收评|跑分曝光|外观曝光|渲染图曝光|"
     r"行业协会.*全力支持|高管已近.*CEO|观察[｜|]|评论[｜|]|"
+    r"国台办|民进党|外交部|吐槽|回应.*设厂|出卖.*利益|政策支持.*创业|发放.*补贴|抱怨|批评|"
     r"早知道|晨报|日报|周报|要闻汇总|资讯速递)",
     re.I,
 )
@@ -121,8 +122,9 @@ _GLOBAL_ENTITIES = {
 _CHINA_REGION_RE = re.compile(
     r"中国|国产|华为|昇腾|阿里|通义|千问|字节|豆包|腾讯|混元|百度|文心|智谱|月之暗面|"
     r"宇树|智元|小米|大疆|寒武纪|中芯|蓝箭|逆矩阵|蚂蚁|中科院|清华|北大|复旦|浙大|深度求索|"
+    r"上海|北京|深圳|杭州|加速进化|佰维|"
     r"阶跃星辰|零一万物|商汤|旷视|海光|壁仞|摩尔线程|沐曦|长鑫|长江存储|"
-    r"\b(?:deepseek|qwen|kimi|glm-\d|minimax|unitree|huawei|bytedance|tencent|baidu|xiaomi|alibaba|smic|cambricon|landspace)\b",
+    r"\b(?:deepseek|qwen|kimi|glm-\d|minimax|unitree|huawei|bytedance|tencent|baidu|xiaomi|alibaba|smic|cambricon|landspace|biwin|booster\s*robotics)\b",
     re.I,
 )
 
@@ -508,8 +510,8 @@ def _curate_with_llm(
             results_map[cl["id"]] = _deterministic_item_from_cluster(cl)
         return list(results_map.values()), meta
 
-    # Chunk into 12-item batches (max 3 chunks = 36 fresh clusters/run) so Gemini JSON stays clean & within token limit
-    targets = uncached[:36]
+    # Chunk into 12-item batches (max 5 chunks = 60 fresh clusters/run) so Gemini JSON stays clean & within token limit
+    targets = uncached[:60]
     chunk_size = 12
     total_chunks = (len(targets) + chunk_size - 1) // chunk_size
     cache_dirty = False
@@ -538,7 +540,7 @@ def _curate_with_llm(
             "- SpaceX V3 助推器首次被塔臂接住\n"
             "- Figure 公布训练场「The Loop」：400台机器人协同学习\n"
             "严格要求：\n"
-            "1. 剔除纯股价、财报、宏观、政治、早报合集、跑分爆料、行业协会表态、高管评价等非科技突破内容（不要放进 items）。\n"
+            "1. 保留所有真实科技/AI/大模型/智能体/开源/航天/机器人/芯片/硬件的新发布、预览与技术里程碑（通常每12条候选保留4~10条）；严格剔除纯股价、财报、宏观、政治（如国台办/民进党/关税）、高管吐槽八卦、早报合集、跑分爆料、政策补贴通告。\n"
             "2. 语义相同的同一件事必须合并到一条里，并在 merged_ids 中列出被合并的 id。\n"
             "3. headline_zh 严格控制在 10~32 字，关键模型名/产品名/项目名用「...」包裹，禁止标题党、截断省略号和Emoji。\n"
             "4. headline_en 必须是与 headline_zh 严格对应的简洁英文短句，不含中文。\n"
@@ -561,7 +563,11 @@ def _curate_with_llm(
             timeout_ms=65_000,
             base_dir=root,
         )
-        item_list = res.data.get("items") if (res.ok and isinstance(res.data, dict) and isinstance(res.data.get("items"), list)) else None
+        item_list = (
+            res.data.get("items")
+            if (res.ok and isinstance(res.data, dict) and isinstance(res.data.get("items"), list))
+            else (res.data if (res.ok and isinstance(res.data, list)) else None)
+        )
         print(
             f"[tech_daily] chunk {c_idx + 1}/{total_chunks} ok={res.ok} model={res.model_used} "
             f"items={len(item_list) if item_list is not None else 0} err={res.error_message or 'none'}",
@@ -657,9 +663,10 @@ def _curate_with_llm(
         except Exception:
             pass
 
-    for cl in uncached[36:]:
-        if cl["id"] not in results_map:
-            results_map[cl["id"]] = _deterministic_item_from_cluster(cl)
+    if not meta["llm_used"]:
+        for cl in uncached[60:]:
+            if cl["id"] not in results_map:
+                results_map[cl["id"]] = _deterministic_item_from_cluster(cl)
 
     return list(results_map.values()), meta
 
@@ -852,12 +859,12 @@ def build_tech_daily_artifact(
     clusters.sort(key=lambda c: c["occurred_at"], reverse=True)
     curated_new, llm_meta = _curate_with_llm(clusters[:90], root=root, generated_at_iso=generated_at_iso)
 
-    # Merge only existing schema v1.1 items (cleanly purging stale v1.0 items with fabricated timestamps)
+    # Merge only existing schema v1.2 items (cleanly purging stale v1.0/v1.1 deterministic overflow items)
     existing_doc = load_json_if_exists(root / "data" / "tech_daily.json", default={}) or {}
     combined_items: List[Dict[str, Any]] = list(curated_new)
     if (
         isinstance(existing_doc, dict)
-        and str(existing_doc.get("schema_version") or "").startswith("1.1")
+        and str(existing_doc.get("schema_version") or "").startswith("1.2")
         and isinstance(existing_doc.get("items"), list)
     ):
         for old_it in existing_doc["items"]:
