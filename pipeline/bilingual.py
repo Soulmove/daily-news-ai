@@ -727,14 +727,14 @@ def enrich_bilingual_events(
                         qa_refs.append((qa, ek, zv[:220]))
         if qa_refs:
             qa_en_list, _, _ = _translate_texts_with_pipeline(
-                [txt for _, _, txt in qa_refs[:240]],
+                [txt for _, _, txt in qa_refs[:480]],
                 "en",
                 max_retries=1,
                 backoff_base=0.3,
                 chunk_size=28,
             )
             if qa_en_list:
-                for pos, (qa_obj, ek, _src) in enumerate(qa_refs[:240]):
+                for pos, (qa_obj, ek, _src) in enumerate(qa_refs[:480]):
                     if pos < len(qa_en_list) and qa_en_list[pos]:
                         cleaned_qa = sanitize_en_output(qa_en_list[pos])
                         if cleaned_qa and len(_CJK_RE.findall(cleaned_qa)) < 2:
@@ -1404,10 +1404,72 @@ def enrich_en_finance_impact(doc: Dict[str, Any], *, base_dir: Path | str = ".")
                 card[dst_k] = cleaned
 
 
+_STORYLINE_STAGE_EN_MAP: Dict[str, str] = {
+    "旧事持续追踪（本批无实质变化）": "Ongoing Story (No New Delta)",
+    "旧事持续追踪（仅新增转述/无新事实）": "Ongoing Story (Mentions Only)",
+    "持续演变（本批有实质增量）": "Developing (New Material Facts)",
+    "新爆发事件": "Emerging Story",
+    "新事件起底": "Emerging Story",
+    "首次披露": "Initial Disclosure",
+    "多方博弈发酵": "Escalating Debate",
+    "出现关键转折": "Key Inflection",
+    "落地验证阶段": "Verification Stage",
+}
+
+
+def _extract_storyline_summary_source(st: Dict[str, Any]) -> str:
+    """Extract the real Chinese/primary summary text from StorylineDossier fields."""
+    def _clean(raw: Any) -> str:
+        s = _STRIP_TAG_PREFIX_RE.sub("", str(raw or "").strip()).strip()
+        if not s or "该条为海外主流媒体英文原报" in s or "云端 AI 批次将自动" in s:
+            return ""
+        return s
+
+    for k in ("summary", "latest_summary"):
+        c = _clean(st.get(k))
+        if c:
+            return c
+    fd = st.get("fact_diff")
+    if isinstance(fd, dict):
+        for arr_k in ("new_facts", "unchanged_background"):
+            arr = fd.get(arr_k)
+            if isinstance(arr, list):
+                for item in arr:
+                    c = _clean(item)
+                    if c:
+                        return c
+    ai_a = st.get("ai_analysis")
+    if isinstance(ai_a, dict):
+        c = _clean(ai_a.get("core_fact"))
+        if c:
+            return c
+    elif isinstance(ai_a, str):
+        c = _clean(ai_a)
+        if c:
+            return c
+    for node in st.get("timeline") or []:
+        if isinstance(node, dict):
+            c = _clean(node.get("fact_summary"))
+            if c:
+                return c
+    return ""
+
+
 def enrich_en_storylines(storylines: Dict[str, Dict[str, Any]], *, base_dir: Path | str = ".") -> None:
-    """Populate English fields for storylines (title, stage, summary, top timeline nodes, stances)."""
+    """Populate English fields for storylines (title, stage, real summary, next_catalyst, fact_diff_en, timeline, stances)."""
     if not isinstance(storylines, dict) or not storylines:
         return
+    # Always fill deterministic stage EN labels even when LLM translation is off
+    for st in storylines.values():
+        if not isinstance(st, dict):
+            continue
+        stage_zh = str(st.get("current_stage") or "").strip()
+        cur_stage_en = str(st.get("current_stage_en") or "").strip()
+        if stage_zh and (not cur_stage_en or _has_cjk_text(cur_stage_en)):
+            mapped = _STORYLINE_STAGE_EN_MAP.get(stage_zh)
+            if mapped:
+                st["current_stage_en"] = mapped
+
     from pipeline.gemini_pool import count_healthy_keys
 
     if (
@@ -1418,9 +1480,16 @@ def enrich_en_storylines(storylines: Dict[str, Dict[str, Any]], *, base_dir: Pat
         return
 
     refs: List[Tuple[Dict[str, Any], str, str]] = []
+    list_refs: List[Tuple[List[str], int, str]] = []
 
     def _q(obj: Dict[str, Any], src_k: str, dst_k: str, mlen: int = 220) -> None:
         raw = str(obj.get(src_k) or "").strip()
+        cur_en = str(obj.get(dst_k) or "").strip()
+        if raw and _has_cjk_text(raw) and (not cur_en or _has_cjk_text(cur_en)):
+            refs.append((obj, dst_k, raw[:mlen]))
+
+    def _q_text(obj: Dict[str, Any], raw_text: str, dst_k: str, mlen: int = 220) -> None:
+        raw = str(raw_text or "").strip()
         cur_en = str(obj.get(dst_k) or "").strip()
         if raw and _has_cjk_text(raw) and (not cur_en or _has_cjk_text(cur_en)):
             refs.append((obj, dst_k, raw[:mlen]))
@@ -1430,8 +1499,28 @@ def enrich_en_storylines(storylines: Dict[str, Dict[str, Any]], *, base_dir: Pat
             continue
         _q(st, "title", "title_en", 140)
         _q(st, "current_stage", "current_stage_en", 60)
-        _q(st, "summary", "summary_en", 220)
-        _q(st, "latest_summary", "latest_summary_en", 220)
+        _q(st, "next_catalyst", "next_catalyst_en", 160)
+        real_summary = _extract_storyline_summary_source(st)
+        if real_summary:
+            _q_text(st, real_summary, "summary_en", 240)
+        fd = st.get("fact_diff")
+        if isinstance(fd, dict):
+            fd_en = st.setdefault("fact_diff_en", {})
+            if not isinstance(fd_en, dict):
+                fd_en = {}
+                st["fact_diff_en"] = fd_en
+            for arr_k, cap in (("new_facts", 2), ("unchanged_background", 1)):
+                src_list = [str(x or "").strip() for x in (fd.get(arr_k) or []) if str(x or "").strip()][:cap]
+                if not src_list:
+                    continue
+                cur_list = fd_en.get(arr_k)
+                if not isinstance(cur_list, list) or len(cur_list) < len(src_list):
+                    cur_list = [str(cur_list[i]) if isinstance(cur_list, list) and i < len(cur_list) else "" for i in range(len(src_list))]
+                    fd_en[arr_k] = cur_list
+                for idx, item_txt in enumerate(src_list):
+                    clean_it = _STRIP_TAG_PREFIX_RE.sub("", item_txt).strip()
+                    if clean_it and _has_cjk_text(clean_it) and (not cur_list[idx] or _has_cjk_text(cur_list[idx])):
+                        list_refs.append((cur_list, idx, clean_it[:220]))
         for node in (st.get("timeline") or [])[:3]:
             if isinstance(node, dict):
                 _q(node, "title", "title_en", 120)
@@ -1443,10 +1532,13 @@ def enrich_en_storylines(storylines: Dict[str, Dict[str, Any]], *, base_dir: Pat
                 _q(sc, "impact", "impact_en", 160)
                 _q(sc, "summary", "summary_en", 180)
 
-    if not refs:
+    all_texts = [txt for _, _, txt in refs] + [txt for _, _, txt in list_refs]
+    if not all_texts:
         return
+    cap_total = 420
+    capped_texts = all_texts[:cap_total]
     translated, _, _ = _translate_texts_with_pipeline(
-        [txt for _, _, txt in refs[:220]],
+        capped_texts,
         "en",
         max_retries=1,
         backoff_base=0.3,
@@ -1455,11 +1547,22 @@ def enrich_en_storylines(storylines: Dict[str, Dict[str, Any]], *, base_dir: Pat
     )
     if not translated:
         return
-    for pos, (obj, dst_k, _orig) in enumerate(refs[:220]):
-        if pos < len(translated) and translated[pos]:
-            cleaned = sanitize_en_output(translated[pos])
-            if cleaned and len(_CJK_RE.findall(cleaned)) < 2:
-                obj[dst_k] = cleaned
+    dict_len = len(refs)
+    for pos in range(min(len(translated), len(capped_texts))):
+        val = translated[pos]
+        if not val:
+            continue
+        cleaned = sanitize_en_output(val)
+        if not cleaned or len(_CJK_RE.findall(cleaned)) >= 2:
+            continue
+        if pos < dict_len:
+            obj, dst_k, _orig = refs[pos]
+            obj[dst_k] = cleaned
+        else:
+            lpos = pos - dict_len
+            if lpos < len(list_refs):
+                arr, idx, _orig = list_refs[lpos]
+                arr[idx] = cleaned
 
 
 def enrich_en_calendar(events: List[Dict[str, Any]], *, base_dir: Path | str = ".") -> None:

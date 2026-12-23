@@ -177,7 +177,14 @@ export interface SmartEvent {
     has_first_party?: boolean
   }
   followup: EventFollowup | null
-  deep_qa?: Array<{ question: string; answer: string; historical_parallel?: string }>
+  deep_qa?: Array<{
+    question: string
+    question_en?: string
+    answer: string
+    answer_en?: string
+    historical_parallel?: string
+    historical_parallel_en?: string
+  }>
   is_new_in_batch: boolean
   update_kind?: 'new_discovery' | 'new_fact_update' | 'continuing_coverage'
   legacy_v1_origin?: boolean
@@ -585,6 +592,7 @@ export interface StorylineDossier {
   entity_ids: string[]
   entity_confidences?: Record<string, number>
   current_stage: string
+  current_stage_en?: string
   evidence_status: EvidenceStatus
   evidence_label: string
   evidence_tier?: string
@@ -594,9 +602,15 @@ export interface StorylineDossier {
   latest_fact_update_at?: string | null
   latest_reported_at?: string | null
   fact_diff: FactDiff
+  fact_diff_en?: {
+    new_facts?: string[]
+    corrections?: string[]
+    unchanged_background?: string[]
+  }
   contradictions: string[]
   open_questions: string[]
   next_catalyst?: string | null
+  next_catalyst_en?: string | null
   fact_atoms: FactAtom[]
   investment_card: InvestmentCard | null
   timeline: StorylineNode[]
@@ -665,14 +679,18 @@ export interface PredictionRecord {
   status: 'open' | 'settled'
   category?: 'tech_ai' | 'market' | 'macro' | 'global_space' | string
   title: string
+  title_en?: string | null
   target_entity_id?: string | null
   target_entity?: string | null
   question: string
+  question_en?: string | null
   created_at: string
   due_at: string
   lock_at?: string
   win_rule: string
+  win_rule_en?: string | null
   lose_rule: string
+  lose_rule_en?: string | null
   indeterminate_rule?: string
   supporting_evidence: string[]
   opposing_evidence: string[]
@@ -693,6 +711,7 @@ export interface PredictionRecord {
   arena_outcome?: 'yes' | 'no' | 'void' | null
   settled_value?: number | null
   latest_progress?: string | null
+  latest_progress_en?: string | null
   current_price?: number | null
   quote_time_hhmm?: string | null
   distance_to_target_pct?: number | null
@@ -989,7 +1008,9 @@ export interface LiveWireItem {
 export interface BreakingHighlightItem {
   id: string
   title: string
+  title_en?: string
   excerpt: string
+  excerpt_en?: string
   category: CategoryKey | string
   severity_tier?: 'S' | 'A' | 'B'
   breaking_label?: string

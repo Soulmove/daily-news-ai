@@ -5895,6 +5895,44 @@ class GeminiPoolTelemetryTests(unittest.TestCase):
                 self.assertEqual(m_json_fail.call_count, 1)
                 self.assertTrue(out_fb2[0]["pain_point"])
 
+    def test_enrich_en_storylines_extracts_real_fields(self) -> None:
+        import os
+        from pipeline.bilingual import _extract_storyline_summary_source, enrich_en_storylines
+
+        storylines = {
+            "st_1": {
+                "title": "创业板指跌超1%",
+                "current_stage": "旧事持续追踪（本批无实质变化）",
+                "next_catalyst": "关注国家统计局下期公报",
+                "fact_diff": {
+                    "new_facts": ["【核心】12月23日A股早盘震荡调整，创业板指跌超1%。"],
+                    "unchanged_background": ["前期市场成交额维持高位。"],
+                },
+                "timeline": [{"title": "早盘快讯", "fact_summary": "市场震荡整理。"}],
+            }
+        }
+        self.assertEqual(
+            _extract_storyline_summary_source(storylines["st_1"]),
+            "12月23日A股早盘震荡调整，创业板指跌超1%。",
+        )
+        with (
+            patch.dict(os.environ, {"ENABLE_LLM_BILINGUAL": "1"}),
+            patch("pipeline.bilingual._has_llm_translation_key", return_value=True),
+            patch("pipeline.gemini_pool.count_healthy_keys", return_value=2),
+            patch(
+                "pipeline.bilingual._translate_texts_with_pipeline",
+                side_effect=lambda texts, *_args, **_kw: ([f"EN: {i}" for i in range(len(texts))], "ok", None),
+            ),
+        ):
+            enrich_en_storylines(storylines)
+
+        st = storylines["st_1"]
+        self.assertEqual(st["current_stage_en"], "Ongoing Story (No New Delta)")
+        self.assertTrue(str(st.get("summary_en", "")).startswith("EN:"))
+        self.assertTrue(str(st.get("next_catalyst_en", "")).startswith("EN:"))
+        self.assertEqual(len(st.get("fact_diff_en", {}).get("new_facts", [])), 1)
+        self.assertEqual(len(st.get("fact_diff_en", {}).get("unchanged_background", [])), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

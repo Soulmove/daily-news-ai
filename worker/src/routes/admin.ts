@@ -51,7 +51,13 @@ import {
   runPredictionArenaCron,
   settleDailyPrediction,
 } from '../predictionArena'
-import { getAdminTrafficReport, purgePresenceStatusEdgeCache } from '../presence'
+import {
+  claimAdminSelfDevice,
+  getAdminTrafficReport,
+  purgePresenceStatusEdgeCache,
+  setAdminIpManualTag,
+  unclaimAdminSelfDevice,
+} from '../presence'
 import {
   QUOTES_CACHE_KEY,
   fetchAndBuildMarketQuotes,
@@ -834,19 +840,141 @@ adminRoutes.post('/predictions/run-daily-cron', async (c) => {
   return c.json({ ok: true, ...res })
 })
 
-// ---------------- Live Online Presence & Daily IP Traffic Analytics ----------------
+// ---------------- Live Online Presence & All-Time IP Intelligence Analytics ----------------
+
+function extractCfMeta(c: { req: { header: (k: string) => string | undefined; raw: unknown } }) {
+  const cf = (c.req.raw as {
+    cf?: { country?: string; city?: string; region?: string; asn?: number | string; asOrganization?: string }
+  }).cf
+  const asnNum = Number(cf?.asn || 0)
+  return {
+    country: String(c.req.header('cf-ipcountry') || cf?.country || '').trim(),
+    city: String(cf?.city || '').trim(),
+    region: String(cf?.region || '').trim(),
+    asn: Number.isFinite(asnNum) && asnNum > 0 ? Math.round(asnNum) : 0,
+    asOrg: String(cf?.asOrganization || '').trim(),
+  }
+}
 
 adminRoutes.get('/traffic', async (c) => {
   const settings = await getSiteSettings(c.env.DB, c.env.SITE_ACCESS_MODE)
+  const cfMeta = extractCfMeta(c)
+  const rawRange = (c.req.query('range') || '').trim().toLowerCase()
+  const rawDay = (c.req.query('day') || '').trim()
+  const range =
+    rawRange === 'all' || rawRange === 'today' || rawRange === '7d' || rawRange === '30d' || rawRange === 'day'
+      ? rawRange
+      : undefined
+  const rawCategory = (c.req.query('category') || '').trim().toLowerCase()
+  const category =
+    rawCategory === 'self' || rawCategory === 'proxy_node' || rawCategory === 'real_visitor' || rawCategory === 'bot'
+      ? rawCategory
+      : 'all'
+  const rawDevHeader = (c.req.header('x-device-id') || '').trim()
+  const viewerDeviceId =
+    rawDevHeader.length >= 8 && rawDevHeader.length <= 128 && /^[A-Za-z0-9_.:-]+$/.test(rawDevHeader)
+      ? rawDevHeader
+      : c.get('deviceId') || ''
   const report = await getAdminTrafficReport(c.env.DB, settings, {
-    day: c.req.query('day') || undefined,
+    range,
+    category,
+    day: rawDay || undefined,
     filter: c.req.query('filter') || 'all',
     country: c.req.query('country') || undefined,
-    sort: c.req.query('sort') || 'visits',
+    sort: c.req.query('sort') || (range === 'all' || (!range && !rawDay) ? 'visits' : 'period_visits'),
     q: c.req.query('q') || '',
-    limit: Number(c.req.query('limit') || 100),
+    limit: Number(c.req.query('limit') || 200),
+    viewer: {
+      ip: c.get('clientIp'),
+      country: cfMeta.country,
+      city: cfMeta.city,
+      asn: cfMeta.asn,
+      asOrg: cfMeta.asOrg,
+      deviceId: viewerDeviceId,
+    },
   })
   return c.json(report, 200, { 'Cache-Control': 'no-store' })
+})
+
+adminRoutes.post('/traffic/ip-tag', async (c) => {
+  const admin = c.get('user')!
+  const body = (await c.req.json().catch(() => ({}))) as {
+    ip?: string
+    category?: string
+    note?: string
+  }
+  const ip = String(body.ip || '').trim()
+  if (!ip || ip.length > 64) {
+    return c.json({ error: '无效的 IP 地址' }, 400)
+  }
+  const rawCat = String(body.category || '').trim().toLowerCase()
+  if (rawCat !== '' && rawCat !== 'self' && rawCat !== 'proxy_node' && rawCat !== 'real_visitor' && rawCat !== 'bot') {
+    return c.json({ error: '无效的身份分类标签' }, 400)
+  }
+  const note = typeof body.note === 'string' ? body.note.trim().slice(0, 80) : undefined
+  await setAdminIpManualTag(c.env.DB, {
+    ip,
+    category: rawCat,
+    note,
+  })
+  await logAudit(c.env.DB, {
+    action: 'admin_tag_ip_profile',
+    userId: admin.id,
+    username: admin.username,
+    detail: `Tagged IP ${ip} -> ${rawCat || 'auto'}${note !== undefined ? ` note="${note}"` : ''}`,
+    ip: c.get('clientIp'),
+  })
+  return c.json({ ok: true }, 200, { 'Cache-Control': 'no-store' })
+})
+
+adminRoutes.post('/traffic/claim-device', async (c) => {
+  const admin = c.get('user')!
+  const body = (await c.req.json().catch(() => ({}))) as {
+    device_id?: string
+    label?: string
+    platform?: string
+  }
+  const rawDev = String(body.device_id || c.req.header('x-device-id') || c.get('deviceId') || '').trim()
+  if (!rawDev || rawDev.length < 4) {
+    return c.json({ error: '无法识别当前设备 ID' }, 400)
+  }
+  const cfMeta = extractCfMeta(c)
+  const selfDevices = await claimAdminSelfDevice(c.env.DB, {
+    deviceId: rawDev,
+    label: typeof body.label === 'string' ? body.label : undefined,
+    ip: c.get('clientIp'),
+    platform: typeof body.platform === 'string' ? body.platform : undefined,
+    cfMeta,
+  })
+  await logAudit(c.env.DB, {
+    action: 'admin_claim_self_device',
+    userId: admin.id,
+    username: admin.username,
+    detail: `Claimed self device ${rawDev.slice(0, 24)} (${body.label || 'unnamed'}) ip=${c.get('clientIp')}`,
+    ip: c.get('clientIp'),
+  })
+  return c.json({ ok: true, self_devices: selfDevices }, 200, { 'Cache-Control': 'no-store' })
+})
+
+adminRoutes.delete('/traffic/claim-device', async (c) => {
+  const admin = c.get('user')!
+  let rawDev = (c.req.query('device_id') || '').trim()
+  if (!rawDev) {
+    const body = (await c.req.json().catch(() => ({}))) as { device_id?: string }
+    rawDev = String(body.device_id || '').trim()
+  }
+  if (!rawDev) {
+    return c.json({ error: '缺少 device_id 参数' }, 400)
+  }
+  const selfDevices = await unclaimAdminSelfDevice(c.env.DB, rawDev)
+  await logAudit(c.env.DB, {
+    action: 'admin_unclaim_self_device',
+    userId: admin.id,
+    username: admin.username,
+    detail: `Removed claimed self device ${rawDev.slice(0, 24)}`,
+    ip: c.get('clientIp'),
+  })
+  return c.json({ ok: true, self_devices: selfDevices }, 200, { 'Cache-Control': 'no-store' })
 })
 
 // ---------------- 24h AI Token Metering, 21:00 CST Daily Settlement & Key Pool Telemetry ----------------

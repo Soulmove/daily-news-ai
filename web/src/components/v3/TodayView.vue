@@ -22,7 +22,7 @@ import EmptySearchState from '../EmptySearchState.vue'
 import LoadingSkeleton from '../LoadingSkeleton.vue'
 import SmartTime from '../SmartTime.vue'
 import TopicSpotlight from './TopicSpotlight.vue'
-import { appLang, pickBiText, t } from '../../core/i18n'
+import { appLang, pickBiText, t, translateSourceName } from '../../core/i18n'
 import { centerPillIntoView } from '../../core/dom'
 import { computeEchoChamberReport, computeWeeklyReadingReport } from '../../core/readingProgress'
 import { isEventRead } from '../../core/storage'
@@ -979,7 +979,7 @@ const cocoonDiversityPanel = computed(() => {
             <span>{{ t('实时电报', 'Live') }}</span>
           </span>
           <span class="truncate font-medium text-zinc-800 dark:text-zinc-100">
-            {{ activeWirePulse.title }}
+            {{ pickBiText(activeWirePulse.title, activeWirePulse.title_en || activeWirePulse.title) }}
           </span>
           <span class="hidden sm:inline text-[11px] text-zinc-400 tabular-nums shrink-0 whitespace-nowrap">
             · <SmartTime :iso="activeWirePulse.published_at" :now-ms="nowMs" />
@@ -1011,11 +1011,16 @@ const cocoonDiversityPanel = computed(() => {
         class="jx-collapse-reveal rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] px-3 py-2 text-xs text-zinc-600 dark:text-zinc-300 space-y-1"
       >
         <div class="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
-          <span>{{ activeWirePulse.source_name }}</span>
+          <span>{{ translateSourceName(activeWirePulse.source_name, activeWirePulse.title) }}</span>
           <SmartTime :iso="activeWirePulse.published_at" :now-ms="nowMs" />
         </div>
         <p class="leading-relaxed text-zinc-800 dark:text-zinc-100">
-          {{ activeWirePulse.excerpt || activeWirePulse.title }}
+          {{
+            pickBiText(
+              activeWirePulse.excerpt || activeWirePulse.title,
+              activeWirePulse.excerpt_en || activeWirePulse.title_en || activeWirePulse.excerpt || activeWirePulse.title,
+            )
+          }}
         </p>
       </div>
 
@@ -1299,7 +1304,7 @@ const cocoonDiversityPanel = computed(() => {
                 <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                 <span>{{ t(bh.breaking_label || '刚刚突发 · 重磅', 'BREAKING') }}</span>
               </span>
-              <span class="font-medium text-rose-700 dark:text-rose-300 shrink-0 whitespace-nowrap">{{ bh.source_name }}</span>
+              <span class="font-medium text-rose-700 dark:text-rose-300 shrink-0 whitespace-nowrap">{{ translateSourceName(bh.source_name, bh.title) }}</span>
               <span class="text-zinc-300 dark:text-zinc-600 shrink-0">·</span>
               <SmartTime :iso="bh.published_at" :now-ms="nowMs" class="text-zinc-500 dark:text-zinc-400 tabular-nums shrink-0 whitespace-nowrap truncate" />
             </div>
@@ -1329,10 +1334,10 @@ const cocoonDiversityPanel = computed(() => {
             @click.stop
             class="block text-[14px] sm:text-[15px] font-bold text-zinc-950 dark:text-white leading-[1.32] line-clamp-1 sm:line-clamp-2 hover:text-[#007AFF] dark:hover:text-[#0A84FF] transition-colors"
           >
-            {{ bh.title }}
+            {{ pickBiText(bh.title, bh.title_en || bh.title) }}
           </a>
           <h3 v-else class="text-[14px] sm:text-[15px] font-bold text-zinc-950 dark:text-white leading-[1.32] line-clamp-1 sm:line-clamp-2">
-            {{ bh.title }}
+            {{ pickBiText(bh.title, bh.title_en || bh.title) }}
           </h3>
         </div>
       </div>

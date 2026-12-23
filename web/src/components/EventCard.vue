@@ -569,7 +569,7 @@ function runSheetAction(fn: () => void) {
                   data-testid="deep-qa-pill"
                 >
                   <HelpCircle class="w-3 h-3 shrink-0 text-[#007AFF]" :stroke-width="1.8" />
-                  <span class="truncate max-w-[240px] sm:max-w-[440px] lg:max-w-[520px]">{{ qa.question }}</span>
+                  <span class="truncate max-w-[240px] sm:max-w-[440px] lg:max-w-[520px]">{{ pickBiText(qa.question, qa.question_en || qa.question) }}</span>
                 </button>
               </div>
               <div
@@ -577,9 +577,9 @@ function runSheetAction(fn: () => void) {
                 class="jx-collapse-reveal rounded-xl bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/80 px-3 py-2 text-xs text-zinc-700 dark:text-zinc-200 space-y-1 leading-relaxed"
                 data-testid="event-deep-qa-answer"
               >
-                <p>{{ event.deep_qa[openQaIdx].answer }}</p>
+                <p>{{ pickBiText(event.deep_qa[openQaIdx].answer, event.deep_qa[openQaIdx].answer_en || event.deep_qa[openQaIdx].answer) }}</p>
                 <p v-if="event.deep_qa[openQaIdx].historical_parallel" class="text-[11px] text-[#007AFF] dark:text-[#66B2FF]">
-                  {{ t('历史镜像参考：', 'Historical Parallel: ') }}{{ event.deep_qa[openQaIdx].historical_parallel }}
+                  {{ t('历史镜像参考：', 'Historical Parallel: ') }}{{ pickBiText(event.deep_qa[openQaIdx].historical_parallel, event.deep_qa[openQaIdx].historical_parallel_en || event.deep_qa[openQaIdx].historical_parallel) }}
                 </p>
               </div>
             </div>

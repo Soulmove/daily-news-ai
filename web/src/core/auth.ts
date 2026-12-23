@@ -463,9 +463,13 @@ export interface DailyPredictionRow {
   source_type: string
   category: string
   title: string
+  title_en?: string | null
   question: string
+  question_en?: string | null
   win_rule: string
+  win_rule_en?: string | null
   lose_rule: string
+  lose_rule_en?: string | null
   ticker: string
   base_price: number | null
   target_price: number | null
@@ -480,6 +484,7 @@ export interface DailyPredictionRow {
   proposer_user_id: number | null
   proposer_username: string
   latest_progress?: string
+  latest_progress_en?: string | null
   current_price?: number | null
   quote_time_hhmm?: string | null
   distance_to_target_pct?: number | null
@@ -1226,23 +1231,97 @@ export interface AdminTrafficHourlyRow {
   unique_ips: number
 }
 
+export type IpIdentityCategory = 'self' | 'proxy_node' | 'real_visitor' | 'bot'
+export type TrafficRange = 'all' | 'today' | '7d' | '30d' | 'day'
+
+export interface AdminSelfDevice {
+  device_id: string
+  label: string
+  claimed_at: string
+  last_ip: string
+  platform?: string
+}
+
+export interface AdminTrafficViewerInfo {
+  ip: string
+  country: string
+  city: string
+  asn: number
+  as_org: string
+  device_id: string
+  is_claimed: boolean
+}
+
 export interface AdminTrafficIpRow {
   day_cst: string
   ip: string
+  ip_prefix: string
   country: string
+  city: string
+  region?: string
+  asn: number
+  as_org: string
   visit_count: number
   auth_visit_count: number
   guest_visit_count: number
   heartbeat_count: number
+  total_visits: number
+  total_auth_visits: number
+  total_guest_visits: number
+  total_heartbeats: number
+  today_visits: number
+  period_visits: number
+  active_days: number
   last_user_id: number | null
   last_username: string
   usernames: string[]
+  device_ids: string[]
+  device_count: number
   platforms: string[]
   last_tab: string
   first_seen_at: string
   last_seen_at: string
   is_online: boolean
   has_auth: boolean
+  category: IpIdentityCategory
+  auto_category: IpIdentityCategory
+  auto_reason: string
+  is_via_proxy: boolean
+  manual_category: '' | IpIdentityCategory
+  manual_note: string
+  is_manual: boolean
+  is_current_viewer: boolean
+}
+
+export interface AdminTrafficEntityRow {
+  entity_key: string
+  entity_type: 'self' | 'device' | 'ipv6_subnet' | 'ip'
+  label: string
+  ips: string[]
+  ip_count: number
+  countries: string[]
+  as_orgs: string[]
+  usernames: string[]
+  platforms: string[]
+  total_visits: number
+  today_visits: number
+  period_visits: number
+  active_days: number
+  category: IpIdentityCategory
+  is_via_proxy: boolean
+  auto_reason: string
+  manual_note: string
+  is_online: boolean
+  is_current_viewer: boolean
+  first_seen_at: string
+  last_seen_at: string
+}
+
+export interface AdminTrafficCategoryBucket {
+  visits: number
+  today_visits: number
+  unique_ips: number
+  unique_entities: number
 }
 
 export interface AdminActiveSessionRow {
@@ -1259,9 +1338,12 @@ export interface AdminActiveSessionRow {
 }
 
 export interface AdminTrafficResponse {
+  range: TrafficRange
   day: string
   today_cst: string
   available_days: string[]
+  viewer?: AdminTrafficViewerInfo
+  self_devices?: AdminSelfDevice[]
   online: {
     real_total: number
     real_logged_in: number
@@ -1288,8 +1370,19 @@ export interface AdminTrafficResponse {
     avg_visits_per_ip: number
     peak_hour: { hour: number; label: string; total_visits: number } | null
   }
+  all_time_summary: {
+    total_visits: number
+    today_visits: number
+    unique_ips: number
+    unique_entities: number
+    active_days_max: number
+    by_category: Record<IpIdentityCategory, AdminTrafficCategoryBucket>
+    period_total_visits: number
+    period_by_category: Record<IpIdentityCategory, AdminTrafficCategoryBucket>
+  }
   hourly: AdminTrafficHourlyRow[]
   ip_rows: AdminTrafficIpRow[]
+  grouped_entities: AdminTrafficEntityRow[]
   country_stats?: Array<{ country: string; unique_ips: number; total_visits: number; online_ips: number }>
   filtered_total: number
   active_sessions: AdminActiveSessionRow[]
@@ -1382,9 +1475,20 @@ export function apiPresenceLeave(): void {
 
 export async function apiAdminTraffic(
   token: string,
-  params: { day?: string; filter?: string; sort?: string; q?: string; country?: string; limit?: number } = {},
+  params: {
+    range?: TrafficRange
+    category?: 'all' | IpIdentityCategory
+    day?: string
+    filter?: string
+    sort?: string
+    q?: string
+    country?: string
+    limit?: number
+  } = {},
 ): Promise<AdminTrafficResponse> {
   const qs = new URLSearchParams()
+  if (params.range) qs.set('range', params.range)
+  if (params.category && params.category !== 'all') qs.set('category', params.category)
   if (params.day) qs.set('day', params.day)
   if (params.filter) qs.set('filter', params.filter)
   if (params.sort) qs.set('sort', params.sort)
@@ -1392,7 +1496,58 @@ export async function apiAdminTraffic(
   if (params.country) qs.set('country', params.country)
   if (params.limit) qs.set('limit', String(params.limit))
   const suffix = qs.toString() ? `?${qs.toString()}` : ''
-  return apiRequest(`/api/admin/traffic${suffix}`, { method: 'GET' }, token)
+  const deviceId = getOrCreateDeviceId()
+  return apiRequest(
+    `/api/admin/traffic${suffix}`,
+    { method: 'GET', headers: { 'X-Device-ID': deviceId } },
+    token,
+  )
+}
+
+export async function apiAdminTagIp(
+  token: string,
+  payload: { ip: string; category: '' | IpIdentityCategory; note?: string },
+): Promise<{ ok: boolean }> {
+  return apiRequest(
+    '/api/admin/traffic/ip-tag',
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+    token,
+  )
+}
+
+export async function apiAdminClaimSelfDevice(
+  token: string,
+  payload: { device_id?: string; label?: string; platform?: string } = {},
+): Promise<{ ok: boolean; self_devices: AdminSelfDevice[] }> {
+  const deviceId = payload.device_id || getOrCreateDeviceId()
+  return apiRequest(
+    '/api/admin/traffic/claim-device',
+    {
+      method: 'POST',
+      headers: { 'X-Device-ID': deviceId },
+      body: JSON.stringify({
+        device_id: deviceId,
+        label: payload.label,
+        platform: payload.platform,
+      }),
+    },
+    token,
+  )
+}
+
+export async function apiAdminUnclaimSelfDevice(
+  token: string,
+  deviceId: string,
+): Promise<{ ok: boolean; self_devices: AdminSelfDevice[] }> {
+  const qs = new URLSearchParams({ device_id: deviceId })
+  return apiRequest(
+    `/api/admin/traffic/claim-device?${qs.toString()}`,
+    { method: 'DELETE' },
+    token,
+  )
 }
 
 export interface AdminAiHourlyRow {

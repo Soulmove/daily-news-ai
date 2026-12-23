@@ -34,7 +34,7 @@ import OdometerNumber from '../OdometerNumber.vue'
 import SmartTime from '../SmartTime.vue'
 import UserAvatar from '../UserAvatar.vue'
 import type { ArenaLeaderboardRow, UserPredictionProfile } from '../../core/auth'
-import { pickBiText, t, translateRankTier } from '../../core/i18n'
+import { pickBiText, t, translatePredictionReasonTag, translateRankTier, translateSourceName } from '../../core/i18n'
 import { normalizeExternalUrl } from '../../core/legacyAdapter'
 import { globalQuotesStore } from '../../core/quotesStore'
 import { getReactionSummary, loadReactionsBatch, toggleStructuredReaction } from '../../core/reactionsStore'
@@ -658,7 +658,7 @@ function submitSettle(id: string) {
             {{ t('好友预测 PK 聚焦对战', 'Friend Prediction PK') }}
           </span>
           <span class="font-bold text-slate-900 dark:text-white truncate">
-            {{ pkChallengeRecord ? cleanPredText(pkChallengeRecord.title) : incomingPkChallenge.predId }}
+            {{ pkChallengeRecord ? cleanPredText(pickBiText(pkChallengeRecord.title, pkChallengeRecord.title_en)) : incomingPkChallenge.predId }}
           </span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -680,7 +680,7 @@ function submitSettle(id: string) {
       </div>
 
       <p v-if="pkChallengeRecord" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-        {{ cleanPredText(pkChallengeRecord.question) }}
+        {{ cleanPredText(pickBiText(pkChallengeRecord.question, pkChallengeRecord.question_en)) }}
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
@@ -825,7 +825,7 @@ function submitSettle(id: string) {
               </span>
             </div>
             <div class="font-bold text-sm text-slate-950 dark:text-white leading-snug">
-              {{ cleanPredText(currentSprintRec.title) }}
+              {{ cleanPredText(pickBiText(currentSprintRec.title, currentSprintRec.title_en)) }}
             </div>
           </div>
 
@@ -872,7 +872,7 @@ function submitSettle(id: string) {
                     : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
                 "
               >
-                {{ tag }}
+                {{ translatePredictionReasonTag(tag) }}
               </button>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 ml-auto">
@@ -1392,8 +1392,11 @@ function submitSettle(id: string) {
                 <span class="text-[#007AFF] dark:text-[#64D2FF] font-bold">
                   {{
                     props.crowdStats?.[rec.prediction_id]?.unlocked && props.crowdStats?.[rec.prediction_id]?.crowd_avg_pct != null
-                      ? `人类 ${props.crowdStats[rec.prediction_id].crowd_avg_pct}%`
-                      : `人类 ${props.crowdStats?.[rec.prediction_id]?.vote_count || 0}/${minVotesForRec(rec.prediction_id)}票解锁`
+                      ? t(`人类 ${props.crowdStats[rec.prediction_id].crowd_avg_pct}%`, `Crowd ${props.crowdStats[rec.prediction_id].crowd_avg_pct}%`)
+                      : t(
+                          `人类 ${props.crowdStats?.[rec.prediction_id]?.vote_count || 0}/${minVotesForRec(rec.prediction_id)}票解锁`,
+                          `Crowd ${props.crowdStats?.[rec.prediction_id]?.vote_count || 0}/${minVotesForRec(rec.prediction_id)} to unlock`,
+                        )
                   }}
                 </span>
                 <span class="text-slate-400">VS</span>
@@ -1496,7 +1499,7 @@ function submitSettle(id: string) {
                         : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-400'
                     "
                   >
-                    {{ tag }}
+                    {{ translatePredictionReasonTag(tag) }}
                   </button>
                 </div>
               </template>
@@ -1510,10 +1513,10 @@ function submitSettle(id: string) {
                 class="flex flex-wrap items-center gap-2 text-[10.5px] text-slate-600 dark:text-slate-300"
               >
                 <span v-if="(props.crowdStats?.[rec.prediction_id]?.reason_breakdown?.bull_top?.length || 0) > 0" class="text-rose-600 dark:text-rose-400">
-                  看多逻辑：{{ props.crowdStats![rec.prediction_id].reason_breakdown!.bull_top.slice(0, 2).map((x) => `${x.tag}(${x.count})`).join(' · ') }}
+                  {{ t('看多逻辑：', 'Bullish: ') }}{{ props.crowdStats![rec.prediction_id].reason_breakdown!.bull_top.slice(0, 2).map((x) => `${translatePredictionReasonTag(x.tag)}(${x.count})`).join(' · ') }}
                 </span>
                 <span v-if="(props.crowdStats?.[rec.prediction_id]?.reason_breakdown?.bear_top?.length || 0) > 0" class="text-emerald-600 dark:text-emerald-400">
-                  看空逻辑：{{ props.crowdStats![rec.prediction_id].reason_breakdown!.bear_top.slice(0, 2).map((x) => `${x.tag}(${x.count})`).join(' · ') }}
+                  {{ t('看空逻辑：', 'Bearish: ') }}{{ props.crowdStats![rec.prediction_id].reason_breakdown!.bear_top.slice(0, 2).map((x) => `${translatePredictionReasonTag(x.tag)}(${x.count})`).join(' · ') }}
                 </span>
               </div>
 
@@ -1741,9 +1744,9 @@ function submitSettle(id: string) {
                   :key="`pr-w-${rec.prediction_id}-${wire.id}`"
                   class="rounded-lg border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-2 space-y-0.5 text-[11px]"
                 >
-                  <div class="font-semibold text-slate-800 dark:text-slate-100 line-clamp-1">{{ wire.title }}</div>
+                  <div class="font-semibold text-slate-800 dark:text-slate-100 line-clamp-1">{{ pickBiText(wire.title, wire.title_en || wire.title) }}</div>
                   <div class="text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2">
-                    <span>{{ wire.source_name }}</span>
+                    <span>{{ translateSourceName(wire.source_name, wire.title) }}</span>
                     <SmartTime :iso="wire.published_at" :now-ms="effectiveNowMs" />
                   </div>
                 </div>

@@ -156,13 +156,19 @@ publicAndCoreRoutes.post('/presence/ping', async (c) => {
     !hasDevHeader && rawDev.length >= 8 && rawDev.length <= 128 && /^[A-Za-z0-9_.:-]+$/.test(rawDev)
       ? `dev:${rawDev}`
       : c.get('deviceId')
-  const cfCountry = String(
-    c.req.header('cf-ipcountry') || (c.req.raw as { cf?: { country?: string } }).cf?.country || '',
-  ).trim()
+  const cfInfo = (c.req.raw as {
+    cf?: { country?: string; city?: string; region?: string; asn?: number | string; asOrganization?: string }
+  }).cf
+  const cfCountry = String(c.req.header('cf-ipcountry') || cfInfo?.country || '').trim()
+  const cfAsn = Number(cfInfo?.asn || 0)
   await recordPresencePing(c.env.DB, {
     sessionKey,
     ip: c.get('clientIp'),
     country: cfCountry,
+    city: String(cfInfo?.city || '').trim(),
+    region: String(cfInfo?.region || '').trim(),
+    asn: Number.isFinite(cfAsn) && cfAsn > 0 ? Math.round(cfAsn) : 0,
+    asOrg: String(cfInfo?.asOrganization || '').trim(),
     user: c.get('user'),
     platform: body.platform,
     tab: body.tab,

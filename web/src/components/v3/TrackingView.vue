@@ -16,7 +16,7 @@ import {
 import EmptySearchState from '../EmptySearchState.vue'
 import LoadingSkeleton from '../LoadingSkeleton.vue'
 import SmartTime from '../SmartTime.vue'
-import { appLang, pickBiText, t, translateEntityName, translateSourceName, truncateAtSentence } from '../../core/i18n'
+import { appLang, pickBiText, t, translateEntityName, translateSourceName, translateStorylineStage, truncateAtSentence } from '../../core/i18n'
 import { centerPillIntoView } from '../../core/dom'
 import { resolveEvidenceTierBadge } from '../../core/evidence'
 import { normalizeExternalUrl } from '../../core/legacyAdapter'
@@ -113,14 +113,31 @@ const isDossierUnverifiedOrResearch = computed(() => {
   return d.evidence_status === 'single_source'
 })
 
-const cleanedNewFacts = computed(() => cleanBullets(activeDossier.value?.fact_diff?.new_facts))
+const cleanedNewFacts = computed(() => {
+  const d = activeDossier.value
+  if (!d) return []
+  if (appLang.value === 'en' && Array.isArray(d.fact_diff_en?.new_facts) && d.fact_diff_en!.new_facts!.length > 0) {
+    return cleanBullets(d.fact_diff_en!.new_facts)
+  }
+  return cleanBullets(d.fact_diff?.new_facts)
+})
 const cleanedCorrections = computed(() => {
   const d = activeDossier.value
   if (!d) return []
+  if (appLang.value === 'en' && Array.isArray(d.fact_diff_en?.corrections) && d.fact_diff_en!.corrections!.length > 0) {
+    return cleanBullets(d.fact_diff_en!.corrections)
+  }
   const raw = d.contradictions.length ? d.contradictions : d.fact_diff.corrections
   return cleanBullets(raw)
 })
-const cleanedUnchanged = computed(() => cleanBullets(activeDossier.value?.fact_diff?.unchanged_background))
+const cleanedUnchanged = computed(() => {
+  const d = activeDossier.value
+  if (!d) return []
+  if (appLang.value === 'en' && Array.isArray(d.fact_diff_en?.unchanged_background) && d.fact_diff_en!.unchanged_background!.length > 0) {
+    return cleanBullets(d.fact_diff_en!.unchanged_background)
+  }
+  return cleanBullets(d.fact_diff?.unchanged_background)
+})
 const cleanedOpVars = computed(() => cleanBullets(activeDossier.value?.investment_card?.operating_variables))
 const cleanedValidationNodes = computed(() => cleanBullets(activeDossier.value?.investment_card?.validation_nodes))
 const hasSupplyChain = computed(() => {
@@ -166,8 +183,17 @@ function isPlaceholderOrEnglishText(raw?: string | null): boolean {
 }
 
 function getDossierFallbackPreview(st: StorylineDossier): { text: string; untranslated: boolean } {
-  if (appLang.value === 'en' && (st.summary_en || '').trim()) {
-    return { text: truncateAtSentence(String(st.summary_en).trim(), 120), untranslated: false }
+  if (appLang.value === 'en') {
+    const enCandidates = [
+      st.summary_en,
+      st.fact_diff_en?.new_facts?.[0],
+      st.fact_diff_en?.unchanged_background?.[0],
+      ...(st.timeline || []).map((n) => (n as { fact_summary_en?: string })?.fact_summary_en),
+    ]
+    const enHit = enCandidates.find((c) => Boolean(c && String(c).trim()))
+    if (enHit) {
+      return { text: truncateAtSentence(String(enHit).trim(), 120), untranslated: false }
+    }
   }
   const hasCjk = (s: string) => /[\u4e00-\u9fff]/.test(s)
   const newFacts = cleanBullets(st.fact_diff?.new_facts)
@@ -252,7 +278,7 @@ function resetAllFilters() {
         <div class="space-y-2">
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="px-2 py-0.5 rounded bg-violet-50 text-violet-800 border border-violet-200 dark:bg-violet-950/60 dark:text-violet-200 dark:border-violet-800 font-semibold">
-              {{ activeDossier.current_stage }}
+              {{ translateStorylineStage(activeDossier.current_stage, activeDossier.current_stage_en) }}
             </span>
             <span
               v-if="dossierEvidenceBadge"
@@ -341,7 +367,12 @@ function resetAllFilters() {
               <strong>{{ t('未变背景：', 'Background: ') }}</strong>{{ cleanedUnchanged.join('；') || t('首次建立档案', 'Initial dossier created') }}
             </p>
             <p class="text-blue-700 dark:text-blue-300">
-              <strong>{{ t('下个验证节点：', 'Next Catalyst: ') }}</strong>{{ cleanZhText(activeDossier.next_catalyst) || t('待补充公开披露日期', 'Pending public disclosure') }}
+              <strong>{{ t('下个验证节点：', 'Next Catalyst: ') }}</strong>{{
+                pickBiText(
+                  cleanZhText(activeDossier.next_catalyst),
+                  activeDossier.next_catalyst_en || cleanZhText(activeDossier.next_catalyst),
+                ) || t('待补充公开披露日期', 'Pending public disclosure')
+              }}
             </p>
           </div>
         </div>
@@ -639,7 +670,7 @@ function resetAllFilters() {
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
               <span class="px-2 py-0.5 rounded bg-violet-50 text-violet-800 border border-violet-200 dark:bg-violet-950/60 dark:text-violet-200 dark:border-violet-800 font-medium">
-                {{ st.current_stage }}
+                {{ translateStorylineStage(st.current_stage, st.current_stage_en) }}
               </span>
               <span class="text-slate-500 tabular-nums">
                 {{ t(`时间线 ${(st.timeline || []).length} 节点 · ${(st.sources || []).length} 出处`, `${(st.timeline || []).length} timeline · ${(st.sources || []).length} sources`) }}
@@ -669,8 +700,8 @@ function resetAllFilters() {
           </div>
 
           <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
-            <span class="text-slate-500 truncate max-w-[56%]" :title="st.next_catalyst || ''">
-              {{ t('下个节点：', 'Next: ') }}{{ cleanZhText(st.next_catalyst) || t('待补充公开披露日期', 'Pending') }}
+            <span class="text-slate-500 truncate max-w-[56%]" :title="pickBiText(st.next_catalyst || '', st.next_catalyst_en || st.next_catalyst || '')">
+              {{ t('下个节点：', 'Next: ') }}{{ pickBiText(cleanZhText(st.next_catalyst), st.next_catalyst_en || cleanZhText(st.next_catalyst)) || t('待补充公开披露日期', 'Pending') }}
             </span>
             <button
               type="button"

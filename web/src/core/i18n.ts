@@ -428,15 +428,22 @@ export function translateTagLabel(label: string | null | undefined): string {
 
 const HEAVY_REASON_EN_MAP: Record<string, string> = {
   '巨头重大变动': 'Major Tech Shift',
+  '元首/央行表态': 'Leader / Central Bank',
+  '央行表态': 'Central Bank',
   '央行政策': 'Central Bank Policy',
   '宏观/央行': 'Macro / Fed',
   '央行/利率': 'Central Bank / Rates',
+  '宏观重磅': 'Macro Alert',
   '大宗与市场剧震': 'Market Shock',
+  '市场剧震': 'Market Shock',
   '大宗剧震': 'Commodity Shock',
   '市场异动': 'Market Move',
   '地缘突发': 'Geopolitical Flash',
+  '地缘升级': 'Geopolitical Escalation',
   '地缘冲突': 'Geopolitics',
+  '政策/表态': 'Policy Statement',
   '政策监管': 'Policy / Regulation',
+  '重磅政策': 'Major Policy',
   '监管重磅': 'Regulation',
   '模型发布': 'Model Launch',
   '重磅': 'Major',
@@ -490,6 +497,19 @@ const SOURCE_NAME_EN_PAIRS: Array<[string, string]> = [
   ['华尔街见闻', 'WallStreetCN'],
   ['财联社 · 电报', 'CLS Wire'],
   ['财联社', 'CLS'],
+  ['新浪财经 7×24', 'Sina Finance 7×24'],
+  ['新浪财经', 'Sina Finance'],
+  ['法布财经 · 头条', 'Fabu Finance · Top'],
+  ['法布财经', 'Fabu Finance'],
+  ['俄罗斯卫星通讯社', 'Sputnik News'],
+  ['卫星通讯社', 'Sputnik News'],
+  ['金十数据', 'Jin10 Data'],
+  ['格隆汇', 'Gelonghui'],
+  ['智通财经', 'Zhitong Finance'],
+  ['界面新闻', 'Jiemian'],
+  ['澎湃新闻', 'The Paper'],
+  ['新华社', 'Xinhua'],
+  ['央视新闻', 'CCTV News'],
   ['IT之家 实时快讯', 'ITHome Wire'],
   ['IT之家', 'ITHome'],
   ['36氪', '36Kr'],
@@ -593,4 +613,53 @@ export function translatePortfolioSector(sector: string | null | undefined): str
   const raw = String(sector || '').trim()
   if (!raw || appLang.value !== 'en') return raw
   return PORTFOLIO_SECTOR_EN_MAP[raw] || raw
+}
+
+const STORYLINE_STAGE_EN_MAP: Record<string, string> = {
+  '旧事持续追踪（本批无实质变化）': 'Ongoing Story (No New Delta)',
+  '旧事持续追踪（仅新增转述/无新事实）': 'Ongoing Story (Mentions Only)',
+  '持续演变（本批有实质增量）': 'Developing (New Material Facts)',
+  '新爆发事件': 'Emerging Story',
+  '新事件起底': 'Emerging Story',
+  '首次披露': 'Initial Disclosure',
+  '多方博弈发酵': 'Escalating Debate',
+  '出现关键转折': 'Key Inflection',
+  '落地验证阶段': 'Verification Stage',
+}
+
+export function translateStorylineStage(
+  stage: string | null | undefined,
+  stageEn?: string | null,
+): string {
+  const raw = String(stage || '').trim()
+  if (appLang.value !== 'en') return raw
+  const pre = String(stageEn || '').trim()
+  if (pre && (pre.match(/[\u4e00-\u9fff]/g) || []).length < 2) return pre
+  if (!raw) return ''
+  if (STORYLINE_STAGE_EN_MAP[raw]) return STORYLINE_STAGE_EN_MAP[raw]
+  if (raw.includes('旧事持续追踪') && raw.includes('无实质变化')) return 'Ongoing Story (No New Delta)'
+  if (raw.includes('仅新增转述') || raw.includes('无新事实')) return 'Ongoing Story (Mentions Only)'
+  if (raw.includes('实质增量')) return 'Developing (New Material Facts)'
+  if (raw.includes('持续追踪')) return 'Ongoing Tracking'
+  if (raw.includes('发酵')) return 'Developing'
+  if (raw.includes('首次')) return 'Initial Report'
+  return raw
+}
+
+const PREDICTION_REASON_EN_MAP: Record<string, string> = {
+  '流动性驱动': 'Liquidity',
+  '业绩超预期': 'Earnings Beat',
+  '市场已计价': 'Priced In',
+  '政策博弈': 'Policy Game',
+  '逆向情绪': 'Contrarian',
+  '基本面催化': 'Fundamentals',
+  '估值修复': 'Re-rating',
+  '避险需求': 'Safe Haven',
+  '事件驱动': 'Event-Driven',
+}
+
+export function translatePredictionReasonTag(tag: string | null | undefined): string {
+  const raw = String(tag || '').trim()
+  if (!raw || appLang.value !== 'en') return raw
+  return PREDICTION_REASON_EN_MAP[raw] || raw
 }

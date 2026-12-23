@@ -2959,4 +2959,30 @@ describe('dataBase & fetcher weak-network fallback and audit fixes', () => {
       setAppLang('zh')
     }
   })
+
+  it('v3.4.0: translates storyline stages, prediction reason tags, heavy reasons, and Chinese news sources in EN mode', async () => {
+    const i18nMod = await import('../../web/src/core/i18n')
+    try {
+      setAppLang('en')
+      expect(i18nMod.translateStorylineStage('旧事持续追踪（本批无实质变化）')).toBe('Ongoing Story (No New Delta)')
+      expect(i18nMod.translateStorylineStage('任意中文阶段', 'Custom EN Stage')).toBe('Custom EN Stage')
+      expect(i18nMod.translateStorylineStage('该事件正在持续追踪中')).toBe('Ongoing Tracking')
+      expect(i18nMod.translatePredictionReasonTag('流动性驱动')).toBe('Liquidity')
+      expect(i18nMod.translatePredictionReasonTag('业绩超预期')).toBe('Earnings Beat')
+      expect(i18nMod.translatePredictionReasonTag('市场已计价')).toBe('Priced In')
+      expect(i18nMod.translatePredictionReasonTag('政策博弈')).toBe('Policy Game')
+      expect(i18nMod.translatePredictionReasonTag('逆向情绪')).toBe('Contrarian')
+      expect(i18nMod.translateHeavyReasonTag('元首/央行表态')).toBe('Leader / Central Bank')
+      expect(i18nMod.translateHeavyReasonTag('市场剧震')).toBe('Market Shock')
+      expect(i18nMod.translateSourceName('新浪财经 7×24')).toBe('Sina Finance 7×24')
+      expect(i18nMod.translateSourceName('法布财经 · 头条')).toBe('Fabu Finance · Top')
+      expect(i18nMod.translateSourceName('卫星通讯社')).toBe('Sputnik News')
+
+      setAppLang('zh')
+      expect(i18nMod.translateStorylineStage('旧事持续追踪（本批无实质变化）')).toBe('旧事持续追踪（本批无实质变化）')
+      expect(i18nMod.translatePredictionReasonTag('流动性驱动')).toBe('流动性驱动')
+    } finally {
+      setAppLang('zh')
+    }
+  })
 })

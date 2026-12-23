@@ -6,16 +6,22 @@ import {
   ArrowRight,
   BarChart3,
   Bell,
+  Bot,
+  Check,
   CheckCircle2,
   Clock,
   Copy,
   Cpu,
   Database,
+  Download,
+  Edit3,
   Eye,
   EyeOff,
   FileEdit,
   Globe,
   KeyRound,
+  Laptop,
+  Layers,
   Lock,
   LogOut,
   Mail,
@@ -27,11 +33,13 @@ import {
   RotateCcw,
   Search,
   Send,
+  Server,
   Shield,
   SlidersHorizontal,
   Smartphone,
   Ticket,
   Trash2,
+  UserCheck,
   Users,
   X,
 } from 'lucide-vue-next'
@@ -71,7 +79,10 @@ import {
   apiAdminSaveSiteSettings,
   apiAdminSettleDailyPrediction,
   apiAdminSyncNow,
+  apiAdminClaimSelfDevice,
+  apiAdminTagIp,
   apiAdminTraffic,
+  apiAdminUnclaimSelfDevice,
   apiAdminAiUsage,
   apiAdminUpdateFeedback,
   apiAdminUserData,
@@ -87,12 +98,16 @@ import {
   type AdminInviteCodeRow,
   type AdminOverviewResponse,
   type AdminPushConfig,
+  type AdminTrafficEntityRow,
+  type AdminTrafficIpRow,
   type AdminTrafficResponse,
   type AdminUserRow,
   type AuthSession,
   type DailyPredictionRow,
   type FeedbackRecordItem,
   type GrowthStage,
+  type IpIdentityCategory,
+  type TrafficRange,
   type PredictionProposalRow,
   type PublicSiteSettings,
   type SiteAccessMode,
@@ -214,12 +229,21 @@ const onlineDraft = ref<OnlineControlDraft>({
 
 const trafficReport = ref<AdminTrafficResponse | null>(null)
 const trafficLoading = ref(false)
+const trafficRange = ref<TrafficRange>('all')
+const trafficCategory = ref<'all' | IpIdentityCategory>('all')
+const trafficViewMode = ref<'ip' | 'entity'>('ip')
 const trafficDay = ref('')
 const trafficFilter = ref<'all' | 'auth' | 'guest' | 'online'>('all')
 const trafficCountryFilter = ref<string>('')
-const trafficSort = ref<'visits' | 'recent'>('visits')
+const trafficSort = ref<'visits' | 'period_visits' | 'recent' | 'days'>('visits')
 const trafficSearch = ref('')
 const trafficSessionsExpanded = ref(true)
+const claimDeviceLabel = ref('')
+const claimBusy = ref(false)
+const showClaimedDevices = ref(false)
+const editingNoteIp = ref<string | null>(null)
+const editingNoteDraft = ref('')
+const expandedEntityKeys = ref<Set<string>>(new Set())
 const hoveredHour = ref<number | null>(null)
 const liveNowMs = ref(Date.now())
 let trafficPollTimer: ReturnType<typeof setInterval> | null = null
@@ -725,12 +749,14 @@ async function loadTrafficReport() {
   trafficLoading.value = true
   try {
     const res = await apiAdminTraffic(session.value.token, {
-      day: trafficDay.value || undefined,
+      range: trafficRange.value,
+      category: trafficCategory.value,
+      day: trafficRange.value === 'day' ? (trafficDay.value || undefined) : undefined,
       filter: trafficFilter.value,
       sort: trafficSort.value,
       q: trafficSearch.value.trim(),
       country: trafficCountryFilter.value || undefined,
-      limit: 150,
+      limit: 200,
     })
     trafficReport.value = res
     if (!trafficDay.value && res.day) {
@@ -741,6 +767,194 @@ async function loadTrafficReport() {
   } finally {
     trafficLoading.value = false
   }
+}
+
+function selectTrafficRange(next: TrafficRange) {
+  trafficRange.value = next
+  if (next === 'all' && trafficSort.value === 'period_visits') trafficSort.value = 'visits'
+  if (next !== 'all' && trafficSort.value === 'visits') trafficSort.value = 'period_visits'
+  void loadTrafficReport()
+}
+
+function selectTrafficCategoryCard(next: 'all' | IpIdentityCategory) {
+  trafficCategory.value = trafficCategory.value === next ? 'all' : next
+  void loadTrafficReport()
+}
+
+async function handleClaimCurrentDevice() {
+  if (!session.value || !isAdmin.value || claimBusy.value) return
+  claimBusy.value = true
+  try {
+    const isMobile = typeof navigator !== 'undefined' && /mobile|android|iphone|ipad/i.test(navigator.userAgent || '')
+    const fallbackLabel = isMobile ? '我的手机' : '我的电脑'
+    const label = claimDeviceLabel.value.trim() || fallbackLabel
+    await apiAdminClaimSelfDevice(session.value.token, {
+      label,
+      platform: isMobile ? 'mobile' : 'desktop',
+    })
+    claimDeviceLabel.value = ''
+    showToast(`已认领当前设备「${label}」，后续切换节点也会自动识别为你自己`)
+    await loadTrafficReport()
+  } catch (err) {
+    showToast(err instanceof Error ? err.message : '认领设备失败')
+  } finally {
+    claimBusy.value = false
+  }
+}
+
+async function handleUnclaimDevice(deviceId: string) {
+  if (!session.value || !isAdmin.value) return
+  try {
+    await apiAdminUnclaimSelfDevice(session.value.token, deviceId)
+    showToast('已移除认领设备')
+    await loadTrafficReport()
+  } catch (err) {
+    showToast(err instanceof Error ? err.message : '移除认领设备失败')
+  }
+}
+
+async function handleTagIp(ip: string, category: '' | IpIdentityCategory) {
+  if (!session.value || !isAdmin.value) return
+  try {
+    await apiAdminTagIp(session.value.token, { ip, category })
+    const label =
+      category === 'self'
+        ? '自己'
+        : category === 'proxy_node'
+          ? '代理/机房节点'
+          : category === 'real_visitor'
+            ? '真实访客'
+            : category === 'bot'
+              ? '爬虫/探针'
+              : '恢复自动判定'
+    showToast(`已将 ${ip} 标记为「${label}」`)
+    await loadTrafficReport()
+  } catch (err) {
+    showToast(err instanceof Error ? err.message : '标注 IP 失败')
+  }
+}
+
+function openNoteEditor(row: AdminTrafficIpRow) {
+  editingNoteIp.value = row.ip
+  editingNoteDraft.value = row.manual_note || ''
+}
+
+async function saveIpNote(row: AdminTrafficIpRow) {
+  if (!session.value || !isAdmin.value) return
+  try {
+    await apiAdminTagIp(session.value.token, {
+      ip: row.ip,
+      category: row.manual_category || '',
+      note: editingNoteDraft.value.trim(),
+    })
+    editingNoteIp.value = null
+    showToast(`已保存 ${row.ip} 的备注`)
+    await loadTrafficReport()
+  } catch (err) {
+    showToast(err instanceof Error ? err.message : '保存备注失败')
+  }
+}
+
+function toggleEntityExpand(entityKey: string) {
+  const next = new Set(expandedEntityKeys.value)
+  if (next.has(entityKey)) next.delete(entityKey)
+  else next.add(entityKey)
+  expandedEntityKeys.value = next
+}
+
+function categoryMeta(cat: IpIdentityCategory, isViaProxy = false) {
+  if (cat === 'self') {
+    return {
+      label: isViaProxy ? '自己 · 经节点' : '自己',
+      cls: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800',
+    }
+  }
+  if (cat === 'proxy_node') {
+    return {
+      label: '代理/机房节点',
+      cls: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
+    }
+  }
+  if (cat === 'bot') {
+    return {
+      label: '爬虫/探针',
+      cls: 'bg-slate-100 text-slate-600 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+    }
+  }
+  return {
+    label: '真实访客',
+    cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+  }
+}
+
+function trafficRangeLabel(r: TrafficRange): string {
+  if (r === 'all') return '全部历史'
+  if (r === 'today') return '今日'
+  if (r === '7d') return '近 7 天'
+  if (r === '30d') return '近 30 天'
+  return trafficDay.value || '单日'
+}
+
+function exportTrafficCsv() {
+  const rows = filteredTrafficRows.value
+  if (!rows.length) {
+    showToast('当前没有可导出的 IP 记录')
+    return
+  }
+  const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
+  const header = [
+    'IP',
+    '网段',
+    '国家',
+    '城市',
+    'ASN',
+    '运营商/机房',
+    '身份分类',
+    '手动覆盖',
+    '判定依据',
+    '备注',
+    '历史总访问',
+    '今日访问',
+    '当期访问',
+    '活跃天数',
+    '登录访问',
+    '游客访问',
+    '关联账号',
+    '终端',
+    '首次访问',
+    '最近访问',
+  ]
+  const body = rows.map((r) => [
+    r.ip,
+    r.ip_prefix,
+    r.country,
+    r.city,
+    r.asn ? `AS${r.asn}` : '',
+    r.as_org,
+    categoryMeta(r.category, r.is_via_proxy).label,
+    r.is_manual ? '是' : '否',
+    r.auto_reason,
+    r.manual_note,
+    r.total_visits,
+    r.today_visits,
+    r.period_visits,
+    r.active_days,
+    r.total_auth_visits,
+    r.total_guest_visits,
+    r.usernames.join('|'),
+    r.platforms.join('|'),
+    r.first_seen_at,
+    r.last_seen_at,
+  ])
+  const csv = '\uFEFF' + [header, ...body].map((line) => line.map(esc).join(',')).join('\n')
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `mirrorbrief-ip-stats-${trafficRange.value}-${trafficReport.value?.today_cst || 'export'}.csv`
+  a.click()
+  URL.revokeObjectURL(url)
+  showToast(`已导出 ${rows.length} 条 IP 统计记录`)
 }
 
 async function loadAiUsageReport() {
@@ -798,11 +1012,13 @@ async function loadAllAdminData() {
       apiAdminListPredictionProposals(token).catch(() => ({ items: [] })),
       apiAdminListDailyPredictions(token).catch(() => ({ items: [] })),
       apiAdminTraffic(token, {
-        day: trafficDay.value || undefined,
+        range: trafficRange.value,
+        category: trafficCategory.value,
+        day: trafficRange.value === 'day' ? (trafficDay.value || undefined) : undefined,
         filter: trafficFilter.value,
         sort: trafficSort.value,
         q: trafficSearch.value.trim(),
-        limit: 150,
+        limit: 200,
       }).catch(() => null),
       apiAdminAiUsage(token, {
         mode: aiWindowMode.value,
@@ -1131,12 +1347,14 @@ async function refreshTrafficSilently() {
   if (!session.value || !isAdmin.value || trafficLoading.value) return
   try {
     const res = await apiAdminTraffic(session.value.token, {
-      day: trafficDay.value || undefined,
+      range: trafficRange.value,
+      category: trafficCategory.value,
+      day: trafficRange.value === 'day' ? (trafficDay.value || undefined) : undefined,
       filter: trafficFilter.value,
       sort: trafficSort.value,
       q: trafficSearch.value.trim(),
       country: trafficCountryFilter.value || undefined,
-      limit: 150,
+      limit: 200,
     })
     trafficReport.value = res
     if (!trafficDay.value && res.day) {
@@ -1147,16 +1365,40 @@ async function refreshTrafficSilently() {
   }
 }
 
+const activeSummaryBuckets = computed(() => {
+  const ats = trafficReport.value?.all_time_summary
+  if (!ats) return null
+  return trafficRange.value === 'all' ? ats.by_category : ats.period_by_category
+})
+
 const filteredTrafficRows = computed(() => {
   const rows = trafficReport.value?.ip_rows || []
   const q = trafficSearch.value.trim().toLowerCase()
   return rows.filter((row) => {
+    if (trafficCategory.value !== 'all' && row.category !== trafficCategory.value) return false
     if (trafficFilter.value === 'auth' && !row.has_auth) return false
     if (trafficFilter.value === 'guest' && row.has_auth) return false
     if (trafficFilter.value === 'online' && !row.is_online) return false
     if (trafficCountryFilter.value && (row.country || '').toUpperCase() !== trafficCountryFilter.value.toUpperCase()) return false
     if (q) {
-      const hay = `${row.ip} ${row.country} ${formatCountryLabel(row.country)} ${row.last_username} ${row.usernames.join(' ')} ${row.last_tab}`.toLowerCase()
+      const hay = `${row.ip} ${row.ip_prefix || ''} ${row.country} ${row.city || ''} ${row.as_org || ''} ${row.asn ? `as${row.asn}` : ''} ${formatCountryLabel(row.country)} ${row.last_username} ${row.usernames.join(' ')} ${row.manual_note || ''} ${row.auto_reason || ''} ${row.last_tab}`.toLowerCase()
+      if (!hay.includes(q)) return false
+    }
+    return true
+  })
+})
+
+const filteredEntityRows = computed<AdminTrafficEntityRow[]>(() => {
+  const rows = trafficReport.value?.grouped_entities || []
+  const q = trafficSearch.value.trim().toLowerCase()
+  return rows.filter((ent) => {
+    if (trafficCategory.value !== 'all' && ent.category !== trafficCategory.value) return false
+    if (trafficFilter.value === 'auth' && ent.usernames.length === 0) return false
+    if (trafficFilter.value === 'guest' && ent.usernames.length > 0) return false
+    if (trafficFilter.value === 'online' && !ent.is_online) return false
+    if (trafficCountryFilter.value && !ent.countries.includes(trafficCountryFilter.value.toUpperCase())) return false
+    if (q) {
+      const hay = `${ent.label} ${ent.ips.join(' ')} ${ent.countries.join(' ')} ${ent.as_orgs.join(' ')} ${ent.usernames.join(' ')} ${ent.manual_note} ${ent.auto_reason}`.toLowerCase()
       if (!hay.includes(q)) return false
     }
     return true
@@ -2847,30 +3089,272 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <!-- Card C: IP Visit Frequency Breakdown Table -->
+          <!-- Card C: All-Time IP Intelligence & Identity Classification Center -->
           <div
-            class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3 text-xs"
+            class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 text-xs"
             data-testid="admin-traffic-ip-table"
           >
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- Top Header + Range Switch + Actions -->
+            <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                  按 IP 统计的当日访问明细（共 {{ filteredTrafficRows.length }} / {{ trafficReport?.filtered_total ?? filteredTrafficRows.length }} 个 IP）
+                  IP 身份识别与全历史访问统计中心
                 </h3>
-                <p class="text-[11px] text-slate-500">精确记录每个 IP 当日访问总次数、登录 vs 未登录拆分、关联账号、访问端及活跃时间。</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">
+                  永久保留每个 IP 历史总访问次数（不受 45 天单日明细清理影响），自动识别自己 / 代理机房节点 / 真实访客 / 爬虫，并支持按设备与 IPv6 /64 网段归并看真实人数。
+                </p>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <button
+                  v-for="rOpt in [
+                    { id: 'all', label: '全部历史累计' },
+                    { id: 'today', label: '今日' },
+                    { id: '7d', label: '近 7 天' },
+                    { id: '30d', label: '近 30 天' },
+                    { id: 'day', label: '指定单日' },
+                  ] as const"
+                  :key="rOpt.id"
+                  type="button"
+                  @click="selectTrafficRange(rOpt.id)"
+                  class="px-2.5 py-1.5 rounded-lg border font-semibold transition-colors"
+                  :class="trafficRange === rOpt.id ? 'bg-slate-900 text-white border-slate-900 dark:bg-blue-600 dark:border-blue-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400'"
+                  :data-testid="`traffic-range-${rOpt.id}`"
+                >
+                  {{ rOpt.label }}
+                </button>
+                <select
+                  v-if="trafficRange === 'day'"
+                  v-model="trafficDay"
+                  @change="loadTrafficReport"
+                  class="h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-[11px]"
+                >
+                  <option v-for="d in trafficReport?.available_days || (trafficDay ? [trafficDay] : [])" :key="d" :value="d">
+                    {{ d }}{{ d === trafficReport?.today_cst ? '（今日）' : '' }}
+                  </option>
+                </select>
+                <button
+                  type="button"
+                  @click="exportTrafficCsv"
+                  class="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium"
+                  title="导出当前筛选 IP 统计 CSV"
+                >
+                  <Download class="w-3.5 h-3.5" />
+                  <span>导出 CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Admin Self-Device Claim Banner -->
+            <div
+              class="rounded-xl border border-blue-200/80 dark:border-blue-900/70 bg-blue-50/60 dark:bg-blue-950/25 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5"
+              data-testid="admin-self-device-banner"
+            >
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <Laptop class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                <div class="text-[11.5px] text-slate-700 dark:text-slate-200">
+                  <span class="font-semibold">当前本机：</span>
+                  <span class="font-mono font-semibold">{{ trafficReport?.viewer?.ip || '识别中...' }}</span>
+                  <span v-if="trafficReport?.viewer?.country" class="text-slate-500 ml-1">
+                    · {{ formatCountryLabel(trafficReport.viewer.country) }}<template v-if="trafficReport?.viewer?.city"> · {{ trafficReport.viewer.city }}</template>
+                  </span>
+                  <span v-if="trafficReport?.viewer?.as_org" class="text-slate-500 ml-1">
+                    · {{ trafficReport.viewer.as_org }}<template v-if="trafficReport?.viewer?.asn"> (AS{{ trafficReport.viewer.asn }})</template>
+                  </span>
+                </div>
+                <span
+                  v-if="trafficReport?.viewer?.is_claimed"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10.5px] font-semibold"
+                >
+                  <Check class="w-3 h-3" />
+                  已认领为我的设备
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <input
+                  v-if="!trafficReport?.viewer?.is_claimed"
+                  v-model="claimDeviceLabel"
+                  type="text"
+                  maxlength="32"
+                  placeholder="设备备注，如：家里台式机"
+                  class="h-7 w-40 px-2 rounded-lg border border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 text-[11px]"
+                />
+                <button
+                  type="button"
+                  :disabled="claimBusy"
+                  @click="handleClaimCurrentDevice"
+                  data-testid="claim-self-device-btn"
+                  class="h-7 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold disabled:opacity-50"
+                >
+                  {{ trafficReport?.viewer?.is_claimed ? '更新当前设备备注' : '认领当前电脑为自己' }}
+                </button>
+                <button
+                  v-if="(trafficReport?.self_devices || []).length > 0"
+                  type="button"
+                  @click="showClaimedDevices = !showClaimedDevices"
+                  class="h-7 px-2.5 rounded-lg border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-[11px] font-medium"
+                >
+                  已绑定 {{ trafficReport?.self_devices?.length || 0 }} 台
+                </button>
+              </div>
+            </div>
+
+            <div
+              v-if="showClaimedDevices && (trafficReport?.self_devices || []).length > 0"
+              class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3 flex flex-wrap gap-2"
+            >
+              <div
+                v-for="sd in trafficReport?.self_devices || []"
+                :key="sd.device_id"
+                class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]"
+              >
+                <Laptop class="w-3.5 h-3.5 text-blue-600" />
+                <span class="font-semibold">{{ sd.label }}</span>
+                <span class="font-mono text-slate-400">{{ sd.last_ip || sd.device_id.slice(0, 10) }}</span>
+                <button
+                  type="button"
+                  @click="handleUnclaimDevice(sd.device_id)"
+                  class="text-slate-400 hover:text-rose-600"
+                  title="解除认领"
+                >
+                  <X class="w-3 h-3" />
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 Clickable Net-Traffic KPI Cards -->
+            <div v-if="trafficReport?.all_time_summary && activeSummaryBuckets" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <button
+                type="button"
+                @click="trafficCategory = 'all'; loadTrafficReport()"
+                class="text-left rounded-xl p-3.5 border transition-colors"
+                :class="trafficCategory === 'all' ? 'border-slate-900 dark:border-blue-500 bg-slate-50 dark:bg-slate-800/80' : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-slate-400'"
+              >
+                <div class="text-[11px] text-slate-500 flex items-center justify-between gap-1">
+                  <span>{{ trafficRangeLabel(trafficRange) }}总访问</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 text-[10px] font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                    今日 +{{ trafficReport.all_time_summary.today_visits }}
+                  </span>
+                </div>
+                <div class="text-xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">
+                  {{ (trafficRange === 'all' ? trafficReport.all_time_summary.total_visits : trafficReport.all_time_summary.period_total_visits) }} 次
+                </div>
+                <div class="text-[11px] text-slate-500 mt-1 tabular-nums">
+                  {{ trafficReport.all_time_summary.unique_ips }} 个独立 IP · 归并 {{ trafficReport.all_time_summary.unique_entities }} 人
+                </div>
+              </button>
+
+              <button
+                type="button"
+                @click="selectTrafficCategoryCard('real_visitor')"
+                class="text-left rounded-xl p-3.5 border transition-colors"
+                :class="trafficCategory === 'real_visitor' ? 'border-emerald-600 bg-emerald-50/90 dark:bg-emerald-950/40' : 'border-emerald-200/70 dark:border-emerald-900/50 bg-emerald-50/40 dark:bg-emerald-950/20 hover:border-emerald-500'"
+                data-testid="kpi-real-visitors"
+              >
+                <div class="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold flex items-center justify-between gap-1">
+                  <span class="inline-flex items-center gap-1"><UserCheck class="w-3.5 h-3.5" /> 净真实访客</span>
+                  <span class="text-[10px] tabular-nums">今日 +{{ activeSummaryBuckets.real_visitor.today_visits }}</span>
+                </div>
+                <div class="text-xl font-bold text-emerald-700 dark:text-emerald-300 mt-1 tabular-nums">
+                  {{ activeSummaryBuckets.real_visitor.visits }} 次
+                </div>
+                <div class="text-[11px] text-emerald-700/80 dark:text-emerald-400 mt-1 tabular-nums">
+                  {{ activeSummaryBuckets.real_visitor.unique_entities }} 位真实自然人 ({{ activeSummaryBuckets.real_visitor.unique_ips }} IP)
+                </div>
+              </button>
+
+              <button
+                type="button"
+                @click="selectTrafficCategoryCard('self')"
+                class="text-left rounded-xl p-3.5 border transition-colors"
+                :class="trafficCategory === 'self' ? 'border-blue-600 bg-blue-50/90 dark:bg-blue-950/40' : 'border-blue-200/70 dark:border-blue-900/50 bg-blue-50/40 dark:bg-blue-950/20 hover:border-blue-500'"
+                data-testid="kpi-self-visits"
+              >
+                <div class="text-[11px] text-blue-700 dark:text-blue-300 font-semibold flex items-center justify-between gap-1">
+                  <span class="inline-flex items-center gap-1"><Laptop class="w-3.5 h-3.5" /> 站长自己访问</span>
+                  <span class="text-[10px] tabular-nums">今日 +{{ activeSummaryBuckets.self.today_visits }}</span>
+                </div>
+                <div class="text-xl font-bold text-blue-700 dark:text-blue-300 mt-1 tabular-nums">
+                  {{ activeSummaryBuckets.self.visits }} 次
+                </div>
+                <div class="text-[11px] text-blue-700/80 dark:text-blue-400 mt-1 tabular-nums">
+                  含 {{ activeSummaryBuckets.self.unique_ips }} 个IP（已合并节点切换）
+                </div>
+              </button>
+
+              <button
+                type="button"
+                @click="selectTrafficCategoryCard('proxy_node')"
+                class="text-left rounded-xl p-3.5 border transition-colors"
+                :class="trafficCategory === 'proxy_node' ? 'border-amber-600 bg-amber-50/90 dark:bg-amber-950/40' : 'border-amber-200/70 dark:border-amber-900/50 bg-amber-50/40 dark:bg-amber-950/20 hover:border-amber-500'"
+                data-testid="kpi-proxy-visits"
+              >
+                <div class="text-[11px] text-amber-800 dark:text-amber-300 font-semibold flex items-center justify-between gap-1">
+                  <span class="inline-flex items-center gap-1"><Server class="w-3.5 h-3.5" /> 代理/机房节点</span>
+                  <span class="text-[10px] tabular-nums">今日 +{{ activeSummaryBuckets.proxy_node.today_visits }}</span>
+                </div>
+                <div class="text-xl font-bold text-amber-700 dark:text-amber-300 mt-1 tabular-nums">
+                  {{ activeSummaryBuckets.proxy_node.visits }} 次
+                </div>
+                <div class="text-[11px] text-amber-700/80 dark:text-amber-400 mt-1 tabular-nums">
+                  {{ activeSummaryBuckets.proxy_node.unique_ips }} 节点IP · 爬虫 {{ activeSummaryBuckets.bot.unique_ips }} IP / {{ activeSummaryBuckets.bot.visits }} 次
+                </div>
+              </button>
+            </div>
+
+            <!-- View Mode + Identity Filters + Session Filters -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-800">
+                  <button
+                    type="button"
+                    @click="trafficViewMode = 'ip'"
+                    class="px-2.5 py-1 rounded-md font-semibold text-[11px] transition-colors"
+                    :class="trafficViewMode === 'ip' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-500'"
+                  >
+                    按 IP 明细 ({{ filteredTrafficRows.length }})
+                  </button>
+                  <button
+                    type="button"
+                    @click="trafficViewMode = 'entity'"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-semibold text-[11px] transition-colors"
+                    :class="trafficViewMode === 'entity' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-500'"
+                    data-testid="traffic-view-entity-btn"
+                  >
+                    <Layers class="w-3 h-3" />
+                    <span>按设备 / 网段归并 ({{ filteredEntityRows.length }})</span>
+                  </button>
+                </div>
+
+                <button
+                  v-for="catOpt in [
+                    { id: 'all', label: '全部身份' },
+                    { id: 'real_visitor', label: '真实访客' },
+                    { id: 'self', label: '自己' },
+                    { id: 'proxy_node', label: '代理节点' },
+                    { id: 'bot', label: '爬虫' },
+                  ] as const"
+                  :key="catOpt.id"
+                  type="button"
+                  @click="trafficCategory = catOpt.id; loadTrafficReport()"
+                  class="px-2.5 py-1 rounded-lg border font-medium transition-colors"
+                  :class="trafficCategory === catOpt.id ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'"
+                >
+                  {{ catOpt.label }}
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button
                   v-for="f in [
-                    { id: 'all', label: '全部 IP' },
-                    { id: 'auth', label: '含已登录' },
-                    { id: 'guest', label: '仅未登录' },
+                    { id: 'all', label: '全部' },
+                    { id: 'auth', label: '已登录' },
+                    { id: 'guest', label: '未登录' },
                     { id: 'online', label: '当前在线' },
                   ] as const"
                   :key="f.id"
                   type="button"
                   @click="trafficFilter = f.id"
-                  class="px-2.5 py-1 rounded-lg border font-medium transition-colors"
+                  class="px-2 py-1 rounded-lg border font-medium transition-colors text-[11px]"
                   :class="trafficFilter === f.id ? 'bg-slate-900 text-white border-slate-900 dark:bg-blue-600 dark:border-blue-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'"
                 >
                   {{ f.label }}
@@ -2878,9 +3362,10 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
+            <!-- Country Pills -->
             <div
               v-if="(trafficReport?.country_stats || []).length > 0"
-              class="flex flex-wrap items-center gap-1.5 pb-1"
+              class="flex flex-wrap items-center gap-1.5"
               data-testid="admin-traffic-country-pills"
             >
               <button
@@ -2892,7 +3377,7 @@ onBeforeUnmount(() => {
                 全部地区
               </button>
               <button
-                v-for="cs in (trafficReport?.country_stats || []).slice(0, 12)"
+                v-for="cs in (trafficReport?.country_stats || []).slice(0, 14)"
                 :key="cs.country || 'XX'"
                 type="button"
                 @click="trafficCountryFilter = (trafficCountryFilter === cs.country ? '' : cs.country); loadTrafficReport()"
@@ -2903,120 +3388,330 @@ onBeforeUnmount(() => {
               </button>
             </div>
 
+            <!-- Search + Sort -->
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="relative flex-1 min-w-[200px] max-w-sm">
+              <div class="relative flex-1 min-w-[220px] max-w-md">
                 <Search class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   v-model="trafficSearch"
                   type="text"
-                  placeholder="搜索 IP、关联用户名、国家/地区或停留板块..."
+                  placeholder="搜索 IP、运营商/ASN、关联用户名、国家、备注..."
                   class="w-full h-8 pl-8 pr-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
                 />
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <button
+                  v-for="sOpt in [
+                    { id: 'visits', label: '历史总访问' },
+                    { id: 'period_visits', label: '当期访问' },
+                    { id: 'days', label: '活跃天数' },
+                    { id: 'recent', label: '最近活跃' },
+                  ] as const"
+                  :key="sOpt.id"
                   type="button"
-                  @click="trafficSort = 'visits'; loadTrafficReport()"
-                  class="px-2.5 py-1 rounded-lg border font-medium"
-                  :class="trafficSort === 'visits' ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'"
+                  @click="trafficSort = sOpt.id; loadTrafficReport()"
+                  class="px-2.5 py-1 rounded-lg border font-medium text-[11px]"
+                  :class="trafficSort === sOpt.id ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'"
                 >
-                  按当日访问次数
-                </button>
-                <button
-                  type="button"
-                  @click="trafficSort = 'recent'; loadTrafficReport()"
-                  class="px-2.5 py-1 rounded-lg border font-medium"
-                  :class="trafficSort === 'recent' ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'"
-                >
-                  按最近活跃时间
+                  {{ sOpt.label }}
                 </button>
               </div>
             </div>
 
-            <div v-if="!filteredTrafficRows.length" class="py-8 text-center text-slate-400">
-              当日暂无匹配的 IP 访问记录
-            </div>
-            <div v-else class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                    <th class="py-2 pr-3 font-semibold">IP 地址 / 地区</th>
-                    <th class="py-2 px-3 font-semibold">当日访问次数</th>
-                    <th class="py-2 px-3 font-semibold">身份与关联账号</th>
-                    <th class="py-2 px-3 font-semibold">终端与最近板块</th>
-                    <th class="py-2 pl-3 font-semibold">首访 / 最近活跃 (CST)</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
-                  <tr
-                    v-for="row in filteredTrafficRows"
-                    :key="`${row.day_cst}:${row.ip}`"
-                    class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30"
-                  >
-                    <td class="py-2.5 pr-3 whitespace-nowrap">
-                      <div class="flex items-center gap-1.5">
+            <!-- View A: Per-IP Detailed Intelligence Table -->
+            <template v-if="trafficViewMode === 'ip'">
+              <div v-if="!filteredTrafficRows.length" class="py-8 text-center text-slate-400">
+                当前时间窗与筛选条件下暂无匹配的 IP 记录
+              </div>
+              <div v-else class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                      <th class="py-2 pr-3 font-semibold">IP 地址 / 地区 / 运营商</th>
+                      <th class="py-2 px-3 font-semibold">身份判定与依据</th>
+                      <th class="py-2 px-3 font-semibold">累计访问 / 今日 / 活跃</th>
+                      <th class="py-2 px-3 font-semibold">关联账号与终端</th>
+                      <th class="py-2 pl-3 font-semibold">手动标注与备注</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                    <tr
+                      v-for="row in filteredTrafficRows"
+                      :key="row.ip"
+                      class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 align-top"
+                    >
+                      <td class="py-2.5 pr-3">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span
+                            class="w-2 h-2 rounded-full shrink-0"
+                            :class="row.is_online ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-700'"
+                            :title="row.is_online ? '当前在线' : '离线'"
+                          />
+                          <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ row.ip }}</span>
+                          <span
+                            v-if="row.is_current_viewer"
+                            class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[9.5px] font-bold"
+                          >
+                            当前本机
+                          </span>
+                          <button
+                            type="button"
+                            @click="copyIpAddress(row.ip)"
+                            class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5"
+                            title="复制 IP"
+                          >
+                            <Copy class="w-3 h-3" />
+                          </button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[10.5px] text-slate-500">
+                          <span
+                            v-if="row.country"
+                            class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300"
+                          >
+                            {{ formatCountryLabel(row.country) }}<template v-if="row.city"> · {{ row.city }}</template>
+                          </span>
+                          <span v-if="row.as_org || row.asn" class="truncate max-w-[230px]" :title="`${row.asn ? `AS${row.asn} · ` : ''}${row.as_org}`">
+                            <template v-if="row.asn">AS{{ row.asn }} · </template>{{ row.as_org }}
+                          </span>
+                        </div>
+                        <div v-if="row.manual_note" class="mt-1 text-[10.5px] text-blue-700 dark:text-blue-300 font-medium">
+                          备注：{{ row.manual_note }}
+                        </div>
+                      </td>
+
+                      <td class="py-2.5 px-3 max-w-[240px]">
+                        <div class="flex flex-wrap items-center gap-1">
+                          <span
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10.5px] font-semibold"
+                            :class="categoryMeta(row.category, row.is_via_proxy).cls"
+                          >
+                            <Laptop v-if="row.category === 'self'" class="w-3 h-3" />
+                            <Server v-else-if="row.category === 'proxy_node'" class="w-3 h-3" />
+                            <Bot v-else-if="row.category === 'bot'" class="w-3 h-3" />
+                            <UserCheck v-else class="w-3 h-3" />
+                            <span>{{ categoryMeta(row.category, row.is_via_proxy).label }}</span>
+                          </span>
+                          <span v-if="row.is_manual" class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-[9.5px] font-bold text-slate-700 dark:text-slate-200">
+                            手动
+                          </span>
+                        </div>
+                        <div class="text-[10.5px] text-slate-500 mt-1 leading-snug">
+                          {{ row.auto_reason }}
+                        </div>
+                      </td>
+
+                      <td class="py-2.5 px-3 whitespace-nowrap tabular-nums">
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-bold text-slate-900 dark:text-white text-[13px]">{{ row.total_visits }} 次</span>
+                          <span
+                            v-if="row.today_visits > 0"
+                            class="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold"
+                          >
+                            今日 +{{ row.today_visits }}
+                          </span>
+                        </div>
+                        <div v-if="trafficRange !== 'all'" class="text-[10.5px] text-indigo-600 dark:text-indigo-400 font-semibold mt-0.5">
+                          {{ trafficRangeLabel(trafficRange) }}：{{ row.period_visits }} 次
+                        </div>
+                        <div class="text-[10.5px] text-slate-500 mt-0.5">
+                          活跃 {{ row.active_days }} 天 · 登录 {{ row.total_auth_visits }} / 游客 {{ row.total_guest_visits }}
+                        </div>
+                        <div class="text-[10px] font-mono text-slate-400 mt-0.5">
+                          末 {{ String(row.last_seen_at || '').slice(5, 16).replace('T', ' ') }}
+                        </div>
+                      </td>
+
+                      <td class="py-2.5 px-3">
+                        <div v-if="row.usernames.length > 0" class="flex flex-wrap gap-1">
+                          <span
+                            v-for="uname in row.usernames"
+                            :key="uname"
+                            class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold text-[10.5px]"
+                          >
+                            @{{ uname }}
+                          </span>
+                        </div>
+                        <span v-else class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10.5px]">
+                          未登录访客
+                        </span>
+                        <div class="flex flex-wrap items-center gap-1 mt-1">
+                          <span
+                            v-for="pl in row.platforms"
+                            :key="pl"
+                            class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px]"
+                          >
+                            {{ platformLabel(pl) }}
+                          </span>
+                          <span v-if="row.device_count > 0" class="text-[10px] text-slate-400">
+                            · {{ row.device_count }} 设备
+                          </span>
+                          <span class="text-[10px] text-slate-400">· {{ tabLabel(row.last_tab) }}</span>
+                        </div>
+                      </td>
+
+                      <td class="py-2.5 pl-3 whitespace-nowrap">
+                        <div class="flex flex-wrap items-center gap-1">
+                          <button
+                            type="button"
+                            @click="handleTagIp(row.ip, 'self')"
+                            class="px-1.5 py-0.5 rounded border text-[10px] font-medium"
+                            :class="row.manual_category === 'self' ? 'bg-blue-600 text-white border-blue-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400'"
+                          >
+                            自己
+                          </button>
+                          <button
+                            type="button"
+                            @click="handleTagIp(row.ip, 'proxy_node')"
+                            class="px-1.5 py-0.5 rounded border text-[10px] font-medium"
+                            :class="row.manual_category === 'proxy_node' ? 'bg-amber-600 text-white border-amber-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-amber-400'"
+                          >
+                            节点
+                          </button>
+                          <button
+                            type="button"
+                            @click="handleTagIp(row.ip, 'real_visitor')"
+                            class="px-1.5 py-0.5 rounded border text-[10px] font-medium"
+                            :class="row.manual_category === 'real_visitor' ? 'bg-emerald-600 text-white border-emerald-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-400'"
+                          >
+                            真实
+                          </button>
+                          <button
+                            v-if="row.is_manual"
+                            type="button"
+                            @click="handleTagIp(row.ip, '')"
+                            class="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[10px] text-slate-400 hover:text-slate-700"
+                            title="恢复自动判定"
+                          >
+                            自动
+                          </button>
+                          <button
+                            type="button"
+                            @click="openNoteEditor(row)"
+                            class="p-1 rounded border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-blue-600"
+                            title="添加/修改备注"
+                          >
+                            <Edit3 class="w-3 h-3" />
+                          </button>
+                        </div>
+                        <div v-if="editingNoteIp === row.ip" class="flex items-center gap-1 mt-1.5">
+                          <input
+                            v-model="editingNoteDraft"
+                            type="text"
+                            maxlength="80"
+                            placeholder="如：家里台式机 / 节点A"
+                            @keyup.enter="saveIpNote(row)"
+                            class="h-6 w-32 px-1.5 rounded border border-blue-400 bg-white dark:bg-slate-800 text-[10.5px]"
+                          />
+                          <button
+                            type="button"
+                            @click="saveIpNote(row)"
+                            class="h-6 px-2 rounded bg-blue-600 text-white text-[10px] font-semibold"
+                          >
+                            存
+                          </button>
+                          <button
+                            type="button"
+                            @click="editingNoteIp = null"
+                            class="h-6 px-1.5 rounded border border-slate-200 dark:border-slate-700 text-[10px]"
+                          >
+                            关
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </template>
+
+            <!-- View B: Grouped Human / Device / IPv6 /64 Subnet Table -->
+            <template v-else>
+              <div v-if="!filteredEntityRows.length" class="py-8 text-center text-slate-400">
+                暂无匹配的归并访客实体
+              </div>
+              <div v-else class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                      <th class="py-2 pr-3 font-semibold">归并自然人 / 设备 / IPv6 网段</th>
+                      <th class="py-2 px-3 font-semibold">身份分类</th>
+                      <th class="py-2 px-3 font-semibold">合并访问总计</th>
+                      <th class="py-2 px-3 font-semibold">账号与地区</th>
+                      <th class="py-2 pl-3 font-semibold">包含 IP 数量</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                    <tr
+                      v-for="ent in filteredEntityRows"
+                      :key="ent.entity_key"
+                      class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 align-top"
+                    >
+                      <td class="py-2.5 pr-3">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="w-2 h-2 rounded-full shrink-0" :class="ent.is_online ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-700'" />
+                          <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ ent.label }}</span>
+                          <span v-if="ent.is_current_viewer" class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[9.5px] font-bold">当前本机</span>
+                        </div>
+                        <div class="text-[10.5px] text-slate-500 mt-0.5">{{ ent.auto_reason }}</div>
+                        <div v-if="expandedEntityKeys.has(ent.entity_key)" class="mt-2 flex flex-wrap gap-1">
+                          <span
+                            v-for="subIp in ent.ips"
+                            :key="subIp"
+                            class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[10px] text-slate-600 dark:text-slate-300"
+                          >
+                            {{ subIp }}
+                          </span>
+                        </div>
+                      </td>
+                      <td class="py-2.5 px-3">
                         <span
-                          class="w-2 h-2 rounded-full shrink-0"
-                          :class="row.is_online ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-700'"
-                          :title="row.is_online ? '当前在线' : '离线'"
-                        />
-                        <span class="font-mono font-semibold text-slate-900 dark:text-white">{{ row.ip }}</span>
+                          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10.5px] font-semibold"
+                          :class="categoryMeta(ent.category, ent.is_via_proxy).cls"
+                        >
+                          {{ categoryMeta(ent.category, ent.is_via_proxy).label }}
+                        </span>
+                      </td>
+                      <td class="py-2.5 px-3 whitespace-nowrap tabular-nums">
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-bold text-slate-900 dark:text-white text-[13px]">{{ ent.total_visits }} 次</span>
+                          <span
+                            v-if="ent.today_visits > 0"
+                            class="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold"
+                          >
+                            今日 +{{ ent.today_visits }}
+                          </span>
+                        </div>
+                        <div class="text-[10.5px] text-slate-500 mt-0.5">活跃 {{ ent.active_days }} 天</div>
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <div class="flex flex-wrap gap-1">
+                          <span
+                            v-for="u in ent.usernames"
+                            :key="u"
+                            class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold text-[10.5px]"
+                          >
+                            @{{ u }}
+                          </span>
+                          <span v-if="!ent.usernames.length" class="text-slate-400 text-[10.5px]">未登录</span>
+                        </div>
+                        <div class="text-[10.5px] text-slate-500 mt-1">
+                          {{ ent.countries.map((c) => formatCountryLabel(c)).join(' / ') || '-' }}
+                        </div>
+                      </td>
+                      <td class="py-2.5 pl-3 whitespace-nowrap">
                         <button
                           type="button"
-                          @click="copyIpAddress(row.ip)"
-                          class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5"
-                          title="复制 IP"
+                          @click="toggleEntityExpand(ent.entity_key)"
+                          class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-medium hover:border-blue-400"
                         >
-                          <Copy class="w-3 h-3" />
+                          {{ ent.ip_count }} 个 IP {{ expandedEntityKeys.has(ent.entity_key) ? '收起' : '展开' }}
                         </button>
-                        <span
-                          v-if="row.country"
-                          class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10.5px] font-medium text-slate-600 dark:text-slate-300"
-                        >
-                          {{ formatCountryLabel(row.country) }}
-                        </span>
-                      </div>
-                    </td>
-                    <td class="py-2.5 px-3 whitespace-nowrap tabular-nums">
-                      <div class="font-bold text-slate-900 dark:text-white text-[13px]">{{ row.visit_count }} 次</div>
-                      <div class="text-[11px] text-slate-500">
-                        登录 {{ row.auth_visit_count }} · 访客 {{ row.guest_visit_count }} · 心跳 {{ row.heartbeat_count }}
-                      </div>
-                    </td>
-                    <td class="py-2.5 px-3">
-                      <div v-if="row.usernames.length > 0" class="flex flex-wrap gap-1">
-                        <span
-                          v-for="uname in row.usernames"
-                          :key="uname"
-                          class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold"
-                        >
-                          @{{ uname }}
-                        </span>
-                      </div>
-                      <span v-else class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
-                        未登录访客
-                      </span>
-                    </td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">
-                      <div class="flex flex-wrap items-center gap-1">
-                        <span
-                          v-for="pl in row.platforms"
-                          :key="pl"
-                          class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px]"
-                        >
-                          {{ platformLabel(pl) }}
-                        </span>
-                        <span class="text-[11px] text-slate-500">· {{ tabLabel(row.last_tab) }}</span>
-                      </div>
-                    </td>
-                    <td class="py-2.5 pl-3 whitespace-nowrap font-mono text-[11px] text-slate-500 tabular-nums">
-                      <div>末 {{ formatCstTimeOnly(row.last_seen_at) }}</div>
-                      <div class="text-slate-400">首 {{ formatCstTimeOnly(row.first_seen_at) }}</div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </template>
           </div>
 
           <!-- Card D: Live Active Sessions Drawer -->

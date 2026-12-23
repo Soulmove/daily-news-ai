@@ -1113,6 +1113,7 @@ export async function getWireLatestDoc(env: Env): Promise<Record<string, unknown
         title: it.title,
         title_en: (it as { title_en?: string }).title_en || undefined,
         excerpt: it.excerpt,
+        excerpt_en: (it as { excerpt_en?: string }).excerpt_en || undefined,
         category: it.category,
         severity_tier: it.severity_tier,
         breaking_label: it.heavy_reason_tag || '重要快讯',

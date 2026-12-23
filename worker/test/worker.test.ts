@@ -7,7 +7,13 @@ import { decryptJson, encryptJson, hashPassword, signJwt, verifyJwt, verifyPassw
 import { purgeAccessModeCache, resetBootstrapCacheForTests } from '../src/db'
 import { createWorkerApp } from '../src/index'
 import { ARENA_ANON_FULL_CACHE_KEY, ARENA_ANON_SLIM_CACHE_KEY, buildDailyPredictionProgress } from '../src/predictionArena'
-import { computeSimulatedOnlineCount } from '../src/presence'
+import {
+  classifyIpIdentity,
+  computeIpPrefix,
+  computeSimulatedOnlineCount,
+  isProxyOrDatacenterNetwork,
+  recordPresencePing,
+} from '../src/presence'
 import { QUOTES_R2_EDGE_KEY, publishMarketQuotesEdgeToR2 } from '../src/quotes'
 import { buildMirrorCacheKey, extractRawMirrorKeyFromUrl, parseAndValidateR2MirrorKey } from '../src/r2Mirror'
 import type { Env } from '../src/types'
@@ -193,7 +199,8 @@ function createTestEnv(overrides: Partial<Env> = {}): { env: Env; r2: MockR2Buck
   const schemaPath5 = resolve(__dirname, '../migrations/0005_ai_usage_telemetry.sql')
   const schemaPath6 = resolve(__dirname, '../migrations/0006_drop_redundant_indexes.sql')
   const schemaPath7 = resolve(__dirname, '../migrations/0007_user_preferred_lang.sql')
-  const schemaSql = `${readFileSync(schemaPath1, 'utf-8')}\n${readFileSync(schemaPath2, 'utf-8')}\n${readFileSync(schemaPath3, 'utf-8')}\n${readFileSync(schemaPath4, 'utf-8')}\n${readFileSync(schemaPath5, 'utf-8')}\n${readFileSync(schemaPath6, 'utf-8')}\n${readFileSync(schemaPath7, 'utf-8')}`
+  const schemaPath8 = resolve(__dirname, '../migrations/0008_ip_intelligence.sql')
+  const schemaSql = `${readFileSync(schemaPath1, 'utf-8')}\n${readFileSync(schemaPath2, 'utf-8')}\n${readFileSync(schemaPath3, 'utf-8')}\n${readFileSync(schemaPath4, 'utf-8')}\n${readFileSync(schemaPath5, 'utf-8')}\n${readFileSync(schemaPath6, 'utf-8')}\n${readFileSync(schemaPath7, 'utf-8')}\n${readFileSync(schemaPath8, 'utf-8')}`
   const db = new MockD1Database(schemaSql)
   const r2 = new MockR2Bucket()
   const env: Env = {
@@ -3371,5 +3378,177 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     } finally {
       fetchSpy.mockRestore()
     }
+  })
+
+  it('v3.4.0: computes IPv4/IPv6 prefixes, classifies IP identities, accumulates all-time profiles without heartbeat writes, and supports claim/tag/grouping', async () => {
+    // 1. Prefix normalization
+    expect(computeIpPrefix('38.182.108.60')).toBe('38.182.108.0/24')
+    expect(computeIpPrefix('::ffff:1.2.3.4')).toBe('1.2.3.0/24')
+    expect(computeIpPrefix('2605:e000:4fc0:45::1a2b')).toBe('2605:e000:4fc0:45::/64')
+    expect(computeIpPrefix('2605:E000:4FC0:0045:abcd::9')).toBe('2605:e000:4fc0:45::/64')
+    expect(computeIpPrefix('unknown')).toBe('')
+
+    // 2. Datacenter / VPN vs residential ISP detection
+    expect(isProxyOrDatacenterNetwork(25820, 'IT7 Networks Inc').matched).toBe(true)
+    expect(isProxyOrDatacenterNetwork(14061, 'DigitalOcean LLC').matched).toBe(true)
+    expect(isProxyOrDatacenterNetwork(4134, 'Chinanet').matched).toBe(false)
+
+    // 3. Identity classification priority: manual > self (with via_proxy flag) > bot > proxy_node > real_visitor
+    const selfMap = new Map([
+      ['my-pc-1234', { device_id: 'my-pc-1234', label: '家里台式机', claimed_at: '2026-12-23T12:00:00+08:00', last_ip: '38.182.108.60' }],
+    ])
+    const adminSet = new Set(['admin'])
+    const selfViaProxy = classifyIpIdentity(
+      { ip: '38.182.108.60', asn: 25820, asOrg: 'IT7 Networks', usernames: ['admin'], deviceIds: ['my-pc-1234'], hasAdminLogin: true },
+      { selfDeviceMap: selfMap, adminUsernames: adminSet },
+    )
+    expect(selfViaProxy.category).toBe('self')
+    expect(selfViaProxy.is_via_proxy).toBe(true)
+    expect(selfViaProxy.auto_reason).toContain('家里台式机')
+    expect(selfViaProxy.auto_reason).toContain('经代理节点')
+
+    const proxyOnly = classifyIpIdentity(
+      { ip: '104.20.1.1', asn: 14061, asOrg: 'DigitalOcean', usernames: ['guest1'], deviceIds: ['d_x'], hasAdminLogin: false },
+      { selfDeviceMap: selfMap, adminUsernames: adminSet },
+    )
+    expect(proxyOnly.category).toBe('proxy_node')
+
+    const manualOverride = classifyIpIdentity(
+      { ip: '104.20.1.1', asn: 14061, asOrg: 'DigitalOcean', usernames: [], deviceIds: [], hasAdminLogin: false, manualCategory: 'real_visitor' },
+      { selfDeviceMap: selfMap, adminUsernames: adminSet },
+    )
+    expect(manualOverride.category).toBe('real_visitor')
+    expect(manualOverride.auto_category).toBe('proxy_node')
+    expect(manualOverride.is_manual).toBe(true)
+
+    // 4. End-to-end DB + Worker routes: backfill, keepalive zero-write, rotating IPv6 grouping, claim-device, ip-tag
+    const { env } = createTestEnv()
+    const app = createWorkerApp()
+
+    const loginRes = await app.request(
+      'https://mirrorinfo.xyz/api/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'admin', password: 'AdminPass123!' }),
+      },
+      env,
+    )
+    expect(loginRes.status).toBe(200)
+    const adminToken = ((await loginRes.json()) as { token: string }).token
+
+    // Seed two days of visits + rotating IPv6 subnet + keepalive heartbeat
+    await recordPresencePing(env.DB, {
+      sessionKey: 'dev:dott-phone-001',
+      ip: '2605:e000:4fc0:45::11',
+      country: 'US',
+      city: 'Los Angeles',
+      asn: 7922,
+      asOrg: 'Comcast Cable',
+      user: null,
+      platform: 'mobile',
+      tab: 'today',
+      isVisit: true,
+      nowMs: Date.parse('2026-12-22T02:00:00Z'),
+    })
+    await recordPresencePing(env.DB, {
+      sessionKey: 'dev:dott-phone-001',
+      ip: '2605:e000:4fc0:45::22',
+      country: 'US',
+      city: 'Los Angeles',
+      asn: 7922,
+      asOrg: 'Comcast Cable',
+      user: null,
+      platform: 'mobile',
+      tab: 'today',
+      isVisit: true,
+      nowMs: Date.parse('2026-12-23T02:00:00Z'),
+    })
+    // Plain 90s keepalive heartbeat must NOT increment total_visits or total_heartbeats on ip_profiles
+    await recordPresencePing(env.DB, {
+      sessionKey: 'dev:dott-phone-001',
+      ip: '2605:e000:4fc0:45::22',
+      country: 'US',
+      asn: 7922,
+      asOrg: 'Comcast Cable',
+      user: null,
+      platform: 'mobile',
+      tab: 'wire',
+      isVisit: false,
+      nowMs: Date.parse('2026-12-23T02:01:30Z'),
+    })
+    const prof22 = await env.DB.prepare('SELECT total_visits, total_heartbeats FROM ip_profiles WHERE ip = ?1')
+      .bind('2605:e000:4fc0:45::22')
+      .first<{ total_visits: number; total_heartbeats: number }>()
+    expect(prof22?.total_visits).toBe(1)
+    expect(prof22?.total_heartbeats).toBe(1)
+
+    // Claim admin device via API
+    const claimRes = await app.request(
+      'https://mirrorinfo.xyz/api/admin/traffic/claim-device',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+          'X-Device-ID': 'admin-pc-9999',
+        },
+        body: JSON.stringify({ label: '主力办公电脑', platform: 'desktop' }),
+      },
+      env,
+    )
+    expect(claimRes.status).toBe(200)
+    const claimBody = (await claimRes.json()) as { self_devices: Array<{ device_id: string; label: string }> }
+    expect(claimBody.self_devices[0]?.label).toBe('主力办公电脑')
+
+    // Tag one IP manually
+    const tagRes = await app.request(
+      'https://mirrorinfo.xyz/api/admin/traffic/ip-tag',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
+        body: JSON.stringify({ ip: '203.0.113.55', category: 'proxy_node', note: '香港节点A' }),
+      },
+      env,
+    )
+    expect(tagRes.status).toBe(200)
+
+    // Default GET /api/admin/traffic uses Option A (range='all') and collapses IPv6 /64
+    const trRes = await app.request(
+      'https://mirrorinfo.xyz/api/admin/traffic',
+      { headers: { Authorization: `Bearer ${adminToken}`, 'X-Device-ID': 'admin-pc-9999' } },
+      env,
+    )
+    expect(trRes.status).toBe(200)
+    const tr = (await trRes.json()) as {
+      range: string
+      viewer: { is_claimed: boolean }
+      all_time_summary: {
+        unique_ips: number
+        unique_entities: number
+        by_category: { real_visitor: { unique_ips: number; unique_entities: number; visits: number }; proxy_node: { unique_ips: number } }
+      }
+      ip_rows: Array<{ ip: string; category: string; manual_note: string }>
+      grouped_entities: Array<{ entity_type: string; ip_count: number; total_visits: number }>
+    }
+    expect(tr.range).toBe('all')
+    expect(tr.viewer.is_claimed).toBe(true)
+    expect(tr.all_time_summary.by_category.real_visitor.unique_ips).toBe(2)
+    expect(tr.all_time_summary.by_category.real_visitor.unique_entities).toBe(1)
+    expect(tr.all_time_summary.by_category.real_visitor.visits).toBe(2)
+    expect(tr.all_time_summary.by_category.proxy_node.unique_ips).toBe(1)
+    const taggedRow = tr.ip_rows.find((r) => r.ip === '203.0.113.55')
+    expect(taggedRow?.category).toBe('proxy_node')
+    expect(taggedRow?.manual_note).toBe('香港节点A')
+    expect(tr.grouped_entities.some((g) => g.entity_type === 'ipv6_subnet' && g.ip_count === 2 && g.total_visits === 2)).toBe(true)
+
+    // Unclaim device cleans up
+    const unclaimRes = await app.request(
+      'https://mirrorinfo.xyz/api/admin/traffic/claim-device?device_id=admin-pc-9999',
+      { method: 'DELETE', headers: { Authorization: `Bearer ${adminToken}` } },
+      env,
+    )
+    expect(unclaimRes.status).toBe(200)
+    expect(((await unclaimRes.json()) as { self_devices: unknown[] }).self_devices).toHaveLength(0)
   })
 })
