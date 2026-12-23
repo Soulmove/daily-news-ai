@@ -1,9 +1,13 @@
-"""Curated Daily Tech Pulse (科技圈每日总结) builder for MirrorBrief v3.3.0.
+"""Curated Daily Tech Pulse (科技圈每日总结) builder for MirrorBrief v3.3.1.
 
-Produces `data/tech_daily.json` (schema v1.1): a strictly tech-only, deduplicated,
-chronological breakthrough timeline with accurate earliest-reported timestamps,
-China vs Global region tags (`region: "china" | "global"`), crisp "who launched /
-achieved what" headlines, and hover-to-expand specs & breakthrough significance.
+Produces `data/tech_daily.json` (schema v2.0): a strictly tech-breakthrough-only,
+canonically deduplicated, chronological timeline with:
+- China region strictly encompassing Mainland China, Taiwan (e.g. TSMC/MediaTek),
+  Hong Kong, Macao, and all Chinese cities/tech firms.
+- Ironclad ban on stock/market moves, politics/sanctions/policy commentary,
+  opinions/complaints, rankings/reviews/promos, and minor GitHub/HF patch churn.
+- Canonical product/model deduplication so a single launch (e.g. GPT-Ada, Hy-World 3,
+  Kimi K3.2 Flash, SpaceX Starship) occupies strictly ONE line at its earliest real time.
 """
 
 from __future__ import annotations
@@ -19,78 +23,95 @@ from .gemini_pool import call_gemini_json, collect_api_key_slots
 from .manifest import atomic_write_json, load_json_if_exists
 from .time_utils import now_shanghai, parse_iso_datetime, to_iso_shanghai
 
-SCHEMA_VERSION = "1.2"
+SCHEMA_VERSION = "2.0"
 _EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]+")
 
 _TECH_ALLOW_RE = re.compile(
     r"(?:"
-    r"\b(?:gpt|chatgpt|openai|claude|anthropic|gemini|deepmind|gemma|genie|veo|sora|codex|"
+    r"(?<![A-Za-z0-9])(?:gpt|chatgpt|openai|claude|anthropic|gemini|deepmind|gemma|genie|veo|sora|codex|"
     r"deepseek|mistral|qwen|glm|kimi|llama|meta\s*ai|grok|xai|muse|sakana|minimax|hunyuan|ernie|"
     r"doubao|seedance|llm|agent|agents|mcp|vllm|sglang|ollama|rag|agi|"
     r"spacex|starship|starlink|blue\s*origin|nasa|falcon\s*9|booster|landspace|"
     r"figure|optimus|unitree|robotics|humanoid|"
-    r"nvidia|tsmc|amd|intel|qualcomm|broadcom|asml|tpu|gpu|npu|hbm|cuda|blackwell|rubin|smic|cambricon|"
-    r"neuralink|quantum|open[\s-]?source|github|hugging\s*face|apple\s*intelligence|sdk|cli|api)\b|"
+    r"nvidia|tsmc|mediatek|amd|intel|qualcomm|broadcom|asml|tpu|gpu|npu|hbm|cuda|blackwell|rubin|smic|cambricon|biwin|metax|"
+    r"neuralink|quantum|open[\s-]?source|apple\s*intelligence|voxtral|physissilicon|pi\s*roam)(?![A-Za-z0-9])|"
     r"大模型|智能体|开源|算力|芯片|半导体|光刻|量子|脑机|星舰|星链|火箭|助推器|塔臂|一塔双捕|"
-    r"宇树|人形机器人|具身智能|模型发布|权重|推理|多模态|编程智能体|千问|混元|文心|豆包|智谱|月之暗面|蓝箭|逆矩阵"
+    r"宇树|人形机器人|具身智能|模型发布|权重|推理|多模态|编程智能体|千问|混元|文心|豆包|智谱|月之暗面|蓝箭|逆矩阵|加速进化|昇腾|台积电|联发科"
     r")",
     re.I,
 )
 
 _TECH_RELEASE_VERB_RE = re.compile(
-    r"(?:发布|公布|推出|上线|开源|放出|升级|试飞|入轨|回收|接住|双捕|捕获|释放|突破|亮相|内测|公测|登顶|接入|支持|"
+    r"(?:发布|公布|推出|上线|开源|放出|升级|试飞|入轨|回收|接住|双捕|捕获|释放|突破|亮相|内测|公测|登顶|接入|引入|预览|启用|预告|发布报告|发布研究|"
     r"launch(?:es|ed)?|release(?:s|d)?|unveil(?:s|ed)?|open[\s-]?source(?:s|d)?|introduc(?:e|es|ed)|"
-    r"announc(?:e|es|ed)|ship(?:s|ped)?|deploy(?:s|ed)?|upgrade(?:s|d)?|catch(?:es)?|orbit|breakthrough|integrat(?:e|es|ed))",
+    r"announc(?:e|es|ed)|ship(?:s|ped)?|deploy(?:s|ed)?|upgrade(?:s|d)?|catch(?:es)?|orbit|breakthrough|integrat(?:e|es|ed)|preview(?:s|ed)?|debut(?:s|ed)?)",
     re.I,
 )
 
-_FINANCE_NOISE_RE = re.compile(
-    r"(?:股价|涨停|跌停|暴涨|暴跌|重挫|跳水|市值蒸发|市值突破|财报|季报|营收|净利润|每股收益|"
-    r"回购|分红|ipo|募资|发行价|灰市|降息|加息|美联储|fomc|cpi|gdp|非农|关税|油价|金价|现货黄金|"
-    r"etf|a股|沪指|深成指|创业板|科创50|美股收评|午盘|尾盘|涨跌|主力资金|北向资金|"
-    r"起诉|诉讼|法院|反垄断|裁员|离职|挖角|辞职|诈骗|优惠券|促销|黑五|买赠|购车|演唱会|手游|"
-    r"stock\s+price|shares\s+(?:surge|plunge|jump|fall|drop)|earnings\s+beat|dividend|buyback|lawsuit|layoff)",
+_HARD_BAN_RE = re.compile(
+    r"(?:"
+    # Stocks / Markets / Finance / Macro
+    r"股价|股票|股市|港股|a股|美股|恒生|恒指|纳斯达克|标普|道指|沪指|深成指|创业板|科创50|"
+    r"收盘|开盘|午盘|尾盘|盘中|收评|收涨|收跌|涨超|跌超|大涨|大跌|暴涨|暴跌|走低|走高|拉升|跳水|重挫|"
+    r"涨停|跌停|涨幅|跌幅|板块|概念股|应用股|个股|etf|市值|财报|季报|营收|净利|融资|估值|ipo|回购|分红|成交额|主力资金|北向资金|"
+    r"美联储|fomc|降息|加息|cpi|gdp|非农|油价|金价|现货黄金|"
+    r"\b(?:stock|shares|nasdaq|hang\s*seng|s&p\s*500|rally|plunge|earnings|dividend|buyback|ipo)\b|"
+    # Politics / Geopolitics / Sanctions / Opinions / Complaints
+    r"国台办|民进党|外交部|商务部|国会|特朗普|拜登|白宫|政府|警告称|反制|制裁|出口管制|禁令|关税|游说|监管逆风|"
+    r"立法|法案|听证会|诉讼|起诉|法院|反垄断|调查|出卖.*利益|政策支持|发放.*补贴|词元补贴|补贴|"
+    r"吐槽|炮轰|批评|抱怨|呼吁放慢|呼吁监管|长文呼吁|被迫低调|回应.*设厂|公开吐槽|发长文|太坏了|"
+    r"裁员|离职|挖角|辞职|取消格式保证|照样扣.*钱|"
+    # Rankings / Listicles / Reviews / Comparisons / Essays / Demos / Promos
+    r"排行榜|排名|对比|实测|测评|横评|盘点|汇总|早报|早餐|晚报|午报|热搜|晨报|日报|周报|"
+    r"观察[｜|]|评论[｜|]|综述|深度解析|如何看待|为什么|一文看懂|揭秘|内幕|专访|指南|教程|"
+    r"养一只|动物园|假期活动|额度翻倍|重置卡|优惠|促销|抽奖|庆祝|crypto|bitrue|币圈|代币|打造虚拟|"
+    r"跑分曝光|外观曝光|渲染图|高管已近.*ceo|行业协会.*全力支持|开源工具更新[：:]|"
+    r"\b(?:best\s+open[\s-]?source|ranking|leaderboard|comparison|vs\.?\s+deepseek|holiday\s+promo|double\s+quota|crypto\s+traders)\b|"
+    # Minor GitHub / HF commit churn
+    r"^\[github\s+release\].*v\d+\.\d+\.\d+$|^\[hf\s+model\s+card\]|^[a-z0-9_-]+/[a-z0-9_.-]+\s*更新|\bb\d{4,}\b"
+    r")",
     re.I,
 )
 
-_ROUNDUP_NOISE_RE = re.compile(
-    r"(?:早报|早餐|晚报|午报|热搜|收评|跑分曝光|外观曝光|渲染图曝光|"
-    r"行业协会.*全力支持|高管已近.*CEO|观察[｜|]|评论[｜|]|"
-    r"国台办|民进党|外交部|吐槽|回应.*设厂|出卖.*利益|政策支持.*创业|发放.*补贴|抱怨|批评|"
-    r"早知道|晨报|日报|周报|要闻汇总|资讯速递)",
-    re.I,
-)
-
-_MINOR_SDK_PATCH_RE = re.compile(
-    r"^\[GitHub Release\]\s*.*SDK\s*发布\s*v\d+\.(?:[1-9]\d*\.[1-9]\d*|0\.[1-9]\d*)$",
+_PHYSICAL_ROBOTICS_RE = re.compile(
+    r"人形|具身|机械臂|四足|双足|机器狗|自由度|humanoid|embodied|optimus|unitree|\bfigure\b|booster|boston\s*dynamics|tesla\s*bot",
     re.I,
 )
 
 _KNOWN_ENTITIES: Tuple[Tuple[str, re.Pattern[str]], ...] = (
-    ("OpenAI", re.compile(r"\b(?:openai|chatgpt|gpt-\d|gpt-live|sora|codex|skydive)\b", re.I)),
+    ("OpenAI", re.compile(r"\b(?:openai|chatgpt|gpt-\d|gpt[\s-]*ada|gpt-live|sora|codex|skydive)\b", re.I)),
     ("Google", re.compile(r"\b(?:google|deepmind|gemini|gemma|genie|veo|alphafold|alphaevolve)\b|谷歌", re.I)),
     ("Anthropic", re.compile(r"\b(?:anthropic|claude)\b", re.I)),
     ("SpaceX", re.compile(r"\b(?:spacex|starship|starlink|falcon\s*9)\b|星舰|星链|塔臂|一塔双捕", re.I)),
     ("DeepSeek", re.compile(r"\bdeepseek\b|深度求索", re.I)),
     ("Meta", re.compile(r"\b(?:meta\s*ai|llama|muse\s+glimmer)\b", re.I)),
-    ("Mistral", re.compile(r"\bmistral\b|codestral", re.I)),
+    ("Mistral", re.compile(r"\bmistral\b|voxtral|codestral", re.I)),
     ("Sakana", re.compile(r"\bsakana\b", re.I)),
     ("xAI", re.compile(r"\b(?:xai|grok|colossus)\b", re.I)),
     ("Figure", re.compile(r"\bfigure\b", re.I)),
     ("Unitree", re.compile(r"\bunitree\b|宇树", re.I)),
+    ("Accelerated Evolution", re.compile(r"加速进化|booster\s*robotics|booster\s*1", re.I)),
+    ("Inverse Matrix", re.compile(r"逆矩阵|physsilicon|physissilicon", re.I)),
+    ("Biwin", re.compile(r"佰维|biwin", re.I)),
+    ("Linkly", re.compile(r"\blinkly\b", re.I)),
+    ("MetaX", re.compile(r"沐曦|metax", re.I)),
+    ("Muyuan", re.compile(r"牧原|muyuan", re.I)),
     ("Tesla", re.compile(r"\b(?:tesla|optimus)\b|特斯拉", re.I)),
     ("NVIDIA", re.compile(r"\b(?:nvidia|nemotron|cosmos|blackwell|rubin|alpamayo)\b|英伟达", re.I)),
     ("TSMC", re.compile(r"\btsmc\b|台积电", re.I)),
+    ("MediaTek", re.compile(r"\bmediatek\b|联发科", re.I)),
+    ("Foxconn", re.compile(r"\bfoxconn\b|富士康|鸿海", re.I)),
+    ("ASUS", re.compile(r"\basus\b|华硕", re.I)),
     ("AMD", re.compile(r"\bamd\b", re.I)),
     ("Intel", re.compile(r"\bintel\b|英特尔", re.I)),
     ("Qwen", re.compile(r"\bqwen\b|千问|通义", re.I)),
     ("Alibaba", re.compile(r"\balibaba\b|阿里", re.I)),
-    ("Ant", re.compile(r"\bant\s+group\b|蚂蚁|逆矩阵", re.I)),
+    ("Ant", re.compile(r"\bant\s+group\b|蚂蚁", re.I)),
     ("Zhipu", re.compile(r"\b(?:zhipu|glm-\d)\b|智谱", re.I)),
-    ("Kimi", re.compile(r"\b(?:kimi|moonshot)\b|月之暗面", re.I)),
+    ("Moonshot", re.compile(r"\b(?:kimi|moonshot)\b|月之暗面", re.I)),
     ("MiniMax", re.compile(r"\b(?:minimax|hailuo)\b|海螺", re.I)),
     ("ByteDance", re.compile(r"\b(?:bytedance|doubao|seedance|ui-tars)\b|字节|豆包", re.I)),
-    ("Tencent", re.compile(r"\b(?:tencent|hunyuan|hy4)\b|腾讯|混元", re.I)),
+    ("Tencent", re.compile(r"\b(?:tencent|hunyuan|hy[\s-]*world|hy[\s-]*image|hy4)\b|腾讯|混元", re.I)),
     ("Baidu", re.compile(r"\b(?:baidu|ernie)\b|百度|文心", re.I)),
     ("Huawei", re.compile(r"\b(?:huawei|pangu|openpangu|ascend)\b|华为|盘古|昇腾", re.I)),
     ("Xiaomi", re.compile(r"\bxiaomi\b|小米", re.I)),
@@ -108,42 +129,65 @@ _KNOWN_ENTITIES: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     ("NASA", re.compile(r"\bnasa\b", re.I)),
 )
 
+# Taiwan, Hong Kong, Macao, and all Chinese cities & firms are strictly part of "china"
 _CHINA_ENTITIES = {
-    "DeepSeek", "Qwen", "Zhipu", "Kimi", "MiniMax", "ByteDance", "Tencent",
-    "Baidu", "Huawei", "Unitree", "Xiaomi", "DJI", "SenseTime", "Cambricon",
-    "SMIC", "LandSpace", "Alibaba", "Ant", "StepFun", "01.AI",
+    "DeepSeek", "Qwen", "Alibaba", "Ant", "Inverse Matrix", "Zhipu", "Kimi",
+    "Moonshot", "MiniMax", "ByteDance", "Tencent", "Baidu", "Huawei",
+    "Unitree", "Accelerated Evolution", "Booster Robotics", "Xiaomi", "DJI",
+    "SenseTime", "Cambricon", "SMIC", "TSMC", "MediaTek", "Foxconn", "ASUS",
+    "LandSpace", "StepFun", "01.AI", "Biwin", "Linkly", "MetaX",
+    "Moore Threads", "Biren", "Muyuan",
 }
 _GLOBAL_ENTITIES = {
     "OpenAI", "Google", "Anthropic", "SpaceX", "Meta", "Mistral", "Sakana",
-    "xAI", "Figure", "Tesla", "NVIDIA", "TSMC", "AMD", "Intel", "Apple",
-    "Microsoft", "Neuralink", "Blue Origin", "NASA", "ASML", "Amazon",
-    "Cohere", "Hugging Face", "Perplexity", "Cursor", "GitHub",
+    "xAI", "Figure", "Tesla", "NVIDIA", "AMD", "Intel", "Apple", "Microsoft",
+    "Neuralink", "Blue Origin", "NASA", "ASML", "Amazon", "Cohere",
+    "Hugging Face", "Perplexity", "Cursor", "GitHub",
 }
 _CHINA_REGION_RE = re.compile(
-    r"中国|国产|华为|昇腾|阿里|通义|千问|字节|豆包|腾讯|混元|百度|文心|智谱|月之暗面|"
-    r"宇树|智元|小米|大疆|寒武纪|中芯|蓝箭|逆矩阵|蚂蚁|中科院|清华|北大|复旦|浙大|深度求索|"
-    r"上海|北京|深圳|杭州|加速进化|佰维|"
-    r"阶跃星辰|零一万物|商汤|旷视|海光|壁仞|摩尔线程|沐曦|长鑫|长江存储|"
-    r"\b(?:deepseek|qwen|kimi|glm-\d|minimax|unitree|huawei|bytedance|tencent|baidu|xiaomi|alibaba|smic|cambricon|landspace|biwin|booster\s*robotics)\b",
+    r"中国|国产|台湾|台北|新竹|高雄|香港|澳门|台积电|联发科|鸿海|富士康|华硕|"
+    r"华为|昇腾|阿里|通义|千问|字节|豆包|腾讯|混元|百度|文心|智谱|月之暗面|"
+    r"宇树|智元|加速进化|小米|大疆|寒武纪|中芯|蓝箭|逆矩阵|蚂蚁|佰维|沐曦|牧原|"
+    r"中科院|清华|北大|复旦|浙大|上交|哈工大|中科大|深度求索|阶跃星辰|零一万物|商汤|旷视|海光|壁仞|摩尔线程|长鑫|长江存储|"
+    r"北京|上海|深圳|杭州|广州|成都|苏州|南京|武汉|合肥|无锡|西安|重庆|天津|"
+    r"\b(?:tsmc|mediatek|foxconn|asus|deepseek|qwen|kimi|moonshot|glm-\d|minimax|unitree|huawei|bytedance|tencent|baidu|xiaomi|alibaba|smic|cambricon|landspace|biwin|booster\s*robotics|metax|physissilicon|linkly)\b",
     re.I,
 )
 
-_CONCEPT_GROUPS: Tuple[Tuple[str, str, re.Pattern[str]], ...] = (
-    ("SpaceX", "starship_catch", re.compile(r"星舰|starship|塔臂|助推器|一塔双捕|双重捕获|双捕|回收", re.I)),
-    ("xAI", "grok_imessage", re.compile(r"grok\s*bot.*imessage|imessage.*grok", re.I)),
-    ("Anthropic", "claude_56", re.compile(r"claude\s+(?:opus|sonnet)\s+5\.6", re.I)),
-    ("Anthropic", "claude_weblogin", re.compile(r"claude.*(?:自动登录|web\s*auto[\s-]?login)", re.I)),
+_CANONICAL_PRODUCT_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
+    ("openai:gptada", re.compile(r"(?<![A-Za-z0-9])gpt[\s-]*ada(?![A-Za-z0-9])", re.I)),
+    ("openai:gpt63astra", re.compile(r"(?<![A-Za-z0-9])gpt[\s-]*6\.3[\s-]*astra(?![A-Za-z0-9])", re.I)),
+    ("openai:gpt62cyber", re.compile(r"(?<![A-Za-z0-9])gpt[\s-]*6\.2[\s-]*cyber(?![A-Za-z0-9])", re.I)),
+    ("github:copilot_claude56", re.compile(r"github\s*copilot.*claude.*5\.6|claude.*5\.6.*github\s*copilot", re.I)),
+    ("anthropic:claude56", re.compile(r"(?<![A-Za-z0-9])claude(?:\s+(?:opus|sonnet|haiku))?\s+5\.6(?![A-Za-z0-9])", re.I)),
+    ("anthropic:claude_weblogin", re.compile(r"claude.*(?:自动登录|web\s*auto[\s-]?login)", re.I)),
+    ("kimi:kimik32flash", re.compile(r"(?<![A-Za-z0-9])kimi\s*k3\.2(?:\s*flash)?(?![A-Za-z0-9])|kimi\s*首款\s*flash", re.I)),
+    ("tencent:hyworld3", re.compile(r"(?<![A-Za-z0-9])hy[\s-]*world\s*3(?![A-Za-z0-9])", re.I)),
+    ("tencent:hyimage35", re.compile(r"(?<![A-Za-z0-9])hy[\s-]*image\s*3\.5(?![A-Za-z0-9])", re.I)),
+    ("tencent:hy4", re.compile(r"(?<![A-Za-z0-9])hy\s*4(?![A-Za-z0-9])|混元\s*4", re.I)),
+    ("spacex:starship_catch", re.compile(r"(?:spacex|星舰|starship).*(?:塔臂|助推器|一塔双捕|双重捕获|双捕|回收|catch)", re.I)),
+    ("xai:grok_imessage", re.compile(r"grok\s*bot.*imessage|imessage.*grok", re.I)),
+    ("mistral:voxtral31", re.compile(r"(?<![A-Za-z0-9])voxtral\s*3\.1(?![A-Za-z0-9])", re.I)),
+    ("inversematrix:physissilicon", re.compile(r"physissilicon|physsilicon", re.I)),
+    ("acceleratedevolution:booster1", re.compile(r"(?<![A-Za-z0-9])booster\s*1(?![A-Za-z0-9])", re.I)),
+    ("huawei:ascend950dt", re.compile(r"(?:昇腾|ascend)\s*950dt", re.I)),
+    ("earendil:piroam", re.compile(r"(?<![A-Za-z0-9])pi\s*roam(?![A-Za-z0-9])", re.I)),
+    ("biwin:m350a", re.compile(r"(?<![A-Za-z0-9])m350a(?![A-Za-z0-9])", re.I)),
 )
 
 _HIGHLIGHT_TOKEN_RE = re.compile(
     r"(?:「([^」]{2,32})」|"
-    r"\b((?:GPT-\d+(?:\.\d+)?(?:\s+(?:Astra|Sol|Cyber|Mini|Turbo|Pro))?|GPT-Live-\d+(?:\.\d+)?|"
-    r"Claude\s+(?:Opus|Sonnet|Haiku|Fable|Mythos)(?:\s+\d+(?:\.\d+)?)?|"
+    r"\b((?:GPT[\s-]*Ada|GPT-\d+(?:\.\d+)?(?:\s+(?:Astra|Sol|Cyber|Mini|Turbo|Pro))?|GPT-Live-\d+(?:\.\d+)?|"
+    r"Claude(?:\s+(?:Opus|Sonnet|Haiku|Fable|Mythos))?(?:\s+\d+(?:\.\d+)?)?|"
     r"Gemini\s+(?:Helium|Neon|Argon|Hydrogen|Carbon|Decision\s*\d+|Omni|\d+(?:\.\d+)?(?:\s+(?:Pro|Flash|Ultra))?)|"
-    r"DeepSeek-[A-Za-z0-9.-]+|Mistral\s+\d+(?:\s+Flash)?|Muse\s+Glimmer(?:\s+\d+(?:\.\d+)?(?:\s+\d+B)?)?|"
-    r"Sakana\s+Code|Qwen\d+(?:\.\d+)?(?:-[A-Za-z0-9]+)?|GLM-\d+(?:\.\d+)?|Kimi\s+K\d+(?:\.\d+)?|"
+    r"DeepSeek-[A-Za-z0-9.-]+|Mistral\s+\d+(?:\s+Flash)?|Voxtral\s*\d+(?:\.\d+)?|"
+    r"Muse\s+Glimmer(?:\s+\d+(?:\.\d+)?(?:\s+\d+B)?)?|Sakana\s+Code|"
+    r"Qwen\d+(?:\.\d+)?(?:-[A-Za-z0-9]+)?|GLM-\d+(?:\.\d+)?|Kimi\s+K\d+(?:\.\d+)?(?:\s+Flash)?|"
+    r"Hy[\s-]*World\s*\d+(?:\.\d+)?|Hy[\s-]*Image\s*\d+(?:\.\d+)?|Hy4|"
     r"Grok[\s-]*(?:Bot|\d+(?:\.\d+)?)|Llama[\s-]*\d+(?:\.\d+)?|Starship\s*\d*|Starlink\s*V?\d*|The\s+Loop|"
-    r"PhysisSilicon|Skydive|Freefall|Optimus\s*\d*|Genie\s*\d+|DiffusionGemma|Veo\s*\d+|Sora\s*\d*|Alpamayo\s*\d+(?:\.\d+)?))\b)",
+    r"PhysisSilicon|BOOSTER\s*\d+|Pi\s*Roam|Linkly\s*Pages|M350A|SGLang|Skydive|Freefall|"
+    r"Ascend\s*\d+[A-Za-z]*|Optimus\s*\d*|Genie\s*\d+|DiffusionGemma|Veo\s*\d+|Sora\s*\d*|Alpamayo\s*\d+(?:\.\d+)?))\b|"
+    r"(昇腾\s*\d+[A-Za-z]*))",
     re.I,
 )
 
@@ -213,16 +257,18 @@ def _infer_entity(text: str) -> str:
 
 
 def _infer_region(entity: str, text: str, hint: str = "") -> str:
-    h = str(hint or "").strip().lower()
-    if h in ("china", "cn", "国内"):
-        return "china"
-    if h in ("global", "overseas", "海外", "国外"):
-        return "global"
+    # Entity classification takes strict priority (overrides stale "海外" hints on TSMC/Taiwan/Chinese firms)
     if entity in _CHINA_ENTITIES:
         return "china"
     if entity in _GLOBAL_ENTITIES:
+        # Only flip if headline explicitly announces a Chinese domestic facility/cluster
+        if re.search(r"无锡|上海|北京|深圳|杭州|华为昇腾|国产芯片|中国首个", text or ""):
+            return "china"
         return "global"
     if _CHINA_REGION_RE.search(text or ""):
+        return "china"
+    h = str(hint or "").strip().lower()
+    if h in ("china", "cn", "国内"):
         return "china"
     return "global"
 
@@ -231,13 +277,13 @@ def _infer_domain(text: str) -> str:
     low = text.lower()
     if re.search(r"spacex|starship|starlink|blue\s*origin|nasa|falcon|landspace|星舰|星链|火箭|助推器|塔臂|一塔双捕|轨道", low):
         return "aerospace"
-    if re.search(r"\bfigure\b|optimus|unitree|humanoid|robotics|the\s+loop|宇树|人形机器人|具身智能|机器人", low):
+    if _PHYSICAL_ROBOTICS_RE.search(low):
         return "robotics"
-    if re.search(r"nvidia|tsmc|amd|intel|tpu|gpu|hbm|asml|cuda|blackwell|rubin|smic|cambricon|光刻|芯片|半导体|晶圆|算力集群", low):
+    if re.search(r"nvidia|tsmc|mediatek|amd|intel|tpu|gpu|hbm|asml|cuda|blackwell|rubin|smic|cambricon|physissilicon|m350a|光刻|芯片|半导体|晶圆|算力集群", low):
         return "chips_hw"
-    if re.search(r"neuralink|quantum|alphafold|protein|fusion|脑机|量子|核聚变|论文|科研|物理仿真", low):
+    if re.search(r"neuralink|quantum|alphafold|protein|fusion|抗量子|脑机|量子|核聚变|科研|物理仿真", low):
         return "science"
-    if re.search(r"agent|智能体|开源|open[\s-]?source|github|hugging\s*face|sdk|cli|api|codex|cursor|freefall|skydive|sakana\s+code|vllm|sglang|imessage", low):
+    if re.search(r"agent|智能体|开源|open[\s-]?source|github|hugging\s*face|codex|cursor|freefall|skydive|sakana\s+code|vllm|sglang|pi\s*roam|linkly|imessage", low):
         return "agent_oss"
     return "ai_model"
 
@@ -246,31 +292,36 @@ def _extract_highlight_token(text: str) -> str:
     m = _HIGHLIGHT_TOKEN_RE.search(text)
     if not m:
         return ""
-    tok = (m.group(1) or m.group(2) or "").strip()
+    tok = (m.group(1) or m.group(2) or m.group(3) or "").strip()
     return re.sub(r"\s+", " ", tok)[:32]
 
 
-def _concept_group_key(entity: str, text: str) -> Optional[str]:
-    for grp_ent, grp_key, pat in _CONCEPT_GROUPS:
-        if (entity == grp_ent or not entity or entity == "Tech") and pat.search(text or ""):
-            return f"{grp_ent}:{grp_key}"
+def _canonical_product_key(entity: str, text: str) -> Optional[str]:
+    for ckey, pat in _CANONICAL_PRODUCT_PATTERNS:
+        if pat.search(text or ""):
+            return ckey
+    tok = _extract_highlight_token(text or "")
+    if tok and len(tok) >= 4:
+        norm_tok = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", tok.lower())
+        if len(norm_tok) >= 4:
+            ent = (entity or "").strip().lower()
+            ent_part = "" if ent in ("", "tech") else ent
+            return f"tok:{ent_part}:{norm_tok}"
     return None
 
 
-def _is_tech_breakthrough(title: str, summary: str = "", *, from_ai_progress: bool = False) -> bool:
+def _passes_strict_tech_gate(title: str, summary: str = "") -> bool:
     clean_t = _clean_headline(title)
     if len(clean_t) < 6:
         return False
-    if _ROUNDUP_NOISE_RE.search(clean_t) or _MINOR_SDK_PATCH_RE.search(clean_t):
+    if _HARD_BAN_RE.search(clean_t):
+        return False
+    # Also catch explicit stock/market recaps hiding in summary
+    if summary and re.search(r"恒生指数|恒生科技指数|上证指数收|深成指收|纳斯达克收|A股收评|港股收盘", summary):
         return False
     blob = f"{clean_t} {summary[:220]}"
-    if _FINANCE_NOISE_RE.search(clean_t):
-        if re.search(r"股价|涨停|跌停|暴涨|暴跌|重挫|市值|财报|季报|营收|回购|ipo|etf|a股|美股|降息|美联储|关税|油价|金价|起诉|裁员|离职|stock|shares|earnings|dividend|lawsuit|layoff", clean_t, re.I):
-            return False
     if not _TECH_ALLOW_RE.search(blob):
         return False
-    if from_ai_progress:
-        return True
     return bool(_TECH_RELEASE_VERB_RE.search(blob))
 
 
@@ -294,38 +345,33 @@ def _are_similar_candidates(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
     if ua and ub and (ua & ub):
         return True
 
-    ta = _clean_headline(a.get("raw_title") or a.get("headline_zh") or "").lower()
-    tb = _clean_headline(b.get("raw_title") or b.get("headline_zh") or "").lower()
+    ta = _clean_headline(a.get("raw_title") or a.get("headline_zh") or "")
+    tb = _clean_headline(b.get("raw_title") or b.get("headline_zh") or "")
     if not ta or not tb:
         return False
-    if ta == tb or (len(ta) >= 12 and (ta in tb or tb in ta)):
+    tal = ta.lower()
+    tbl = tb.lower()
+    if tal == tbl or (len(tal) >= 12 and (tal in tbl or tbl in tal)):
         return True
 
     ea = str(a.get("entity") or "")
     eb = str(b.get("entity") or "")
     da = parse_iso_datetime(str(a.get("occurred_at") or ""))
     db = parse_iso_datetime(str(b.get("occurred_at") or ""))
-    within_24h = da is None or db is None or abs((da - db).total_seconds()) <= 24 * 3600
-    within_36h = da is None or db is None or abs((da - db).total_seconds()) <= 36 * 3600
+    within_72h = da is None or db is None or abs((da - db).total_seconds()) <= 72 * 3600
 
-    # 2. Concept group matching within 24h (e.g. SpaceX Starship double-catch across BBC/CNBC/Tencent)
-    ga = _concept_group_key(ea, ta)
-    gb = _concept_group_key(eb, tb)
-    if ga and gb and ga == gb and within_24h:
+    # 2. Canonical product/model key within 72h (merges all 5 GPT-Ada / Hy-World 3 / Kimi K3.2 Flash / Starship posts!)
+    ca = _canonical_product_key(ea, f"{ta} {a.get('highlight_token') or ''}")
+    cb = _canonical_product_key(eb, f"{tb} {b.get('highlight_token') or ''}")
+    if ca and cb and ca == cb and within_72h:
         return True
 
-    # 3. Same entity + exact same model/product token within 36h
-    ha = _extract_highlight_token(a.get("raw_title") or a.get("headline_zh") or "").lower()
-    hb = _extract_highlight_token(b.get("raw_title") or b.get("headline_zh") or "").lower()
-    if ha and hb and ha == hb and len(ha) >= 4 and (ea == eb or not ea or not eb) and within_36h:
-        return True
-
-    # 4. Token Jaccard similarity
+    # 3. Token Jaccard similarity
     sa = _token_set(ta)
     sb = _token_set(tb)
     if sa and sb:
         jac = len(sa & sb) / float(len(sa | sb))
-        if jac >= 0.50:
+        if jac >= 0.48:
             return True
     return False
 
@@ -411,24 +457,35 @@ def _en_looks_aligned(title_zh: str, title_en: str, entity: str) -> bool:
         return False
     if entity and entity != "Tech":
         ent_low = entity.lower()
-        en_low = title_en.lower()
-        if ent_low not in en_low and ent_low not in title_zh.lower():
+        if ent_low not in title_en.lower() and ent_low not in title_zh.lower():
             return False
+    return True
+
+
+def _summary_matches_entity(entity: str, summary: str, title: str) -> bool:
+    if not summary:
+        return False
+    ent = (entity or "").strip()
+    if ent == "OpenAI" and re.search(r"\b(?:anthropic|claude)\b", summary, re.I) and not re.search(r"\b(?:openai|gpt)\b", summary, re.I):
+        return False
+    if ent == "Anthropic" and re.search(r"\bgpt[\s-]*ada\b", summary, re.I) and not re.search(r"\bclaude\b", summary, re.I):
+        return False
+    if ent == "Tencent" and re.search(r"fireworks\s+ai", summary, re.I) and "hy4" not in title.lower():
+        return False
     return True
 
 
 def _deterministic_item_from_cluster(cl: Dict[str, Any]) -> Dict[str, Any]:
     raw_t = _clean_headline(cl.get("raw_title") or "")
     raw_en = _clean_headline(cl.get("raw_title_en") or "")
-    summary = _strip_emoji(cl.get("raw_summary") or "")
+    raw_sum = _strip_emoji(cl.get("raw_summary") or "")
+    summary = raw_sum if _summary_matches_entity(str(cl.get("entity") or ""), raw_sum, raw_t) else ""
     summary_en = _strip_emoji(cl.get("raw_summary_en") or "")
     entity = str(cl.get("entity") or _infer_entity(f"{raw_t} {raw_en}"))
     domain = str(cl.get("domain") or _infer_domain(f"{raw_t} {raw_en} {summary}"))
     if domain not in _VALID_DOMAINS:
         domain = "ai_model"
-    region = str(cl.get("region") or _infer_region(entity, f"{raw_t} {raw_en} {summary}"))
-    if region not in ("china", "global"):
-        region = _infer_region(entity, f"{raw_t} {raw_en} {summary}")
+    region = _infer_region(entity, f"{raw_t} {raw_en} {summary}", str(cl.get("region") or ""))
     tok = _extract_highlight_token(f"{raw_t} {raw_en}")
     headline_zh = _trim_at_clause(raw_t, 44)
     if tok and tok not in headline_zh and f"「{tok}」" not in headline_zh and len(headline_zh) + len(tok) + 6 <= 48:
@@ -492,7 +549,7 @@ def _curate_with_llm(
             item = dict(cached_by_sig[sig])
             item["id"] = cl["id"]
             item["occurred_at"] = cl["occurred_at"]
-            item["region"] = item.get("region") if item.get("region") in ("china", "global") else cl["region"]
+            item["region"] = _infer_region(str(item.get("entity") or cl["entity"]), f"{item.get('headline_zh','')} {item.get('detail_zh','')}", str(item.get("region") or cl["region"]))
             item["sources"] = _merge_sources(item.get("sources") or [], cl["sources"])
             item["source_count"] = max(1, len(item["sources"]))
             if cl.get("event_id") and not item.get("event_id"):
@@ -510,9 +567,8 @@ def _curate_with_llm(
             results_map[cl["id"]] = _deterministic_item_from_cluster(cl)
         return list(results_map.values()), meta
 
-    # Chunk into 12-item batches (max 5 chunks = 60 fresh clusters/run) so Gemini JSON stays clean & within token limit
-    targets = uncached[:60]
-    chunk_size = 12
+    targets = uncached[:40]
+    chunk_size = 10
     total_chunks = (len(targets) + chunk_size - 1) // chunk_size
     cache_dirty = False
 
@@ -533,31 +589,32 @@ def _curate_with_llm(
             for c in batch
         ]
         prompt = (
-            "你是镜信「科技圈每日总结」主编。请把下面科技候选新闻提炼成极简、利落、绝不重复的【科技突破时间线】。\n"
+            "你是镜信「科技圈每日总结」主编。请把下面科技候选新闻提炼成极简、利落、绝不重复的【硬科技突破时间线】。\n"
             "风格参考示例：\n"
             "- OpenAI放出实时对话模型「GPT-Live-1.2」\n"
             "- Google发布下一代Flash级模型「Gemini Helium」\n"
             "- SpaceX V3 助推器首次被塔臂接住\n"
             "- Figure 公布训练场「The Loop」：400台机器人协同学习\n"
-            "严格要求：\n"
-            "1. 保留所有真实科技/AI/大模型/智能体/开源/航天/机器人/芯片/硬件的新发布、预览与技术里程碑（通常每12条候选保留4~10条）；严格剔除纯股价、财报、宏观、政治（如国台办/民进党/关税）、高管吐槽八卦、早报合集、跑分爆料、政策补贴通告。\n"
-            "2. 语义相同的同一件事必须合并到一条里，并在 merged_ids 中列出被合并的 id。\n"
-            "3. headline_zh 严格控制在 10~32 字，关键模型名/产品名/项目名用「...」包裹，禁止标题党、截断省略号和Emoji。\n"
-            "4. headline_en 必须是与 headline_zh 严格对应的简洁英文短句，不含中文。\n"
-            "5. detail_zh (45~120字) 写清核心规格/数据/开放范围；detail_en 对应英文。\n"
-            "6. breakthrough_zh (1句话) 点破技术突破点或行业影响；breakthrough_en 对应英文。\n"
-            "7. region 只能取 china（中国企业/机构/国产模型芯片航天）或 global（海外企业/机构）。\n"
-            "8. domain 只能取 ai_model | agent_oss | aerospace | robotics | chips_hw | science。\n"
-            "9. importance 只能取 milestone | notable。\n"
+            "铁律要求：\n"
+            "1. 保留所有真实科技/AI/大模型/智能体/开源/航天/机器人/芯片/硬件的新发布、预览与重大技术里程碑（通常每10条候选保留3~8条）。\n"
+            "2. 严格剔除以下内容（绝不能放进 items）：任何股票/指数/涨跌/市值/财报；任何政治/制裁/出口管制/中美博弈/国台办/民进党/政策补贴；任何高管吐槽/八卦/呼吁放慢；任何排行榜/实测对比/假期活动/促销/币圈机器人/用户小demo。\n"
+            "3. 同一模型或同一件事（例如 GPT-Ada、Claude 5.6、Kimi K3.2 Flash、Hy-World 3、SpaceX 星舰回收）必须合并成 1 条，并在 merged_ids 列出其余 id。\n"
+            "4. headline_zh 严格 10~32 字，核心产品/模型名用「...」包裹，禁止标题党、截断省略号和 Emoji。\n"
+            "5. headline_en 必须与 headline_zh 严格对应的简洁英文短句，不含中文。\n"
+            "6. detail_zh (45~120字) 必须写出具体规格/能力/开放范围，严禁照抄标题；detail_en 对应英文。\n"
+            "7. breakthrough_zh (1句话) 点破技术突破点；breakthrough_en 对应英文。\n"
+            "8. region 严格规定：china 包含中国大陆、中国台湾（台积电 TSMC、联发科 MediaTek 等）、中国香港、中国澳门及所有中国企业/城市；global 仅限中国以外的海外机构。\n"
+            "9. domain 只能取 ai_model | agent_oss | aerospace | robotics | chips_hw | science（robotics 仅限实体人形/机械臂/具身机器人）。\n"
+            "10. importance 只能取 milestone | notable。\n"
             f"当前时间：{generated_at_iso}\n"
             f"候选列表：{compact_in}\n"
-            "只输出严格 JSON 对象：\n"
+            "只输出严格合法的 JSON 对象（所有键名与字符串必须使用双引号）：\n"
             '{"items":[{"primary_id":"","merged_ids":[],"entity":"","region":"global","highlight_token":"","domain":"ai_model","importance":"milestone","headline_zh":"","headline_en":"","detail_zh":"","detail_en":"","breakthrough_zh":"","breakthrough_en":""}]}'
         )
         res = call_gemini_json(
             scope="tech_daily",
             prompt=prompt,
-            models=("gemini-4-helium", "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"),
+            models=("gemini-4-helium", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"),
             temperature=0.2,
             max_output_tokens=8192,
             timeout_ms=65_000,
@@ -568,6 +625,22 @@ def _curate_with_llm(
             if (res.ok and isinstance(res.data, dict) and isinstance(res.data.get("items"), list))
             else (res.data if (res.ok and isinstance(res.data, list)) else None)
         )
+        # Retry failed chunk once at lower temperature with alternate model order
+        if item_list is None:
+            res = call_gemini_json(
+                scope="tech_daily",
+                prompt=prompt,
+                models=("gemini-4-helium", "gemini-3.8-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite"),
+                temperature=0.1,
+                max_output_tokens=8192,
+                timeout_ms=65_000,
+                base_dir=root,
+            )
+            item_list = (
+                res.data.get("items")
+                if (res.ok and isinstance(res.data, dict) and isinstance(res.data.get("items"), list))
+                else (res.data if (res.ok and isinstance(res.data, list)) else None)
+            )
         print(
             f"[tech_daily] chunk {c_idx + 1}/{total_chunks} ok={res.ok} model={res.model_used} "
             f"items={len(item_list) if item_list is not None else 0} err={res.error_message or 'none'}",
@@ -600,7 +673,7 @@ def _curate_with_llm(
                             earliest_dt = mdt
                             earliest_iso = m_cl["occurred_at"]
                 hz = _strip_emoji(raw_out.get("headline_zh") or "")
-                if not hz:
+                if not hz or _HARD_BAN_RE.search(hz):
                     continue
                 he = _strip_emoji(raw_out.get("headline_en") or "")
                 dz = _strip_emoji(raw_out.get("detail_zh") or "")
@@ -610,10 +683,14 @@ def _curate_with_llm(
                 dom = str(raw_out.get("domain") or base_cl["domain"]).strip().lower()
                 if dom not in _VALID_DOMAINS:
                     dom = base_cl["domain"]
+                if dom == "robotics" and not _PHYSICAL_ROBOTICS_RE.search(f"{hz} {dz} {he}"):
+                    dom = _infer_domain(f"{hz} {dz} {he}")
                 imp = str(raw_out.get("importance") or "notable").strip().lower()
-                ent = _strip_emoji(raw_out.get("entity") or base_cl["entity"])[:24] or base_cl["entity"]
+                ent = _strip_emoji(raw_out.get("entity") or base_cl["entity"])[:28] or base_cl["entity"]
+                if ent == "Kimi":
+                    ent = "Moonshot"
                 reg_raw = str(raw_out.get("region") or "").strip().lower()
-                reg = reg_raw if reg_raw in ("china", "global") else _infer_region(ent, f"{hz} {he}", base_cl["region"])
+                reg = _infer_region(ent, f"{hz} {dz} {he}", reg_raw if reg_raw in ("china", "global") else base_cl["region"])
                 curated = {
                     "id": pid,
                     "occurred_at": earliest_iso,
@@ -635,10 +712,6 @@ def _curate_with_llm(
                 results_map[pid] = curated
                 cached_by_sig[base_cl["sig"]] = curated
                 cache_dirty = True
-        else:
-            # Chunk failed -> deterministic fallback only for this chunk
-            for cl in batch:
-                results_map[cl["id"]] = _deterministic_item_from_cluster(cl)
 
     if cache_dirty:
         if len(cached_by_sig) > 400:
@@ -663,12 +736,82 @@ def _curate_with_llm(
         except Exception:
             pass
 
-    if not meta["llm_used"]:
-        for cl in uncached[60:]:
-            if cl["id"] not in results_map:
-                results_map[cl["id"]] = _deterministic_item_from_cluster(cl)
-
+    # NEVER dump raw uncurated deterministic overflow when LLM curation ran!
     return list(results_map.values()), meta
+
+
+def _final_dedup_and_gate(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Final safety gate: ban stock/political/ranking leaks, collapse canonical product duplicates, enforce region."""
+    filtered: List[Dict[str, Any]] = []
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        hz = _strip_emoji(it.get("headline_zh") or "")
+        dz = _strip_emoji(it.get("detail_zh") or "")
+        if not hz or _HARD_BAN_RE.search(hz):
+            continue
+        if dz and re.search(r"恒生指数|恒生科技指数|上证指数收|深成指收|纳斯达克收|A股收评|港股收盘", dz):
+            continue
+        ent = _strip_emoji(it.get("entity") or "") or _infer_entity(f"{hz} {it.get('headline_en') or ''}")
+        if ent == "Kimi":
+            ent = "Moonshot"
+        it["entity"] = ent
+        it["region"] = _infer_region(ent, f"{hz} {dz} {it.get('headline_en') or ''}", str(it.get("region") or ""))
+        if it.get("domain") == "robotics" and not _PHYSICAL_ROBOTICS_RE.search(f"{hz} {dz} {it.get('headline_en') or ''}"):
+            it["domain"] = _infer_domain(f"{hz} {dz} {it.get('headline_en') or ''}")
+        filtered.append(it)
+
+    # Prefer richer curated descriptions when merging
+    filtered.sort(
+        key=lambda x: (
+            1 if ("点击原文" not in (x.get("breakthrough_zh") or "") and "详情见原始" not in (x.get("breakthrough_zh") or "") and "建议核查原文" not in (x.get("breakthrough_zh") or "")) else 0,
+            len(str(x.get("detail_zh") or "")),
+            int(x.get("source_count") or 1),
+        ),
+        reverse=True,
+    )
+    out: List[Dict[str, Any]] = []
+    for it in filtered:
+        probe = {
+            "raw_title": str(it.get("headline_zh") or ""),
+            "highlight_token": str(it.get("highlight_token") or ""),
+            "entity": str(it.get("entity") or ""),
+            "occurred_at": str(it.get("occurred_at") or ""),
+            "sources": it.get("sources") or [],
+        }
+        dup = next(
+            (
+                cur
+                for cur in out
+                if _are_similar_candidates(
+                    {
+                        "raw_title": str(cur.get("headline_zh") or ""),
+                        "highlight_token": str(cur.get("highlight_token") or ""),
+                        "entity": str(cur.get("entity") or ""),
+                        "occurred_at": str(cur.get("occurred_at") or ""),
+                        "sources": cur.get("sources") or [],
+                    },
+                    probe,
+                )
+            ),
+            None,
+        )
+        if dup is None:
+            out.append(it)
+        else:
+            dup["sources"] = _merge_sources(dup.get("sources") or [], it.get("sources") or [])
+            dup["source_count"] = max(1, len(dup["sources"]))
+            d_cur = parse_iso_datetime(str(dup.get("occurred_at") or ""))
+            d_new = parse_iso_datetime(str(it.get("occurred_at") or ""))
+            if d_new and (d_cur is None or d_new < d_cur):
+                dup["occurred_at"] = it["occurred_at"]
+            if not dup.get("event_id") and it.get("event_id"):
+                dup["event_id"] = it["event_id"]
+            if len(str(it.get("detail_zh") or "")) > len(str(dup.get("detail_zh") or "")) and str(it.get("detail_zh") or "") != str(it.get("headline_zh") or ""):
+                dup["detail_zh"] = it["detail_zh"]
+                if it.get("detail_en"):
+                    dup["detail_en"] = it["detail_en"]
+    return out
 
 
 def build_tech_daily_artifact(
@@ -680,7 +823,7 @@ def build_tech_daily_artifact(
     live_wire_doc: Optional[Dict[str, Any]] = None,
     base_dir: Path | str = ".",
 ) -> Dict[str, Any]:
-    """Build rolling 14-day deduplicated tech-only breakthrough summary `data/tech_daily.json` (v1.1)."""
+    """Build rolling 14-day strictly curated tech-breakthrough timeline `data/tech_daily.json` (v2.0)."""
     root = Path(base_dir)
     gen_dt = parse_iso_datetime(generated_at_iso) or now_shanghai()
     cutoff_dt = gen_dt - timedelta(days=14)
@@ -700,22 +843,26 @@ def build_tech_daily_artifact(
         region_hint: str = "",
         event_id: Optional[str] = None,
         is_first_hand: bool = False,
-        from_ai_progress: bool = False,
     ) -> None:
         clean_t = _clean_headline(title)
-        if not _is_tech_breakthrough(clean_t, summary, from_ai_progress=from_ai_progress):
+        if not _passes_strict_tech_gate(clean_t, summary):
             return
         real_iso = _earliest_valid_iso(timestamps)
         entity = _infer_entity(f"{clean_t} {title_en}")
+        if entity == "Kimi":
+            entity = "Moonshot"
         domain = _infer_domain(f"{clean_t} {title_en} {summary}")
         region = _infer_region(entity, f"{clean_t} {title_en} {summary}", region_hint)
         clean_srcs = _merge_sources([], sources)
         cand_en = _clean_headline(title_en) if title_en else ""
         if cand_en and not _en_looks_aligned(clean_t, cand_en, entity):
             cand_en = ""
+        clean_sum = _strip_emoji(summary)[:220]
+        if not _summary_matches_entity(entity, clean_sum, clean_t):
+            clean_sum = ""
 
         if real_iso is not None:
-            refined_iso = _refine_clock_time(real_iso, f"{clean_t} {summary}")
+            refined_iso = _refine_clock_time(real_iso, f"{clean_t} {clean_sum}")
             if refined_iso[:10] < cutoff_iso:
                 return
             cid = _make_item_id(refined_iso, clean_t, entity)
@@ -730,7 +877,7 @@ def build_tech_daily_artifact(
                     "domain": domain,
                     "raw_title": clean_t,
                     "raw_title_en": cand_en,
-                    "raw_summary": _strip_emoji(summary)[:220],
+                    "raw_summary": clean_sum,
                     "raw_summary_en": _strip_emoji(summary_en)[:260],
                     "is_first_hand": bool(is_first_hand),
                     "event_id": event_id,
@@ -738,7 +885,6 @@ def build_tech_daily_artifact(
                 }
             )
         else:
-            # Never fabricate generated_at_iso! Only use to enrich matching timestamped clusters.
             undated_cands.append(
                 {
                     "id": "",
@@ -749,7 +895,7 @@ def build_tech_daily_artifact(
                     "domain": domain,
                     "raw_title": clean_t,
                     "raw_title_en": cand_en,
-                    "raw_summary": _strip_emoji(summary)[:220],
+                    "raw_summary": clean_sum,
                     "raw_summary_en": _strip_emoji(summary_en)[:260],
                     "is_first_hand": bool(is_first_hand),
                     "event_id": event_id,
@@ -757,7 +903,7 @@ def build_tech_daily_artifact(
                 }
             )
 
-    # 1. AI Progress timeline & companies
+    # 1. AI Progress timeline & companies (NO free pass — strict gate applies!)
     if isinstance(ai_progress_doc, dict):
         ai_pool: List[Dict[str, Any]] = list(ai_progress_doc.get("timeline") or [])
         for comp in ai_progress_doc.get("companies") or []:
@@ -779,10 +925,9 @@ def build_tech_daily_artifact(
                 region_hint=str(it.get("region") or ""),
                 event_id=str(it.get("event_id") or "") or None,
                 is_first_hand=bool(it.get("is_first_hand")),
-                from_ai_progress=True,
             )
 
-    # 2. All 4 Briefing categories (prefer earliest reported/published across event + sources, NEVER fetched_at)
+    # 2. All 4 Briefing categories (earliest real timestamp across event & sources, NEVER fetched_at)
     for cat in ("tech", "global", "general", "finance"):
         for ev in (cat_docs.get(cat) or {}).get("events") or []:
             if not isinstance(ev, dict):
@@ -821,7 +966,7 @@ def build_tech_daily_artifact(
                 is_first_hand=(wit.get("importance") == "high"),
             )
 
-    # Layer 1 clustering on timestamped candidates ONLY (prefer earliest timestamp, first-hand & richer summaries)
+    # Layer 1 canonical product/model & URL clustering on timestamped candidates
     timestamped_cands.sort(
         key=lambda c: (1 if c["is_first_hand"] else 0, len(c["raw_summary"]), c["occurred_at"]),
         reverse=True,
@@ -835,7 +980,7 @@ def build_tech_daily_artifact(
             matched["sources"] = _merge_sources(matched["sources"], cand["sources"])
             if not matched.get("raw_title_en") and cand.get("raw_title_en") and _en_looks_aligned(matched["raw_title"], cand["raw_title_en"], matched["entity"]):
                 matched["raw_title_en"] = cand["raw_title_en"]
-            if len(cand.get("raw_summary") or "") > len(matched.get("raw_summary") or ""):
+            if len(cand.get("raw_summary") or "") > len(matched.get("raw_summary") or "") and _summary_matches_entity(matched["entity"], cand.get("raw_summary") or "", matched["raw_title"]):
                 matched["raw_summary"] = cand["raw_summary"]
             if not matched.get("event_id") and cand.get("event_id"):
                 matched["event_id"] = cand["event_id"]
@@ -846,25 +991,25 @@ def build_tech_daily_artifact(
             if d_c and (d_m is None or d_c < d_m):
                 matched["occurred_at"] = cand["occurred_at"]
 
-    # Enrich matching timestamped clusters with undated sources (WITHOUT ever altering occurred_at!)
+    # Enrich matching timestamped clusters with undated sources (WITHOUT altering occurred_at!)
     for uc in undated_cands:
         matched = next((cl for cl in clusters if _are_similar_candidates(cl, uc)), None)
         if matched is not None:
             matched["sources"] = _merge_sources(matched["sources"], uc["sources"])
             if not matched.get("event_id") and uc.get("event_id"):
                 matched["event_id"] = uc["event_id"]
-            if len(uc.get("raw_summary") or "") > len(matched.get("raw_summary") or ""):
+            if len(uc.get("raw_summary") or "") > len(matched.get("raw_summary") or "") and _summary_matches_entity(matched["entity"], uc.get("raw_summary") or "", matched["raw_title"]):
                 matched["raw_summary"] = uc["raw_summary"]
 
     clusters.sort(key=lambda c: c["occurred_at"], reverse=True)
-    curated_new, llm_meta = _curate_with_llm(clusters[:90], root=root, generated_at_iso=generated_at_iso)
+    curated_new, llm_meta = _curate_with_llm(clusters[:80], root=root, generated_at_iso=generated_at_iso)
 
-    # Merge only existing schema v1.2 items (cleanly purging stale v1.0/v1.1 deterministic overflow items)
+    # Merge only existing schema v2.0 items (completely purging stale v1.x records!)
     existing_doc = load_json_if_exists(root / "data" / "tech_daily.json", default={}) or {}
     combined_items: List[Dict[str, Any]] = list(curated_new)
     if (
         isinstance(existing_doc, dict)
-        and str(existing_doc.get("schema_version") or "").startswith("1.2")
+        and str(existing_doc.get("schema_version") or "").startswith("2.0")
         and isinstance(existing_doc.get("items"), list)
     ):
         for old_it in existing_doc["items"]:
@@ -873,47 +1018,11 @@ def build_tech_daily_artifact(
             occ = str(old_it.get("occurred_at") or "")
             if occ[:10] < cutoff_iso:
                 continue
-            old_probe = {
-                "raw_title": str(old_it.get("headline_zh") or ""),
-                "entity": str(old_it.get("entity") or ""),
-                "occurred_at": occ,
-                "sources": old_it.get("sources") or [],
-            }
-            dup = next(
-                (
-                    cur
-                    for cur in combined_items
-                    if cur.get("id") == old_it.get("id")
-                    or _are_similar_candidates(
-                        {
-                            "raw_title": str(cur.get("headline_zh") or ""),
-                            "entity": str(cur.get("entity") or ""),
-                            "occurred_at": str(cur.get("occurred_at") or ""),
-                            "sources": cur.get("sources") or [],
-                        },
-                        old_probe,
-                    )
-                ),
-                None,
-            )
-            if dup is None:
-                if old_it.get("region") not in ("china", "global"):
-                    old_it["region"] = _infer_region(str(old_it.get("entity") or ""), str(old_it.get("headline_zh") or ""))
-                combined_items.append(old_it)
-            else:
-                dup["sources"] = _merge_sources(dup.get("sources") or [], old_it.get("sources") or [])
-                dup["source_count"] = max(1, len(dup["sources"]))
-                d_cur = parse_iso_datetime(str(dup.get("occurred_at") or ""))
-                d_old = parse_iso_datetime(occ)
-                if d_old and (d_cur is None or d_old < d_cur):
-                    dup["occurred_at"] = occ
+            combined_items.append(old_it)
 
-    for it in combined_items:
-        if it.get("region") not in ("china", "global"):
-            it["region"] = _infer_region(str(it.get("entity") or ""), f"{it.get('headline_zh','')} {it.get('headline_en','')}")
-
+    combined_items = _final_dedup_and_gate(combined_items)
     combined_items.sort(key=lambda x: str(x.get("occurred_at") or ""), reverse=True)
-    combined_items = combined_items[:240]
+    combined_items = combined_items[:180]
     days_covered = sorted(
         {str(x.get("occurred_at") or "")[:10] for x in combined_items if len(str(x.get("occurred_at") or "")) >= 10},
         reverse=True,

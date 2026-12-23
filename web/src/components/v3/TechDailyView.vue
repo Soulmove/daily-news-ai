@@ -58,17 +58,20 @@ const effectiveNowMs = computed(() => props.nowMs ?? Date.now())
 const isAutoTz = computed(() => !explicitTechTz.value && Boolean(detectedVisitorCountry.value))
 
 const CHINA_ENTITY_SET = new Set([
-  'DeepSeek', 'Qwen', 'Zhipu', 'Kimi', 'MiniMax', 'ByteDance', 'Tencent',
-  'Baidu', 'Huawei', 'Unitree', 'Xiaomi', 'DJI', 'SenseTime', 'Cambricon',
-  'SMIC', 'LandSpace', 'Alibaba', 'Ant', 'StepFun', '01.AI',
+  'DeepSeek', 'Qwen', 'Alibaba', 'Ant', 'Inverse Matrix', 'Zhipu', 'Kimi',
+  'Moonshot', 'MiniMax', 'ByteDance', 'Tencent', 'Baidu', 'Huawei',
+  'Unitree', 'Accelerated Evolution', 'Booster Robotics', 'Xiaomi', 'DJI',
+  'SenseTime', 'Cambricon', 'SMIC', 'TSMC', 'MediaTek', 'Foxconn', 'ASUS',
+  'LandSpace', 'StepFun', '01.AI', 'Biwin', 'Linkly', 'MetaX',
+  'Moore Threads', 'Biren', 'Muyuan',
 ])
-const CHINA_TEXT_RE = /中国|国产|华为|昇腾|阿里|通义|千问|字节|豆包|腾讯|混元|百度|文心|智谱|月之暗面|宇树|智元|小米|大疆|寒武纪|中芯|蓝箭|逆矩阵|蚂蚁|中科院|清华|北大|深度求索/i
+const CHINA_TEXT_RE = /中国|国产|台湾|台北|新竹|高雄|香港|澳门|台积电|联发科|鸿海|富士康|华硕|华为|昇腾|阿里|通义|千问|字节|豆包|腾讯|混元|百度|文心|智谱|月之暗面|宇树|智元|加速进化|小米|大疆|寒武纪|中芯|蓝箭|逆矩阵|蚂蚁|佰维|沐曦|牧原|中科院|清华|北大|复旦|浙大|深度求索|北京|上海|深圳|杭州|广州|成都|苏州|南京|武汉|合肥|无锡|西安|重庆|天津|\b(?:tsmc|mediatek|foxconn|asus|physissilicon|biwin|linkly)\b/i
 
 function resolveItemRegion(item: TechDailyItem): 'china' | 'global' {
   if (item.region === 'china') return 'china'
-  if (item.region === 'global') return 'global'
   if (CHINA_ENTITY_SET.has(item.entity)) return 'china'
   if (CHINA_TEXT_RE.test(`${item.headline_zh} ${item.detail_zh}`)) return 'china'
+  if (item.region === 'global') return 'global'
   return 'global'
 }
 
@@ -559,7 +562,7 @@ async function copySummary() {
                       : 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300'
                   "
                 >
-                  {{ resolveItemRegion(item) === 'china' ? t('中国', 'CN') : t('海外', 'Global') }}
+                  {{ resolveItemRegion(item) === 'china' ? t('中国', 'CN') : t('国外', 'Global') }}
                 </span>
                 <span
                   v-if="item.entity && item.entity !== 'Tech'"

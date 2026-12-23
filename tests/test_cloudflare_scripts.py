@@ -882,7 +882,7 @@ console.log("CRON_WORKER_JS_TEST_OK");
                 live_wire_doc={"items": []},
                 base_dir=root,
             )
-            self.assertEqual(doc["schema_version"], "1.2")
+            self.assertEqual(doc["schema_version"], "2.0")
             items = doc["items"]
             # SpaceX collapsed to ONE entry at earliest BBC 04:13, NEVER 10:58
             spx = [x for x in items if x.get("entity") == "SpaceX"]
@@ -945,6 +945,67 @@ console.log("CRON_WORKER_JS_TEST_OK");
                 )
             self.assertEqual(doc_llm["generation_mode"], "llm_curated")
             self.assertEqual(doc_llm["model_used"], "gemini-4-helium")
+
+    def test_v331_tech_daily_v20_taiwan_china_strict_filter_and_gpt_ada_dedup(self) -> None:
+        from pipeline import tech_daily_builder
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cat_docs = {
+                "tech": {
+                    "events": [
+                        # 5 separate GPT-Ada posts -> MUST merge into 1 at earliest 08:00
+                        {"event_id": "a1", "published_at": "2026-12-22T08:00:00+08:00", "title": "深夜炸场！OpenAI 发布下一代模型 GPT-Ada", "fact_summary": "OpenAI GPT-Ada 面向受邀伙伴开放", "sources": [{"source_name": "爱范儿", "url": "https://ifanr.com/ada1"}]},
+                        {"event_id": "a2", "published_at": "2026-12-22T09:39:00+08:00", "title": "OpenAI GPT-Ada 新模型发布，奥特曼称非常强大", "fact_summary": "GPT-Ada 强化科研与芯片设计", "sources": [{"source_name": "36氪", "url": "https://36kr.com/ada2"}]},
+                        {"event_id": "a3", "published_at": "2026-12-22T10:33:00+08:00", "title": "OpenAI推出GPT-Ada与Voyager计划，前沿模型提前开放", "fact_summary": "Voyager 计划提前开放", "sources": [{"source_name": "IT之家", "url": "https://ithome.com/ada3"}]},
+                        {"event_id": "a4", "published_at": "2026-12-22T10:50:00+08:00", "title": "OpenAI 发布 GPT-Ada", "fact_summary": "GPT-Ada 正式公布", "sources": [{"source_name": "OpenAI", "url": "https://openai.com/ada4"}]},
+                        {"event_id": "a5", "published_at": "2026-12-22T18:31:00+08:00", "title": "OpenAI GPT-Ada 开启限量内测", "fact_summary": "开启受邀内测", "sources": [{"source_name": "量子位", "url": "https://qbitai.com/ada5"}]},
+                        # Taiwan/TSMC, Shanghai, Accelerated Evolution -> MUST ALL be china
+                        {"event_id": "cn_tsmc", "published_at": "2026-12-23T09:00:00+08:00", "title": "台积电发布新一代 2nm GAA 制程工艺突破", "fact_summary": "台湾新竹厂区量产良率提升", "sources": [{"source_name": "TechNews", "url": "https://technews.tw/tsmc-2nm"}]},
+                        {"event_id": "cn_sh", "published_at": "2026-12-23T09:10:00+08:00", "title": "上海团队发布开源光量子计算芯片原型", "fact_summary": "国内光量子算力新进展", "sources": [{"source_name": "IT之家", "url": "https://ithome.com/sh-q"}]},
+                        {"event_id": "cn_bot", "published_at": "2026-12-23T11:12:00+08:00", "title": "加速进化发布人形机器人 BOOSTER 1", "fact_summary": "身高95cm，23自由度", "sources": [{"source_name": "IT之家", "url": "https://ithome.com/booster1"}]},
+                        # Hy-World 3 duplicate spellings -> 1 item
+                        {"event_id": "hw1", "published_at": "2026-12-22T19:56:00+08:00", "title": "腾讯混元发布 Hy World 3：一张图生成 3D 世界", "fact_summary": "支持自由探索编辑", "sources": [{"source_name": "DoNews", "url": "https://donews.com/hw1"}]},
+                        {"event_id": "hw2", "published_at": "2026-12-23T03:02:00+08:00", "title": "腾讯混元发布 8K 全景生成 3D 世界模型「Hy-World 3」", "fact_summary": "人类评测3.07分", "sources": [{"source_name": "腾讯", "url": "https://hunyuan.tencent.com/hw2"}]},
+                        # Screenshot banned noise -> ALL MUST BE REJECTED
+                        {"event_id": "b1", "published_at": "2026-12-22T16:14:00+08:00", "title": "港股收盘：恒生指数收涨0.07%，恒生科技指数收跌2.66%。AI应用股走低", "fact_summary": "港股行情", "sources": [{"source_name": "财联社", "url": "https://cls.cn/b1"}]},
+                        {"event_id": "b2", "published_at": "2026-12-22T21:19:00+08:00", "title": "中国警告称，若美国实施国会提出的 AI 出口管制，将采取反制措施", "fact_summary": "政策警告", "sources": [{"source_name": "Reuters", "url": "https://reuters.com/b2"}]},
+                        {"event_id": "b3", "published_at": "2026-12-23T10:14:00+08:00", "title": "民进党当局称特朗普“芯片在中国制造”说法是“错误言论” 国台办回应", "fact_summary": "政治回应", "sources": [{"source_name": "央视", "url": "https://cctv.com/b3"}]},
+                        {"event_id": "b4", "published_at": "2026-12-22T13:26:00+08:00", "title": "2026 年最佳开源 AI 模型排行榜与对比", "fact_summary": "榜单汇总", "sources": [{"source_name": "Fello", "url": "https://fello.ai/b4"}]},
+                        {"event_id": "b5", "published_at": "2026-12-22T18:01:00+08:00", "title": "实测 Kimi 首款 Flash 模型，养一只鹈鹕的钱，现在可以开一家动物园了", "fact_summary": "个人实测", "sources": [{"source_name": "博客", "url": "https://blog.example/b5"}]},
+                        {"event_id": "b6", "published_at": "2026-12-22T18:11:00+08:00", "title": "由 GPT 驱动的 Bitrue AI 机器人庆祝 GPT-Ada 发布", "fact_summary": "币圈活动", "sources": [{"source_name": "PR", "url": "https://pr.example/b6"}]},
+                        {"event_id": "b7", "published_at": "2026-12-22T15:38:00+08:00", "title": "Claude 假期活动：订阅用户额度翻倍，老用户获重置卡", "fact_summary": "促销优惠", "sources": [{"source_name": "IT之家", "url": "https://ithome.com/b7"}]},
+                        {"event_id": "b8", "published_at": "2026-12-22T19:09:00+08:00", "title": "发布“地球最强”模型仅几天后 OpenAI首席科学家发长文呼吁放慢AI开发", "fact_summary": "观点呼吁", "sources": [{"source_name": "澎湃", "url": "https://thepaper.cn/b8"}]},
+                    ]
+                }
+            }
+            doc = tech_daily_builder.build_tech_daily_artifact(
+                batch_id="batch-v20",
+                generated_at_iso="2026-12-23T12:00:00+08:00",
+                cat_docs=cat_docs,
+                ai_progress_doc={"timeline": []},
+                live_wire_doc={"items": []},
+                base_dir=root,
+            )
+            self.assertEqual(doc["schema_version"], "2.0")
+            items = doc["items"]
+            ada = [x for x in items if "ada" in (x.get("headline_zh") or "").lower()]
+            self.assertEqual(len(ada), 1)
+            self.assertTrue(ada[0]["occurred_at"].startswith("2026-12-22T08:00"))
+            self.assertGreaterEqual(ada[0]["source_count"], 5)
+
+            hw = [x for x in items if "world 3" in (x.get("headline_zh") or "").lower() or "world3" in (x.get("headline_zh") or "").lower().replace("-", "").replace(" ", "")]
+            self.assertEqual(len(hw), 1)
+            self.assertEqual(hw[0]["region"], "china")
+
+            for key in ("台积电", "上海", "BOOSTER 1"):
+                matched = [x for x in items if key in (x.get("headline_zh") or "") or key in (x.get("detail_zh") or "")]
+                self.assertEqual(len(matched), 1, f"expected 1 item for {key}, got {matched}")
+                self.assertEqual(matched[0]["region"], "china", f"{key} must be china")
+
+            blob = " | ".join(x.get("headline_zh", "") for x in items)
+            for banned in ("恒生", "港股", "出口管制", "国台办", "排行榜", "鹈鹕", "Bitrue", "假期活动", "呼吁放慢"):
+                self.assertNotIn(banned, blob)
 
 
 if __name__ == "__main__":
