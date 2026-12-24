@@ -1,0 +1,2347 @@
+{
+  "schema_version": "4.2",
+  "batch_id": "smart-20261224-111539",
+  "input_batch_id": "raw-20261224-111522",
+  "input_cutoff_at": "2026-12-24T11:15:22+08:00",
+  "generated_at": "2026-12-24T11:15:39+08:00",
+  "published_at": "2026-12-24T11:20:22+08:00",
+  "category": "finance",
+  "category_label": "财经/市场",
+  "generation_mode": "deterministic_fresh_clusters",
+  "model_name": "deterministic-v3-grounding",
+  "quality_flags": [
+    "deterministic_fresh_base"
+  ],
+  "key_changes": [
+    {
+      "event_id": "evt_64a5fb49a760",
+      "storyline_id": "st_f0010917b423",
+      "headline": "特朗普再次炮轰美联储：是美国最大问题，加息举措很荒谬！",
+      "detail": "特朗普再次炮轰美联储：是美国最大问题，加息举措很荒谬！",
+      "evidence_status": "multi_source",
+      "attribution_warning": null,
+      "source_count": 3,
+      "primary_url": "https://wallstreetcn.com/livenews/3220050",
+      "source_name": "华尔街见闻 美股快讯",
+      "headline_en": "Trump Again Blasts Fed: America's Biggest Problem, Rate Hikes Absurd!",
+      "detail_en": "Trump Slasts Fed Again: Biggest US Problem, Rate Hike Move is Absurd"
+    }
+  ],
+  "overview_sections": [
+    {
+      "title": "本批核心脉络",
+      "points": [
+        {
+          "text": "特朗普再次炮轰美联储：是美国最大问题，加息举措很荒谬！：特朗普再次炮轰美联储：是美国最大问题，加息举措很荒谬！",
+          "source_refs": []
+        },
+        {
+          "text": "美国PCE通胀超预期，经济增长仍强劲！美联储明年或再加息两次：亚特兰大联储前行长：美国通胀仍存 明年或加息两到三次 央广网",
+          "source_refs": []
+        },
+        {
+          "text": "美股半导体股深夜普涨，Anthropic涨近11%，英伟达涨超4%，SpaceX涨超3%，华尔街头部投行：明年1月美联储将再加息：美股半导体股深夜普涨，Anthropic涨近11%，英伟达涨超4%，SpaceX涨超3%，华尔街头部投行…",
+          "source_refs": []
+        },
+        {
+          "text": "美股收盘：英伟达领衔芯片股反弹 道指重返5万点上方 Anthropic涨约11%：美股三大指数集体走高：存储芯片股反弹，英伟达涨逾4% ThePaper.cn",
+          "source_refs": []
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_64a5fb49a760",
+      "storyline_id": "st_f0010917b423",
+      "article_ids": [
+        "wscn-us-stock-channel_638164703ac3",
+        "cls-depth_800ac38d92cc",
+        "fastbull-express_bcd4cf6028a1"
+      ],
+      "legacy_event_ids": [],
+      "title": "特朗普再次炮轰美联储：是美国最大问题，加息举措很荒谬！",
+      "category": "finance",
+      "entities": [
+        "美联储 FOMC 与全球流动性"
+      ],
+      "entity_ids": [
+        "ent_macro_fomc"
+      ],
+      "entity_confidences": {
+        "美联储 FOMC 与全球流动性": 0.96
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_macro_fomc",
+          "canonical_name": "美联储 FOMC 与全球流动性",
+          "entity_type": "macro",
+          "sector": "宏观利率与汇率",
+          "matched_aliases": [
+            "美联储",
+            "加息"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「美联储 / 加息」",
+          "confidence": 0.96
+        }
+      ],
+      "importance": "high",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "华尔街见闻 美股快讯",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 3 家独立媒体族提及（仅基于标题素材）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [
+        "仅含标题素材 (-8)"
+      ],
+      "quality_flags": [],
+      "material_depth": "title_only",
+      "source_count": 3,
+      "platform_count": 3,
+      "independent_publisher_count": 3,
+      "reprint_count": 0,
+      "published_at": "2026-12-24T07:36:28+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T07:36:28+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T11:15:22+08:00",
+      "first_reported_at": "2026-12-24T07:36:28+08:00",
+      "latest_fact_update_at": "2026-12-24T10:57:55+08:00",
+      "latest_reported_at": "2026-12-24T10:57:55+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "特朗普再次炮轰美联储：是美国最大问题，加息举措很荒谬！",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_71939453",
+          "subject": "美联储 FOMC 与全球流动性",
+          "metric_or_action": "特朗普再次炮轰美联储：是美国最大问题，加息举措很荒谬！",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "华尔街见闻 美股快讯",
+          "source_ref": "wscn-us-stock-channel_638164703ac3",
+          "source_url": "https://wallstreetcn.com/livenews/3220050",
+          "source_excerpt_or_locator": "美国总统特朗普在社交平台Truth Social上发帖称：美联储才是我们最大的问题。美联储加息很“荒谬”。",
+          "published_at": "2026-12-24T07:40:35+08:00",
+          "discovered_at": "2026-12-24T11:15:22+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "该动态聚焦美联储 FOMC 与全球流动性核心变量变化，建议结合多方信源跟踪后续实质进展。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "wscn-us-stock-channel_638164703ac3",
+          "article_id": "wscn-us-stock-channel_638164703ac3",
+          "source_id": "wscn-us-stock-channel",
+          "source_name": "华尔街见闻 美股快讯",
+          "publisher_name": "华尔街见闻 美股快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "美国总统特朗普在社交平台Truth Social上发帖称：美联储才是我们最大的问题。美联储加息很“荒谬”。",
+          "url": "https://wallstreetcn.com/livenews/3220050",
+          "published_at": "2026-12-24T07:40:35+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-24T11:15:23+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "cls-depth_800ac38d92cc",
+          "article_id": "cls-depth_800ac38d92cc",
+          "source_id": "cls-depth",
+          "source_name": "财联社 · 深度",
+          "publisher_name": "财联社 · 深度",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "cls",
+          "is_reprint_copy": false,
+          "title": "特朗普再次炮轰美联储：是美国最大问题，加息举措很荒谬！",
+          "url": "https://www.cls.cn/detail/2571276",
+          "published_at": "2026-12-24T10:57:55+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "fastbull-express_bcd4cf6028a1",
+          "article_id": "fastbull-express_bcd4cf6028a1",
+          "source_id": "fastbull-express",
+          "source_name": "法布财经 · 快讯",
+          "publisher_name": "法布财经 · 快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "fastbull",
+          "is_reprint_copy": false,
+          "title": "特朗普：美联储是我们最大的问题。",
+          "url": "https://www.fastbull.com/cn/fastshort/4386608_212_1",
+          "published_at": "2026-12-24T07:36:28+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 92.0,
+      "radar_score": 65,
+      "severity_tier": "S",
+      "severity_label": "S级重磅",
+      "heavy_reason_tag": "元首/央行表态",
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "特朗普再次炮轰美联储：是美国最大问题，加息举措很荒谬！",
+      "translation_status": "native_zh",
+      "summary_zh": "特朗普再次炮轰美联储：是美国最大问题，加息举措很荒谬！",
+      "title_en": "Trump Again Blasts Fed: America's Biggest Problem, Rate Hikes Absurd!",
+      "summary_en": "Trump Slasts Fed Again: Biggest US Problem, Rate Hike Move is Absurd",
+      "ai_analysis_en": "This dynamic focuses on core variable changes regarding the Federal Reserve's FOMC and global liquidity; it is recommended to track subsequent substantive progress using multiple sources.",
+      "deep_qa": [
+        {
+          "question": "特朗普为何在此时猛烈抨击美联储？",
+          "answer": "核心PCE通胀数据超预期走高，削弱了降息预期。特朗普试图通过施压美联储来为未来的低利率政策铺路，并将通胀责任归咎于现行货币政策。",
+          "historical_parallel": "1970年代尼克松曾多次公开施压美联储主席伯恩斯，要求维持低利率以刺激选举年经济。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_fa55de6f830a",
+      "storyline_id": "st_49e1b2a3c874",
+      "article_ids": [
+        "rss-gnews-markets-zh_8de55dff55ae",
+        "cls-hot_4781d32133a7"
+      ],
+      "legacy_event_ids": [],
+      "title": "美股收盘：英伟达领衔芯片股反弹 道指重返5万点上方 Anthropic涨约11%",
+      "category": "finance",
+      "entities": [
+        "英伟达 (NVIDIA)",
+        "Anthropic / Claude"
+      ],
+      "entity_ids": [
+        "ent_nvidia",
+        "ent_anthropic",
+        "ent_memory_chips"
+      ],
+      "entity_confidences": {
+        "英伟达 (NVIDIA)": 0.86,
+        "Anthropic / Claude": 0.86,
+        "存储芯片 (DRAM / HBM / NAND)": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_nvidia",
+          "canonical_name": "英伟达 (NVIDIA)",
+          "entity_type": "company",
+          "sector": "半导体 / AI算力",
+          "matched_aliases": [
+            "英伟达"
+          ],
+          "tickers": [
+            {
+              "symbol": "NVDA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "NVDA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「英伟达」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_anthropic",
+          "canonical_name": "Anthropic / Claude",
+          "entity_type": "company",
+          "sector": "AI 模型与安全",
+          "matched_aliases": [
+            "anthropic"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「anthropic」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_memory_chips",
+          "canonical_name": "存储芯片 (DRAM / HBM / NAND)",
+          "entity_type": "industry",
+          "sector": "半导体",
+          "matched_aliases": [
+            "存储芯片"
+          ],
+          "tickers": [
+            {
+              "symbol": "MU",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "MU.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「存储芯片」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "high",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "ThePaper.cn",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2026-12-24T08:26:14+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T08:26:14+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T11:15:22+08:00",
+      "first_reported_at": "2026-12-24T08:26:14+08:00",
+      "latest_fact_update_at": "2026-12-24T08:26:14+08:00",
+      "latest_reported_at": "2026-12-24T08:26:14+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "美股三大指数集体走高：存储芯片股反弹，英伟达涨逾4% ThePaper.cn",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_90072837",
+          "subject": "英伟达 (NVIDIA)",
+          "metric_or_action": "美股收盘：英伟达领衔芯片股反弹 道指重返5万点上方 Anthropic涨约11%",
+          "value": "11",
+          "unit": "%",
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "ThePaper.cn",
+          "source_ref": "rss-gnews-markets-zh_8de55dff55ae",
+          "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5yYlE0Y2dudkotckdmUGgxT29RUV9pdFpnQ3dES1hTMVFaT3VXTXJQNUNrVUN2UWwtUzNtaUs1ZjhEWDViVzlfZXpKSHlhQ19GUDBQNnJkU25tY1N3bUF3SQ?oc=5",
+          "source_excerpt_or_locator": "美股三大指数集体走高：存储芯片股反弹，英伟达涨逾4% ThePaper.cn",
+          "published_at": "2026-12-24T08:26:14+08:00",
+          "discovered_at": "2026-12-24T11:15:22+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "引发英伟达 (NVIDIA) / Anthropic / Claude估值与产业链联动重定价，需紧盯主力资金流向与官方后续披露。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-gnews-markets-zh_8de55dff55ae",
+          "article_id": "rss-gnews-markets-zh_8de55dff55ae",
+          "source_id": "rss-gnews-markets-zh",
+          "source_name": "ThePaper.cn",
+          "publisher_name": "ThePaper.cn",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "thepaper",
+          "is_reprint_copy": false,
+          "title": "美股三大指数集体走高：存储芯片股反弹，英伟达涨逾4%",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5yYlE0Y2dudkotckdmUGgxT29RUV9pdFpnQ3dES1hTMVFaT3VXTXJQNUNrVUN2UWwtUzNtaUs1ZjhEWDViVzlfZXpKSHlhQ19GUDBQNnJkU25tY1N3bUF3SQ?oc=5",
+          "published_at": "2026-12-24T08:26:14+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2026-12-24T11:15:24+08:00",
+          "excerpt": "美股三大指数集体走高：存储芯片股反弹，英伟达涨逾4% ThePaper.cn",
+          "thumbnail_url": null,
+          "deep_fetch_status": "empty_or_js_rendered"
+        },
+        {
+          "item_id": "cls-hot_4781d32133a7",
+          "article_id": "cls-hot_4781d32133a7",
+          "source_id": "cls-hot",
+          "source_name": "财联社 · 热门",
+          "publisher_name": "财联社 · 热门",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "cls",
+          "is_reprint_copy": false,
+          "title": "美股收盘：英伟达领衔芯片股反弹 道指重返5万点上方 Anthropic涨约11%",
+          "url": "https://www.cls.cn/detail/2571059",
+          "published_at": null,
+          "published_at_source": null,
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 82.8,
+      "radar_score": 82,
+      "severity_tier": "A",
+      "severity_label": "A级要闻",
+      "heavy_reason_tag": "巨头重大变动",
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "美股收盘：英伟达领衔芯片股反弹 道指重返5万点上方 Anthropic涨约11%",
+      "translation_status": "native_zh",
+      "summary_zh": "美股三大指数集体走高：存储芯片股反弹，英伟达涨逾4% ThePaper.cn",
+      "title_en": "US Stocks Close: Nvidia Leads Chip Rally, Dow Reclaims 50,000, Anthropic Up ~11%",
+      "summary_en": "US Major Indices Open Higher: Memory Chip Stocks Rebound, NVIDIA Rises Over 4% - ThePaper.cn",
+      "ai_analysis_en": "This dynamic triggers the rerating of valuations and industry chain linkages for NVIDIA, Anthropic, and Claude; close monitoring of main capital flows and official disclosures is required.",
+      "deep_qa": [
+        {
+          "question": "英伟达领涨反映了美股怎样的情绪变化？",
+          "answer": "反映了市场在经历短期调整后，资金重新回流具有业绩支撑的AI核心龙头。Anthropic的暴涨则显示投资者对生成式AI初创企业的估值仍具信心。",
+          "historical_parallel": "2000年互联网泡沫时期，思科等硬件巨头在市场波动中常作为避风港率先反弹。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_52b811370e47",
+      "storyline_id": "st_1597853c12e9",
+      "article_ids": [
+        "sina-7x24_afc72b41920a",
+        "wallstreetcn-quick_f17201fd90be",
+        "cls-telegraph_9c49e16c6afa"
+      ],
+      "legacy_event_ids": [],
+      "title": "商品期货开盘，焦煤主力合约涨近3%，焦炭、沪银涨超1%。原油跌超4%，LU燃油、纯苯、燃料油、苯乙烯、液化气、沥青跌超3%。",
+      "category": "finance",
+      "entities": [
+        "地缘冲突、能源与大宗商品"
+      ],
+      "entity_ids": [
+        "ent_geopolitics_energy"
+      ],
+      "entity_confidences": {
+        "地缘冲突、能源与大宗商品": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_geopolitics_energy",
+          "canonical_name": "地缘冲突、能源与大宗商品",
+          "entity_type": "macro",
+          "sector": "能源安全与避险资产",
+          "matched_aliases": [
+            "原油"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「原油」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "high",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "新浪财经 7×24 电报",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 3 家独立媒体族提及（仅基于标题素材）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [
+        "仅含标题素材 (-8)"
+      ],
+      "quality_flags": [],
+      "material_depth": "title_only",
+      "source_count": 3,
+      "platform_count": 3,
+      "independent_publisher_count": 3,
+      "reprint_count": 0,
+      "published_at": "2026-12-24T09:00:28+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T09:00:28+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T11:15:22+08:00",
+      "first_reported_at": "2026-12-24T09:00:28+08:00",
+      "latest_fact_update_at": "2026-12-24T11:01:06+08:00",
+      "latest_reported_at": "2026-12-24T11:01:06+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "商品期货开盘，焦煤主力合约涨近3%，焦炭、沪银涨超1%。原油跌超4%，LU燃油、纯苯、燃料油、苯乙烯、液化气、沥青跌超3%。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_29000677",
+          "subject": "地缘冲突、能源与大宗商品",
+          "metric_or_action": "商品期货开盘，焦煤主力合约涨近3%，焦炭、沪银涨超1%。原油跌超4%，LU燃油、纯苯、燃料油、苯乙烯、液化气、沥青跌超3%。",
+          "value": "3",
+          "unit": "%",
+          "period": "单次披露/未注明周期",
+          "scope": "订单/合同/意向",
+          "fact_status": "multi_source_reported",
+          "attribution": "新浪财经 7×24 电报",
+          "source_ref": "sina-7x24_afc72b41920a",
+          "source_url": "https://finance.sina.cn/7x24/2026-12-24/detail-inkfezqr7637673.d.html",
+          "source_excerpt_or_locator": "燃料油连续主力合约日内跌4%，现报3606.00元。",
+          "published_at": "2026-12-24T11:00:01+08:00",
+          "discovered_at": "2026-12-24T11:15:22+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "该动态聚焦地缘冲突、能源与大宗商品核心变量变化，建议结合多方信源跟踪后续实质进展。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "sina-7x24_afc72b41920a",
+          "article_id": "sina-7x24_afc72b41920a",
+          "source_id": "sina-7x24",
+          "source_name": "新浪财经 7×24 电报",
+          "publisher_name": "新浪财经 7×24 电报",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "sina",
+          "is_reprint_copy": false,
+          "title": "燃料油连续主力合约日内跌4%，现报3606.00元。",
+          "url": "https://finance.sina.cn/7x24/2026-12-24/detail-inkfezqr7637673.d.html",
+          "published_at": "2026-12-24T11:00:01+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-24T11:15:23+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "wallstreetcn-quick_f17201fd90be",
+          "article_id": "wallstreetcn-quick_f17201fd90be",
+          "source_id": "wallstreetcn-quick",
+          "source_name": "华尔街见闻 · 快讯",
+          "publisher_name": "华尔街见闻 · 快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "商品期货开盘，焦煤主力合约涨近3%，焦炭、沪银涨超1%。原油跌超4%，LU燃油、纯苯、燃料油、苯乙烯、液化气、沥青跌超3%。",
+          "url": "https://wallstreetcn.com/livenews/3220070",
+          "published_at": "2026-12-24T09:00:28+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "cls-telegraph_9c49e16c6afa",
+          "article_id": "cls-telegraph_9c49e16c6afa",
+          "source_id": "cls-telegraph",
+          "source_name": "财联社 · 电报",
+          "publisher_name": "财联社 · 电报",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "cls",
+          "is_reprint_copy": false,
+          "title": "燃油期货主力合约日内跌超4%",
+          "url": "https://www.cls.cn/detail/2571300",
+          "published_at": "2026-12-24T11:01:06+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 78.2,
+      "radar_score": 65,
+      "severity_tier": "A",
+      "severity_label": "A级要闻",
+      "heavy_reason_tag": "大宗与市场剧震",
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "商品期货开盘，焦煤主力合约涨近3%，焦炭、沪银涨超1%。原油跌超4%，LU燃油、纯苯、燃料油、苯乙烯、液化气、沥青跌超3%。",
+      "translation_status": "native_zh",
+      "summary_zh": "商品期货开盘，焦煤主力合约涨近3%，焦炭、沪银涨超1%。原油跌超4%，LU燃油、纯苯、燃料油、苯乙烯、液化气、沥青跌超3%。",
+      "title_en": "Commodity Futures Open: Coking Coal Up Near 3%, Coke, Shanghai Silver Up Over 1%. Crude Oil Down Over 4%, LU Fuel Oil, Pure Benzene, Fuel Oil, Styrene, LPG, Asphalt Down Over 3%.",
+      "summary_en": "Commodity Futures Open: Main Coking Coal Contract Up Nearly 3%, Coke and Shanghai Silver Up Over 1%. Crude Oil Down Over 4%; LU Fuel Oil, Pure Benzene, Fuel Oil, Styrene, LPG, and Asphalt Down Over 3%.",
+      "ai_analysis_en": "This dynamic focuses on core variable changes in geopolitical conflicts, energy, and bulk commodities; it is recommended to track subsequent substantive progress using multiple sources.",
+      "deep_qa": [
+        {
+          "question": "为何原油大跌而焦煤逆势上涨？",
+          "answer": "原油受全球经济放缓及供应增加预期压制；焦煤则受国内煤矿安检加强及冬储补库需求支撑，呈现出内需品种强于全球定价品种的特征。",
+          "historical_parallel": "2021年下半年曾出现国际油价震荡而国内动力煤因供应偏紧单边暴涨的背离行情。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_e8c889677c0d",
+      "storyline_id": "st_e9fe77fe82f1",
+      "article_ids": [
+        "wallstreetcn-hot_719993a1785c",
+        "cls-hot_68f9023213c4",
+        "cls-depth_ead7fc52967a"
+      ],
+      "legacy_event_ids": [],
+      "title": "明年拟狂买2500亿美元芯片！SpaceX成英伟达最大客户，撑起后者三分之一预期营收",
+      "category": "finance",
+      "entities": [
+        "SpaceX / 特斯拉 / 马斯克生态",
+        "英伟达 (NVIDIA)"
+      ],
+      "entity_ids": [
+        "ent_spacex_tesla",
+        "ent_nvidia"
+      ],
+      "entity_confidences": {
+        "SpaceX / 特斯拉 / 马斯克生态": 0.96,
+        "英伟达 (NVIDIA)": 0.96
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_spacex_tesla",
+          "canonical_name": "SpaceX / 特斯拉 / 马斯克生态",
+          "entity_type": "company",
+          "sector": "商业航天、自动驾驶与 AI",
+          "matched_aliases": [
+            "spacex",
+            "马斯克"
+          ],
+          "tickers": [
+            {
+              "symbol": "TSLA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "TSLA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「spacex / 马斯克」",
+          "confidence": 0.96
+        },
+        {
+          "entity_id": "ent_nvidia",
+          "canonical_name": "英伟达 (NVIDIA)",
+          "entity_type": "company",
+          "sector": "半导体 / AI算力",
+          "matched_aliases": [
+            "英伟达",
+            "黄仁勋"
+          ],
+          "tickers": [
+            {
+              "symbol": "NVDA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "NVDA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「英伟达 / 黄仁勋」",
+          "confidence": 0.96
+        }
+      ],
+      "importance": "high",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": "https://wpimg-wscn.awtmt.com/e2903350-0c3a-4e11-9c3d-65b2c88cd5f9.png",
+      "publisher_name": "华尔街见闻 · 最热",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "body_lead_extracted",
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2026-12-24T08:11:38+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T08:11:38+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T01:16:57+08:00",
+      "first_reported_at": "2026-12-24T08:11:38+08:00",
+      "latest_fact_update_at": "2026-12-24T08:11:38+08:00",
+      "latest_reported_at": "2026-12-24T08:11:38+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "据《纽约时报》12月23日报道，SpaceX预计明年将采购约2500亿美元英伟达芯片，占英伟达预计7000亿美元销售额的约36%，英伟达将为其提供产品折扣及优先采购待遇。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_3538015",
+          "subject": "SpaceX / 特斯拉 / 马斯克生态",
+          "metric_or_action": "明年拟狂买2500亿美元芯片！SpaceX成英伟达最大客户，撑起后者三分之一预期营收",
+          "value": "2500",
+          "unit": "亿美元",
+          "period": "单次披露/未注明周期",
+          "scope": "订单/合同/意向",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "华尔街见闻 · 最热",
+          "source_ref": "wallstreetcn-hot_719993a1785c",
+          "source_url": "https://wallstreetcn.com/articles/3788762",
+          "source_excerpt_or_locator": "AI算力需求持续增长，马斯克与黄仁勋之间的商业联系也进一步加深。 据《纽约时报》12月23日报道，SpaceX预计明年将采购约2500亿美元英伟达芯片，相当于英伟达预计7000亿美元销售额的约36%。据报道援引知情人士透露，英伟达向SpaceX提供芯片及其他产品折扣，并在部分情况下给予优先采购待遇。消息后，英伟达美股盘前短线拉升，现涨超1%。 两家公司的合作",
+          "published_at": null,
+          "discovered_at": "2026-12-24T01:16:57+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "单一客户贡献超三分之一预期营收，标志着AI基础设施资本开支高度集中于巨头跨界生态；英伟达以折扣及优先供货绑定SpaceX，旨在锁定商业航天与太空算力的算力标准垄断地位。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "wallstreetcn-hot_719993a1785c",
+          "article_id": "wallstreetcn-hot_719993a1785c",
+          "source_id": "wallstreetcn-hot",
+          "source_name": "华尔街见闻 · 最热",
+          "publisher_name": "华尔街见闻 · 最热",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "明年拟狂买2500亿美元芯片！SpaceX成英伟达最大客户，撑起后者三分之一预期营收",
+          "url": "https://wallstreetcn.com/articles/3788762",
+          "published_at": null,
+          "published_at_source": null,
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": "AI算力需求持续增长，马斯克与黄仁勋之间的商业联系也进一步加深。 据《纽约时报》12月23日报道，SpaceX预计明年将采购约2500亿美元英伟达芯片，相当于英伟达预计7000亿美元销售额的约36%。据报道援引知情人士透露，英伟达向SpaceX提供芯片及其他产品折扣，并在部分情况下给予优先采购待遇。消息后，英伟达美股盘前短线拉升，现涨超1%。 两家公司的合作与马斯克和黄仁勋的私人关系密切相关。近期黄仁勋面临离职风波时，马斯克多次公开表达支持，甚至表示愿意聘请他。黄仁勋复职后，马斯克也第一时间公开表示欢迎。",
+          "thumbnail_url": "https://wpimg-wscn.awtmt.com/e2903350-0c3a-4e11-9c3d-65b2c88cd5f9.png",
+          "deep_fetch_status": "extracted_body_lead"
+        },
+        {
+          "item_id": "cls-hot_68f9023213c4",
+          "article_id": "cls-hot_68f9023213c4",
+          "source_id": "cls-hot",
+          "source_name": "财联社 · 热门",
+          "publisher_name": "财联社 · 热门",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "cls",
+          "is_reprint_copy": false,
+          "title": "SpaceX据悉已成英伟达最大客户，明年料采购2500亿美元芯片",
+          "url": "https://www.cls.cn/detail/2570654",
+          "published_at": null,
+          "published_at_source": null,
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": {
+        "is_continuing": true,
+        "prev_batch_id": "smart-20261224-065620",
+        "prev_event_id": "evt_e8c889677c0d",
+        "prev_title": "明年拟狂买2500亿美元芯片！SpaceX成英伟达最大客户，撑起后者三分之一预期营收",
+        "delta_note": "同一事件在最新批次出现表述修订或信息补充"
+      },
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 85.1,
+      "radar_score": 82,
+      "severity_tier": "A",
+      "severity_label": "A级要闻",
+      "heavy_reason_tag": "巨头重大变动",
+      "summary": "据《纽约时报》12月23日报道，SpaceX预计明年将采购约2500亿美元英伟达芯片，占英伟达预计7000亿美元销售额的约36%，英伟达将为其提供产品折扣及优先采购待遇。",
+      "summary_zh": "据《纽约时报》12月23日报道，SpaceX预计明年将采购约2500亿美元英伟达芯片，占英伟达预计7000亿美元销售额的约36%，英伟达将为其提供产品折扣及优先采购待遇。",
+      "deep_qa": [
+        {
+          "question": "SpaceX超大规模采购英伟达芯片的核心战略意图是什么？",
+          "answer": "SpaceX拟构建星链与地面结合的大型分布式算力网络及太空数据中心，巨额芯片采购将为其自主AI研发与高密度轨道数据处理提供底层算力支撑。",
+          "historical_parallel": "2010年代初期云计算爆发期，亚马逊AWS通过独家大批量采购定制化服务器芯片，一举确立了全球云基础设施的成本与规模优势。",
+          "question_en": "What is the core strategic intent behind SpaceX's massive Nvidia chip procurement?",
+          "answer_en": "SpaceX aims to build a distributed compute network and space-based data centers, with these chips providing the underlying power for proprietary AI R&D and high-density orbital data processing.",
+          "historical_parallel_en": "In the early 2010s cloud boom, Amazon AWS established global cost and scale advantages through exclusive, bulk procurement of customized server chips."
+        },
+        {
+          "question": "英伟达向单一客户给予深度折扣和优先供应是否存在商业集中度风险？",
+          "answer": "虽然此举能一次性锁定近三成的远期销售承诺，但也导致英伟达的业绩弹性与SpaceX自身资本开支节奏产生强耦合，削弱了对其他云计算厂商的定价议价权。",
+          "historical_parallel": "苹果公司在智能手机爆发期占据博通与高通绝大部分产能及议价折扣，导致供应链企业利润率受制于单一客户的代工与采购策略。",
+          "question_en": "Does Nvidia granting deep discounts and priority supply to a single client pose commercial concentration risks?",
+          "answer_en": "While this locks in nearly 30% of long-term sales, it creates a tight coupling between Nvidia's performance and SpaceX's capex, potentially weakening Nvidia's pricing power over other cloud providers.",
+          "historical_parallel_en": "During the smartphone boom, Apple captured the majority of Broadcom and Qualcomm's capacity and pricing discounts, leaving supply chain firms dependent on a single client's procurement strategy."
+        }
+      ],
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "明年拟狂买2500亿美元芯片！SpaceX成英伟达最大客户，撑起后者三分之一预期营收",
+      "translation_status": "native_zh",
+      "title_en": "SpaceX to purchase $250 billion in chips next year, becoming Nvidia's largest customer and accounting for one-third of projected revenue.",
+      "summary_en": "The New York Times reports SpaceX expects to purchase $250 billion in Nvidia chips next year, accounting for 36% of Nvidia's projected $700 billion sales, with Nvidia offering discounts and priority access.",
+      "ai_analysis_en": "A single client contributing over one-third of projected revenue highlights the concentration of AI capex; Nvidia's use of discounts and priority supply to secure SpaceX aims to lock in a monopoly on space computing standards."
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_117450b4700c",
+      "storyline_id": "st_f546d779beda",
+      "article_ids": [
+        "wscn-us-stock-channel_50c3200cdf52",
+        "wallstreetcn-news_9024884e88bd",
+        "cls-depth_96d603f880eb"
+      ],
+      "legacy_event_ids": [],
+      "title": "SK海力士将投资100亿美元，用于AI和半导体",
+      "category": "finance",
+      "entities": [],
+      "entity_ids": [
+        "ent_memory_chips"
+      ],
+      "entity_confidences": {
+        "存储芯片 (DRAM / HBM / NAND)": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_memory_chips",
+          "canonical_name": "存储芯片 (DRAM / HBM / NAND)",
+          "entity_type": "industry",
+          "sector": "半导体",
+          "matched_aliases": [
+            "sk海力士"
+          ],
+          "tickers": [
+            {
+              "symbol": "MU",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "MU.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「sk海力士」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "high",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "华尔街见闻 美股快讯",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 3,
+      "platform_count": 3,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2026-12-24T06:39:42+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T06:39:42+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T06:55:59+08:00",
+      "first_reported_at": "2026-12-24T06:39:42+08:00",
+      "latest_fact_update_at": "2026-12-24T10:52:25+08:00",
+      "latest_reported_at": "2026-12-24T10:52:25+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "SK海力士发布公告称，将向一只AI及半导体投资基金投入13.4万亿韩元（100亿美元），以分享AI行业的长期增长红利并提高投资回报。这项投资将通过设立外部基金的方式间接进行。基金成立后，SK海力士计划于2027年1-12月期间按季度以现金缴付出资款。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_16682302",
+          "subject": "存储芯片 (DRAM / HBM / NAND)",
+          "metric_or_action": "SK海力士将投资100亿美元，用于AI和半导体",
+          "value": "100",
+          "unit": "亿美元",
+          "period": "季度口径",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "华尔街见闻 美股快讯",
+          "source_ref": "wscn-us-stock-channel_50c3200cdf52",
+          "source_url": "https://wallstreetcn.com/livenews/3220038",
+          "source_excerpt_or_locator": "SK海力士发布公告称，将向一只AI及半导体投资基金投入13.4万亿韩元（100亿美元），以分享AI行业的长期增长红利并提高投资回报。这项投资将通过设立外部基金的方式间接进行。基金成立后，SK海力士计划于2027年1-12月期间按季度以现金缴付出资款。",
+          "published_at": "2026-12-24T06:39:42+08:00",
+          "discovered_at": "2026-12-24T06:55:59+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "该动态聚焦存储芯片 (DRAM / HBM / NAND)核心变量变化，建议结合多方信源跟踪后续实质进展。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "wscn-us-stock-channel_50c3200cdf52",
+          "article_id": "wscn-us-stock-channel_50c3200cdf52",
+          "source_id": "wscn-us-stock-channel",
+          "source_name": "华尔街见闻 美股快讯",
+          "publisher_name": "华尔街见闻 美股快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "SK海力士将向新成立的AI及半导体投资基金出资100亿美元",
+          "url": "https://wallstreetcn.com/livenews/3220038",
+          "published_at": "2026-12-24T06:39:42+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-24T11:15:23+08:00",
+          "excerpt": "SK海力士发布公告称，将向一只AI及半导体投资基金投入13.4万亿韩元（100亿美元），以分享AI行业的长期增长红利并提高投资回报。这项投资将通过设立外部基金的方式间接进行。基金成立后，SK海力士计划于2027年1-12月期间按季度以现金缴付出资款。",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "wallstreetcn-news_9024884e88bd",
+          "article_id": "wallstreetcn-news_9024884e88bd",
+          "source_id": "wallstreetcn-news",
+          "source_name": "华尔街见闻 · 资讯",
+          "publisher_name": "华尔街见闻 · 资讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "SK海力士将投资100亿美元，用于AI和半导体",
+          "url": "https://wallstreetcn.com/articles/3788793",
+          "published_at": "2026-12-24T07:59:42+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "cls-depth_96d603f880eb",
+          "article_id": "cls-depth_96d603f880eb",
+          "source_id": "cls-depth",
+          "source_name": "财联社 · 深度",
+          "publisher_name": "财联社 · 深度",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "cls",
+          "is_reprint_copy": false,
+          "title": "SK海力士拟2027年投百亿美元设立基金 布局AI及半导体机会",
+          "url": "https://www.cls.cn/detail/2571270",
+          "published_at": "2026-12-24T10:52:25+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": {
+        "is_continuing": true,
+        "prev_batch_id": "smart-20261224-065620",
+        "prev_event_id": "evt_4f14287ca090",
+        "prev_title": "SK海力士将于2027年向人工智能及芯片基金投资100亿美元。 投资将以现金方式进行。",
+        "delta_note": "同一事件在最新批次出现表述修订或信息补充"
+      },
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 69.0,
+      "radar_score": 82,
+      "severity_tier": "A",
+      "severity_label": "A级要闻",
+      "heavy_reason_tag": "要闻聚焦",
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "SK海力士将投资100亿美元，用于AI和半导体",
+      "translation_status": "native_zh",
+      "summary_zh": "SK海力士发布公告称，将向一只AI及半导体投资基金投入13.4万亿韩元（100亿美元），以分享AI行业的长期增长红利并提高投资回报。这项投资将通过设立外部基金的方式间接进行。基金成立后，SK海力士计划于2027年1-12月期间按季度以现金缴付出资款。",
+      "title_en": "SK Hynix to Invest $10B in AI and Semiconductors",
+      "summary_en": "SK Hynix Announces KRW 13.4 Trillion ($10 Billion) Investment in AI and Semiconductor Investment Fund to Capture Long-Term Growth Dividends and Boost Returns, Via External Fund Structure with Quarterly Cash Contributions in 2027",
+      "ai_analysis_en": "This dynamic focuses on core variable changes in memory chips (DRAM/HBM/NAND); it is recommended to track subsequent substantive progress using multiple sources.",
+      "deep_qa": [
+        {
+          "question": "SK海力士为何选择通过外部基金间接投资？",
+          "answer": "通过设立外部基金可以分散直接投资的财务风险，同时利用专业投资机构的筛选能力，更灵活地布局AI产业链上下游，提高资本回报率。",
+          "historical_parallel": "英特尔曾通过Intel Capital在全球范围内进行大量间接投资，成功构建了PC时代的生态护城河。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_a7e8bedbc01b",
+      "storyline_id": "st_10241f74c8c3",
+      "article_ids": [
+        "rss-gnews-markets-zh_ee646e800e39",
+        "wallstreetcn-quick_797c5b27e886"
+      ],
+      "legacy_event_ids": [],
+      "title": "中信证券：金价底部渐明，重视黄金板块配置",
+      "category": "finance",
+      "entities": [
+        "中信证券 / A股券商与资本市场",
+        "地缘冲突、能源与大宗商品",
+        "黄金 / 贵金属与避险资产"
+      ],
+      "entity_ids": [
+        "ent_cn_brokers",
+        "ent_geopolitics_energy",
+        "ent_gold_metals"
+      ],
+      "entity_confidences": {
+        "中信证券 / A股券商与资本市场": 0.86,
+        "地缘冲突、能源与大宗商品": 0.86,
+        "黄金 / 贵金属与避险资产": 0.96
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_cn_brokers",
+          "canonical_name": "中信证券 / A股券商与资本市场",
+          "entity_type": "company",
+          "sector": "金融基础设施 / 券商",
+          "matched_aliases": [
+            "中信证券"
+          ],
+          "tickers": [
+            {
+              "symbol": "600030",
+              "market": "SH",
+              "exchange": "SSE",
+              "currency": "CNY",
+              "label": "600030.SH (SSE)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「中信证券」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_geopolitics_energy",
+          "canonical_name": "地缘冲突、能源与大宗商品",
+          "entity_type": "macro",
+          "sector": "能源安全与避险资产",
+          "matched_aliases": [
+            "金价"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「金价」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_gold_metals",
+          "canonical_name": "黄金 / 贵金属与避险资产",
+          "entity_type": "industry",
+          "sector": "贵金属 / 大宗商品",
+          "matched_aliases": [
+            "金价",
+            "黄金"
+          ],
+          "tickers": [
+            {
+              "symbol": "518880",
+              "market": "SH",
+              "exchange": "SSE",
+              "currency": "CNY",
+              "label": "518880.SH (SSE)"
+            },
+            {
+              "symbol": "GLD",
+              "market": "US",
+              "exchange": "NYSE",
+              "currency": "USD",
+              "label": "GLD.US (NYSE)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「金价 / 黄金」",
+          "confidence": 0.96
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "大河财立方",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2026-12-24T08:18:33+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T08:18:33+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T11:15:22+08:00",
+      "first_reported_at": "2026-12-24T08:18:33+08:00",
+      "latest_fact_update_at": "2026-12-24T08:22:07+08:00",
+      "latest_reported_at": "2026-12-24T08:22:07+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "中信证券：金价底部渐明，建议重视黄金板块全面配置机遇 大河财立方",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_28273882",
+          "subject": "中信证券 / A股券商与资本市场",
+          "metric_or_action": "中信证券：金价底部渐明，重视黄金板块配置",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "大河财立方",
+          "source_ref": "rss-gnews-markets-zh_ee646e800e39",
+          "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5sRUpicVFLNHVjeThndHZFbnV4YjNwY3lIejhUOGZQcHpGOW9HVWpaM3EtSTNQY1pCN1hhMVNCZDhjbWJVUGJra0FmbE9PSVdHS3c?oc=5",
+          "source_excerpt_or_locator": "中信证券：金价底部渐明，建议重视黄金板块全面配置机遇 大河财立方",
+          "published_at": "2026-12-24T08:22:07+08:00",
+          "discovered_at": "2026-12-24T11:15:22+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "该动态聚焦中信证券 / A股券商与资本市场 / 地缘冲突、能源与大宗商品核心变量变化，建议结合多方信源跟踪后续实质进展。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-gnews-markets-zh_ee646e800e39",
+          "article_id": "rss-gnews-markets-zh_ee646e800e39",
+          "source_id": "rss-gnews-markets-zh",
+          "source_name": "大河财立方",
+          "publisher_name": "大河财立方",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "dahecube",
+          "is_reprint_copy": false,
+          "title": "中信证券：金价底部渐明，建议重视黄金板块全面配置机遇",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5sRUpicVFLNHVjeThndHZFbnV4YjNwY3lIejhUOGZQcHpGOW9HVWpaM3EtSTNQY1pCN1hhMVNCZDhjbWJVUGJra0FmbE9PSVdHS3c?oc=5",
+          "published_at": "2026-12-24T08:22:07+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2026-12-24T11:15:24+08:00",
+          "excerpt": "中信证券：金价底部渐明，建议重视黄金板块全面配置机遇 大河财立方",
+          "thumbnail_url": null,
+          "deep_fetch_status": "empty_or_js_rendered"
+        },
+        {
+          "item_id": "wallstreetcn-quick_797c5b27e886",
+          "article_id": "wallstreetcn-quick_797c5b27e886",
+          "source_id": "wallstreetcn-quick",
+          "source_name": "华尔街见闻 · 快讯",
+          "publisher_name": "华尔街见闻 · 快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "中信证券：金价底部渐明，重视黄金板块配置",
+          "url": "https://wallstreetcn.com/livenews/3220063",
+          "published_at": "2026-12-24T08:18:33+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 57.5,
+      "radar_score": 82,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "中信证券：金价底部渐明，重视黄金板块配置",
+      "translation_status": "native_zh",
+      "summary_zh": "中信证券：金价底部渐明，建议重视黄金板块全面配置机遇 大河财立方",
+      "title_en": "CITIC Securities: Gold Price Bottom Becoming Clear, Emphasize Gold Sector Allocation",
+      "summary_en": "CITIC Securities: Gold Price Bottom Becoming Clear; Recommends Comprehensive Allocation in Gold Sector - Dahe Financial Daily",
+      "ai_analysis_en": "Focusing on CITIC Securities, A-share brokers, capital markets, geopolitical conflicts, energy, and commodities. Cross-verify with multiple sources for substantive progress.",
+      "deep_qa": [
+        {
+          "question": "这件事对普通投资者与全球市场有何影响？",
+          "answer": "聚焦中信证券 / A股券商与资本市场 / 地缘冲突、能源与大宗商品避险溢价与美元实际利率再定价：中信证券：金价底部渐明，建议重视黄金板块全面配置机遇 大河财立方。",
+          "historical_parallel": "参考历次 COMEX 金价高位急跌去杠杆窗口，通常需重点观察 10 年期美债实际利率 (TIPS) 企稳、商业银行风控提示与亚盘实物金买盘承接力度。"
+        },
+        {
+          "question": "后续判断企稳与趋势的核心观测指标是什么？",
+          "answer": "重点关注 COMEX 现货/期货仓位变化、10 年期美债实际利率 (TIPS) 走势、银行积存金风控节奏以及全球央行季度购金动向。",
+          "historical_parallel": "历史商品急跌后的首周反弹往往伴随多空筹码换手，需观察央行购金节奏与美元指数是否同步配合。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_7a0783008f95",
+      "storyline_id": "st_9f3d1eb8df7b",
+      "article_ids": [
+        "cls-depth_24f2f032ec18",
+        "fastbull-express_76bec1cf423d"
+      ],
+      "legacy_event_ids": [],
+      "title": "大胆押注降息！三菱日联：2年期美债收益率明年底前将降至3.75%",
+      "category": "finance",
+      "entities": [
+        "美联储 FOMC 与全球流动性"
+      ],
+      "entity_ids": [
+        "ent_macro_fomc"
+      ],
+      "entity_confidences": {
+        "美联储 FOMC 与全球流动性": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_macro_fomc",
+          "canonical_name": "美联储 FOMC 与全球流动性",
+          "entity_type": "macro",
+          "sector": "宏观利率与汇率",
+          "matched_aliases": [
+            "降息"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「降息」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "high",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "财联社 · 深度",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（仅基于标题素材）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [
+        "仅含标题素材 (-8)"
+      ],
+      "quality_flags": [],
+      "material_depth": "title_only",
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2026-12-24T08:42:31+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T08:42:31+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T11:15:22+08:00",
+      "first_reported_at": "2026-12-24T08:42:31+08:00",
+      "latest_fact_update_at": "2026-12-24T08:52:26+08:00",
+      "latest_reported_at": "2026-12-24T08:52:26+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "大胆押注降息！三菱日联：2年期美债收益率明年底前将降至3.75%",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_86875346",
+          "subject": "美联储 FOMC 与全球流动性",
+          "metric_or_action": "大胆押注降息！三菱日联：2年期美债收益率明年底前将降至3.75%",
+          "value": "3.75",
+          "unit": "%",
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "财联社 · 深度",
+          "source_ref": "cls-depth_24f2f032ec18",
+          "source_url": "https://www.cls.cn/detail/2571135",
+          "source_excerpt_or_locator": "大胆押注降息！三菱日联：2年期美债收益率明年底前将降至3.75%",
+          "published_at": "2026-12-24T08:52:26+08:00",
+          "discovered_at": "2026-12-24T11:15:22+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "政策作用于美联储 FOMC 与全球流动性流动性与风险偏好，后续关注落地生效节点及成交量承接表现。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "cls-depth_24f2f032ec18",
+          "article_id": "cls-depth_24f2f032ec18",
+          "source_id": "cls-depth",
+          "source_name": "财联社 · 深度",
+          "publisher_name": "财联社 · 深度",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "cls",
+          "is_reprint_copy": false,
+          "title": "大胆押注降息！三菱日联：2年期美债收益率明年底前将降至3.75%",
+          "url": "https://www.cls.cn/detail/2571135",
+          "published_at": "2026-12-24T08:52:26+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "fastbull-express_76bec1cf423d",
+          "article_id": "fastbull-express_76bec1cf423d",
+          "source_id": "fastbull-express",
+          "source_name": "法布财经 · 快讯",
+          "publisher_name": "法布财经 · 快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "fastbull",
+          "is_reprint_copy": false,
+          "title": "日本2年期国债收益率上升0.5个基点，至1.885%。",
+          "url": "https://www.fastbull.com/cn/fastshort/4386629_212_1",
+          "published_at": "2026-12-24T08:42:31+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 57.5,
+      "radar_score": 59,
+      "severity_tier": "S",
+      "severity_label": "S级重磅",
+      "heavy_reason_tag": "要闻聚焦",
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "大胆押注降息！三菱日联：2年期美债收益率明年底前将降至3.75%",
+      "translation_status": "native_zh",
+      "summary_zh": "大胆押注降息！三菱日联：2年期美债收益率明年底前将降至3.75%",
+      "title_en": "Boldly Bet on Rate Cuts: MUFG: 2-Year US Treasury Yield to Fall to 3.75% by End of Next Year",
+      "summary_en": "Bold Bet on Rate Cuts: MUFG Expects 2-Year US Treasury Yield to Fall to 3.75% by End of Next Year",
+      "ai_analysis_en": "Policies impact the Federal Reserve FOMC, global liquidity, and risk appetite. Monitor implementation milestones and trading volume absorption.",
+      "deep_qa": [
+        {
+          "question": "这项宏观与利率信号对全球资产定价有何实质影响？",
+          "answer": "直接作用于美元流动性预期与跨市场估值折现率：大胆押注降息！三菱日联：2年期美债收益率明年底前将降至3.75%。",
+          "historical_parallel": "参考 2022~2024 年多轮美联储利率预期重定价周期，美债长端收益率与科技股估值在议息窗口前通常先行波动。"
+        },
+        {
+          "question": "市场正反分歧核心在哪里？",
+          "answer": "宽松派期待政策提前纠偏以缓释金融脆弱性；谨慎派关注通胀黏性与长期国债供给压力，等待核心 PCE 与非农确认。",
+          "historical_parallel": "历史紧缩与降息预期博弈期显示，核心 PCE 与非农数据落地后市场分歧才会逐步收敛。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_3b4622ef4c79",
+      "storyline_id": "st_dcb5ec0ce949",
+      "article_ids": [
+        "wscn-a-stock-channel_c2f2b6dbd88d",
+        "wscn-a-stock-channel_f66db9bbe6a5",
+        "wscn-global-channel_59fae5cc4f2e",
+        "wscn-a-stock-channel_4de47d0f1baf"
+      ],
+      "legacy_event_ids": [],
+      "title": "创业板指、科创50均涨超1%，沪指涨0.03%，深成指涨0.89%，机器人、消费电子、软件开发、影视等方向领涨，沪深京三市上涨个股近3300只。",
+      "category": "finance",
+      "entities": [],
+      "entity_ids": [],
+      "entity_confidences": {},
+      "matched_entities": [],
+      "importance": "normal",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "华尔街见闻 A股快讯",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 4 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 4,
+      "platform_count": 2,
+      "independent_publisher_count": 1,
+      "reprint_count": 1,
+      "published_at": "2026-12-24T10:01:24+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T10:01:24+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T11:15:22+08:00",
+      "first_reported_at": "2026-12-24T10:01:24+08:00",
+      "latest_fact_update_at": "2026-12-24T11:02:16+08:00",
+      "latest_reported_at": "2026-12-24T11:02:16+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "整点回顾：市场早间震荡拉升，深成指、创业板指、科创50盘中均涨超1%，北证50指数涨超2%，机器人、消费电子、软件开发、影视等方向领涨，个股涨多跌少，沪深京三市超3700股飘红，开盘一个半小时成交6953亿，较上日此时放量超300亿。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_78560563",
+          "subject": "相关主体",
+          "metric_or_action": "创业板指、科创50均涨超1%，沪指涨0.03%，深成指涨0.89%，机器人、消费电子、软件开发、影视等方向领涨，沪深京三市上涨个股近3300只。",
+          "value": "1",
+          "unit": "%",
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "华尔街见闻 A股快讯",
+          "source_ref": "wscn-a-stock-channel_c2f2b6dbd88d",
+          "source_url": "https://wallstreetcn.com/livenews/3220107",
+          "source_excerpt_or_locator": "整点回顾：市场早间震荡拉升，深成指、创业板指、科创50盘中均涨超1%，北证50指数涨超2%，机器人、消费电子、软件开发、影视等方向领涨，个股涨多跌少，沪深京三市超3700股飘红，开盘一个半小时成交6953亿，较上日此时放量超300亿。",
+          "published_at": "2026-12-24T11:02:16+08:00",
+          "discovered_at": "2026-12-24T11:15:22+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "该动态聚焦财经/市场核心变量变化，建议结合多方信源跟踪后续实质进展。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "wscn-a-stock-channel_c2f2b6dbd88d",
+          "article_id": "wscn-a-stock-channel_c2f2b6dbd88d",
+          "source_id": "wscn-a-stock-channel",
+          "source_name": "华尔街见闻 A股快讯",
+          "publisher_name": "华尔街见闻 A股快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "整点回顾：市场早间震荡拉升，深成指、创业板指、科创50盘中均涨超1%，北证50指数涨超2%，机器人、消费电子、软件开发、影视等方向领涨，个股涨多跌少…",
+          "url": "https://wallstreetcn.com/livenews/3220107",
+          "published_at": "2026-12-24T11:02:16+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-24T11:15:23+08:00",
+          "excerpt": "整点回顾：市场早间震荡拉升，深成指、创业板指、科创50盘中均涨超1%，北证50指数涨超2%，机器人、消费电子、软件开发、影视等方向领涨，个股涨多跌少，沪深京三市超3700股飘红，开盘一个半小时成交6953亿，较上日此时放量超300亿。",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "wscn-a-stock-channel_f66db9bbe6a5",
+          "article_id": "wscn-a-stock-channel_f66db9bbe6a5",
+          "source_id": "wscn-a-stock-channel",
+          "source_name": "华尔街见闻 A股快讯",
+          "publisher_name": "华尔街见闻 A股快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "整点回顾：沪指早间小幅调整，创业板指冲高回落，机器人、量子科技、消费电子、工程机械等方向领涨，油气、煤炭、钢铁、旅游等板块下挫，个股涨跌互现，开盘半小时成交3705亿…",
+          "url": "https://wallstreetcn.com/livenews/3220089",
+          "published_at": "2026-12-24T10:01:24+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-24T11:15:23+08:00",
+          "excerpt": "整点回顾：沪指早间小幅调整，创业板指冲高回落，机器人、量子科技、消费电子、工程机械等方向领涨，油气、煤炭、钢铁、旅游等板块下挫，个股涨跌互现，开盘半小时成交3705亿，较上日此时缩量超100亿。",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "wscn-global-channel_59fae5cc4f2e",
+          "article_id": "wscn-global-channel_59fae5cc4f2e",
+          "source_id": "wscn-global-channel",
+          "source_name": "华尔街见闻 7×24 全球",
+          "publisher_name": "华尔街见闻 7×24 全球",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "创业板指、科创50均涨超1%，沪指涨0.03%，深成指涨0.89%，机器人、消费电子、软件开发、影视等方向领涨，沪深京三市上涨个股近3300只。",
+          "url": "https://wallstreetcn.com/livenews/3220101",
+          "published_at": "2026-12-24T10:47:27+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-24T11:15:23+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "wscn-a-stock-channel_4de47d0f1baf",
+          "article_id": "wscn-a-stock-channel_4de47d0f1baf",
+          "source_id": "wscn-a-stock-channel",
+          "source_name": "华尔街见闻 A股快讯",
+          "publisher_name": "华尔街见闻 A股快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": true,
+          "title": "创业板指、科创50均涨超1%，沪指涨0.03%，深成指涨0.89%，机器人、消费电子、软件开发、影视等方向领涨，沪深京三市上涨个股近3300只。",
+          "url": "https://wallstreetcn.com/livenews/3220100",
+          "published_at": "2026-12-24T10:47:27+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-24T11:15:23+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 20.7,
+      "radar_score": 46,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "创业板指、科创50均涨超1%，沪指涨0.03%，深成指涨0.89%，机器人、消费电子、软件开发、影视等方向领涨，沪深京三市上涨个股近3300只。",
+      "translation_status": "native_zh",
+      "summary_zh": "整点回顾：市场早间震荡拉升，深成指、创业板指、科创50盘中均涨超1%，北证50指数涨超2%，机器人、消费电子、软件开发、影视等方向领涨，个股涨多跌少，沪深京三市超3700股飘红，开盘一个半小时成交6953亿，较上日此时放量超300亿。",
+      "title_en": "ChiNext and STAR 50 Both Rise Over 1%, Shanghai Composite Up 0.03%, Shenzhen Component Up 0.89%. Robotics, Consumer Electronics, Software Development, Film & TV Lead Gains; Nearly 3,300 Stocks Up Across Shanghai, Shenzhen and Beijing.",
+      "summary_en": "Hourly Recap: Market Volatile and Higher in Morning Session; Shenzhen Component, ChiNext, and STAR 50 All Up Over 1% Intraday, BSE 50 Up Over 2%. Robotics, Consumer Electronics, Software Development, and Film Lead Gains. Advancers Outnumber Decliners, Over 3,700 Stocks Green Across Shanghai, Shenzhen, and Beijing. Turnover Reaches RMB 695.3 Billion in First 1.5 Hours, Up Over RMB 30 Billion from Previous Day",
+      "ai_analysis_en": "Focusing on core macroeconomic and market variables. Cross-verify with multiple sources for substantive progress.",
+      "deep_qa": [
+        {
+          "question": "事件对大宗物价、出行或外贸订单有何影响？",
+          "answer": "重点关注相关产业链引发的跨区域供应链、汇率与大宗品风险溢价变动：整点回顾：市场早间震荡拉升，深成指、创业板指、科创50盘中均涨超1%，北证50指数涨超2%，机器人、消费电子、软件开发、影视等方向领涨，个股涨多跌少，沪深京三市超3700股飘红，开盘一个半小时成交6953亿，较上日此时放量超300亿。",
+          "historical_parallel": "历次跨区域地缘与贸易规则博弈多呈“首轮情绪脉冲，随后看实际封锁或关税文本落地决定持续性”轨迹。"
+        },
+        {
+          "question": "下一步决定走向的关键观测点是什么？",
+          "answer": "盯紧涉事官方下一轮正式公报与约束性细则落地。",
+          "historical_parallel": "若各方在后续窗口重回务实谈判，避险溢价与航运附加费通常较快收敛。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_e646083e4c3f",
+      "storyline_id": "st_919cdcc8e165",
+      "article_ids": [
+        "wscn-global-channel_65290a4e1f95",
+        "fastbull-express_8025463fca6f",
+        "fastbull-express_f729444687be"
+      ],
+      "legacy_event_ids": [],
+      "title": "中国央行公开市场开展585亿元人民币隔夜逆回购操作，操作利率1.25%。中国央行公开市场今日净回笼585亿元人民币。",
+      "category": "finance",
+      "entities": [],
+      "entity_ids": [],
+      "entity_confidences": {},
+      "matched_entities": [],
+      "importance": "normal",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "华尔街见闻 7×24 全球",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（仅基于标题素材）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [
+        "仅含标题素材 (-8)"
+      ],
+      "quality_flags": [],
+      "material_depth": "title_only",
+      "source_count": 3,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2026-12-24T09:22:43+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T09:22:43+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T11:15:22+08:00",
+      "first_reported_at": "2026-12-24T09:22:43+08:00",
+      "latest_fact_update_at": "2026-12-24T09:23:37+08:00",
+      "latest_reported_at": "2026-12-24T09:23:37+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "中国央行公开市场开展585亿元人民币隔夜逆回购操作，操作利率1.25%。中国央行公开市场今日净回笼585亿元人民币。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_2311118",
+          "subject": "相关主体",
+          "metric_or_action": "中国央行公开市场开展585亿元人民币隔夜逆回购操作，操作利率1.25%。中国央行公开市场今日净回笼585亿元人民币。",
+          "value": "585",
+          "unit": "亿元",
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "华尔街见闻 7×24 全球",
+          "source_ref": "wscn-global-channel_65290a4e1f95",
+          "source_url": "https://wallstreetcn.com/livenews/3220077",
+          "source_excerpt_or_locator": "中国央行公开市场开展585亿元人民币隔夜逆回购操作，操作利率1.25%。中国央行公开市场今日净回笼585亿元人民币。",
+          "published_at": "2026-12-24T09:23:37+08:00",
+          "discovered_at": "2026-12-24T11:15:22+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "该动态聚焦财经/市场核心变量变化，建议结合多方信源跟踪后续实质进展。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "wscn-global-channel_65290a4e1f95",
+          "article_id": "wscn-global-channel_65290a4e1f95",
+          "source_id": "wscn-global-channel",
+          "source_name": "华尔街见闻 7×24 全球",
+          "publisher_name": "华尔街见闻 7×24 全球",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "中国央行公开市场开展585亿元人民币隔夜逆回购操作，操作利率1.25%。中国央行公开市场今日净回笼585亿元人民币。",
+          "url": "https://wallstreetcn.com/livenews/3220077",
+          "published_at": "2026-12-24T09:23:37+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-24T11:15:23+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "fastbull-express_8025463fca6f",
+          "article_id": "fastbull-express_8025463fca6f",
+          "source_id": "fastbull-express",
+          "source_name": "法布财经 · 快讯",
+          "publisher_name": "法布财经 · 快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "fastbull",
+          "is_reprint_copy": false,
+          "title": "中国央行今日进行585亿元人民币隔夜逆回购操作，操作利率为1.25%。",
+          "url": "https://www.fastbull.com/cn/fastshort/4386657_204_1",
+          "published_at": "2026-12-24T09:23:10+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "fastbull-express_f729444687be",
+          "article_id": "fastbull-express_f729444687be",
+          "source_id": "fastbull-express",
+          "source_name": "法布财经 · 快讯",
+          "publisher_name": "法布财经 · 快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "fastbull",
+          "is_reprint_copy": false,
+          "title": "中国央行公开市场今日净回笼585.0亿元人民币。",
+          "url": "https://www.fastbull.com/cn/fastshort/4386656_212_1",
+          "published_at": "2026-12-24T09:22:43+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 57.5,
+      "radar_score": 29,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "中国央行公开市场开展585亿元人民币隔夜逆回购操作，操作利率1.25%。中国央行公开市场今日净回笼585亿元人民币。",
+      "translation_status": "native_zh",
+      "summary_zh": "中国央行公开市场开展585亿元人民币隔夜逆回购操作，操作利率1.25%。中国央行公开市场今日净回笼585亿元人民币。",
+      "title_en": "PBOC Conducts 58.5 Billion Yuan Overnight Reverse Repo Operation at 1.25%. PBOC Net Drains 58.5 Billion Yuan in Open Market Today.",
+      "summary_en": "PBOC Conducts RMB 58.5 Billion Overnight Reverse Repo Operation at 1.25% Interest Rate, Achieving Net Drain of RMB 58.5 Billion Today",
+      "ai_analysis_en": "Focusing on core macroeconomic and market variables. Cross-verify with multiple sources for substantive progress.",
+      "deep_qa": [
+        {
+          "question": "这项政策对普通投资者与 A 股行业有何实质影响？",
+          "answer": "核心作用于相关产业链流动性与估值预期：中国央行公开市场开展585亿元人民币隔夜逆回购操作，操作利率1.25%。中国央行公开市场今日净回笼585亿元人民币。",
+          "historical_parallel": "参考 2023 年以来同类境内资本市场政策窗口，次日成交额承接强度是判断行情持续性的关键。"
+        },
+        {
+          "question": "市场正反分歧核心在哪里？",
+          "answer": "看多逻辑看重制度与成本边际改善；谨慎派关注基本面盈利兑现与后续配套细则衔接连续性。",
+          "historical_parallel": "2024 年 9 月增量政策落地后，具备基本面印证的核心板块持续跑赢纯概念题材。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_2f7562fa5420",
+      "storyline_id": "st_0b866c5b1d3e",
+      "article_ids": [
+        "wscn-us-stock-channel_3989c7eb7891",
+        "wallstreetcn-hot_a651b45ec303"
+      ],
+      "legacy_event_ids": [],
+      "title": "华尔街见闻早餐FM-Radio | 2026年12月24日",
+      "category": "finance",
+      "entities": [
+        "英伟达 (NVIDIA)",
+        "Anthropic / Claude",
+        "中美外交与元首峰会"
+      ],
+      "entity_ids": [
+        "ent_nvidia",
+        "ent_anthropic",
+        "ent_us_china_diplomacy"
+      ],
+      "entity_confidences": {
+        "英伟达 (NVIDIA)": 0.86,
+        "Anthropic / Claude": 0.86,
+        "中美外交与元首峰会": 0.92
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_nvidia",
+          "canonical_name": "英伟达 (NVIDIA)",
+          "entity_type": "company",
+          "sector": "半导体 / AI算力",
+          "matched_aliases": [
+            "英伟达"
+          ],
+          "tickers": [
+            {
+              "symbol": "NVDA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "NVDA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「英伟达」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_anthropic",
+          "canonical_name": "Anthropic / Claude",
+          "entity_type": "company",
+          "sector": "AI 模型与安全",
+          "matched_aliases": [
+            "anthropic"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「anthropic」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_us_china_diplomacy",
+          "canonical_name": "中美外交与元首峰会",
+          "entity_type": "macro",
+          "sector": "国际关系与地缘宏观",
+          "matched_aliases": [
+            "外交部",
+            "特朗普"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「外交部 / 特朗普」",
+          "confidence": 0.92
+        }
+      ],
+      "importance": "high",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": "https://static.wscn.net/wscn/_static/share.png",
+      "publisher_name": "华尔街见闻 美股快讯",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 2 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 1,
+      "reprint_count": 1,
+      "published_at": "2026-12-24T07:30:58+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T07:30:58+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T11:15:22+08:00",
+      "first_reported_at": "2026-12-24T07:30:58+08:00",
+      "latest_fact_update_at": "2026-12-24T07:30:58+08:00",
+      "latest_reported_at": "2026-12-24T07:30:58+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "AI股力挺美股反弹，纳指涨超1%，英伟达涨超4%，Anthropic涨近11%，稀土股大涨、Critical Metals涨14%；美PCE后，两年期美债收益率加速上行。中国外交部回应特朗普称仍在考虑是否否决国会通过的“芯片法案”：中方对美输华芯片立场是一贯的。中国商务部：两家在华日资企业规避中国出口管制措施，未经许可擅自大量出口管制物项金属镓，没收其违法所得并处罚款合计超5亿元。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_30454009",
+          "subject": "英伟达 (NVIDIA)",
+          "metric_or_action": "华尔街见闻早餐FM-Radio | 2026年12月24日",
+          "value": "1",
+          "unit": "%",
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "华尔街见闻 美股快讯",
+          "source_ref": "wscn-us-stock-channel_3989c7eb7891",
+          "source_url": "https://wallstreetcn.com/livenews/3220049",
+          "source_excerpt_or_locator": "AI股力挺美股反弹，纳指涨超1%，英伟达涨超4%，Anthropic涨近11%，稀土股大涨、Critical Metals涨14%；美PCE后，两年期美债收益率加速上行。中国外交部回应特朗普称仍在考虑是否否决国会通过的“芯片法案”：中方对美输华芯片立场是一贯的。中国商务部：两家在华日资企业规避中国出口管制措施，未经许可擅自大量出口管制物项金属镓，没收其违法所",
+          "published_at": "2026-12-24T07:30:58+08:00",
+          "discovered_at": "2026-12-24T11:15:22+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "引发英伟达 (NVIDIA) / Anthropic / Claude估值与产业链联动重定价，需紧盯主力资金流向与官方后续披露。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "wscn-us-stock-channel_3989c7eb7891",
+          "article_id": "wscn-us-stock-channel_3989c7eb7891",
+          "source_id": "wscn-us-stock-channel",
+          "source_name": "华尔街见闻 美股快讯",
+          "publisher_name": "华尔街见闻 美股快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": false,
+          "title": "华尔街见闻早餐 | 2026年12月24日",
+          "url": "https://wallstreetcn.com/livenews/3220049",
+          "published_at": "2026-12-24T07:30:58+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-24T11:15:23+08:00",
+          "excerpt": "AI股力挺美股反弹，纳指涨超1%，英伟达涨超4%，Anthropic涨近11%，稀土股大涨、Critical Metals涨14%；美PCE后，两年期美债收益率加速上行。中国外交部回应特朗普称仍在考虑是否否决国会通过的“芯片法案”：中方对美输华芯片立场是一贯的。中国商务部：两家在华日资企业规避中国出口管制措施，未经许可擅自大量出口管制物项金属镓，没收其违法所得并处罚款合计超5亿元。特朗普暗示倾向否决芯片管制法案：担心引发“严重贸易战”，警告“芯片市场在崩盘”。美国11月核心PCE同比加速涨3.4%、创三年新高。期货市场押注1月加息概率超八成。",
+          "thumbnail_url": "https://static.wscn.net/wscn/_static/share.png",
+          "deep_fetch_status": "meta_only"
+        },
+        {
+          "item_id": "wallstreetcn-hot_a651b45ec303",
+          "article_id": "wallstreetcn-hot_a651b45ec303",
+          "source_id": "wallstreetcn-hot",
+          "source_name": "华尔街见闻 · 最热",
+          "publisher_name": "华尔街见闻 · 最热",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "wallstreetcn",
+          "is_reprint_copy": true,
+          "title": "华尔街见闻早餐FM-Radio | 2026年12月24日",
+          "url": "https://wallstreetcn.com/articles/3788779",
+          "published_at": null,
+          "published_at_source": null,
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 36.8,
+      "radar_score": 76,
+      "severity_tier": "A",
+      "severity_label": "A级要闻",
+      "heavy_reason_tag": "监管新政",
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "华尔街见闻早餐FM-Radio | 2026年12月24日",
+      "translation_status": "native_zh",
+      "summary_zh": "AI股力挺美股反弹，纳指涨超1%，英伟达涨超4%，Anthropic涨近11%，稀土股大涨、Critical Metals涨14%；美PCE后，两年期美债收益率加速上行。中国外交部回应特朗普称仍在考虑是否否决国会通过的“芯片法案”：中方对美输华芯片立场是一贯的。中国商务部：两家在华日资企业规避中国出口管制措施，未经许可擅自大量出口管制物项金属镓，没收其违法所得并处罚款合计超5亿元。",
+      "title_en": "Wall Street News Breakfast FM-Radio | December 24, 2026",
+      "summary_en": "AI Stocks Support US Rebound: Nasdaq Up Over 1%, NVIDIA Up Over 4%, Anthropic Up Nearly 11%, Rare Earths Surge with Critical Metals Up 14%. 2-Year US Treasury Yield Accelerates Upward Following US PCE Data. Chinese Foreign Ministry Responds to Trump's Remarks on Considering Vetoing Congressional 'Chip Act': China's Stance on Chip Exports to US Remains Consistent. Ministry of Commerce: Two Japanese Firms in China Evade Export Controls, Illegally Exporting Restricted Gallium Without License; Illegal Gains Confiscated and Fines Exceeding RMB 500 Million Imposed.",
+      "ai_analysis_en": "Triggering valuation and supply chain repricing for NVIDIA, Anthropic, and Claude. Monitor institutional capital flows and official disclosures.",
+      "deep_qa": [
+        {
+          "question": "事件对大宗物价、出行或外贸订单有何影响？",
+          "answer": "重点关注英伟达 (NVIDIA) / Anthropic / Claude引发的跨区域供应链、汇率与大宗品风险溢价变动：AI股力挺美股反弹，纳指涨超1%，英伟达涨超4%，Anthropic涨近11%，稀土股大涨、Critical Metals涨14%；美PCE后，两年期美债收益率加速上行。",
+          "historical_parallel": "历次跨区域地缘与贸易规则博弈多呈“首轮情绪脉冲，随后看实际封锁或关税文本落地决定持续性”轨迹。"
+        },
+        {
+          "question": "下一步决定走向的关键观测点是什么？",
+          "answer": "盯紧涉事官方下一轮正式公报与约束性细则落地。",
+          "historical_parallel": "若各方在后续窗口重回务实谈判，避险溢价与航运附加费通常较快收敛。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_ca2775a4ee32",
+      "storyline_id": "st_28eb442733eb",
+      "article_ids": [
+        "rss-gnews-markets-zh_a0b2b1642e95"
+      ],
+      "legacy_event_ids": [],
+      "title": "2026年全球央行图鉴：能源冲击改写货币政策全球降息周期提前终止- 中国金融信息网",
+      "category": "finance",
+      "entities": [
+        "美联储 FOMC 与全球流动性"
+      ],
+      "entity_ids": [
+        "ent_macro_fomc"
+      ],
+      "entity_confidences": {
+        "美联储 FOMC 与全球流动性": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_macro_fomc",
+          "canonical_name": "美联储 FOMC 与全球流动性",
+          "entity_type": "macro",
+          "sector": "宏观利率与汇率",
+          "matched_aliases": [
+            "降息"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「降息」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "high",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "中国金融信息网",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2026-12-24T08:19:00+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T08:19:00+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T11:15:22+08:00",
+      "first_reported_at": "2026-12-24T08:19:00+08:00",
+      "latest_fact_update_at": "2026-12-24T08:19:00+08:00",
+      "latest_reported_at": "2026-12-24T08:19:00+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "2026年全球央行图鉴：能源冲击改写货币政策全球降息周期提前终止- 中国金融信息网 中国金融信息网",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_70289462",
+          "subject": "美联储 FOMC 与全球流动性",
+          "metric_or_action": "2026年全球央行图鉴：能源冲击改写货币政策全球降息周期提前终止- 中国金融信息网",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "中国金融信息网",
+          "source_ref": "rss-gnews-markets-zh_a0b2b1642e95",
+          "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA2RHp3SFl4bUhfNDAwVjV4RTZaQWtFYmJad2h6YnVvdlJsMHBZVEVaclMwZGt4WUZSRG1FdUVyWG1lQjhGRXRobUc3ckdsVGl2U0RKTWh5T3NfeXlMWUlOMnU2dWVUMmRUcFE?oc=5",
+          "source_excerpt_or_locator": "2026年全球央行图鉴：能源冲击改写货币政策全球降息周期提前终止- 中国金融信息网 中国金融信息网",
+          "published_at": "2026-12-24T08:19:00+08:00",
+          "discovered_at": "2026-12-24T11:15:22+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "政策作用于美联储 FOMC 与全球流动性流动性与风险偏好，后续关注落地生效节点及成交量承接表现。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-gnews-markets-zh_a0b2b1642e95",
+          "article_id": "rss-gnews-markets-zh_a0b2b1642e95",
+          "source_id": "rss-gnews-markets-zh",
+          "source_name": "中国金融信息网",
+          "publisher_name": "中国金融信息网",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "cnfin",
+          "is_reprint_copy": false,
+          "title": "2026年全球央行图鉴：能源冲击改写货币政策全球降息周期提前终止- 中国金融信息网",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA2RHp3SFl4bUhfNDAwVjV4RTZaQWtFYmJad2h6YnVvdlJsMHBZVEVaclMwZGt4WUZSRG1FdUVyWG1lQjhGRXRobUc3ckdsVGl2U0RKTWh5T3NfeXlMWUlOMnU2dWVUMmRUcFE?oc=5",
+          "published_at": "2026-12-24T08:19:00+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2026-12-24T11:15:24+08:00",
+          "excerpt": "2026年全球央行图鉴：能源冲击改写货币政策全球降息周期提前终止- 中国金融信息网 中国金融信息网",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 36.8,
+      "radar_score": 76,
+      "severity_tier": "A",
+      "severity_label": "A级要闻",
+      "heavy_reason_tag": "监管新政",
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "2026年全球央行图鉴：能源冲击改写货币政策全球降息周期提前终止- 中国金融信息网",
+      "translation_status": "native_zh",
+      "summary_zh": "2026年全球央行图鉴：能源冲击改写货币政策全球降息周期提前终止- 中国金融信息网 中国金融信息网",
+      "title_en": "2026 Global Central Bank Guide: Energy Shock Rewrites Monetary Policy, Global Rate Cut Cycle Ends Early - Xinhua Finance",
+      "summary_en": "2026 Global Central Bank Guide: Energy Shocks Rewrite Monetary Policy, Premature Termination of Global Rate-Cut Cycle - China Financial Information Network",
+      "ai_analysis_en": "Policies impact the Federal Reserve FOMC, global liquidity, and risk appetite. Monitor implementation milestones and trading volume absorption.",
+      "deep_qa": [
+        {
+          "question": "这项政策对普通投资者与 A 股行业有何实质影响？",
+          "answer": "核心作用于美联储 FOMC 与全球流动性流动性与估值预期：2026年全球央行图鉴：能源冲击改写货币政策全球降息周期提前终止- 中国金融信息网 中国金融信息网。",
+          "historical_parallel": "参考 2023 年以来同类境内资本市场政策窗口，次日成交额承接强度是判断行情持续性的关键。"
+        },
+        {
+          "question": "市场正反分歧核心在哪里？",
+          "answer": "看多逻辑看重制度与成本边际改善；谨慎派关注基本面盈利兑现与后续配套细则衔接连续性。",
+          "historical_parallel": "2024 年 9 月增量政策落地后，具备基本面印证的核心板块持续跑赢纯概念题材。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_d4a7f2a1d217",
+      "storyline_id": "st_68114447cd9c",
+      "article_ids": [
+        "sina-7x24_f13db419c965",
+        "sina-7x24_5520976bce57",
+        "jin10_25819e279abd"
+      ],
+      "legacy_event_ids": [],
+      "title": "A股稀土永磁概念走高，英洛华涨超7%，方邦股份、正海磁材、大洋电机、宜安科技等涨幅居前。",
+      "category": "finance",
+      "entities": [],
+      "entity_ids": [],
+      "entity_confidences": {},
+      "matched_entities": [],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "新浪财经 7×24 电报",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 3,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2026-12-24T10:51:13+08:00",
+      "event_date": "2026-12-24",
+      "event_time": "2026-12-24T10:51:13+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2026-12-24T11:15:22+08:00",
+      "first_reported_at": "2026-12-24T10:51:13+08:00",
+      "latest_fact_update_at": "2026-12-24T10:59:31+08:00",
+      "latest_reported_at": "2026-12-24T10:59:31+08:00",
+      "fetched_at": "2026-12-24T11:15:22+08:00",
+      "input_batch_id": "raw-20261224-111522",
+      "fact_summary": "【光刻机概念走高 艾森股份涨超12%】光刻机概念走高，艾森股份涨超12%，华亚智能、聚光科技、蓝特光学、固高科技等涨幅居前。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_43098958",
+          "subject": "相关主体",
+          "metric_or_action": "A股稀土永磁概念走高，英洛华涨超7%，方邦股份、正海磁材、大洋电机、宜安科技等涨幅居前。",
+          "value": "7",
+          "unit": "%",
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "新浪财经 7×24 电报",
+          "source_ref": "sina-7x24_f13db419c965",
+          "source_url": "https://finance.sina.cn/7x24/2026-12-24/detail-inkfezpy1254134.d.html",
+          "source_excerpt_or_locator": "【光刻机概念走高 艾森股份涨超12%】光刻机概念走高，艾森股份涨超12%，华亚智能、聚光科技、蓝特光学、固高科技等涨幅居前。",
+          "published_at": "2026-12-24T10:59:31+08:00",
+          "discovered_at": "2026-12-24T11:15:22+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "该动态聚焦财经/市场核心变量变化，建议结合多方信源跟踪后续实质进展。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "sina-7x24_f13db419c965",
+          "article_id": "sina-7x24_f13db419c965",
+          "source_id": "sina-7x24",
+          "source_name": "新浪财经 7×24 电报",
+          "publisher_name": "新浪财经 7×24 电报",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "sina",
+          "is_reprint_copy": false,
+          "title": "光刻机概念走高 艾森股份涨超12%",
+          "url": "https://finance.sina.cn/7x24/2026-12-24/detail-inkfezpy1254134.d.html",
+          "published_at": "2026-12-24T10:59:31+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-24T11:15:23+08:00",
+          "excerpt": "【光刻机概念走高 艾森股份涨超12%】光刻机概念走高，艾森股份涨超12%，华亚智能、聚光科技、蓝特光学、固高科技等涨幅居前。",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "sina-7x24_5520976bce57",
+          "article_id": "sina-7x24_5520976bce57",
+          "source_id": "sina-7x24",
+          "source_name": "新浪财经 7×24 电报",
+          "publisher_name": "新浪财经 7×24 电报",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "sina",
+          "is_reprint_copy": false,
+          "title": "稀土永磁概念走高 英洛华涨超7%",
+          "url": "https://finance.sina.cn/7x24/2026-12-24/detail-inkfezpy1247186.d.html",
+          "published_at": "2026-12-24T10:51:13+08:00",
+          "published_at_source": "upstream_api",
+          "fetched_at": "2026-12-24T11:15:23+08:00",
+          "excerpt": "【稀土永磁概念走高 英洛华涨超7%】稀土永磁概念走高，英洛华涨超7%，方邦股份、正海磁材、大洋电机、宜安科技等涨幅居前。",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "jin10_25819e279abd",
+          "article_id": "jin10_25819e279abd",
+          "source_id": "jin10",
+          "source_name": "金十数据",
+          "publisher_name": "金十数据",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "jin10",
+          "is_reprint_copy": false,
+          "title": "A股稀土永磁概念走高，英洛华涨超7%，方邦股份、正海磁材、大洋电机、宜安科技等涨幅居前。",
+          "url": "https://flash.jin10.com/detail/20261224105209763800",
+          "published_at": "2026-12-24T10:52:09+08:00",
+          "published_at_source": "upstream_epoch",
+          "fetched_at": "2026-12-24T11:15:22+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 57.5,
+      "radar_score": 52,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "A股稀土永磁概念走高，英洛华涨超7%，方邦股份、正海磁材、大洋电机、宜安科技等涨幅居前。",
+      "translation_status": "native_zh",
+      "summary_zh": "【光刻机概念走高 艾森股份涨超12%】光刻机概念走高，艾森股份涨超12%，华亚智能、聚光科技、蓝特光学、固高科技等涨幅居前。",
+      "title_en": "A-Share Rare Earth Permanent Magnet Concept Rises, Inovance Surge Over 7%, Fangbang, Zhenghai Magnetic, Dayang Motor, Yian Technology Lead Gains.",
+      "summary_en": "[Lithography Machine Concept Rallies, Aisen Shares Up Over 12%] Lithography Machine Concept Surges, Aisen Shares Rise Over 12%, Followed by Huaya Intelligent, Focused Photonics, Lante Optics, and Googol Technology",
+      "ai_analysis_en": "Focusing on core macroeconomic and market variables. Cross-verify with multiple sources for substantive progress.",
+      "deep_qa": [
+        {
+          "question": "事件对大宗物价、出行或外贸订单有何影响？",
+          "answer": "重点关注相关产业链引发的跨区域供应链、汇率与大宗品风险溢价变动：【光刻机概念走高 艾森股份涨超12%】光刻机概念走高，艾森股份涨超12%，华亚智能、聚光科技、蓝特光学、固高科技等涨幅居前。",
+          "historical_parallel": "历次跨区域地缘与贸易规则博弈多呈“首轮情绪脉冲，随后看实际封锁或关税文本落地决定持续性”轨迹。"
+        },
+        {
+          "question": "下一步决定走向的关键观测点是什么？",
+          "answer": "盯紧涉事官方下一轮正式公报与约束性细则落地。",
+          "historical_parallel": "若各方在后续窗口重回务实谈判，避险溢价与航运附加费通常较快收敛。"
+        }
+      ]
+    }
+  ]
+}
