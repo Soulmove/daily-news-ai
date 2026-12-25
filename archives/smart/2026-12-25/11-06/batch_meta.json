@@ -1,52 +1,70 @@
 {
   "schema_version": "4.2",
-  "batch_id": "smart-20261223-113910",
-  "input_batch_id": "raw-20261223-113841",
-  "input_raw_path": "archives/raw/2026-12-23/11-38/",
-  "input_cutoff_at": "2026-12-23T11:38:41+08:00",
-  "generated_at": "2026-12-23T11:39:10+08:00",
-  "published_at": "2026-12-23T11:41:45+08:00",
+  "batch_id": "smart-20261225-110653",
+  "input_batch_id": "raw-20261225-110625",
+  "input_raw_path": "archives/raw/2026-12-25/11-06/",
+  "input_cutoff_at": "2026-12-25T11:06:25+08:00",
+  "generated_at": "2026-12-25T11:06:53+08:00",
+  "published_at": "2026-12-25T11:12:35+08:00",
   "status": "complete",
   "mode": "ai",
   "generation_mode": "ai_v3_mega_overlay",
   "quality_flags": [],
-  "model_name": "gemini-4-hydrogen",
+  "model_name": "gemini-3.6-flash",
   "has_comments": true,
   "gemini_quota": {
     "total_configured_keys": 12,
     "healthy_keys": 12,
     "cooled_down_keys": 0,
     "exhausted_keys": 0,
-    "daily_calls_total": 123,
-    "daily_tokens_total": 258457,
-    "date_utc": "2026-12-23",
-    "updated_at": "2026-12-23T03:45:04Z",
+    "daily_calls_total": 69,
+    "daily_tokens_total": 112007,
+    "date_utc": "2026-12-25",
+    "updated_at": "2026-12-25T03:17:23Z",
     "duplicate_env_aliases": {
       "GOOGLE_API_KEY": "KEY_TECH"
     },
     "active_model_breakers": {
-      "gemini-4-hydrogen": {
+      "gemini-3.8-flash": {
         "kind": "transient",
-        "until": "2026-12-23T03:58:35Z",
+        "until": "2026-12-25T05:16:51Z",
+        "consecutive": 4,
+        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      "gemini-3.6-flash": {
+        "kind": "transient",
+        "until": "2026-12-25T03:27:14Z",
         "consecutive": 1,
         "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
       },
       "gemini-4-helium": {
         "kind": "transient",
-        "until": "2026-12-23T03:58:39Z",
+        "until": "2026-12-25T03:29:25Z",
         "consecutive": 1,
         "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
       },
-      "gemini-3.8-flash": {
+      "gemini-4-hydrogen": {
         "kind": "transient",
-        "until": "2026-12-23T03:59:07Z",
+        "until": "2026-12-25T03:30:56Z",
+        "consecutive": 1,
+        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      "gemini-2.5-flash": {
+        "kind": "transient",
+        "until": "2026-12-25T03:31:32Z",
+        "consecutive": 1,
+        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      "gemini-3.5-flash-lite": {
+        "kind": "transient",
+        "until": "2026-12-25T03:31:56Z",
         "consecutive": 1,
         "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
       }
     },
     "active_tool_breakers": {
       "google_search": {
-        "until": "2026-12-23T06:25:57Z",
+        "until": "2026-12-25T07:14:40Z",
         "consecutive": 1,
         "reason": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and "
       }
@@ -55,145 +73,145 @@
       {
         "slot": "KEY_TECH",
         "status": "healthy",
-        "daily_calls": 11,
-        "daily_tokens": 10594,
+        "daily_calls": 5,
+        "daily_tokens": 16698,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:45:04Z"
+        "last_success_at": "2026-12-25T03:17:10Z"
       },
       {
         "slot": "KEY_GLOBAL",
         "status": "healthy",
-        "daily_calls": 10,
-        "daily_tokens": 16350,
+        "daily_calls": 7,
+        "daily_tokens": 9259,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:43:45Z"
+        "last_success_at": "2026-12-25T03:17:23Z"
       },
       {
         "slot": "KEY_FINANCE",
         "status": "healthy",
-        "daily_calls": 10,
-        "daily_tokens": 35728,
+        "daily_calls": 6,
+        "daily_tokens": 4257,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:44:05Z"
+        "last_success_at": "2026-12-25T03:17:04Z"
       },
       {
         "slot": "KEY_GENERAL",
         "status": "healthy",
-        "daily_calls": 10,
-        "daily_tokens": 20737,
+        "daily_calls": 5,
+        "daily_tokens": 5551,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:43:48Z"
+        "last_success_at": "2026-12-25T03:17:12Z"
       },
       {
         "slot": "KEY_1",
         "status": "healthy",
-        "daily_calls": 10,
-        "daily_tokens": 27782,
+        "daily_calls": 6,
+        "daily_tokens": 3474,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:44:06Z"
+        "last_success_at": "2026-12-25T03:17:13Z"
       },
       {
         "slot": "KEY_2",
         "status": "healthy",
-        "daily_calls": 11,
-        "daily_tokens": 32455,
+        "daily_calls": 6,
+        "daily_tokens": 16516,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:45:03Z"
+        "last_success_at": "2026-12-25T03:17:19Z"
       },
       {
         "slot": "KEY_3",
         "status": "healthy",
-        "daily_calls": 10,
-        "daily_tokens": 28010,
+        "daily_calls": 6,
+        "daily_tokens": 10729,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:44:07Z"
+        "last_success_at": "2026-12-25T03:17:15Z"
       },
       {
         "slot": "KEY_4",
         "status": "healthy",
-        "daily_calls": 10,
-        "daily_tokens": 14008,
+        "daily_calls": 6,
+        "daily_tokens": 7253,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:44:56Z"
+        "last_success_at": "2026-12-25T03:17:21Z"
       },
       {
         "slot": "KEY_5",
         "status": "healthy",
-        "daily_calls": 11,
-        "daily_tokens": 30252,
+        "daily_calls": 6,
+        "daily_tokens": 9633,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:45:01Z"
+        "last_success_at": "2026-12-25T03:17:16Z"
       },
       {
         "slot": "KEY_6",
         "status": "healthy",
-        "daily_calls": 10,
-        "daily_tokens": 19264,
+        "daily_calls": 5,
+        "daily_tokens": 14883,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:44:59Z"
+        "last_success_at": "2026-12-25T03:17:06Z"
       },
       {
         "slot": "KEY_7",
         "status": "healthy",
-        "daily_calls": 11,
-        "daily_tokens": 16388,
+        "daily_calls": 6,
+        "daily_tokens": 7686,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:45:03Z"
+        "last_success_at": "2026-12-25T03:17:17Z"
       },
       {
         "slot": "KEY_8",
         "status": "healthy",
-        "daily_calls": 9,
-        "daily_tokens": 6889,
+        "daily_calls": 5,
+        "daily_tokens": 6068,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
         "last_error": null,
-        "last_success_at": "2026-12-23T03:43:55Z"
+        "last_success_at": "2026-12-25T03:17:08Z"
       }
     ]
   },
   "categories": {
     "finance": {
-      "batch_id": "smart-20261223-113910",
-      "path": "archives/smart/2026-12-23/11-39/analysis_finance.json",
-      "comments_path": "archives/smart/2026-12-23/11-39/comments_finance.json",
-      "input_batch_id": "raw-20261223-113841",
-      "input_cutoff_at": "2026-12-23T11:38:41+08:00",
-      "generated_at": "2026-12-23T11:39:10+08:00",
+      "batch_id": "smart-20261225-110653",
+      "path": "archives/smart/2026-12-25/11-06/analysis_finance.json",
+      "comments_path": "archives/smart/2026-12-25/11-06/comments_finance.json",
+      "input_batch_id": "raw-20261225-110625",
+      "input_cutoff_at": "2026-12-25T11:06:25+08:00",
+      "generated_at": "2026-12-25T11:06:53+08:00",
       "status": "ok",
       "is_fallback": false,
       "fallback_reason": null,
@@ -203,27 +221,27 @@
       "has_comments": true
     },
     "global": {
-      "batch_id": "smart-20261223-113910",
-      "path": "archives/smart/2026-12-23/11-39/analysis_global.json",
-      "comments_path": "archives/smart/2026-12-23/11-39/comments_global.json",
-      "input_batch_id": "raw-20261223-113841",
-      "input_cutoff_at": "2026-12-23T11:38:41+08:00",
-      "generated_at": "2026-12-23T11:39:10+08:00",
+      "batch_id": "smart-20261225-110653",
+      "path": "archives/smart/2026-12-25/11-06/analysis_global.json",
+      "comments_path": "archives/smart/2026-12-25/11-06/comments_global.json",
+      "input_batch_id": "raw-20261225-110625",
+      "input_cutoff_at": "2026-12-25T11:06:25+08:00",
+      "generated_at": "2026-12-25T11:06:53+08:00",
       "status": "ok",
       "is_fallback": false,
       "fallback_reason": null,
-      "item_count": 12,
-      "verified_count": 12,
+      "item_count": 8,
+      "verified_count": 8,
       "needs_verification_count": 0,
       "has_comments": true
     },
     "tech": {
-      "batch_id": "smart-20261223-113910",
-      "path": "archives/smart/2026-12-23/11-39/analysis_tech.json",
-      "comments_path": "archives/smart/2026-12-23/11-39/comments_tech.json",
-      "input_batch_id": "raw-20261223-113841",
-      "input_cutoff_at": "2026-12-23T11:38:41+08:00",
-      "generated_at": "2026-12-23T11:39:10+08:00",
+      "batch_id": "smart-20261225-110653",
+      "path": "archives/smart/2026-12-25/11-06/analysis_tech.json",
+      "comments_path": "archives/smart/2026-12-25/11-06/comments_tech.json",
+      "input_batch_id": "raw-20261225-110625",
+      "input_cutoff_at": "2026-12-25T11:06:25+08:00",
+      "generated_at": "2026-12-25T11:06:53+08:00",
       "status": "ok",
       "is_fallback": false,
       "fallback_reason": null,
@@ -233,12 +251,12 @@
       "has_comments": true
     },
     "general": {
-      "batch_id": "smart-20261223-113910",
-      "path": "archives/smart/2026-12-23/11-39/analysis_general.json",
-      "comments_path": "archives/smart/2026-12-23/11-39/comments_general.json",
-      "input_batch_id": "raw-20261223-113841",
-      "input_cutoff_at": "2026-12-23T11:38:41+08:00",
-      "generated_at": "2026-12-23T11:39:10+08:00",
+      "batch_id": "smart-20261225-110653",
+      "path": "archives/smart/2026-12-25/11-06/analysis_general.json",
+      "comments_path": "archives/smart/2026-12-25/11-06/comments_general.json",
+      "input_batch_id": "raw-20261225-110625",
+      "input_cutoff_at": "2026-12-25T11:06:25+08:00",
+      "generated_at": "2026-12-25T11:06:53+08:00",
       "status": "ok",
       "is_fallback": false,
       "fallback_reason": null,
