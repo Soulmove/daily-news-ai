@@ -1,6 +1,6 @@
 {
   "schema_version": "4.1",
-  "site_published_at": "2026-12-26T06:57:37+08:00",
+  "site_published_at": "2026-12-26T08:38:03+08:00",
   "smart": {
     "latest_batch_id": "smart-20261226-065514",
     "latest_path": "archives/smart/2026-12-26/06-55/",
@@ -81,89 +81,89 @@
     }
   },
   "raw": {
-    "latest_batch_id": "raw-20261226-065450",
-    "latest_path": "archives/raw/2026-12-26/06-54/",
-    "meta_path": "archives/raw/2026-12-26/06-54/meta.json",
-    "connectors_path": "archives/raw/2026-12-26/06-54/connectors.json",
-    "fetched_at": "2026-12-26T06:54:50+08:00",
-    "published_at": "2026-12-26T06:55:12+08:00",
+    "latest_batch_id": "raw-20261226-083746",
+    "latest_path": "archives/raw/2026-12-26/08-37/",
+    "meta_path": "archives/raw/2026-12-26/08-37/meta.json",
+    "connectors_path": "archives/raw/2026-12-26/08-37/connectors.json",
+    "fetched_at": "2026-12-26T08:37:46+08:00",
+    "published_at": "2026-12-26T08:38:03+08:00",
     "target_cadence_minutes": 15,
-    "schedule_source": "ai_compensation_schedule",
+    "schedule_source": "schedule",
     "status": "partial",
     "summary": {
       "configured_sources": 84,
-      "ok_sources": 69,
-      "empty_sources": 5,
-      "error_sources": 10,
+      "ok_sources": 76,
+      "empty_sources": 6,
+      "error_sources": 2,
       "stale_sources": 0,
       "retired_sources": 5,
-      "total_raw_items": 1388,
+      "total_raw_items": 1507,
       "first_party_items": 20,
       "healthy_connectors": 7,
       "total_connectors": 7,
-      "deep_fetched_enriched": 22,
-      "deduped_events": 1132
+      "deep_fetched_enriched": 19,
+      "deduped_events": 1227
     },
     "categories": {
       "finance": {
         "file": "data_finance.json",
-        "path": "archives/raw/2026-12-26/06-54/data_finance.json",
+        "path": "archives/raw/2026-12-26/08-37/data_finance.json",
         "status": "partial",
         "source_count": 20,
-        "ok_sources": 18,
-        "error_sources": 2,
+        "ok_sources": 19,
+        "error_sources": 1,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 363
+        "item_count": 388
       },
       "global": {
         "file": "data_global.json",
-        "path": "archives/raw/2026-12-26/06-54/data_global.json",
+        "path": "archives/raw/2026-12-26/08-37/data_global.json",
         "status": "partial",
         "source_count": 15,
-        "ok_sources": 11,
-        "error_sources": 4,
+        "ok_sources": 14,
+        "error_sources": 1,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 227
+        "item_count": 272
       },
       "tech": {
         "file": "data_tech.json",
-        "path": "archives/raw/2026-12-26/06-54/data_tech.json",
+        "path": "archives/raw/2026-12-26/08-37/data_tech.json",
         "status": "partial",
         "source_count": 34,
-        "ok_sources": 25,
-        "error_sources": 4,
-        "empty_sources": 5,
+        "ok_sources": 28,
+        "error_sources": 0,
+        "empty_sources": 6,
         "stale_sources": 0,
-        "item_count": 459
+        "item_count": 517
       },
       "general": {
         "file": "data_general.json",
-        "path": "archives/raw/2026-12-26/06-54/data_general.json",
+        "path": "archives/raw/2026-12-26/08-37/data_general.json",
         "status": "ok",
         "source_count": 15,
         "ok_sources": 15,
         "error_sources": 0,
         "empty_sources": 0,
         "stale_sources": 0,
-        "item_count": 339
+        "item_count": 330
       }
     }
   },
   "scheduler": {
-    "provider": "cloud_engine",
+    "provider": "cloud_runner",
     "raw_cron": "*/15 * * * *",
     "smart_cron": "15 */1 * * *",
-    "note": "云端全天候错峰智能采编与多源交叉核验。"
+    "note": "高频错峰调度（原始抓取每 15 分钟 / 深度研报每小时）；服务端静默增量同步。"
   },
   "connectors": {
     "latest_path": "data/connectors_latest.json",
-    "fetched_at": "2026-12-26T06:54:50+08:00",
+    "fetched_at": "2026-12-26T08:37:46+08:00",
     "summary": {
       "total_connectors": 7,
       "healthy_connectors": 7,
-      "total_first_party_items": 438,
+      "total_first_party_items": 571,
       "tech_tools_count": 32,
       "calendar_events_count": 5
     }
@@ -206,34 +206,33 @@
     "radar_count": 44
   },
   "degraded": true,
-  "alerts": [],
+  "alerts": [
+    {
+      "code": "raw_crawl_degraded",
+      "severity": "warning",
+      "message": "原始抓取状态：partial（错误源 2 个）"
+    }
+  ],
   "gemini_quota": {
     "total_configured_keys": 12,
     "healthy_keys": 12,
     "cooled_down_keys": 0,
     "exhausted_keys": 0,
-    "daily_calls_total": 184,
-    "daily_tokens_total": 417819,
-    "date_utc": "2026-12-25",
-    "updated_at": "2026-12-25T23:04:30Z",
+    "daily_calls_total": 0,
+    "daily_tokens_total": 0,
+    "date_utc": "2026-12-26",
+    "updated_at": "2026-12-26T00:37:53Z",
     "duplicate_env_aliases": {
       "GOOGLE_API_KEY": "KEY_TECH"
     },
-    "active_model_breakers": {
-      "gemini-3.5-flash-lite": {
-        "kind": "transient",
-        "until": "2026-12-25T23:13:49Z",
-        "consecutive": 1,
-        "reason": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
-      }
-    },
+    "active_model_breakers": {},
     "active_tool_breakers": {},
     "keys": [
       {
         "slot": "KEY_TECH",
         "status": "healthy",
-        "daily_calls": 16,
-        "daily_tokens": 47832,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
@@ -243,8 +242,8 @@
       {
         "slot": "KEY_GLOBAL",
         "status": "healthy",
-        "daily_calls": 16,
-        "daily_tokens": 24004,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
@@ -254,8 +253,8 @@
       {
         "slot": "KEY_FINANCE",
         "status": "healthy",
-        "daily_calls": 16,
-        "daily_tokens": 37533,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
@@ -265,8 +264,8 @@
       {
         "slot": "KEY_GENERAL",
         "status": "healthy",
-        "daily_calls": 15,
-        "daily_tokens": 33004,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
@@ -276,8 +275,8 @@
       {
         "slot": "KEY_1",
         "status": "healthy",
-        "daily_calls": 15,
-        "daily_tokens": 42665,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
@@ -287,8 +286,8 @@
       {
         "slot": "KEY_2",
         "status": "healthy",
-        "daily_calls": 16,
-        "daily_tokens": 37104,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
@@ -298,19 +297,19 @@
       {
         "slot": "KEY_3",
         "status": "healthy",
-        "daily_calls": 15,
-        "daily_tokens": 24149,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
-        "last_error_code": "TRANSIENT_ERROR",
-        "last_error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':",
+        "last_error_code": null,
+        "last_error": null,
         "last_success_at": "2026-12-25T22:58:59Z"
       },
       {
         "slot": "KEY_4",
         "status": "healthy",
-        "daily_calls": 14,
-        "daily_tokens": 24721,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
@@ -320,8 +319,8 @@
       {
         "slot": "KEY_5",
         "status": "healthy",
-        "daily_calls": 16,
-        "daily_tokens": 24484,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
@@ -331,8 +330,8 @@
       {
         "slot": "KEY_6",
         "status": "healthy",
-        "daily_calls": 15,
-        "daily_tokens": 53817,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
@@ -342,8 +341,8 @@
       {
         "slot": "KEY_7",
         "status": "healthy",
-        "daily_calls": 15,
-        "daily_tokens": 30888,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
@@ -353,8 +352,8 @@
       {
         "slot": "KEY_8",
         "status": "healthy",
-        "daily_calls": 15,
-        "daily_tokens": 37618,
+        "daily_calls": 0,
+        "daily_tokens": 0,
         "cooldown_until": null,
         "exhausted_until": null,
         "last_error_code": null,
