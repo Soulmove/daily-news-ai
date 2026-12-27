@@ -3112,38 +3112,44 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     expect(r2.store.has('data/wire_archive/2026-12-21.json')).toBe(true)
     expect(r2.store.has('data/wire_archive/2026-08-01.json')).toBe(false)
 
-    // D1 high-importance pagination with cursor
-    const hPage1 = await app.request('https://mirrorinfo.xyz/api/wire/history?importance=high&days=3&limit=1', {}, env)
-    expect(hPage1.status).toBe(200)
-    const p1Json = (await hPage1.json()) as {
-      source: string
-      has_more: boolean
-      next_before: string | null
-      available_days: string[]
-      items: Array<{ id: string; importance: string }>
+    // D1 high-importance pagination with cursor (pin clock to nowMs so days=3 never drifts)
+    vi.useFakeTimers()
+    vi.setSystemTime(nowMs)
+    try {
+      const hPage1 = await app.request('https://mirrorinfo.xyz/api/wire/history?importance=high&days=3&limit=1', {}, env)
+      expect(hPage1.status).toBe(200)
+      const p1Json = (await hPage1.json()) as {
+        source: string
+        has_more: boolean
+        next_before: string | null
+        available_days: string[]
+        items: Array<{ id: string; importance: string }>
+      }
+      expect(p1Json.source).toBe('d1')
+      expect(p1Json.items).toHaveLength(1)
+      expect(p1Json.items[0].importance).toBe('high')
+      expect(p1Json.has_more).toBe(true)
+      expect(p1Json.next_before).toBe('2026-12-22T11:30:00+08:00')
+      expect(p1Json.available_days).toContain('2026-12-22')
+      expect(p1Json.available_days).toContain('2026-11-15')
+
+      const hPage2 = await app.request(
+        `https://mirrorinfo.xyz/api/wire/history?importance=high&days=3&limit=1&before=${encodeURIComponent(p1Json.next_before!)}`,
+        {},
+        env,
+      )
+      const p2Json = (await hPage2.json()) as { items: Array<{ id: string }> }
+      expect(p2Json.items[0].id).toBe('w_today_h2')
+
+      // R2 archive fallback for day absent from D1
+      const r2Hist = await app.request('https://mirrorinfo.xyz/api/wire/history?day=2026-11-15&importance=high', {}, env)
+      expect(r2Hist.status).toBe(200)
+      const r2Json = (await r2Hist.json()) as { source: string; items: Array<{ id: string }> }
+      expect(r2Json.source).toBe('r2_archive')
+      expect(r2Json.items.map((x) => x.id)).toEqual(['arch_1'])
+    } finally {
+      vi.useRealTimers()
     }
-    expect(p1Json.source).toBe('d1')
-    expect(p1Json.items).toHaveLength(1)
-    expect(p1Json.items[0].importance).toBe('high')
-    expect(p1Json.has_more).toBe(true)
-    expect(p1Json.next_before).toBe('2026-12-22T11:30:00+08:00')
-    expect(p1Json.available_days).toContain('2026-12-22')
-    expect(p1Json.available_days).toContain('2026-11-15')
-
-    const hPage2 = await app.request(
-      `https://mirrorinfo.xyz/api/wire/history?importance=high&days=3&limit=1&before=${encodeURIComponent(p1Json.next_before!)}`,
-      {},
-      env,
-    )
-    const p2Json = (await hPage2.json()) as { items: Array<{ id: string }> }
-    expect(p2Json.items[0].id).toBe('w_today_h2')
-
-    // R2 archive fallback for day absent from D1
-    const r2Hist = await app.request('https://mirrorinfo.xyz/api/wire/history?day=2026-11-15&importance=high', {}, env)
-    expect(r2Hist.status).toBe(200)
-    const r2Json = (await r2Hist.json()) as { source: string; items: Array<{ id: string }> }
-    expect(r2Json.source).toBe('r2_archive')
-    expect(r2Json.items.map((x) => x.id)).toEqual(['arch_1'])
 
     // 3. Admin traffic country_stats aggregation + ?country= filter
     await app.request(

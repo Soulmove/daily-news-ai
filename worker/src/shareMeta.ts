@@ -371,6 +371,7 @@ const SHORT_LINK_SLUG_PRESETS: Record<string, { tab?: string; utm_medium?: strin
   markets: { tab: 'finance' },
   weekly: { tab: 'weekly' },
   today: { tab: 'today' },
+  go: {},
   muse: { tab: 'tech_daily', utm_medium: 'muse' },
   dot: { tab: 'tech_daily', utm_medium: 'dot' },
 }

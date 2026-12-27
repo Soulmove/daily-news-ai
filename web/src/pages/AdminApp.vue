@@ -256,10 +256,10 @@ const shortLinkCampaign = ref('')
 const generatedShortLink = computed(() => {
   const qs = new URLSearchParams()
   if (shortLinkPlatform.value) qs.set('s', shortLinkPlatform.value)
-  if (shortLinkAssistant.value) qs.set('a', shortLinkAssistant.value)
   if (shortLinkCampaign.value.trim()) qs.set('c', shortLinkCampaign.value.trim().toLowerCase().replace(/[^a-z0-9_.\-:]/g, '').slice(0, 40))
   if (shortLinkTab.value) qs.set('tab', shortLinkTab.value)
-  return `https://www.mirrorinfo.xyz/t?${qs.toString()}`
+  const slug = shortLinkAssistant.value === 'muse' ? 'muse' : shortLinkAssistant.value === 'dot' ? 'dot' : 'go'
+  return `https://www.mirrorinfo.xyz/t/${slug}?${qs.toString()}`
 })
 
 async function copyGeneratedShortLink() {
