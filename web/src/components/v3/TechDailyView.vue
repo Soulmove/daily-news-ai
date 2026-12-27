@@ -10,6 +10,7 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-vue-next'
+import EmailSubscribeStrip from '../EmailSubscribeStrip.vue'
 import LoadingSkeleton from '../LoadingSkeleton.vue'
 import { appLang, pickBiText, t } from '../../core/i18n'
 import { normalizeExternalUrl } from '../../core/legacyAdapter'
@@ -643,6 +644,10 @@ async function copySummary() {
           </li>
         </ul>
       </div>
+    </div>
+
+    <div class="pt-1">
+      <EmailSubscribeStrip default-topic="tech_daily" />
     </div>
   </section>
 </template>

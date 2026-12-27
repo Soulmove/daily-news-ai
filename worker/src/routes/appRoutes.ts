@@ -11,6 +11,7 @@ import {
   recordPresencePing,
   resolveOnlineDisplay,
   resolveSuggestedLangFromCountry,
+  sanitizeAttributionToken,
 } from '../presence'
 import {
   ALLOWED_REACTION_KEYS,
@@ -146,6 +147,11 @@ publicAndCoreRoutes.post('/presence/ping', async (c) => {
     platform?: string
     tab?: string
     device_id?: string
+    utm_source?: string
+    utm_medium?: string
+    utm_campaign?: string
+    referrer?: string
+    landing_tab?: string
   }>(c)
   if (aborted) {
     return new Response(null, { status: 204 })
@@ -174,6 +180,11 @@ publicAndCoreRoutes.post('/presence/ping', async (c) => {
     tab: body.tab,
     userAgent: c.req.header('user-agent') || '',
     isVisit: Boolean(body.is_visit),
+    utmSource: body.is_visit ? body.utm_source : undefined,
+    utmMedium: body.is_visit ? body.utm_medium : undefined,
+    utmCampaign: body.is_visit ? body.utm_campaign : undefined,
+    referrer: body.is_visit ? body.referrer : undefined,
+    landingTab: body.is_visit ? body.landing_tab : undefined,
   })
   if (body.is_visit) {
     await purgePresenceStatusEdgeCache()
@@ -911,6 +922,123 @@ publicAndCoreRoutes.post('/reactions', async (c) => {
     reactionKey,
   })
   return c.json({ ok: true, item }, 200, { 'Cache-Control': 'no-store' })
+})
+
+// ---------------- Guest Email Digest Subscribe / Unsubscribe ----------------
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const ALLOWED_SUB_TOPICS = new Set(['tech_daily', 'today', 'weekly', 'finance'])
+
+function generateUnsubToken(): string {
+  const bytes = new Uint8Array(18)
+  crypto.getRandomValues(bytes)
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+publicAndCoreRoutes.post('/public/subscribe', async (c) => {
+  const { aborted, body } = await readJsonBodySafe<{
+    email?: string
+    lang?: string
+    topics?: string[]
+    utm_source?: string
+    utm_medium?: string
+    utm_campaign?: string
+  }>(c)
+  if (aborted) return new Response(null, { status: 204 })
+
+  const email = String(body.email || '').trim().toLowerCase().slice(0, 160)
+  if (!EMAIL_RE.test(email)) {
+    return c.json({ ok: false, detail: '请输入有效的邮箱地址' }, 400)
+  }
+
+  const clientIp = c.get('clientIp')
+  const nowIso = nowShanghaiIso()
+  const oneHourAgoIso = new Date(Date.now() - 3600_000 + 8 * 3600_000).toISOString().slice(0, 19) + '+08:00'
+
+  const existing = await c.env.DB.prepare('SELECT id, status FROM email_subscribers WHERE email = ?1 LIMIT 1')
+    .bind(email)
+    .first<{ id: number; status: string }>()
+
+  if (!existing && clientIp && clientIp !== 'unknown') {
+    const recent = await c.env.DB.prepare(
+      'SELECT COUNT(*) AS cnt FROM email_subscribers WHERE ip = ?1 AND created_at >= ?2',
+    )
+      .bind(clientIp, oneHourAgoIso)
+      .first<{ cnt: number }>()
+    if (Number(recent?.cnt ?? 0) >= 5) {
+      return c.json({ ok: false, detail: '操作过于频繁，请稍后再试' }, 429)
+    }
+  }
+
+  const lang = body.lang === 'en' ? 'en' : 'zh'
+  const topics = Array.isArray(body.topics)
+    ? body.topics.map((x) => String(x || '').trim()).filter((x) => ALLOWED_SUB_TOPICS.has(x))
+    : []
+  const topicsJson = JSON.stringify(topics.length > 0 ? Array.from(new Set(topics)) : ['tech_daily', 'today'])
+  const utmSource = sanitizeAttributionToken(body.utm_source, 36)
+  const utmMedium = sanitizeAttributionToken(body.utm_medium, 36)
+  const utmCampaign = sanitizeAttributionToken(body.utm_campaign, 48)
+
+  if (existing) {
+    await c.env.DB.prepare(
+      `UPDATE email_subscribers
+       SET lang = ?1, topics_json = ?2, status = 'active', updated_at = ?3
+       WHERE id = ?4`,
+    )
+      .bind(lang, topicsJson, nowIso, existing.id)
+      .run()
+    return c.json(
+      {
+        ok: true,
+        already_subscribed: existing.status === 'active',
+        message: existing.status === 'active' ? '你已订阅每日简报，偏好已更新' : '已重新恢复订阅每日简报',
+      },
+      200,
+      { 'Cache-Control': 'no-store' },
+    )
+  }
+
+  await c.env.DB.prepare(
+    `INSERT INTO email_subscribers (
+       email, lang, topics_json, status, unsubscribe_token, utm_source, utm_medium, utm_campaign, ip, created_at, updated_at
+     ) VALUES (?1, ?2, ?3, 'active', ?4, ?5, ?6, ?7, ?8, ?9, ?9)`,
+  )
+    .bind(email, lang, topicsJson, generateUnsubToken(), utmSource, utmMedium, utmCampaign, clientIp, nowIso)
+    .run()
+
+  return c.json(
+    {
+      ok: true,
+      already_subscribed: false,
+      message: lang === 'en' ? 'Subscribed! You will receive our daily verified briefing.' : '订阅成功！我们将在每日更新时向你发送精选简报。',
+    },
+    200,
+    { 'Cache-Control': 'no-store' },
+  )
+})
+
+publicAndCoreRoutes.get('/public/unsubscribe', async (c) => {
+  const token = (c.req.query('token') || '').trim()
+  if (!token || token.length < 16) {
+    return c.html('<html><body style="font-family:sans-serif;padding:40px;text-align:center;"><h2>无效的退订链接 / Invalid link</h2></body></html>', 400)
+  }
+  const res = await c.env.DB.prepare(
+    "UPDATE email_subscribers SET status = 'unsubscribed', updated_at = ?1 WHERE unsubscribe_token = ?2",
+  )
+    .bind(nowShanghaiIso(), token)
+    .run()
+  const ok = Number(res.meta?.changes ?? 0) > 0
+  return c.html(
+    `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>镜信退订确认</title></head>
+    <body style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;background:#0f172a;color:#f8fafc;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;">
+      <main style="max-width:440px;background:#1e293b;border-radius:16px;padding:28px;text-align:center;">
+        <h2 style="margin:0 0 12px;">${ok ? '已成功退订每日简报' : '未找到对应的订阅记录'}</h2>
+        <p style="color:#cbd5e1;font-size:14px;line-height:1.6;">${ok ? 'You have been unsubscribed from MirrorBrief Daily Digest.' : 'The subscription may have already been removed.'}</p>
+        <a href="https://www.mirrorinfo.xyz/" style="display:inline-block;margin-top:16px;padding:10px 18px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;">返回镜信首页</a>
+      </main>
+    </body></html>`,
+    200,
+  )
 })
 
 // ---------------- Evidence Q&A ----------------

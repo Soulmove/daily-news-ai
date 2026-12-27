@@ -49,6 +49,86 @@ export interface CloudSyncCounts {
 
 const AUTH_STORAGE_KEY = 'insight_auth_session_v1'
 const DEVICE_ID_STORAGE_KEY = 'mirrorbrief_device_id_v1'
+const UTM_SESSION_STORAGE_KEY = 'mirrorbrief_utm_ctx_v1'
+
+export interface UtmAttributionContext {
+  utm_source: string
+  utm_medium: string
+  utm_campaign: string
+  referrer: string
+  landing_tab: string
+}
+
+function cleanUtmField(raw: string | null | undefined, maxLen = 48): string {
+  return String(raw || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_.\-:]/g, '')
+    .slice(0, maxLen)
+}
+
+export function captureUtmAttribution(
+  searchStr?: string,
+  referrerStr?: string,
+): UtmAttributionContext | null {
+  if (typeof window === 'undefined' && searchStr === undefined) return null
+  try {
+    const search = searchStr !== undefined ? searchStr : window.location.search
+    const ref = referrerStr !== undefined ? referrerStr : (typeof document !== 'undefined' ? document.referrer || '' : '')
+    const qs = new URLSearchParams(search || '')
+    const utmSource = cleanUtmField(qs.get('utm_source') || qs.get('s'), 36)
+    const utmMedium = cleanUtmField(qs.get('utm_medium') || qs.get('a') || qs.get('m'), 36)
+    const utmCampaign = cleanUtmField(qs.get('utm_campaign') || qs.get('c'), 48)
+    const landingTab = cleanUtmField(qs.get('tab') || 'today', 24) || 'today'
+    let extRef = ''
+    if (ref) {
+      try {
+        const u = new URL(ref)
+        const h = u.hostname.toLowerCase().replace(/^www\./, '')
+        if (h && h !== 'mirrorinfo.xyz' && h !== 'localhost' && h !== '127.0.0.1') {
+          extRef = ref.slice(0, 200)
+        }
+      } catch {
+        extRef = ''
+      }
+    }
+    if (utmSource || utmMedium || utmCampaign || extRef) {
+      const ctx: UtmAttributionContext = {
+        utm_source: utmSource,
+        utm_medium: utmMedium,
+        utm_campaign: utmCampaign,
+        referrer: extRef,
+        landing_tab: landingTab,
+      }
+      if (typeof window !== 'undefined' && window.sessionStorage) {
+        window.sessionStorage.setItem(UTM_SESSION_STORAGE_KEY, JSON.stringify(ctx))
+      }
+      return ctx
+    }
+    return readUtmAttribution()
+  } catch {
+    return null
+  }
+}
+
+export function readUtmAttribution(): UtmAttributionContext | null {
+  try {
+    if (typeof window === 'undefined' || !window.sessionStorage) return null
+    const raw = window.sessionStorage.getItem(UTM_SESSION_STORAGE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as Partial<UtmAttributionContext>
+    if (!parsed || typeof parsed !== 'object') return null
+    return {
+      utm_source: cleanUtmField(parsed.utm_source, 36),
+      utm_medium: cleanUtmField(parsed.utm_medium, 36),
+      utm_campaign: cleanUtmField(parsed.utm_campaign, 48),
+      referrer: String(parsed.referrer || '').slice(0, 200),
+      landing_tab: cleanUtmField(parsed.landing_tab || 'today', 24) || 'today',
+    }
+  } catch {
+    return null
+  }
+}
 
 export function getOrCreateDeviceId(): string {
   if (typeof window === 'undefined') return 'ssr-device'
@@ -1384,6 +1464,26 @@ export interface AdminTrafficResponse {
   ip_rows: AdminTrafficIpRow[]
   grouped_entities: AdminTrafficEntityRow[]
   country_stats?: Array<{ country: string; unique_ips: number; total_visits: number; online_ips: number }>
+  channel_stats?: {
+    total_attributed_visits: number
+    by_source: Array<{
+      utm_source: string
+      utm_medium: string
+      utm_campaign: string
+      referrer_host: string
+      landing_tab: string
+      visits: number
+      unique_ips: number
+      auth_visits: number
+      guest_visits: number
+      last_seen_at: string
+    }>
+    by_agent: Array<{
+      agent: string
+      visits: number
+      unique_ips: number
+    }>
+  }
   filtered_total: number
   active_sessions: AdminActiveSessionRow[]
   server_time_ms: number
@@ -1427,7 +1527,16 @@ export async function apiFetchWireHistory(params: {
 }
 
 export async function apiPresencePing(
-  payload: { is_visit?: boolean; platform?: 'desktop' | 'mobile' | 'android'; tab?: string },
+  payload: {
+    is_visit?: boolean
+    platform?: 'desktop' | 'mobile' | 'android'
+    tab?: string
+    utm_source?: string
+    utm_medium?: string
+    utm_campaign?: string
+    referrer?: string
+    landing_tab?: string
+  },
   token?: string | null,
 ): Promise<PresencePingResponse> {
   const deviceId = getOrCreateDeviceId()
@@ -1730,4 +1839,41 @@ export async function apiAdminFreezeAiSnapshot(
   token: string,
 ): Promise<{ ok: boolean; frozen_day: string; report: AdminAiUsageResponse }> {
   return apiRequest('/api/admin/ai-usage/freeze-now', { method: 'POST' }, token)
+}
+
+export interface EmailSubscriberRow {
+  id: number
+  email: string
+  lang: string
+  topics: string[]
+  status: string
+  utm_source: string
+  utm_medium: string
+  utm_campaign: string
+  created_at: string
+  updated_at: string
+}
+
+export interface AdminSubscribersResponse {
+  total_active: number
+  total_unsubscribed: number
+  items: EmailSubscriberRow[]
+}
+
+export async function apiPublicSubscribe(payload: {
+  email: string
+  lang?: 'zh' | 'en'
+  topics?: string[]
+  utm_source?: string
+  utm_medium?: string
+  utm_campaign?: string
+}): Promise<{ ok: boolean; already_subscribed?: boolean; message?: string }> {
+  return apiRequest('/api/public/subscribe', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export async function apiAdminSubscribers(token: string): Promise<AdminSubscribersResponse> {
+  return apiRequest('/api/admin/subscribers', { method: 'GET' }, token)
 }

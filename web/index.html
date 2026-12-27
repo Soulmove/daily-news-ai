@@ -4,12 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>镜信 · 一镜照见全球真实大事</title>
-  <meta name="description" content="镜信（MirrorBrief）：打破算法信息茧房，聚合全球真实大事、AI 进化榜与 A股/美股宏观传导推演。" />
+  <title>镜信 MirrorBrief · 一镜照见全球真实大事与 AI 科技突破</title>
+  <meta name="description" content="镜信（MirrorBrief）：75+ 一手信源交叉核验，聚合每日科技圈 AI 突破速览、7×24 全球财经快讯与 A股/美股宏观传导推演。" />
+  <link rel="canonical" href="https://www.mirrorinfo.xyz/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="镜信 MirrorBrief" />
+  <meta property="og:title" content="镜信 MirrorBrief · 一镜照见全球真实大事与 AI 科技突破" />
+  <meta property="og:description" content="75+ 一手信源交叉核验 · 每日科技圈 AI 突破速览 · 7×24 全球财经快讯 · A股/美股宏观传导推演" />
+  <meta property="og:url" content="https://www.mirrorinfo.xyz/" />
+  <meta property="og:image" content="https://www.mirrorinfo.xyz/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="镜信 MirrorBrief · 一镜照见全球真实大事与 AI 科技突破" />
+  <meta name="twitter:description" content="75+ 一手信源交叉核验 · 每日科技圈 AI 突破速览 · 7×24 全球财经快讯 · A股/美股宏观传导推演" />
+  <meta name="twitter:image" content="https://www.mirrorinfo.xyz/og-cover.png" />
   <meta name="theme-color" content="#2563eb" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="alternate" type="application/rss+xml" title="镜信 MirrorBrief RSS" href="./data/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="镜信 MirrorBrief RSS" href="/feed.xml" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "镜信 MirrorBrief",
+          "url": "https://www.mirrorinfo.xyz/",
+          "logo": "https://www.mirrorinfo.xyz/icon-512.png"
+        },
+        {
+          "@type": "WebSite",
+          "name": "镜信 MirrorBrief",
+          "alternateName": ["镜信", "MirrorBrief"],
+          "url": "https://www.mirrorinfo.xyz/",
+          "inLanguage": ["zh-CN", "en"],
+          "description": "75+ 一手信源交叉核验，聚合每日科技圈 AI 突破速览、7×24 全球财经快讯与 A股/美股宏观传导推演。",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://www.mirrorinfo.xyz/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+  </script>
   <script>
     try {
       if (localStorage.getItem('darkMode') === 'true') {
@@ -37,6 +79,19 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
   <div id="app"></div>
+  <noscript>
+    <main style="max-width:720px;margin:40px auto;padding:24px;font-family:sans-serif;line-height:1.7;">
+      <h1>镜信 MirrorBrief · 一镜照见全球真实大事与 AI 科技突破</h1>
+      <p>75+ 一手信源交叉核验，实时追踪 AI 大模型发布、芯片航天突破、7×24 全球财经快讯与 A股/美股宏观传导推演。</p>
+      <ul>
+        <li><a href="/s/tech-daily">科技圈每日突破速览</a></li>
+        <li><a href="/s/weekly/latest">每周重大事件盘点</a></li>
+        <li><a href="/feed.xml">RSS 订阅源</a></li>
+        <li><a href="/about.html">关于镜信</a></li>
+        <li><a href="/help.html">使用帮助</a></li>
+      </ul>
+    </main>
+  </noscript>
   <script type="module" src="./src/entries/briefing.ts"></script>
 </body>
 </html>

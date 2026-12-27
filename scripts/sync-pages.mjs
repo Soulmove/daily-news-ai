@@ -16,7 +16,7 @@ const legacyAppHtml = path.join(rootDir, 'app.html')
 if (fs.existsSync(legacyAppHtml)) {
   fs.rmSync(legacyAppHtml, { force: true })
 }
-for (const page of ['index.html', 'monitor.html', 'about.html', 'admin.html', 'android-dev.html', 'privacy.html', 'terms.html', 'help.html', '404.html', 'manifest.webmanifest', 'sw.js', 'robots.txt', 'icon.svg', 'icon-192.png', 'icon-512.png']) {
+for (const page of ['index.html', 'monitor.html', 'about.html', 'admin.html', 'android-dev.html', 'privacy.html', 'terms.html', 'help.html', '404.html', 'manifest.webmanifest', 'sw.js', 'robots.txt', 'sitemap.xml', 'og-cover.png', 'icon.svg', 'icon-192.png', 'icon-512.png']) {
   const src = path.join(distDir, page)
   const dest = path.join(rootDir, page)
   if (fs.existsSync(src)) {

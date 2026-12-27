@@ -78,6 +78,7 @@ import {
   apiAdminSavePushConfig,
   apiAdminSaveSiteSettings,
   apiAdminSettleDailyPrediction,
+  apiAdminSubscribers,
   apiAdminSyncNow,
   apiAdminClaimSelfDevice,
   apiAdminTagIp,
@@ -98,6 +99,7 @@ import {
   type AdminInviteCodeRow,
   type AdminOverviewResponse,
   type AdminPushConfig,
+  type AdminSubscribersResponse,
   type AdminTrafficEntityRow,
   type AdminTrafficIpRow,
   type AdminTrafficResponse,
@@ -246,6 +248,60 @@ const editingNoteDraft = ref('')
 const expandedEntityKeys = ref<Set<string>>(new Set())
 const hoveredHour = ref<number | null>(null)
 const liveNowMs = ref(Date.now())
+const subscribersReport = ref<AdminSubscribersResponse | null>(null)
+const shortLinkAssistant = ref<'muse' | 'dot' | 'manual'>('muse')
+const shortLinkPlatform = ref('xhs')
+const shortLinkTab = ref('tech_daily')
+const shortLinkCampaign = ref('')
+const generatedShortLink = computed(() => {
+  const qs = new URLSearchParams()
+  if (shortLinkPlatform.value) qs.set('s', shortLinkPlatform.value)
+  if (shortLinkAssistant.value) qs.set('a', shortLinkAssistant.value)
+  if (shortLinkCampaign.value.trim()) qs.set('c', shortLinkCampaign.value.trim().toLowerCase().replace(/[^a-z0-9_.\-:]/g, '').slice(0, 40))
+  if (shortLinkTab.value) qs.set('tab', shortLinkTab.value)
+  return `https://www.mirrorinfo.xyz/t?${qs.toString()}`
+})
+
+async function copyGeneratedShortLink() {
+  try {
+    await navigator.clipboard.writeText(generatedShortLink.value)
+    showToast(`已复制归因短链：${generatedShortLink.value}`)
+  } catch {
+    showToast(`请手动复制：${generatedShortLink.value}`)
+  }
+}
+
+function applyCredibleSimPreset() {
+  onlineDraft.value = {
+    ...onlineDraft.value,
+    online_counter_enabled: true,
+    online_counter_mode: 'simulated',
+    online_sim_base: 48,
+    online_sim_delta: 15,
+    online_sim_interval_sec: 20,
+  }
+  showToast('已填入克制模拟预设（48±15 人），点击「保存在线人数配置」生效')
+}
+
+function exportSubscribersCsv() {
+  const items = subscribersReport.value?.items || []
+  if (!items.length) {
+    showToast('当前暂无邮件订阅者')
+    return
+  }
+  const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
+  const header = ['邮箱', '语言', '订阅板块', '状态', '来源渠道', '助理', '活动', '订阅时间']
+  const rows = items.map((s) => [s.email, s.lang, (s.topics || []).join('|'), s.status, s.utm_source, s.utm_medium, s.utm_campaign, s.created_at])
+  const csv = '\uFEFF' + [header, ...rows].map((l) => l.map(esc).join(',')).join('\n')
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `mirrorbrief-subscribers-${trafficReport.value?.today_cst || 'export'}.csv`
+  a.click()
+  URL.revokeObjectURL(url)
+  showToast(`已导出 ${items.length} 条邮件订阅记录`)
+}
 let trafficPollTimer: ReturnType<typeof setInterval> | null = null
 let liveClockTimer: ReturnType<typeof setInterval> | null = null
 
@@ -998,7 +1054,7 @@ async function loadAllAdminData() {
   authError.value = ''
   try {
     const token = session.value.token
-    const [ov, ul, pc, pl, al, ss, fb, ct, invRes, wlRes, propRes, dpRes, trRes, aiRes] = await Promise.all([
+    const [ov, ul, pc, pl, al, ss, fb, ct, invRes, wlRes, propRes, dpRes, trRes, aiRes, subRes] = await Promise.all([
       apiAdminOverview(token),
       apiAdminUsers(token),
       apiAdminGetPushConfig(token),
@@ -1024,7 +1080,11 @@ async function loadAllAdminData() {
         mode: aiWindowMode.value,
         day: aiWindowMode.value === 'settled_21h' ? (aiSelectedDay.value || undefined) : undefined,
       }).catch(() => null),
+      apiAdminSubscribers(token).catch(() => null),
     ])
+    if (subRes) {
+      subscribersReport.value = subRes
+    }
     inviteCodes.value = invRes.items || []
     waitlistItems.value = wlRes.items || []
     predictionProposals.value = propRes.items || []
@@ -2939,6 +2999,28 @@ onBeforeUnmount(() => {
               <p class="text-[11px] text-slate-500">
                 提示：所有在线访客看到的人数将按相同时间槽平滑游走、在您设定的基准值上下自然跳动，不会每次刷新乱跳；任何时候点击「一键调回真实在线人数」即可立即切回真实心跳统计。
               </p>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  @click="onlineDraft.online_counter_mode = 'real'; onlineDraft.online_counter_enabled = true"
+                  class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold"
+                >
+                  切为真实在线（推荐）
+                </button>
+                <button
+                  type="button"
+                  @click="applyCredibleSimPreset"
+                  class="px-2.5 py-1 rounded-lg border border-amber-400 bg-white dark:bg-slate-900 text-amber-800 dark:text-amber-300 text-[11px] font-semibold hover:bg-amber-50"
+                >
+                  克制模拟预设（48±15 防穿帮）
+                </button>
+              </div>
+              <div
+                v-if="Number(onlineDraft.online_sim_base || 0) >= 300"
+                class="rounded-lg border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/35 px-3 py-2 text-[11px] text-rose-700 dark:text-rose-300 font-medium"
+              >
+                信任提醒：当前基准 {{ onlineDraft.online_sim_base }} 人明显偏高，容易与预测区「0/3 票解锁」产生反差影响专业信任度，建议切换为「真实在线」或点击「克制模拟预设」。
+              </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-end gap-2">
@@ -3756,6 +3838,174 @@ onBeforeUnmount(() => {
                   <span class="font-mono text-[10.5px] text-slate-400 shrink-0">{{ formatCstTimeOnly(s.last_seen_at) }}</span>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- Card E: UTM Channel Attribution & Muse/Dot Short-Link Builder -->
+          <div
+            class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 text-xs"
+            data-testid="admin-channel-attribution-card"
+          >
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Globe class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <span>宣发渠道归因战报 &amp; Muse / Dot 专属短链生成器</span>
+                </h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">
+                  仅在携带 UTM 或外部来路的新访问时写入 D1（心跳 0 写入）。一眼看清哪个平台、哪位 AI 助理带来了真实访客。
+                </p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold tabular-nums">
+                当前时间窗归因访问：{{ trafficReport?.channel_stats?.total_attributed_visits ?? 0 }} 次
+              </span>
+            </div>
+
+            <!-- Interactive Short-Link Builder -->
+            <div class="rounded-xl border border-indigo-200/70 dark:border-indigo-900/60 bg-indigo-50/40 dark:bg-indigo-950/20 p-3.5 space-y-2.5">
+              <div class="font-bold text-slate-900 dark:text-white">生成专属宣发归因短链</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <select v-model="shortLinkAssistant" class="h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                  <option value="muse">助理：Muse</option>
+                  <option value="dot">助理：Dot</option>
+                  <option value="manual">手动/站长</option>
+                </select>
+                <select v-model="shortLinkPlatform" class="h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                  <option value="xhs">小红书 (xhs)</option>
+                  <option value="douyin">抖音 (douyin)</option>
+                  <option value="bili">B站 (bili)</option>
+                  <option value="wechat">视频号/公众号 (wechat)</option>
+                  <option value="zhihu">知乎 (zhihu)</option>
+                  <option value="weibo">微博 (weibo)</option>
+                  <option value="yt">YouTube (yt)</option>
+                  <option value="x">X / Twitter (x)</option>
+                  <option value="tg">Telegram (tg)</option>
+                </select>
+                <select v-model="shortLinkTab" class="h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                  <option value="tech_daily">落地：科技圈速览</option>
+                  <option value="today">落地：今日要闻</option>
+                  <option value="finance">落地：股市传导</option>
+                  <option value="wire">落地：7x24 快讯</option>
+                  <option value="weekly">落地：每周盘点</option>
+                </select>
+                <input
+                  v-model="shortLinkCampaign"
+                  type="text"
+                  maxlength="40"
+                  placeholder="可选活动标，如 tech_1227"
+                  class="h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                />
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <code class="flex-1 min-w-[220px] px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 text-[11.5px] text-indigo-700 dark:text-indigo-300 select-all break-all">{{ generatedShortLink }}</code>
+                <button
+                  type="button"
+                  @click="copyGeneratedShortLink"
+                  class="inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shrink-0"
+                >
+                  <Copy class="w-3.5 h-3.5" />
+                  <span>复制短链</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Agent Summary Pills -->
+            <div v-if="(trafficReport?.channel_stats?.by_agent || []).length > 0" class="flex flex-wrap gap-2">
+              <div
+                v-for="ag in trafficReport?.channel_stats?.by_agent || []"
+                :key="ag.agent"
+                class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold tabular-nums"
+              >
+                {{ ag.agent }}：{{ ag.visits }} 次 / {{ ag.unique_ips }} 独立 IP
+              </div>
+            </div>
+
+            <div v-if="!(trafficReport?.channel_stats?.by_source || []).length" class="py-6 text-center text-slate-400">
+              当前时间窗内暂无带 UTM 或外部来源的归因访问，发出上方短链后将自动在此汇总。
+            </div>
+            <div v-else class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                    <th class="py-2 pr-3 font-semibold">来源平台 / 外部域名</th>
+                    <th class="py-2 px-3 font-semibold">助理 / 活动</th>
+                    <th class="py-2 px-3 font-semibold">落地点</th>
+                    <th class="py-2 px-3 font-semibold">访问次数 / 独立 IP</th>
+                    <th class="py-2 pl-3 font-semibold">最近来访</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                  <tr v-for="(ch, idx) in trafficReport?.channel_stats?.by_source || []" :key="`${idx}-${ch.utm_source}-${ch.referrer_host}`">
+                    <td class="py-2 pr-3 font-medium text-slate-900 dark:text-white">
+                      {{ ch.utm_source || ch.referrer_host || '未知' }}
+                      <span v-if="ch.utm_source && ch.referrer_host" class="text-[10.5px] text-slate-400 ml-1">({{ ch.referrer_host }})</span>
+                    </td>
+                    <td class="py-2 px-3">
+                      <span v-if="ch.utm_medium" class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold mr-1">{{ ch.utm_medium }}</span>
+                      <span class="text-slate-500 font-mono text-[10.5px]">{{ ch.utm_campaign || '-' }}</span>
+                    </td>
+                    <td class="py-2 px-3 text-slate-600 dark:text-slate-300">{{ tabLabel(ch.landing_tab) }}</td>
+                    <td class="py-2 px-3 tabular-nums font-semibold">{{ ch.visits }} 次 / {{ ch.unique_ips }} IP</td>
+                    <td class="py-2 pl-3 font-mono text-[10.5px] text-slate-400">{{ String(ch.last_seen_at || '').slice(5, 16).replace('T', ' ') }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Card F: Email Digest Subscribers List -->
+          <div
+            class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3 text-xs"
+            data-testid="admin-subscribers-card"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Mail class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <span>邮件早报订阅者（有效 {{ subscribersReport?.total_active ?? 0 }} 人 · 已退订 {{ subscribersReport?.total_unsubscribed ?? 0 }} 人）</span>
+                </h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">来自首页与科技圈速览底部免注册订阅框的留存用户。</p>
+              </div>
+              <button
+                type="button"
+                @click="exportSubscribersCsv"
+                class="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium"
+              >
+                <Download class="w-3.5 h-3.5" />
+                <span>导出订阅名单</span>
+              </button>
+            </div>
+            <div v-if="!(subscribersReport?.items || []).length" class="py-5 text-center text-slate-400">
+              暂无邮件订阅者记录
+            </div>
+            <div v-else class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                    <th class="py-2 pr-3 font-semibold">邮箱</th>
+                    <th class="py-2 px-3 font-semibold">偏好 / 语言</th>
+                    <th class="py-2 px-3 font-semibold">归因来源</th>
+                    <th class="py-2 px-3 font-semibold">状态</th>
+                    <th class="py-2 pl-3 font-semibold">订阅时间</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                  <tr v-for="sub in (subscribersReport?.items || []).slice(0, 50)" :key="sub.id">
+                    <td class="py-2 pr-3 font-mono text-slate-900 dark:text-white">{{ sub.email }}</td>
+                    <td class="py-2 px-3 text-slate-600 dark:text-slate-300">{{ (sub.topics || []).join(', ') }} · {{ sub.lang.toUpperCase() }}</td>
+                    <td class="py-2 px-3 text-slate-500">{{ [sub.utm_source, sub.utm_medium, sub.utm_campaign].filter(Boolean).join(' / ') || '直接访问' }}</td>
+                    <td class="py-2 px-3">
+                      <span
+                        class="px-1.5 py-0.5 rounded text-[10.5px] font-semibold"
+                        :class="sub.status === 'active' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-slate-100 text-slate-500'"
+                      >
+                        {{ sub.status === 'active' ? '有效' : '已退订' }}
+                      </span>
+                    </td>
+                    <td class="py-2 pl-3 font-mono text-[10.5px] text-slate-400">{{ String(sub.created_at || '').slice(0, 16).replace('T', ' ') }}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>

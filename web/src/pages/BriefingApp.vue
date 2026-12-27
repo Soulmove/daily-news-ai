@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
   AlertCircle,
   ArrowLeft,
@@ -51,13 +51,15 @@ import {
   Zap,
 } from 'lucide-vue-next'
 import AppShell from '../components/AppShell.vue'
-import AuthModal from '../components/AuthModal.vue'
-import AvatarPickerModal from '../components/AvatarPickerModal.vue'
 import EmptySearchState from '../components/EmptySearchState.vue'
 import LoadingSkeleton from '../components/LoadingSkeleton.vue'
-import ShareCardModal, { type ShareCardPayload } from '../components/ShareCardModal.vue'
+import type { ShareCardPayload } from '../components/ShareCardModal.vue'
 import SmartTime from '../components/SmartTime.vue'
-import SoftAuthPromptModal, { type SoftAuthScenario } from '../components/SoftAuthPromptModal.vue'
+import type { SoftAuthScenario } from '../components/SoftAuthPromptModal.vue'
+const AuthModal = defineAsyncComponent(() => import('../components/AuthModal.vue'))
+const AvatarPickerModal = defineAsyncComponent(() => import('../components/AvatarPickerModal.vue'))
+const ShareCardModal = defineAsyncComponent(() => import('../components/ShareCardModal.vue'))
+const SoftAuthPromptModal = defineAsyncComponent(() => import('../components/SoftAuthPromptModal.vue'))
 import {
   appLang,
   pickBiText,
@@ -138,23 +140,23 @@ import {
 } from '../core/overrides'
 import { dedupeVisibleTodayEvents } from '../core/v3Logic'
 import EventCard from '../components/EventCard.vue'
-import SimulatedPerspectives from '../components/SimulatedPerspectives.vue'
-import AiProgressView from '../components/v3/AiProgressView.vue'
-import CalendarView from '../components/v3/CalendarView.vue'
 import DesktopContextRail from '../components/v3/DesktopContextRail.vue'
-import EntityDrawer from '../components/v3/EntityDrawer.vue'
-import EvidenceQaModal from '../components/v3/EvidenceQaModal.vue'
-import FinanceImpactView from '../components/v3/FinanceImpactView.vue'
-import LiveWireView from '../components/v3/LiveWireView.vue'
-import MobileMeView from '../components/v3/MobileMeView.vue'
-import PredictionsView from '../components/v3/PredictionsView.vue'
-import ReadingWeeklyReportModal from '../components/v3/ReadingWeeklyReportModal.vue'
-import OnboardingGuideModal from '../components/v3/OnboardingGuideModal.vue'
-import TechDailyView from '../components/v3/TechDailyView.vue'
-import TechToolsView from '../components/v3/TechToolsView.vue'
 import TodayView from '../components/v3/TodayView.vue'
-import TrackingView from '../components/v3/TrackingView.vue'
-import WeeklyDigestView from '../components/v3/WeeklyDigestView.vue'
+const SimulatedPerspectives = defineAsyncComponent(() => import('../components/SimulatedPerspectives.vue'))
+const AiProgressView = defineAsyncComponent(() => import('../components/v3/AiProgressView.vue'))
+const CalendarView = defineAsyncComponent(() => import('../components/v3/CalendarView.vue'))
+const EntityDrawer = defineAsyncComponent(() => import('../components/v3/EntityDrawer.vue'))
+const EvidenceQaModal = defineAsyncComponent(() => import('../components/v3/EvidenceQaModal.vue'))
+const FinanceImpactView = defineAsyncComponent(() => import('../components/v3/FinanceImpactView.vue'))
+const LiveWireView = defineAsyncComponent(() => import('../components/v3/LiveWireView.vue'))
+const MobileMeView = defineAsyncComponent(() => import('../components/v3/MobileMeView.vue'))
+const PredictionsView = defineAsyncComponent(() => import('../components/v3/PredictionsView.vue'))
+const ReadingWeeklyReportModal = defineAsyncComponent(() => import('../components/v3/ReadingWeeklyReportModal.vue'))
+const OnboardingGuideModal = defineAsyncComponent(() => import('../components/v3/OnboardingGuideModal.vue'))
+const TechDailyView = defineAsyncComponent(() => import('../components/v3/TechDailyView.vue'))
+const TechToolsView = defineAsyncComponent(() => import('../components/v3/TechToolsView.vue'))
+const TrackingView = defineAsyncComponent(() => import('../components/v3/TrackingView.vue'))
+const WeeklyDigestView = defineAsyncComponent(() => import('../components/v3/WeeklyDigestView.vue'))
 import {
   fetchAiProgress,
   fetchCalendarEvents,
@@ -1901,17 +1903,23 @@ async function loadInitial(forceFresh = false) {
       pendingNewManifest.value = null
     }
     docsByCat.value = {}
-    await ensureCategoryLoaded(activeCategory.value, forceFresh)
+    const fastTabFirst =
+      !historyPath.value &&
+      !highlightedEventId.value &&
+      (activeTab.value === 'tech_daily' || activeTab.value === 'wire' || activeTab.value === 'weekly')
+    if (fastTabFirst) {
+      await ensureDataForTab(activeTab.value, forceFresh)
+      void ensureCategoryLoaded(activeCategory.value, forceFresh)
+    } else {
+      await ensureCategoryLoaded(activeCategory.value, forceFresh)
+    }
     if (searchScope.value === 'all' || searchQuery.value.trim() || highlightedEventId.value) {
       await ensureAllCategoriesLoaded(forceFresh)
     }
     if (forceFresh || highlightedEventId.value || incomingPkChallenge.value || sharedPortfolioPreview.value) {
       await Promise.all([ensureDataForTab(activeTab.value, forceFresh), refreshSiteSettingsAndOverrides()])
-    } else {
+    } else if (!fastTabFirst) {
       void ensureDataForTab(activeTab.value, forceFresh)
-    }
-    if (!historyPath.value && !weeklyLoaded.value) {
-      void loadWeeklyDigest(selectedWeekId.value, false)
     }
     if (drawerEntityKey.value) {
       void loadEntities(forceFresh)

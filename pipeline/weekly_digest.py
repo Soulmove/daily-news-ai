@@ -1171,15 +1171,22 @@ def _enrich_with_ai(stage1: Dict[str, Any], base_path: Path, use_ai: bool = True
     }
 
 
-def enrich_weekly_digest_english(doc: Dict[str, Any], base_path: Path) -> bool:
-    """Populate `*_en` bilingual fields across the weekly digest using cached Gemini translation."""
+def enrich_weekly_digest_english(
+    doc: Dict[str, Any],
+    base_path: Path,
+    *,
+    max_budget_sec: float = 180.0,
+) -> bool:
+    """Populate `*_en` bilingual fields across the weekly digest with a strict wall-clock budget."""
     if not isinstance(doc, dict):
         return False
+    import time as _time
     from .bilingual import _has_cjk_text, _translate_texts_with_pipeline, sanitize_en_output
 
-    refs: List[Tuple[Any, Any, str]] = []
+    refs_core: List[Tuple[Any, Any, str]] = []
+    refs_extra: List[Tuple[Any, Any, str]] = []
 
-    def _queue(container: Any, key: Any, raw_val: Any, max_len: int = 240) -> None:
+    def _queue(container: Any, key: Any, raw_val: Any, max_len: int = 240, *, core: bool = False) -> None:
         s = str(raw_val or "").strip()
         if not s or not _has_cjk_text(s):
             return
@@ -1187,9 +1194,9 @@ def enrich_weekly_digest_english(doc: Dict[str, Any], base_path: Path) -> bool:
             existing = str(container.get(key) or "").strip()
             if existing and not _has_cjk_text(existing):
                 return
-        refs.append((container, key, s[:max_len]))
+        (refs_core if core else refs_extra).append((container, key, s[:max_len]))
 
-    _queue(doc, "week_theme_en", doc.get("week_theme"), 140)
+    _queue(doc, "week_theme_en", doc.get("week_theme"), 140, core=True)
     thesis_list = [str(x or "").strip() for x in (doc.get("executive_thesis") or []) if str(x or "").strip()]
     if thesis_list:
         doc["executive_thesis_en"] = list(doc.get("executive_thesis_en") or [""] * len(thesis_list))
@@ -1197,7 +1204,7 @@ def enrich_weekly_digest_english(doc: Dict[str, Any], base_path: Path) -> bool:
             doc["executive_thesis_en"].append("")
         for idx, t_val in enumerate(thesis_list):
             if _has_cjk_text(t_val) and not doc["executive_thesis_en"][idx]:
-                refs.append((doc["executive_thesis_en"], idx, t_val[:200]))
+                refs_core.append((doc["executive_thesis_en"], idx, t_val[:200]))
             elif not doc["executive_thesis_en"][idx]:
                 doc["executive_thesis_en"][idx] = t_val
 
@@ -1208,22 +1215,22 @@ def enrich_weekly_digest_english(doc: Dict[str, Any], base_path: Path) -> bool:
             doc["keywords_en"].append("")
         for idx, kw in enumerate(kw_list):
             if _has_cjk_text(kw) and not doc["keywords_en"][idx]:
-                refs.append((doc["keywords_en"], idx, kw[:60]))
+                refs_core.append((doc["keywords_en"], idx, kw[:60]))
             elif not doc["keywords_en"][idx]:
                 doc["keywords_en"][idx] = kw
 
     for sec in doc.get("sectors") or []:
         if not isinstance(sec, dict):
             continue
-        _queue(sec, "sector_takeaway_en", sec.get("sector_takeaway"), 180)
+        _queue(sec, "sector_takeaway_en", sec.get("sector_takeaway"), 180, core=True)
         for it in sec.get("items") or []:
             if not isinstance(it, dict):
                 continue
-            _queue(it, "plain_title_en", it.get("plain_title") or it.get("title"), 120)
+            _queue(it, "plain_title_en", it.get("plain_title") or it.get("title"), 120, core=True)
             _queue(it, "title_en", it.get("title"), 140)
             _queue(it, "fact_summary_en", it.get("fact_summary"), 260)
             _queue(it, "priority_reason_en", it.get("priority_reason"), 80)
-            _queue(it, "one_line_takeaway_en", it.get("one_line_takeaway"), 180)
+            _queue(it, "one_line_takeaway_en", it.get("one_line_takeaway"), 180, core=True)
             _queue(it, "why_it_matters_en", it.get("why_it_matters"), 240)
             _queue(it, "next_week_watch_en", it.get("next_week_watch"), 160)
 
@@ -1247,26 +1254,39 @@ def enrich_weekly_digest_english(doc: Dict[str, Any], base_path: Path) -> bool:
             _queue(out_item, "if_down_trigger_en", out_item.get("if_down_trigger"), 180)
             _queue(out_item, "watch_time_en", out_item.get("watch_time"), 80)
 
-    if not refs:
+    all_refs = refs_core + refs_extra
+    if not all_refs:
         return False
 
-    translated, _, _ = _translate_texts_with_pipeline(
-        [txt for _, _, txt in refs],
-        "en",
-        max_retries=1,
-        backoff_base=0.3,
-        chunk_size=28,
-        base_dir=base_path,
-    )
-    if not translated:
-        return False
+    t0 = _time.monotonic()
+    chunk_sz = 24
     changed = False
-    for pos, (container, key, _src) in enumerate(refs):
-        raw_en = translated[pos] if pos < len(translated) else ""
-        cleaned = sanitize_en_output(raw_en) if raw_en else ""
-        if cleaned and not _has_cjk_text(cleaned):
-            container[key] = cleaned
-            changed = True
+    for start in range(0, len(all_refs), chunk_sz):
+        elapsed = _time.monotonic() - t0
+        if start >= len(refs_core) and elapsed >= max_budget_sec:
+            print(
+                f"[weekly_digest] EN translation budget reached ({elapsed:.1f}s >= {max_budget_sec:.0f}s); "
+                f"stopping at {start}/{len(all_refs)} fields so weekly digest publishes on time.",
+                flush=True,
+            )
+            break
+        batch = all_refs[start : start + chunk_sz]
+        translated, _, _ = _translate_texts_with_pipeline(
+            [txt for _, _, txt in batch],
+            "en",
+            max_retries=1,
+            backoff_base=0.3,
+            chunk_size=chunk_sz,
+            base_dir=base_path,
+        )
+        if not translated:
+            continue
+        for pos, (container, key, _src) in enumerate(batch):
+            raw_en = translated[pos] if pos < len(translated) else ""
+            cleaned = sanitize_en_output(raw_en) if raw_en else ""
+            if cleaned and not _has_cjk_text(cleaned):
+                container[key] = cleaned
+                changed = True
     return changed
 
 

@@ -2985,4 +2985,36 @@ describe('dataBase & fetcher weak-network fallback and audit fixes', () => {
       setAppLang('zh')
     }
   })
+
+  it('v3.5.0: captures and reads UTM attribution while ignoring self-referrers', async () => {
+    const authMod = await import('../../web/src/core/auth')
+    const mem = new Map<string, string>()
+    const prevWin = (globalThis as Record<string, unknown>).window
+    try {
+      ;(globalThis as Record<string, unknown>).window = {
+        location: { search: '' },
+        sessionStorage: {
+          getItem: (k: string) => mem.get(k) ?? null,
+          setItem: (k: string, v: string) => { mem.set(k, v) },
+          removeItem: (k: string) => { mem.delete(k) },
+        },
+      }
+      const ctx = authMod.captureUtmAttribution('?s=xhs&a=dot&c=tech_1227&tab=tech_daily', 'https://www.xiaohongshu.com/explore/abc')
+      expect(ctx?.utm_source).toBe('xhs')
+      expect(ctx?.utm_medium).toBe('dot')
+      expect(ctx?.utm_campaign).toBe('tech_1227')
+      expect(ctx?.landing_tab).toBe('tech_daily')
+      expect(ctx?.referrer).toContain('xiaohongshu.com')
+
+      const reread = authMod.readUtmAttribution()
+      expect(reread?.utm_source).toBe('xhs')
+
+      // Self referrer ignored when no UTM params exist
+      mem.clear()
+      const selfCtx = authMod.captureUtmAttribution('', 'https://www.mirrorinfo.xyz/?tab=wire')
+      expect(selfCtx).toBeNull()
+    } finally {
+      ;(globalThis as Record<string, unknown>).window = prevWin
+    }
+  })
 })

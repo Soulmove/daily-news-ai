@@ -18,6 +18,7 @@ import {
   Zap,
 } from 'lucide-vue-next'
 import EventCard from '../EventCard.vue'
+import EmailSubscribeStrip from '../EmailSubscribeStrip.vue'
 import EmptySearchState from '../EmptySearchState.vue'
 import LoadingSkeleton from '../LoadingSkeleton.vue'
 import SmartTime from '../SmartTime.vue'
@@ -1818,5 +1819,9 @@ const cocoonDiversityPanel = computed(() => {
         </div>
       </div>
     </Teleport>
+
+    <div class="pt-2">
+      <EmailSubscribeStrip default-topic="today" />
+    </div>
   </section>
 </template>

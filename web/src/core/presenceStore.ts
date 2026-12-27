@@ -1,5 +1,11 @@
 import { reactive } from 'vue'
-import { apiPresenceLeave, apiPresencePing, apiPresenceStatus, type PresencePingResponse } from './auth'
+import {
+  apiPresenceLeave,
+  apiPresencePing,
+  apiPresenceStatus,
+  captureUtmAttribution,
+  type PresencePingResponse,
+} from './auth'
 import { isAndroidAppShell } from './mobilePush'
 
 export const PRESENCE_CONFIG_SYNC_KEY = 'mirrorbrief_presence_sync_ts'
@@ -181,11 +187,21 @@ export async function triggerPresenceHeartbeat(isVisit = false): Promise<void> {
   let run: Promise<void> | null = null
   run = (async () => {
     try {
+      const utm = isVisit ? captureUtmAttribution() : null
       const res = await apiPresencePing(
         {
           is_visit: isVisit,
           platform: detectClientPlatform(),
           tab,
+          ...(isVisit && utm
+            ? {
+                utm_source: utm.utm_source || undefined,
+                utm_medium: utm.utm_medium || undefined,
+                utm_campaign: utm.utm_campaign || undefined,
+                referrer: utm.referrer || undefined,
+                landing_tab: utm.landing_tab || tab,
+              }
+            : {}),
         },
         currentTokenGetter(),
       )

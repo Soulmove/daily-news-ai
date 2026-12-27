@@ -486,6 +486,29 @@ export async function setAdminIpManualTag(
   }
 }
 
+export function sanitizeAttributionToken(raw: string | null | undefined, maxLen = 48): string {
+  return String(raw || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_.\-:]/g, '')
+    .slice(0, maxLen)
+}
+
+export function extractExternalReferrerHost(raw: string | null | undefined): string {
+  const s = String(raw || '').trim()
+  if (!s) return ''
+  try {
+    const u = new URL(s)
+    const host = u.hostname.toLowerCase().replace(/^www\./, '')
+    if (!host || host === 'mirrorinfo.xyz' || host === 'localhost' || host === '127.0.0.1') {
+      return ''
+    }
+    return host.slice(0, 64)
+  } catch {
+    return ''
+  }
+}
+
 export async function recordPresencePing(
   db: D1Database,
   opts: {
@@ -501,6 +524,11 @@ export async function recordPresencePing(
     tab?: string
     userAgent?: string
     isVisit?: boolean
+    utmSource?: string
+    utmMedium?: string
+    utmCampaign?: string
+    referrer?: string
+    landingTab?: string
     nowMs?: number
   },
 ): Promise<void> {
@@ -728,6 +756,55 @@ export async function recordPresencePing(
         .bind(dayCst, hourCst, cleanIp)
         .run(),
     ])
+
+    // D1 write hygiene: ONLY record channel_attribution when an external UTM or referrer is present on a real visit
+    const utmSource = sanitizeAttributionToken(opts.utmSource, 36)
+    const utmMedium = sanitizeAttributionToken(opts.utmMedium, 36)
+    const utmCampaign = sanitizeAttributionToken(opts.utmCampaign, 48)
+    const refHost = extractExternalReferrerHost(opts.referrer)
+    if (utmSource || utmMedium || utmCampaign || refHost) {
+      const landTab = sanitizeTab(opts.landingTab || tab)
+      try {
+        const curAttr = await db
+          .prepare(
+            `SELECT ips_json FROM channel_attribution
+             WHERE day_cst = ?1 AND utm_source = ?2 AND utm_medium = ?3
+               AND utm_campaign = ?4 AND referrer_host = ?5 AND landing_tab = ?6
+             LIMIT 1`,
+          )
+          .bind(dayCst, utmSource, utmMedium, utmCampaign, refHost, landTab)
+          .first<{ ips_json: string }>()
+        const nextIps = appendUniqueLimited(parseJsonStringArray(curAttr?.ips_json), cleanIp, 80)
+        await db
+          .prepare(
+            `INSERT INTO channel_attribution (
+               day_cst, utm_source, utm_medium, utm_campaign, referrer_host, landing_tab,
+               visits, auth_visits, guest_visits, ips_json, first_seen_at, last_seen_at
+             ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 1, ?7, ?8, ?9, ?10, ?10)
+             ON CONFLICT(day_cst, utm_source, utm_medium, utm_campaign, referrer_host, landing_tab) DO UPDATE SET
+               visits = channel_attribution.visits + 1,
+               auth_visits = channel_attribution.auth_visits + excluded.auth_visits,
+               guest_visits = channel_attribution.guest_visits + excluded.guest_visits,
+               ips_json = excluded.ips_json,
+               last_seen_at = excluded.last_seen_at`,
+          )
+          .bind(
+            dayCst,
+            utmSource,
+            utmMedium,
+            utmCampaign,
+            refHost,
+            landTab,
+            isLoggedIn === 1 ? 1 : 0,
+            isLoggedIn === 0 ? 1 : 0,
+            JSON.stringify(nextIps),
+            nowIso,
+          )
+          .run()
+      } catch {
+        // Non-blocking if migration 0009 has not yet been applied
+      }
+    }
   }
 }
 
@@ -1459,6 +1536,7 @@ export async function getAdminTrafficReport(
     },
     hourly,
     country_stats: countryStats,
+    channel_stats: await getChannelStatsForRange(db, range, periodStartDay, todayCst),
     ip_rows: filtered.slice(0, limit),
     grouped_entities: filteredEntities.slice(0, limit),
     filtered_total: filtered.length,
@@ -1475,6 +1553,134 @@ export async function getAdminTrafficReport(
       last_seen_at: s.last_seen_at,
     })),
     server_time_ms: nowMs,
+  }
+}
+
+export interface ChannelAttributionSummary {
+  total_attributed_visits: number
+  by_source: Array<{
+    utm_source: string
+    utm_medium: string
+    utm_campaign: string
+    referrer_host: string
+    landing_tab: string
+    visits: number
+    unique_ips: number
+    auth_visits: number
+    guest_visits: number
+    last_seen_at: string
+  }>
+  by_agent: Array<{
+    agent: string
+    visits: number
+    unique_ips: number
+  }>
+}
+
+async function getChannelStatsForRange(
+  db: D1Database,
+  range: TrafficRange,
+  periodStartDay: string,
+  todayCst: string,
+): Promise<ChannelAttributionSummary> {
+  try {
+    const query =
+      range === 'all'
+        ? db.prepare('SELECT * FROM channel_attribution ORDER BY last_seen_at DESC LIMIT 400')
+        : range === '7d' || range === '30d'
+          ? db
+              .prepare('SELECT * FROM channel_attribution WHERE day_cst >= ?1 AND day_cst <= ?2 ORDER BY last_seen_at DESC LIMIT 400')
+              .bind(periodStartDay, todayCst)
+          : db
+              .prepare('SELECT * FROM channel_attribution WHERE day_cst = ?1 ORDER BY last_seen_at DESC LIMIT 400')
+              .bind(periodStartDay)
+    const res = await query.all<{
+      utm_source: string
+      utm_medium: string
+      utm_campaign: string
+      referrer_host: string
+      landing_tab: string
+      visits: number
+      auth_visits: number
+      guest_visits: number
+      ips_json: string
+      last_seen_at: string
+    }>()
+    const rows = res.results || []
+    const bucketMap = new Map<
+      string,
+      {
+        utm_source: string
+        utm_medium: string
+        utm_campaign: string
+        referrer_host: string
+        landing_tab: string
+        visits: number
+        ipSet: Set<string>
+        auth_visits: number
+        guest_visits: number
+        last_seen_at: string
+      }
+    >()
+    const agentMap = new Map<string, { visits: number; ipSet: Set<string> }>()
+    let totalAttributed = 0
+    for (const r of rows) {
+      const visits = Number(r.visits ?? 0)
+      totalAttributed += visits
+      const key = `${r.utm_source}|${r.utm_medium}|${r.utm_campaign}|${r.referrer_host}|${r.landing_tab}`
+      const ips = parseJsonStringArray(r.ips_json)
+      const cur = bucketMap.get(key) || {
+        utm_source: r.utm_source || '',
+        utm_medium: r.utm_medium || '',
+        utm_campaign: r.utm_campaign || '',
+        referrer_host: r.referrer_host || '',
+        landing_tab: r.landing_tab || 'today',
+        visits: 0,
+        ipSet: new Set<string>(),
+        auth_visits: 0,
+        guest_visits: 0,
+        last_seen_at: r.last_seen_at || '',
+      }
+      cur.visits += visits
+      cur.auth_visits += Number(r.auth_visits ?? 0)
+      cur.guest_visits += Number(r.guest_visits ?? 0)
+      if ((r.last_seen_at || '') > cur.last_seen_at) cur.last_seen_at = r.last_seen_at
+      for (const ip of ips) cur.ipSet.add(ip)
+      bucketMap.set(key, cur)
+
+      const agentKey = r.utm_medium || (r.referrer_host ? 'referral' : 'direct_utm')
+      const ag = agentMap.get(agentKey) || { visits: 0, ipSet: new Set<string>() }
+      ag.visits += visits
+      for (const ip of ips) ag.ipSet.add(ip)
+      agentMap.set(agentKey, ag)
+    }
+    const bySource = Array.from(bucketMap.values())
+      .map((x) => ({
+        utm_source: x.utm_source,
+        utm_medium: x.utm_medium,
+        utm_campaign: x.utm_campaign,
+        referrer_host: x.referrer_host,
+        landing_tab: x.landing_tab,
+        visits: x.visits,
+        unique_ips: x.ipSet.size,
+        auth_visits: x.auth_visits,
+        guest_visits: x.guest_visits,
+        last_seen_at: x.last_seen_at,
+      }))
+      .sort((a, b) => b.visits - a.visits || b.last_seen_at.localeCompare(a.last_seen_at))
+      .slice(0, 60)
+
+    const byAgent = Array.from(agentMap.entries())
+      .map(([agent, v]) => ({ agent, visits: v.visits, unique_ips: v.ipSet.size }))
+      .sort((a, b) => b.visits - a.visits)
+
+    return {
+      total_attributed_visits: totalAttributed,
+      by_source: bySource,
+      by_agent: byAgent,
+    }
+  } catch {
+    return { total_attributed_visits: 0, by_source: [], by_agent: [] }
   }
 }
 

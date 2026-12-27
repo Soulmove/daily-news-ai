@@ -200,7 +200,8 @@ function createTestEnv(overrides: Partial<Env> = {}): { env: Env; r2: MockR2Buck
   const schemaPath6 = resolve(__dirname, '../migrations/0006_drop_redundant_indexes.sql')
   const schemaPath7 = resolve(__dirname, '../migrations/0007_user_preferred_lang.sql')
   const schemaPath8 = resolve(__dirname, '../migrations/0008_ip_intelligence.sql')
-  const schemaSql = `${readFileSync(schemaPath1, 'utf-8')}\n${readFileSync(schemaPath2, 'utf-8')}\n${readFileSync(schemaPath3, 'utf-8')}\n${readFileSync(schemaPath4, 'utf-8')}\n${readFileSync(schemaPath5, 'utf-8')}\n${readFileSync(schemaPath6, 'utf-8')}\n${readFileSync(schemaPath7, 'utf-8')}\n${readFileSync(schemaPath8, 'utf-8')}`
+  const schemaPath9 = resolve(__dirname, '../migrations/0009_utm_and_subscribers.sql')
+  const schemaSql = `${readFileSync(schemaPath1, 'utf-8')}\n${readFileSync(schemaPath2, 'utf-8')}\n${readFileSync(schemaPath3, 'utf-8')}\n${readFileSync(schemaPath4, 'utf-8')}\n${readFileSync(schemaPath5, 'utf-8')}\n${readFileSync(schemaPath6, 'utf-8')}\n${readFileSync(schemaPath7, 'utf-8')}\n${readFileSync(schemaPath8, 'utf-8')}\n${readFileSync(schemaPath9, 'utf-8')}`
   const db = new MockD1Database(schemaSql)
   const r2 = new MockR2Bucket()
   const env: Env = {
@@ -3550,5 +3551,185 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     )
     expect(unclaimRes.status).toBe(200)
     expect(((await unclaimRes.json()) as { self_devices: unknown[] }).self_devices).toHaveLength(0)
+  })
+
+  it('v3.5.0: serves sitemap.xml, RSS feed fallback, /s/tech-daily OG HTML, /t short redirect, UTM attribution (0 heartbeat writes), and email subscribe/unsubscribe', async () => {
+    const { env, r2 } = createTestEnv()
+    const app = createWorkerApp()
+
+    await r2.put(
+      'data/tech_daily.json',
+      JSON.stringify({
+        items: [
+          {
+            id: 'td_1',
+            headline_zh: 'DeepSeek 发布开源推理引擎新版本',
+            detail_zh: '推理延迟下降 40%。',
+            occurred_at: '2026-12-27T14:00:00+08:00',
+          },
+        ],
+      }),
+    )
+
+    // 1. sitemap.xml
+    const smRes = await app.request('https://www.mirrorinfo.xyz/sitemap.xml', {}, env)
+    expect(smRes.status).toBe(200)
+    expect(smRes.headers.get('content-type')).toContain('xml')
+    const smText = await smRes.text()
+    expect(smText).toContain('https://www.mirrorinfo.xyz/s/tech-daily')
+
+    // 2. RSS /feed.xml & /data/feed.xml fallback synthesis from tech_daily
+    const rssRes = await app.request('https://www.mirrorinfo.xyz/feed.xml', {}, env)
+    expect(rssRes.status).toBe(200)
+    expect(rssRes.headers.get('content-type')).toContain('rss+xml')
+    expect(await rssRes.text()).toContain('DeepSeek 发布开源推理引擎新版本')
+
+    const rss2Res = await app.request('https://www.mirrorinfo.xyz/data/feed.xml', {}, env)
+    expect(rss2Res.status).toBe(200)
+
+    // 3. /s/tech-daily crawler OG HTML vs human redirect
+    const botRes = await app.request(
+      'https://www.mirrorinfo.xyz/s/tech-daily',
+      { headers: { 'User-Agent': 'Googlebot/2.1' } },
+      env,
+    )
+    expect(botRes.status).toBe(200)
+    const botHtml = await botRes.text()
+    expect(botHtml).toContain('og-cover.png')
+    expect(botHtml).toContain('DeepSeek 发布开源推理引擎新版本')
+
+    const humanRes = await app.request(
+      'https://www.mirrorinfo.xyz/s/tech-daily?utm_source=xhs',
+      { headers: { 'User-Agent': 'Mozilla/5.0' } },
+      env,
+    )
+    expect(humanRes.status).toBe(302)
+    expect(humanRes.headers.get('location')).toBe('https://mirrorinfo.xyz/?tab=tech_daily&utm_source=xhs')
+
+    // 4. Short-link attribution redirector /t & /t/:slug
+    const shortRes = await app.request('https://www.mirrorinfo.xyz/t?s=xhs&a=dot&c=tech_1227&tab=tech_daily', {}, env)
+    expect(shortRes.status).toBe(302)
+    expect(shortRes.headers.get('location')).toBe(
+      'https://www.mirrorinfo.xyz/?tab=tech_daily&utm_source=xhs&utm_medium=dot&utm_campaign=tech_1227',
+    )
+    const museSlug = await app.request('https://www.mirrorinfo.xyz/t/muse?s=douyin', {}, env)
+    expect(museSlug.status).toBe(302)
+    expect(museSlug.headers.get('location')).toBe(
+      'https://www.mirrorinfo.xyz/?tab=tech_daily&utm_source=douyin&utm_medium=muse',
+    )
+
+    // 5. UTM channel attribution recorded on is_visit=true ONLY (0 writes on heartbeat)
+    await app.request(
+      'https://mirrorinfo.xyz/api/presence/ping',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.10', 'X-Device-ID': 'visitor-dev-100' },
+        body: JSON.stringify({
+          is_visit: true,
+          platform: 'mobile',
+          tab: 'tech_daily',
+          utm_source: 'xhs',
+          utm_medium: 'dot',
+          utm_campaign: 'tech_1227',
+          referrer: 'https://www.xiaohongshu.com/explore/123',
+        }),
+      },
+      env,
+    )
+    await app.request(
+      'https://mirrorinfo.xyz/api/presence/ping',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.10', 'X-Device-ID': 'visitor-dev-100' },
+        body: JSON.stringify({
+          is_visit: false,
+          platform: 'mobile',
+          tab: 'wire',
+          utm_source: 'xhs',
+          utm_medium: 'dot',
+        }),
+      },
+      env,
+    )
+
+    const loginRes = await app.request(
+      'https://mirrorinfo.xyz/api/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'admin', password: 'AdminPass123!' }),
+      },
+      env,
+    )
+    const adminToken = ((await loginRes.json()) as { token: string }).token
+    const trafficRes = await app.request(
+      'https://mirrorinfo.xyz/api/admin/traffic?range=all',
+      { headers: { Authorization: `Bearer ${adminToken}` } },
+      env,
+    )
+    const trBody = (await trafficRes.json()) as {
+      channel_stats: {
+        total_attributed_visits: number
+        by_source: Array<{ utm_source: string; utm_medium: string; visits: number; referrer_host: string }>
+        by_agent: Array<{ agent: string; visits: number }>
+      }
+    }
+    expect(trBody.channel_stats.total_attributed_visits).toBe(1)
+    expect(trBody.channel_stats.by_source[0]?.utm_source).toBe('xhs')
+    expect(trBody.channel_stats.by_source[0]?.utm_medium).toBe('dot')
+    expect(trBody.channel_stats.by_source[0]?.referrer_host).toBe('xiaohongshu.com')
+    expect(trBody.channel_stats.by_agent[0]?.agent).toBe('dot')
+
+    // 6. Guest email subscribe + admin list + unsubscribe
+    const subRes = await app.request(
+      'https://mirrorinfo.xyz/api/public/subscribe',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.11' },
+        body: JSON.stringify({
+          email: 'reader@example.com',
+          lang: 'zh',
+          topics: ['tech_daily', 'weekly'],
+          utm_source: 'douyin',
+          utm_medium: 'muse',
+        }),
+      },
+      env,
+    )
+    expect(subRes.status).toBe(200)
+    const badEmail = await app.request(
+      'https://mirrorinfo.xyz/api/public/subscribe',
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'not-an-email' }) },
+      env,
+    )
+    expect(badEmail.status).toBe(400)
+
+    const adminSubsRes = await app.request(
+      'https://mirrorinfo.xyz/api/admin/subscribers',
+      { headers: { Authorization: `Bearer ${adminToken}` } },
+      env,
+    )
+    expect(adminSubsRes.status).toBe(200)
+    const adminSubs = (await adminSubsRes.json()) as {
+      total_active: number
+      items: Array<{ email: string; utm_source: string; utm_medium: string }>
+    }
+    expect(adminSubs.total_active).toBe(1)
+    expect(adminSubs.items[0]?.email).toBe('reader@example.com')
+    expect(adminSubs.items[0]?.utm_medium).toBe('muse')
+
+    const tokRow = await env.DB.prepare('SELECT unsubscribe_token FROM email_subscribers WHERE email = ?1')
+      .bind('reader@example.com')
+      .first<{ unsubscribe_token: string }>()
+    const unsubRes = await app.request(
+      `https://mirrorinfo.xyz/api/public/unsubscribe?token=${tokRow?.unsubscribe_token}`,
+      {},
+      env,
+    )
+    expect(unsubRes.status).toBe(200)
+    const afterRow = await env.DB.prepare('SELECT status FROM email_subscribers WHERE email = ?1')
+      .bind('reader@example.com')
+      .first<{ status: string }>()
+    expect(afterRow?.status).toBe('unsubscribed')
   })
 })

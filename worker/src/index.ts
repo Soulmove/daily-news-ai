@@ -9,7 +9,7 @@ import { fetchAndBuildMarketQuotes, publishMarketQuotesEdgeToR2 } from './quotes
 import { adminRoutes } from './routes/admin'
 import { publicAndCoreRoutes } from './routes/appRoutes'
 import { authRoutes } from './routes/auth'
-import { shareMetaRoutes } from './shareMeta'
+import { registerSeoAndRedirectRoutes, shareMetaRoutes } from './shareMeta'
 import type { Env, HonoVariables } from './types'
 import { archiveDailyWireSnapshotsToR2, cleanupOldWireItems, runWireCron } from './wireCron'
 
@@ -18,6 +18,8 @@ const PRIVATE_GATE_PUBLIC_ALLOWLIST = new Set([
   '/api/public/settings',
   '/api/public/access-config',
   '/api/public/waitlist',
+  '/api/public/subscribe',
+  '/api/public/unsubscribe',
   '/api/presence/ping',
   '/api/presence/leave',
   '/api/presence/status',
@@ -91,6 +93,7 @@ export function createWorkerApp() {
   })
 
   app.route('/s', shareMetaRoutes)
+  registerSeoAndRedirectRoutes(app)
   app.route('/api/auth', authRoutes)
   app.route('/api/admin', adminRoutes)
   app.route('/api', publicAndCoreRoutes)

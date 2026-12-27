@@ -1003,3 +1003,67 @@ adminRoutes.post('/ai-usage/freeze-now', async (c) => {
   })
   return c.json({ ok: true, frozen_day: snapRes.settlement_day, report }, 200, { 'Cache-Control': 'no-store' })
 })
+
+// ---------------- Guest Email Digest Subscribers ----------------
+
+adminRoutes.get('/subscribers', async (c) => {
+  try {
+    const [counts, listRes] = await Promise.all([
+      c.env.DB.prepare(
+        `SELECT
+           COALESCE(SUM(CASE WHEN status = 'active' THEN 1 ELSE 0 END), 0) AS total_active,
+           COALESCE(SUM(CASE WHEN status != 'active' THEN 1 ELSE 0 END), 0) AS total_unsubscribed
+         FROM email_subscribers`,
+      ).first<{ total_active: number; total_unsubscribed: number }>(),
+      c.env.DB.prepare(
+        `SELECT id, email, lang, topics_json, status, utm_source, utm_medium, utm_campaign, created_at, updated_at
+         FROM email_subscribers
+         ORDER BY created_at DESC
+         LIMIT 200`,
+      ).all<{
+        id: number
+        email: string
+        lang: string
+        topics_json: string
+        status: string
+        utm_source: string
+        utm_medium: string
+        utm_campaign: string
+        created_at: string
+        updated_at: string
+      }>(),
+    ])
+    const items = (listRes.results || []).map((r) => {
+      let topics: string[] = []
+      try {
+        const parsed = JSON.parse(r.topics_json || '[]')
+        if (Array.isArray(parsed)) topics = parsed.map(String)
+      } catch {
+        topics = []
+      }
+      return {
+        id: r.id,
+        email: r.email,
+        lang: r.lang,
+        topics,
+        status: r.status,
+        utm_source: r.utm_source || '',
+        utm_medium: r.utm_medium || '',
+        utm_campaign: r.utm_campaign || '',
+        created_at: r.created_at,
+        updated_at: r.updated_at,
+      }
+    })
+    return c.json(
+      {
+        total_active: Number(counts?.total_active ?? 0),
+        total_unsubscribed: Number(counts?.total_unsubscribed ?? 0),
+        items,
+      },
+      200,
+      { 'Cache-Control': 'no-store' },
+    )
+  } catch {
+    return c.json({ total_active: 0, total_unsubscribed: 0, items: [] }, 200, { 'Cache-Control': 'no-store' })
+  }
+})
