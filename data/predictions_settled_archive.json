@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-27T08:48:01+08:00",
+  "updated_at": "2026-12-27T15:15:13+08:00",
   "settled": {
     "pred_seed_nvda_sec_502": {
       "prediction_id": "pred_seed_nvda_sec_502",
@@ -947,6 +947,58 @@
         "evidence_title": "12 月中央经济工作会议公报是否会明确释放“提高 2027 年财政赤字率”信号？",
         "note": "已过预定截止窗口且权威信源未出现满足开奖条件的实锤落地，按落空条件自动结算。",
         "brier_score": 0.5184
+      }
+    },
+    "pred_live_us_overseas_ai_dc_tariff": {
+      "prediction_id": "pred_live_us_overseas_ai_dc_tariff",
+      "mode": "live",
+      "status": "settled",
+      "category": "global_space",
+      "title": "特朗普政府是否会在 12 月底前正式出台针对“海外建 AI 数据中心”的新增关税或限制令？",
+      "title_en": "Will the Trump administration impose tariffs or curbs on US tech overseas AI data centers by year-end?",
+      "target_entity_id": "ent_us_policy",
+      "target_entity": "美国白宫与芯片出口管制",
+      "question": "12 月 31 日前，白宫或美国商务部是否正式发布对海外建设 AI 数据中心加征税收/关税的行政令？",
+      "question_en": "By Dec 31, will the White House or Commerce Dept issue formal curbs/tariffs on overseas AI data centers?",
+      "created_at": "2026-11-24T12:11:51+08:00",
+      "due_at": "2026-12-31T20:00:00+08:00",
+      "win_rule": "美国白宫或商务部正式签署发布针对海外建设 AI 数据中心的关税/算力外流限制细则",
+      "lose_rule": "截至年底仅停留在官员口头表态与国会听证讨论阶段，未出台正式行政令或约束细则",
+      "indeterminate_rule": "仅针对单个国家发起调查但尚未出台普适性规则",
+      "supporting_evidence": [
+        "白宫与参议员近期频繁提出算力回流本土议题，东南亚与中东数据中心扩张成为审查焦点"
+      ],
+      "opposing_evidence": [
+        "大型美股云厂（微软/谷歌/AWS）强烈游说反对全面限制，正式规则制定通常耗时数月"
+      ],
+      "core_assumption": "以美国白宫官网或联邦公报 (Federal Register) 正式文件为准",
+      "invalidation_trigger": "美方转向通过双边豁免协议替代关税处罚",
+      "probability_pct": 44,
+      "probability_note": "基于公开官方日程与权威信源建立的客观验证观察题，事件实锤或到期后自动核验开奖",
+      "current_judgment": "2026年12月27日证据显示，美国总统特朗普已表明将签署国会通过的人工智能晶片出口管制法案，满足了针对敏感科技出口限制的开奖条件。",
+      "versions": [
+        {
+          "version": 1,
+          "updated_at": "2026-11-24T12:11:51+08:00",
+          "judgment": "华盛顿围绕算力出海与安全审查的博弈持续升温，年内直接落地一刀切正式行政令阻力仍大",
+          "probability_pct": 44,
+          "reason": "美国监管持续针对 AI 数据中心海外布局释放限制信号"
+        },
+        {
+          "version": 2,
+          "updated_at": "2026-12-27T15:15:13+08:00",
+          "judgment": "2026年12月27日证据显示，美国总统特朗普已表明将签署国会通过的人工智能晶片出口管制法案，满足了针对敏感科技出口限制的开奖条件。",
+          "probability_pct": 100,
+          "reason": "事件实锤达成开奖条件，自动结算完成"
+        }
+      ],
+      "settlement": {
+        "outcome": "correct",
+        "settled_at": "2026-12-27T15:15:13+08:00",
+        "evidence_url": "https://www.zaochenbao.com/news/politics/202612/2787856.html",
+        "evidence_title": "《纽时》：美对华晶片出口管制可拉大AI优势多两个半月",
+        "note": "2026年12月27日证据显示，美国总统特朗普已表明将签署国会通过的人工智能晶片出口管制法案，满足了针对敏感科技出口限制的开奖条件。",
+        "brier_score": 0.3136
       }
     }
   }
