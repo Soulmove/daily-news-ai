@@ -1,6 +1,6 @@
 {
   "schema_version": "4.1",
-  "site_published_at": "2026-12-28T03:51:28+08:00",
+  "site_published_at": "2026-12-28T04:05:51+08:00",
   "smart": {
     "latest_batch_id": "smart-20261228-034720",
     "latest_path": "archives/smart/2026-12-28/03-47/",
@@ -81,14 +81,14 @@
     }
   },
   "raw": {
-    "latest_batch_id": "raw-20261228-034643",
-    "latest_path": "archives/raw/2026-12-28/03-46/",
-    "meta_path": "archives/raw/2026-12-28/03-46/meta.json",
-    "connectors_path": "archives/raw/2026-12-28/03-46/connectors.json",
-    "fetched_at": "2026-12-28T03:46:43+08:00",
-    "published_at": "2026-12-28T03:47:19+08:00",
+    "latest_batch_id": "raw-20261228-040533",
+    "latest_path": "archives/raw/2026-12-28/04-05/",
+    "meta_path": "archives/raw/2026-12-28/04-05/meta.json",
+    "connectors_path": "archives/raw/2026-12-28/04-05/connectors.json",
+    "fetched_at": "2026-12-28T04:05:33+08:00",
+    "published_at": "2026-12-28T04:05:51+08:00",
     "target_cadence_minutes": 15,
-    "schedule_source": "ai_compensation_schedule",
+    "schedule_source": "schedule",
     "status": "partial",
     "summary": {
       "configured_sources": 84,
@@ -97,17 +97,17 @@
       "error_sources": 2,
       "stale_sources": 0,
       "retired_sources": 5,
-      "total_raw_items": 1452,
+      "total_raw_items": 1450,
       "first_party_items": 23,
       "healthy_connectors": 7,
       "total_connectors": 7,
-      "deep_fetched_enriched": 19,
-      "deduped_events": 1177
+      "deep_fetched_enriched": 16,
+      "deduped_events": 1176
     },
     "categories": {
       "finance": {
         "file": "data_finance.json",
-        "path": "archives/raw/2026-12-28/03-46/data_finance.json",
+        "path": "archives/raw/2026-12-28/04-05/data_finance.json",
         "status": "partial",
         "source_count": 20,
         "ok_sources": 19,
@@ -118,7 +118,7 @@
       },
       "global": {
         "file": "data_global.json",
-        "path": "archives/raw/2026-12-28/03-46/data_global.json",
+        "path": "archives/raw/2026-12-28/04-05/data_global.json",
         "status": "partial",
         "source_count": 15,
         "ok_sources": 14,
@@ -129,18 +129,18 @@
       },
       "tech": {
         "file": "data_tech.json",
-        "path": "archives/raw/2026-12-28/03-46/data_tech.json",
+        "path": "archives/raw/2026-12-28/04-05/data_tech.json",
         "status": "partial",
         "source_count": 34,
         "ok_sources": 29,
         "error_sources": 0,
         "empty_sources": 5,
         "stale_sources": 0,
-        "item_count": 481
+        "item_count": 479
       },
       "general": {
         "file": "data_general.json",
-        "path": "archives/raw/2026-12-28/03-46/data_general.json",
+        "path": "archives/raw/2026-12-28/04-05/data_general.json",
         "status": "ok",
         "source_count": 15,
         "ok_sources": 15,
@@ -152,14 +152,14 @@
     }
   },
   "scheduler": {
-    "provider": "cloud_engine",
+    "provider": "cloud_runner",
     "raw_cron": "*/15 * * * *",
     "smart_cron": "15 */1 * * *",
-    "note": "云端全天候错峰智能采编与多源交叉核验。"
+    "note": "高频错峰调度（原始抓取每 15 分钟 / 深度研报每小时）；服务端静默增量同步。"
   },
   "connectors": {
     "latest_path": "data/connectors_latest.json",
-    "fetched_at": "2026-12-28T03:46:43+08:00",
+    "fetched_at": "2026-12-28T04:05:33+08:00",
     "summary": {
       "total_connectors": 7,
       "healthy_connectors": 7,
@@ -206,7 +206,13 @@
     "radar_count": 46
   },
   "degraded": true,
-  "alerts": [],
+  "alerts": [
+    {
+      "code": "raw_crawl_degraded",
+      "severity": "warning",
+      "message": "原始抓取状态：partial（错误源 2 个）"
+    }
+  ],
   "gemini_quota": {
     "total_configured_keys": 12,
     "healthy_keys": 12,
@@ -215,17 +221,11 @@
     "daily_calls_total": 265,
     "daily_tokens_total": 453796,
     "date_utc": "2026-12-27",
-    "updated_at": "2026-12-27T19:58:29Z",
+    "updated_at": "2026-12-27T20:05:41Z",
     "duplicate_env_aliases": {
       "GOOGLE_API_KEY": "KEY_TECH"
     },
     "active_model_breakers": {
-      "gemini-4-hydrogen": {
-        "kind": "transient",
-        "until": "2026-12-27T20:05:25Z",
-        "consecutive": 4,
-        "reason": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status':"
-      },
       "gemini-4-helium": {
         "kind": "transient",
         "until": "2026-12-27T20:09:50Z",
