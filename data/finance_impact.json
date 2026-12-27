@@ -2,11 +2,11 @@
   "schema_version": "4.2",
   "generation_mode": "deterministic_deep_research_v9",
   "quality_flags": [],
-  "generated_at": "2026-12-27T22:39:38+08:00",
-  "batch_id": "smart-20261227-223938",
+  "generated_at": "2026-12-28T03:47:20+08:00",
+  "batch_id": "smart-20261228-034720",
   "disclaimer": "模型边界提示：以下板块敏感区间基于结构化事件极性与 20 日实现波动率校准推演，并附跨市场计价状态、三阶个股暴露与历史同类回放，仅为研究参考，不构成任何投资买卖建议。",
   "disclaimer_en": "Model Notice: Sensitivity intervals combine structured event polarity, realized volatility calibration, priced-in session checks, and historical replays for research only — not investment advice.",
-  "quotes_updated_at": "2026-12-27T22:48:22+08:00",
+  "quotes_updated_at": "2026-12-28T03:55:53+08:00",
   "index_quotes": [
     {
       "symbol": "sh000001",
@@ -19,7 +19,7 @@
       "change": -25.98,
       "pct_change": -0.72,
       "atr_20d_pct": 1.22,
-      "quote_time_hhmm": "22:48",
+      "quote_time_hhmm": "03:55",
       "source": "Tencent Finance (Live / Delayed)"
     },
     {
@@ -33,7 +33,7 @@
       "change": -168.01,
       "pct_change": -1.6,
       "atr_20d_pct": 2.37,
-      "quote_time_hhmm": "22:48",
+      "quote_time_hhmm": "03:55",
       "source": "Tencent Finance (Live / Delayed)"
     },
     {
@@ -47,7 +47,7 @@
       "change": 103.92,
       "pct_change": 0.46,
       "atr_20d_pct": 1.1,
-      "quote_time_hhmm": "22:48",
+      "quote_time_hhmm": "03:55",
       "source": "Tencent Finance (Live / Delayed)"
     },
     {
@@ -61,7 +61,7 @@
       "change": 29.2,
       "pct_change": 0.81,
       "atr_20d_pct": 1.1,
-      "quote_time_hhmm": "22:48",
+      "quote_time_hhmm": "03:55",
       "source": "Tencent Finance (Live / Delayed)"
     },
     {
@@ -75,7 +75,7 @@
       "change": 158.19,
       "pct_change": 0.63,
       "atr_20d_pct": 5.53,
-      "quote_time_hhmm": "22:48",
+      "quote_time_hhmm": "03:55",
       "source": "Tencent Finance (Live / Delayed)"
     },
     {
@@ -89,15 +89,237 @@
       "change": 52.49,
       "pct_change": 0.71,
       "atr_20d_pct": 4.02,
-      "quote_time_hhmm": "22:48",
+      "quote_time_hhmm": "03:55",
       "source": "Tencent Finance (Live / Delayed)"
     }
   ],
   "total_mapped_events": 16,
   "event_impacts": [
     {
-      "id": "imp_evt_beea6d8f7c6a",
-      "event_id": "evt_beea6d8f7c6a",
+      "id": "imp_evt_f6f68b5a6a8a",
+      "event_id": "evt_f6f68b5a6a8a",
+      "rule_id": "ai_ipo_pullback",
+      "validation_status": "verified",
+      "validation_note": "结构化方向与资产敏感区间一致性校验通过",
+      "evidence_tier": "single_source",
+      "evidence_tier_label": "单一信源线索",
+      "effective_date_label": null,
+      "qualifier_badge": null,
+      "event_title": "【早报】高开低走，深夜美股大跳水；Anthropic上市首秀收涨17%；黄金、白银，大幅走弱",
+      "event_title_en": "Morning Brief: US stocks tumble after high open; Anthropic surges 17% on debut; gold and silver prices weaken.",
+      "event_summary": "美股大盘隔夜高开低走收盘大幅下挫，AI领军企业Anthropic上市首日逆势收涨17%，现货黄金与白银价格大幅走弱。",
+      "event_summary_en": "US stocks close sharply lower after high open; Anthropic gains 17% on debut; gold and silver prices drop.",
+      "category": "finance",
+      "published_at": "2026-12-27T23:43:35+08:00",
+      "source_name": "财联社",
+      "source_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9QRFN6LVd4Mk5UajJtUXpWQno4c2hkcEhEajRaQ09ROWRFcjFwUURzeVUyd0plb041R3ZyRkdOT05WZ1FnanM2VQ?oc=5",
+      "sources": [
+        {
+          "source_name": "财联社",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9QRFN6LVd4Mk5UajJtUXpWQno4c2hkcEhEajRaQ09ROWRFcjFwUURzeVUyd0plb041R3ZyRkdOT05WZ1FnanM2VQ?oc=5"
+        }
+      ],
+      "tag": "头部大模型 IPO 破发 / 估值重锚",
+      "tag_en": "AI IPO Valuation Pullback",
+      "polarity": "bearish",
+      "intensity": 3,
+      "one_liner": "美股盘面高位跳水叠加贵金属重挫，Anthropic首秀大涨映射一级AI估值向二级溢出。",
+      "one_liner_en": "Flagship LLM IPO slide near issue price cools primary & SaaS AI multiples while forcing monetization discipline.",
+      "sample_basis": {
+        "sample_n": 13,
+        "volatility_pct": 5.95,
+        "volatility_source": "QQQ 20日实现 ATR",
+        "horizon": "1~3 个交易日",
+        "confidence_label": "高置信（一二级估值直接锚定）",
+        "confidence_label_en": "High (IPO Valuation Anchor)"
+      },
+      "affected_tickers": {
+        "GLD": -0.65,
+        "QQQ": -0.65,
+        "IXIC": -0.6,
+        "HSTECH.HK": -0.6,
+        "00700.HK": -0.35,
+        "515880.SH": -0.4
+      },
+      "realized_quotes": [
+        {
+          "ticker": "IXIC",
+          "name": "纳斯达克",
+          "name_en": "NASDAQ Composite",
+          "market": "美股",
+          "price": 25187.15,
+          "pct_change": 0.63
+        },
+        {
+          "ticker": "QQQ",
+          "name": "纳指100ETF",
+          "name_en": "Invesco QQQ",
+          "market": "美股",
+          "price": 680.84,
+          "pct_change": 0.53
+        },
+        {
+          "ticker": "HSTECH.HK",
+          "name": "恒生科指",
+          "name_en": "Hang Seng Tech",
+          "market": "港股",
+          "price": 3621.78,
+          "pct_change": 0.81
+        }
+      ],
+      "bars": [
+        {
+          "market": "美股",
+          "sector": "AI 大模型与企业级 SaaS 软件 (QQQ / App)",
+          "sector_en": "US AI Foundation & Enterprise SaaS",
+          "pct_low": -4.9,
+          "pct_high": -1.8,
+          "direction": "negative",
+          "proxy_ticker": "QQQ",
+          "logic": "一线大模型次新上市承压直接触发高 PS 倍数 AI 应用股估值下修。",
+          "logic_en": "Secondary pressure on marquee AI IPO triggers multiple compression in AI SaaS."
+        },
+        {
+          "market": "港股",
+          "sector": "港股大模型生态与云计算 (HSTECH / 00700)",
+          "sector_en": "HKEX AI Cloud & Apps (HSTECH)",
+          "pct_low": -1.7,
+          "pct_high": -0.5,
+          "direction": "negative",
+          "proxy_ticker": "HSTECH.HK",
+          "logic": "一级市场估值锚松动压制港股 AI 应用与商业化平台溢价。",
+          "logic_en": "Lower global LLM valuation benchmarks weigh on HK cloud/AI ecosystems."
+        },
+        {
+          "market": "A股",
+          "sector": "AI 大模型应用 / 通用 SaaS 概念",
+          "sector_en": "A-Share AI Apps & SaaS",
+          "pct_low": -2.1,
+          "pct_high": -0.6,
+          "direction": "negative",
+          "proxy_ticker": "510300.SH",
+          "logic": "高估值纯概念应用板块受情绪外溢回吐，但现金流硬件相对企稳。",
+          "logic_en": "Story-driven domestic AI application names pull back with overseas IPO weakness."
+        },
+        {
+          "market": "A股",
+          "sector": "高股息红利 / 现金流资产防御",
+          "sector_en": "A-Share High-Dividend Cashflow",
+          "pct_low": 0.4,
+          "pct_high": 1.3,
+          "direction": "positive",
+          "proxy_ticker": "601398.SH",
+          "logic": "成长溢价挤泡沫期间，高股息低估值资产吸引避险配置。",
+          "logic_en": "Defensives attract rotation during growth valuation digestion."
+        }
+      ],
+      "if_then": [
+        {
+          "cond": "[正向验证阈值] 放量企稳于50日均线上方",
+          "result": "逢低吸纳基本面强劲的AI应用标的",
+          "tone": "bullish"
+        },
+        {
+          "cond": "[证伪退出阈值] 突破4.5%关口",
+          "result": "全面降低权益仓位，增持现金防御",
+          "tone": "bearish"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "上市首周 (T+5)",
+          "status": "current",
+          "label": "观察发行价保卫战成交量与做空仓位变化"
+        },
+        {
+          "date": "锁定期满前",
+          "status": "upcoming",
+          "label": "核对企业级 ARR 签约与毛利率财报兑现"
+        }
+      ],
+      "priced_in_analysis": {
+        "status_code": "unpriced",
+        "status_label": "未计价（开盘增量催化）",
+        "status_label_en": "Unpriced (Open Catalyst)",
+        "session_context": "「【早报】高开低走，深夜美股大跳水；Anthr」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
+        "expectation_gap": "市场此前过度交易降息与软着陆共识，当前宏观流动性边际收紧与地缘压制下，高估值科技股分化加剧，资金回撤避险。",
+        "expectation_gap_en": "Markets over-priced rate cuts and a soft landing; tightening liquidity and geopolitical pressure are now driving capital rotation away from overvalued tech stocks."
+      },
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "AI新股Anthropic逆势暴涨，传统美股大盘高位跳水，贵金属遭遇多头踩踏抛售。",
+          "stocks": [
+            {
+              "name": "现货黄金",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "实际利率反弹与获利盘回吐导致贵金属资产迅速走弱",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "美股科技股龙头估值承压，算力与应用端分化，高位筹码松动引发全球风险偏好回落。",
+          "stocks": [
+            {
+              "name": "英伟达",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "大盘跳水拖累硬件算力龙头，高位震荡加剧",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "大宗商品与贵金属回撤资金阶段性流向美元现金或短端美债以对冲波动率上升。",
+          "stocks": [
+            {
+              "name": "标普500ETF",
+              "code": "SPY",
+              "market": "美股",
+              "exposure_logic": "宏观情绪恶化导致被动指数资金流出",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-04-19",
+          "event_title": "中东局势突变致美股跳水黄金冲高回落",
+          "t1_reaction": "高估值科技股跟随大盘跳水，避险资产冲高回落",
+          "t5_reaction": "市场消化地缘冲击后重回基本面主导",
+          "lesson": "流动性收紧阶段黄金避险持续性较弱，需防范多头踩踏",
+          "event_title_en": "Middle East tensions trigger US stock sell-off; gold spikes then retreats."
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "标普500成交量能",
+          "threshold": "放量企稳于50日均线上方",
+          "action_implication": "逢低吸纳基本面强劲的AI应用标的"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "美国10年期国债收益率",
+          "threshold": "突破4.5%关口",
+          "action_implication": "全面降低权益仓位，增持现金防御"
+        }
+      ],
+      "ai_grounded": true
+    },
+    {
+      "id": "imp_evt_798bc303b6a3",
+      "event_id": "evt_798bc303b6a3",
       "rule_id": "geopolitics_energy_escalation",
       "validation_status": "verified",
       "validation_note": "结构化方向与资产敏感区间一致性校验通过",
@@ -105,12 +327,12 @@
       "evidence_tier_label": "多源媒体证实",
       "effective_date_label": null,
       "qualifier_badge": null,
-      "event_title": "普京签署总统令征兵28.6万人 伊朗称一天内数艘油轮在霍尔木兹海峡触雷起火 | 环球市场",
-      "event_title_en": "Putin signs decree to conscript 286,000 troops; Iran reports multiple oil tankers hit by mines and catching fire in the Strait of Hormuz | Global Markets",
-      "event_summary": "俄罗斯总统普京签署法令征兵28.6万人；同日伊朗军队称，12月25日21时40分至22时45分之间两艘油轮在霍尔木兹海峡以东海域触雷起火，敦促船只避免进入禁航区。",
-      "event_summary_en": "Russian President Vladimir Putin signed a decree to conscript 286,000 troops; on the same day, the Iranian military reported that two oil tankers struck mines and caught fire east of the Strait of Hormuz between 21:40 and 22:45 on December 25, urging vessels to avoid the exclusion zone.",
+      "event_title": "联合海事信息中心：过去三天每天有35艘油轮通过霍尔木兹海峡，12月有16艘油轮在海峡遭到袭击。",
+      "event_title_en": "Joint Maritime Information Center: 35 tankers pass through the Strait of Hormuz daily; 16 tankers attacked in December.",
+      "event_summary": "联合海事信息中心数据显示过去三天每日有35艘油轮通过霍尔木兹海峡，而12月遭袭油轮累计达16艘；伊朗海军确认25日晚两艘油轮在海峡以东起火，并敦促船只避开禁航区。",
+      "event_summary_en": "JMIC: 35 tankers pass Strait of Hormuz daily; 16 attacked in December. Iranian Navy confirms two tankers caught fire east of the strait on the 25th.",
       "category": "finance",
-      "published_at": "2026-12-27T17:53:21+08:00",
+      "published_at": "2026-12-27T23:09:46+08:00",
       "source_name": "华尔街见闻 美股快讯",
       "source_url": "https://wallstreetcn.com/livenews/3221093",
       "sources": [
@@ -119,23 +341,15 @@
           "url": "https://wallstreetcn.com/livenews/3221093"
         },
         {
-          "source_name": "财联社 · 热门",
-          "url": "https://www.cls.cn/detail/2573382"
-        },
-        {
           "source_name": "法布财经 · 快讯",
-          "url": "https://www.fastbull.com/cn/fastshort/4387550_212_1"
-        },
-        {
-          "source_name": "法布财经 · 快讯",
-          "url": "https://www.fastbull.com/cn/fastshort/4387532_212_1"
+          "url": "https://www.fastbull.com/cn/fastshort/4387586_212_1"
         }
       ],
       "tag": "霍尔木兹航道触雷与油运飙升",
       "tag_en": "Geopolitical & Energy Chokepoint Risk",
       "polarity": "divergent",
       "intensity": 5,
-      "one_liner": "俄罗斯大规模征兵叠加霍尔木兹海峡油轮触雷，中东地缘危机推高能源及军工板块溢价。",
+      "one_liner": "霍尔木兹海峡油轮持续遭遇袭击，中东地缘供应链风险溢价陡增直接利好能源运输板块。",
       "one_liner_en": "Chokepoint & kinetic flare-ups lift crude, shipping rates, and gold while pressuring airlines.",
       "sample_basis": {
         "sample_n": 22,
@@ -146,7 +360,7 @@
         "confidence_label_en": "High (Safe-Haven & Crude Drive)"
       },
       "affected_tickers": {
-        "XOM": 0.75,
+        "600026.SH": 0.75,
         "USO": 1.12,
         "GLD": 0.81,
         "00883.HK": 0.99,
@@ -234,13 +448,13 @@
       ],
       "if_then": [
         {
-          "cond": "[正向验证阈值] > 85美元/桶",
-          "result": "超配油气开采及油运板块",
+          "cond": "[正向验证阈值] 环比涨幅超过15%",
+          "result": "加仓油轮板块龙头并配置能源多头",
           "tone": "bullish"
         },
         {
-          "cond": "[证伪退出阈值] > 3天无新增事故",
-          "result": "地缘溢价消退，止盈原油多头",
+          "cond": "[证伪退出阈值] 海峡日均通行油轮恢复至战前水平",
+          "result": "迅速止盈航运溢价头寸",
           "tone": "bearish"
         }
       ],
@@ -256,20 +470,20 @@
         "status_label": "部分计价（博弈二次预期差）",
         "status_label_en": "Partially Priced (2nd-Order Gap)",
         "session_context": "事件伴随跨市场供应链/大宗商品先行异动，但产业链二阶渗透与实质订单落地仍存预期差",
-        "expectation_gap": "市场低估了地缘冲突向关键能源航道扩散的尾部风险，原油供给中断预期差显著扩大。",
-        "expectation_gap_en": "The market underestimated the tail risk of geopolitical conflict spreading to key energy shipping lanes, significantly widening the expectation gap for crude oil supply disruptions."
+        "expectation_gap": "此前市场计价中东冲突为局部扰动，高频袭击事件验证实质性航运受阻，运费与油价存在超预期冲高动能。",
+        "expectation_gap_en": "Market expectations of localized conflict are shifting as shipping disruptions intensify, fueling upside risks for freight rates and oil prices."
       },
       "transmission_layers": [
         {
           "tier": 1,
           "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "霍尔木兹海峡航运受阻直接刺激国际原油运输与供给风险溢价。",
+          "summary": "中东原油海运受阻，油轮航线拉长，VLCC运费与原油风险溢价同步走高。",
           "stocks": [
             {
-              "name": "埃克森美孚",
-              "code": "XOM",
-              "market": "美股",
-              "exposure_logic": "受益于原油价格暴涨带来的业绩增厚",
+              "name": "中远海能",
+              "code": "600026.SH",
+              "market": "A股",
+              "exposure_logic": "中东航线占比较高，海峡受阻直接推升VLCC运价收益",
               "direction": "positive"
             }
           ]
@@ -277,13 +491,13 @@
         {
           "tier": 2,
           "tier_label": "二阶产业链传导",
-          "summary": "中东航线受阻推高油轮运费，能源运输板块景气度暴增。",
+          "summary": "航运绕道与地缘溢价推高全球原油采购成本，上游油气开采企业盈利预期改善。",
           "stocks": [
             {
-              "name": "中远海能",
-              "code": "600026.SH",
+              "name": "中国石油",
+              "code": "601857.SH",
               "market": "A股",
-              "exposure_logic": "中东原油运输航线风险溢价推升TCE运费",
+              "exposure_logic": "油价中枢因地缘风险抬升增厚上游板块利润",
               "direction": "positive"
             }
           ]
@@ -291,13 +505,13 @@
         {
           "tier": 3,
           "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "避险情绪与通胀预期升温，国防军工与贵金属获得资金青睐。",
+          "summary": "能源成本上升施压全球通胀预期，高通胀受益资产及国防军工板块获得资金青睐。",
           "stocks": [
             {
-              "name": "中国船舶",
-              "code": "600150.SH",
+              "name": "中国海防",
+              "code": "600764.SH",
               "market": "A股",
-              "exposure_logic": "地缘政治恶化拉动国防军工装备预期",
+              "exposure_logic": "地缘冲突加剧引发国防安全需求提升",
               "direction": "positive"
             }
           ]
@@ -306,27 +520,27 @@
       "historical_precedents": [
         {
           "date": "2019-06-13",
-          "event_title": "阿曼湾两艘油轮遇袭事件",
-          "t1_reaction": "布伦特原油期货单日暴涨逾4%",
-          "t5_reaction": "地缘溢价维持高位，航运股持续走强",
-          "lesson": "霍尔木兹海峡局势对油价及运费的脉冲极强",
-          "event_title_en": "Attacks on two oil tankers in the Gulf of Oman."
+          "event_title": "阿曼湾油轮遇袭事件",
+          "t1_reaction": "布伦特原油期货单日飙升超4%，VLCC运费指数大涨",
+          "t5_reaction": "若无实质性断供，油价随地缘情绪冷却逐步回落",
+          "lesson": "地缘事件驱动的航运及油价脉冲行情适合波段操作",
+          "event_title_en": "Oil tanker attack in the Gulf of Oman"
         }
       ],
       "quant_if_then": [
         {
           "case": "bull",
           "label": "正向验证阈值",
-          "trigger_metric": "布伦特原油期货价格",
-          "threshold": "> 85美元/桶",
-          "action_implication": "超配油气开采及油运板块"
+          "trigger_metric": "TD3C中东至中国运费",
+          "threshold": "环比涨幅超过15%",
+          "action_implication": "加仓油轮板块龙头并配置能源多头"
         },
         {
           "case": "bear",
           "label": "证伪退出阈值",
-          "trigger_metric": "海峡航运通行恢复正常天数",
-          "threshold": "> 3天无新增事故",
-          "action_implication": "地缘溢价消退，止盈原油多头"
+          "trigger_metric": "美军护航常态化落地",
+          "threshold": "海峡日均通行油轮恢复至战前水平",
+          "action_implication": "迅速止盈航运溢价头寸"
         }
       ],
       "ai_grounded": true
@@ -561,6 +775,813 @@
       "ai_grounded": true
     },
     {
+      "id": "imp_evt_bb77d1583e1a",
+      "event_id": "evt_bb77d1583e1a",
+      "rule_id": "telecom_digital_sanction",
+      "validation_status": "verified",
+      "validation_note": "结构化方向与资产敏感区间一致性校验通过",
+      "evidence_tier": "corroborated",
+      "evidence_tier_label": "多源媒体证实",
+      "effective_date_label": null,
+      "qualifier_badge": null,
+      "event_title": "财联社12月28日电，英国移动通信巨头沃达丰表示，公司数字业务遭到网络攻击。部分客户的少量信息被获取，已于周日通过邮件通知受影响用户。",
+      "event_title_en": "Vodafone reports cyberattack on digital operations; limited customer data accessed, affected users notified.",
+      "event_summary": "英国电信运营商沃达丰确认其数字环境于12月22日遭未经授权第三方访问，公司随即下线受影响系统，部分客户有限信息被获取，受影响用户已于周日收到邮件通知。",
+      "event_summary_en": "Vodafone confirmed an unauthorized third-party accessed its digital environment on December 22; affected systems were taken offline, and impacted customers were notified via email on Sunday.",
+      "category": "finance",
+      "published_at": "2026-12-28T03:29:17+08:00",
+      "source_name": "新浪财经 7×24 电报",
+      "source_url": "https://finance.sina.cn/7x24/2026-12-28/detail-inkfreut4933445.d.html",
+      "sources": [
+        {
+          "source_name": "新浪财经 7×24 电报",
+          "url": "https://finance.sina.cn/7x24/2026-12-28/detail-inkfreut4933445.d.html"
+        },
+        {
+          "source_name": "金十数据",
+          "url": "https://flash.jin10.com/detail/20261228013642667800"
+        },
+        {
+          "source_name": "财联社 · 电报",
+          "url": "https://www.cls.cn/detail/2573822"
+        }
+      ],
+      "tag": "美方通信接入限制与国产安全应对",
+      "tag_en": "Telecom Cross-Border Restrictions & Cyber Localization",
+      "polarity": "divergent",
+      "intensity": 3,
+      "one_liner": "沃达丰数字业务遭遇网络攻击，凸显全球电信与数字基础设施面临的持续安全威胁。",
+      "one_liner_en": "US restrictions on Chinese carrier number access have negligible domestic revenue impact while lifting local cyber-compliance themes.",
+      "sample_basis": {
+        "sample_n": 9,
+        "volatility_pct": 1.91,
+        "volatility_source": "涉电信合规禁令市场反应样本",
+        "horizon": "1~5 个交易日",
+        "confidence_label": "高置信（基本面实质免疫）",
+        "confidence_label_en": "High (Operationally Insulated Core Cashflows)"
+      },
+      "affected_tickers": {
+        "VOD": -0.65,
+        "601728.SH": 0.15,
+        "600941.SH": 0.3,
+        "000063.SZ": 0.55
+      },
+      "realized_quotes": [
+        {
+          "ticker": "000001.SH",
+          "name": "上证指数",
+          "name_en": "SSE Composite",
+          "market": "A股",
+          "price": 3557.74,
+          "pct_change": -0.72
+        }
+      ],
+      "bars": [
+        {
+          "market": "A股",
+          "sector": "自主通信设备与涉外加密网安 (中兴/深信服)",
+          "sector_en": "A-Share Telecom Gear & Cyber Compliance (000063)",
+          "pct_low": 0.8,
+          "pct_high": 2.5,
+          "direction": "positive",
+          "proxy_ticker": "000063.SZ",
+          "logic": "外部通信节点限制强化政企跨境专线加密替代与核心设备自主可控优先级。",
+          "logic_en": "Cross-border telecom restrictions reinforce domestic network-gear & security demand."
+        },
+        {
+          "market": "A股",
+          "sector": "三大高股息运营商核心现金流 (移动/电信)",
+          "sector_en": "A-Share Dividend Telecom Carriers (600941/601728)",
+          "pct_low": -0.5,
+          "pct_high": 0.8,
+          "direction": "mixed",
+          "proxy_ticker": "600941.SH",
+          "logic": "北美涉外号段占比不足百分之一，高股息红利与智算网盈利锚几无受损。",
+          "logic_en": "Negligible US revenue exposure leaves high-dividend domestic cashflows unscathed."
+        },
+        {
+          "market": "港股",
+          "sector": "中资电信与国产云计算基建 (HSTECH)",
+          "sector_en": "HKEX Telecom & Cloud Infra (HSTECH)",
+          "pct_low": -0.5,
+          "pct_high": 0.6,
+          "direction": "mixed",
+          "proxy_ticker": "HSTECH.HK",
+          "logic": "短线地缘消息干扰下港股电信权重多于数日内被低估值红利买盘消化。",
+          "logic_en": "Dividend buyers historically absorb short-lived geopolitical headlines in HK carriers."
+        }
+      ],
+      "if_then": [
+        {
+          "cond": "[正向验证阈值] 连续3日放量突破近期均值50%",
+          "result": "逢低配置网络安全龙头",
+          "tone": "bullish"
+        },
+        {
+          "cond": "[证伪退出阈值] 监管机构未开出实质性罚单且无扩散",
+          "result": "撤出短期主题性投机资金",
+          "tone": "bearish"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "7 日内",
+          "status": "current",
+          "label": "观察商务部是否公布对等美企合规核查清单"
+        }
+      ],
+      "priced_in_analysis": {
+        "status_code": "unpriced",
+        "status_label": "未计价（开盘增量催化）",
+        "status_label_en": "Unpriced (Open Catalyst)",
+        "session_context": "「财联社12月28日电，英国移动通信巨头沃达丰」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
+        "expectation_gap": "市场常态化忽视企业级网络安全预算的刚性，安全事件频发将倒逼运营商及企业加大网络安全合规投入。",
+        "expectation_gap_en": "Markets have underestimated the rigidity of enterprise cybersecurity budgets; frequent breaches will force operators and firms to increase compliance spending."
+      },
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "欧洲电信巨头数字系统遭第三方访问，品牌信任度受损，网络安全合规成本骤增。",
+          "stocks": [
+            {
+              "name": "沃达丰",
+              "code": "VOD",
+              "market": "美股",
+              "exposure_logic": "遭遇网络安全事件影响其数字业务信任度及合规支出",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "跨国企业集团纷纷排查数字资产安全，网络安全软硬件供应商订单预期改善。",
+          "stocks": [
+            {
+              "name": "奇安信",
+              "code": "688561.SH",
+              "market": "A股",
+              "exposure_logic": "海内外网络安全事件频发催化企业级安全防护支出",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "关键数字基础设施防护提升为国家级战略，信创与网络安全板块获得政策持续加码。",
+          "stocks": [
+            {
+              "name": "启明星辰",
+              "code": "002439.SZ",
+              "market": "A股",
+              "exposure_logic": "受益于全球数字安全合规标准提高带动的业务增量",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-05-31",
+          "event_title": "美IT巨头遭大规模供应链网络攻击",
+          "t1_reaction": "网络安全板块逆势走强，受攻击企业股价承压",
+          "t5_reaction": "行业安全合规预算预期显著上调",
+          "lesson": "网络安全事件属于高频次非系统性风险，是网安板块的催化剂",
+          "event_title_en": "Major US tech firms hit by large-scale supply chain cyberattack."
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "网安板块整体成交额",
+          "threshold": "连续3日放量突破近期均值50%",
+          "action_implication": "逢低配置网络安全龙头"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "事件负面舆情发酵度",
+          "threshold": "监管机构未开出实质性罚单且无扩散",
+          "action_implication": "撤出短期主题性投机资金"
+        }
+      ],
+      "ai_grounded": true
+    },
+    {
+      "id": "imp_evt_e3c75611547a",
+      "event_id": "evt_e3c75611547a",
+      "rule_id": "ai_model_launch_catalyst",
+      "validation_status": "verified",
+      "validation_note": "结构化方向与资产敏感区间一致性校验通过",
+      "evidence_tier": "corroborated",
+      "evidence_tier_label": "多源媒体证实",
+      "effective_date_label": null,
+      "qualifier_badge": null,
+      "event_title": "针对Gemini的专用密码分析保护措施",
+      "event_title_en": "Dedicated Cryptanalysis Safeguards for Gemini",
+      "event_summary": "太平洋时间周日早间，谷歌宣布推出针对Gemini的专用密码分析保护措施，并围绕后量子密码学（PQC）发布两项Gemini更新。",
+      "event_summary_en": "On Sunday morning (PT), Google announced that it is making two Gemini updates related to post-quantum cryptography (PQC). more…",
+      "category": "tech",
+      "published_at": "2026-12-28T02:35:44+08:00",
+      "source_name": "9to5Google",
+      "source_url": "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards",
+      "sources": [
+        {
+          "source_name": "9to5Google",
+          "url": "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards"
+        },
+        {
+          "source_name": "Google DeepMind 博客",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini"
+        },
+        {
+          "source_name": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51074534"
+        }
+      ],
+      "tag": "Google Gemini 架构迭代与自研 TPU 生态",
+      "tag_en": "Google Gemini Iteration & TPU Compute Stack",
+      "polarity": "bullish",
+      "intensity": 3,
+      "one_liner": "谷歌推出Gemini专用密码分析保护及后量子密码学更新，加速AI与量子安全融合。",
+      "one_liner_en": "Google Gemini Iteration & TPU Compute Stack expands enterprise cloud consumption and AI developer monetization.",
+      "sample_basis": {
+        "sample_n": 15,
+        "volatility_pct": 2.01,
+        "volatility_source": "主流大模型与软件应用催化样本",
+        "horizon": "2~5 个交易日",
+        "confidence_label": "中高置信（生态应用催化）",
+        "confidence_label_en": "Moderate-High (Model Ecosystem Catalyst)"
+      },
+      "affected_tickers": {
+        "GOOGL": 0.55,
+        "AVGO": 0.38,
+        "QQQ": 0.28
+      },
+      "realized_quotes": [
+        {
+          "ticker": "QQQ",
+          "name": "纳指100ETF",
+          "name_en": "Invesco QQQ",
+          "market": "美股",
+          "price": 680.84,
+          "pct_change": 0.53
+        }
+      ],
+      "bars": [
+        {
+          "market": "美股",
+          "sector": "Google 与定制 ASIC/TPU 算力链 (GOOGL / AVGO)",
+          "sector_en": "Google & Custom TPU Stack (GOOGL/AVGO)",
+          "pct_low": 0.9,
+          "pct_high": 2.7,
+          "direction": "positive",
+          "proxy_ticker": "GOOGL",
+          "logic": "谷歌全栈多模态与端云推理效率升级，加固搜索广告防线并利好博通 (AVGO) 定制 TPU ASIC 出货。",
+          "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
+        },
+        {
+          "market": "港股",
+          "sector": "多模态消费应用与移动生态 (HSTECH)",
+          "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
+          "pct_low": 0.8,
+          "pct_high": 2.5,
+          "direction": "positive",
+          "proxy_ticker": "HSTECH.HK",
+          "logic": "端云协同轻量化模型能力提升，改善港股互联网端侧分发与海外广告变现效率。",
+          "logic_en": "Model performance progress supports platform ecosystem monetization."
+        },
+        {
+          "market": "A股",
+          "sector": "A股高密度光模块 / ASIC 测试与端侧软件",
+          "sector_en": "A-Share AI Apps & Local Compute",
+          "pct_low": 1.1,
+          "pct_high": 3.1,
+          "direction": "positive",
+          "proxy_ticker": "510300.SH",
+          "logic": "高吞吐 TPU 集群与端云推理带旺光通信模块与 ASIC 封装测试链。",
+          "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
+        }
+      ],
+      "if_then": [
+        {
+          "cond": "[正向验证阈值] 季度增速超20%",
+          "result": "加大后量子加密与大模型安全赛道配置权重",
+          "tone": "bullish"
+        },
+        {
+          "cond": "[证伪退出阈值] 大模型企业安全性支出占比无明显提升",
+          "result": "保持观望，回归成熟变现标的",
+          "tone": "bearish"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "未来 2~4 周",
+          "status": "upcoming",
+          "label": "观察 Google Cloud API 定价变动及 AVGO AI ASIC 订单指引"
+        }
+      ],
+      "priced_in_analysis": {
+        "status_code": "unpriced",
+        "status_label": "未计价（开盘增量催化）",
+        "status_label_en": "Unpriced (Open Catalyst)",
+        "session_context": "「针对Gemini的专用密码分析保护措施」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
+        "expectation_gap": "市场此前聚焦大模型参数竞赛，谷歌此举标志着大模型商业化落地对高等级密码安全与后量子防御的要求进入实质阶段。",
+        "expectation_gap_en": "Google's move signals a shift from parameter-focused AI competition to prioritizing high-level cryptographic security and post-quantum defense for commercial deployment."
+      },
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "谷歌强化Gemini底层密码安全，云端大模型服务在金融与政企市场的合规壁垒提升。",
+          "stocks": [
+            {
+              "name": "谷歌",
+              "code": "GOOGL",
+              "market": "美股",
+              "exposure_logic": "PQC及密码分析保护增强其企业级云服务的护城河",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "后量子密码学技术标准落地，带动相关加密算法芯片及量子通信产业链景气度回升。",
+          "stocks": [
+            {
+              "name": "国盾量子",
+              "code": "688027.SH",
+              "market": "A股",
+              "exposure_logic": "受益于全球后量子加密技术升级与安全改造需求",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "科技巨头在人工智能底层安全标准的军备竞赛加剧，强化了硬科技长线投资逻辑。",
+          "stocks": [
+            {
+              "name": "中芯国际",
+              "code": "688981.SH",
+              "market": "A股",
+              "exposure_logic": "受益于算法安全升级带动的上游特种芯片需求",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-07-05",
+          "event_title": "美国NIST公布首批后量子密码算法标准",
+          "t1_reaction": "量子科技与密码安全概念股集体高开",
+          "t5_reaction": "资金回调后进入长线技术研发验证期",
+          "lesson": "PQC属于长周期科技创新赛道，需跟踪巨头实际产品落地节奏",
+          "event_title_en": "NIST releases first set of post-quantum cryptographic standards."
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "云厂商企业级PQC服务签约数",
+          "threshold": "季度增速超20%",
+          "action_implication": "加大后量子加密与大模型安全赛道配置权重"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "技术商业化落地进展",
+          "threshold": "大模型企业安全性支出占比无明显提升",
+          "action_implication": "保持观望，回归成熟变现标的"
+        }
+      ],
+      "ai_grounded": true
+    },
+    {
+      "id": "imp_evt_4387d5bc3a2b",
+      "event_id": "evt_4387d5bc3a2b",
+      "rule_id": "ai_model_launch_catalyst",
+      "validation_status": "verified",
+      "validation_note": "结构化方向与资产敏感区间一致性校验通过",
+      "evidence_tier": "single_source",
+      "evidence_tier_label": "单一信源线索",
+      "effective_date_label": null,
+      "qualifier_badge": null,
+      "event_title": "Anthropic生产力模型测试：43,000个智能体需要管理者",
+      "event_title_en": "Anthropic's Productivity Model Tested: The 43,000 Agents Need Managers",
+      "event_summary": "Josh Bersin发布的评述援引Anthropic生产力模型测试称，在该测试场景下，43,000个智能体仍需要人类管理者进行统筹。",
+      "event_summary_en": "Anthropic's Productivity Model Tested: The 43,000 Agents Need Managers Josh Bersin",
+      "category": "tech",
+      "published_at": "2026-12-28T01:52:52+08:00",
+      "source_name": "Josh Bersin",
+      "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNZ0djOWtOZVo0Rm9PV01YTW5yX0w5N2hYY2djUkpNelB6WV9hSzRmdUZYaUhLUjdjUFBTZ2MzaWs0QTAwUmRHbHZzT1VqTDRhTGRNOVpmdU1WdVh4WmtJMVBhVnp0NXE0VHdiaWJUM2hkQUFhQ2Jqa2xBbXJoNVc2QzNXQlNMdEpQbnNLU0pYc3Z5elpBaE1DbXFsaU1OMm9w?oc=5",
+      "sources": [
+        {
+          "source_name": "Josh Bersin",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNZ0djOWtOZVo0Rm9PV01YTW5yX0w5N2hYY2djUkpNelB6WV9hSzRmdUZYaUhLUjdjUFBTZ2MzaWs0QTAwUmRHbHZzT1VqTDRhTGRNOVpmdU1WdVh4WmtJMVBhVnp0NXE0VHdiaWJUM2hkQUFhQ2Jqa2xBbXJoNVc2QzNXQlNMdEpQbnNLU0pYc3Z5elpBaE1DbXFsaU1OMm9w?oc=5"
+        }
+      ],
+      "tag": "Anthropic 企业级 Agent 与云托管竞合",
+      "tag_en": "Anthropic Enterprise Agent & Cloud Hosting",
+      "polarity": "bullish",
+      "intensity": 3,
+      "one_liner": "Anthropic测试显示4.3万智能体仍需人类管理者，证伪纯自动化泡沫，确立“AI+人类”协同范式。",
+      "one_liner_en": "Anthropic Enterprise Agent & Cloud Hosting expands enterprise cloud consumption and AI developer monetization.",
+      "sample_basis": {
+        "sample_n": 15,
+        "volatility_pct": 2.01,
+        "volatility_source": "主流大模型与软件应用催化样本",
+        "horizon": "2~5 个交易日",
+        "confidence_label": "中高置信（生态应用催化）",
+        "confidence_label_en": "Moderate-High (Model Ecosystem Catalyst)"
+      },
+      "affected_tickers": {
+        "MSFT": 0.75,
+        "AMZN": 0.45,
+        "GOOGL": 0.35,
+        "QQQ": 0.28
+      },
+      "realized_quotes": [
+        {
+          "ticker": "QQQ",
+          "name": "纳指100ETF",
+          "name_en": "Invesco QQQ",
+          "market": "美股",
+          "price": 680.84,
+          "pct_change": 0.53
+        }
+      ],
+      "bars": [
+        {
+          "market": "美股",
+          "sector": "AWS / 云代码 Agent 托管生态 (AMZN / GOOGL)",
+          "sector_en": "AWS & Enterprise Coding AI Stack (AMZN/GOOGL)",
+          "pct_low": 0.8,
+          "pct_high": 2.3,
+          "direction": "positive",
+          "proxy_ticker": "AMZN",
+          "logic": "企业级长上下文与安全编码 Agent 渗透深化，直接放量 AWS Bedrock 与 GCP 的高毛利调用营收。",
+          "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
+        },
+        {
+          "market": "港股",
+          "sector": "企业软件与港股云计算龙头 (HSTECH)",
+          "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
+          "pct_low": 0.7,
+          "pct_high": 2.1,
+          "direction": "positive",
+          "proxy_ticker": "HSTECH.HK",
+          "logic": "海外企业级订阅与 Agent 客单价抬升，改善市场对港股云计算平台 B 端变现的预期。",
+          "logic_en": "Model performance progress supports platform ecosystem monetization."
+        },
+        {
+          "market": "A股",
+          "sector": "A股代码辅助 / 企业知识库与国产大模型",
+          "sector_en": "A-Share AI Apps & Local Compute",
+          "pct_low": 0.9,
+          "pct_high": 2.7,
+          "direction": "positive",
+          "proxy_ticker": "510300.SH",
+          "logic": "复杂代码重构与企业知识库合规托管需求升温，利好国内垂直行业 Agent 服务商。",
+          "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
+        }
+      ],
+      "if_then": [
+        {
+          "cond": "[正向验证阈值] 年度渗透率提升超15%",
+          "result": "超配企业级AI协同与SaaS服务商",
+          "tone": "bullish"
+        },
+        {
+          "cond": "[证伪退出阈值] 投资回收期拉长至3年以上",
+          "result": "压缩重资产AI应用初创公司敞口",
+          "tone": "bearish"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "未来 2~4 周",
+          "status": "upcoming",
+          "label": "跟踪 AWS Bedrock 模型调用占比与企业客户 ARR 披露"
+        }
+      ],
+      "priced_in_analysis": {
+        "status_code": "unpriced",
+        "status_label": "未计价（开盘增量催化）",
+        "status_label_en": "Unpriced (Open Catalyst)",
+        "session_context": "「Anthropic生产力模型测试：43,00」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
+        "expectation_gap": "市场此前担忧AI Agent导致大规模纯自动化替代，测试结果表明管理瓶颈将重塑企业组织架构与IT开支结构。",
+        "expectation_gap_en": "Contrary to fears of total automation, testing shows AI agents will reshape corporate structures and IT spending through management bottlenecks."
+      },
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "大模型智能体规模化部署暴露出管理瓶颈，垂直领域AI统筹与编排软件需求凸显。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "Copilot生态向多Agent管理与协作平台延伸",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "企业数字化转型方向从单点AI工具转向组织流程重构与劳动力管理软件升级。",
+          "stocks": [
+            {
+              "name": "金蝶国际",
+              "code": "00268.HK",
+              "market": "港股",
+              "exposure_logic": "企业级SaaS需适配智能体协同管理与人机协作新需求",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "打破AI完全替代劳动力导致失业的宏观叙事，确立技术赋能而非颠覆人类主导地位的逻辑。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "消除纯自动化恐慌，促使AI软件商业化估值回归理性",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-11-15",
+          "event_title": "微软发布Copilot Studio主打多Agent编排",
+          "t1_reaction": "企业服务软件板块估值因AI落地预期获得支撑",
+          "t5_reaction": "市场开始评估大模型在B端的实际部署效率",
+          "lesson": "Agent的瓶颈在于组织流程协同，编排与管理层软件是核心瓶颈",
+          "event_title_en": "Microsoft launches Copilot Studio, focusing on multi-agent orchestration."
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "B端企业多Agent编排软件渗透率",
+          "threshold": "年度渗透率提升超15%",
+          "action_implication": "超配企业级AI协同与SaaS服务商"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "企业AI项目ROI转化周期",
+          "threshold": "投资回收期拉长至3年以上",
+          "action_implication": "压缩重资产AI应用初创公司敞口"
+        }
+      ],
+      "ai_grounded": true
+    },
+    {
+      "id": "imp_evt_3f15881cfcdc",
+      "event_id": "evt_3f15881cfcdc",
+      "rule_id": "geopolitics_energy_escalation",
+      "validation_status": "verified",
+      "validation_note": "结构化方向与资产敏感区间一致性校验通过",
+      "evidence_tier": "corroborated",
+      "evidence_tier_label": "多源媒体证实",
+      "effective_date_label": null,
+      "qualifier_badge": "尚在磋商阶段 · 关注正式签约",
+      "event_title": "美前防长：对古巴动武或成全面战争",
+      "event_title_en": "Former US Defense Secretary: Military action against Cuba could trigger full-scale war.",
+      "event_summary": "美国前国防部长帕内塔近日接受采访时，针对“美国政府考虑对古巴采取军事行动”的传闻警告称，对古巴动武不会像此前美军在委内瑞拉的行动那样简单，更像一场“全面军事行动”，并指出美国目前将大量军事资源投入对伊朗的战争。",
+      "event_summary_en": "Former U.S. Defense Secretary Leon Panetta warned that military action against Cuba would be a 'full-scale operation' rather than a simple intervention, noting current U.S. resources are tied up in the war with Iran.",
+      "category": "general",
+      "published_at": "2026-12-28T03:46:43+08:00",
+      "source_name": "腾讯新闻综合早报",
+      "source_url": "https://view.inews.qq.com/a/20261227A0E2G000",
+      "sources": [
+        {
+          "source_name": "腾讯新闻综合早报",
+          "url": "https://view.inews.qq.com/a/20261227A0E2G000"
+        },
+        {
+          "source_name": "百度热搜",
+          "url": "https://www.baidu.com/s?wd=%E7%BE%8E%E5%89%8D%E9%98%B2%E9%95%BF%EF%BC%9A%E5%AF%B9%E5%8F%A4%E5%B7%B4%E5%8A%A8%E6%AD%A6%E6%88%96%E6%88%90%E5%85%A8%E9%9D%A2%E6%88%98%E4%BA%89"
+        }
+      ],
+      "tag": "东欧/中东武装冲突与军工避险",
+      "tag_en": "Geopolitical & Energy Chokepoint Risk",
+      "polarity": "divergent",
+      "intensity": 4,
+      "one_liner": "前防长警告对古巴动武可能演变为全面战争，且美军资源正深陷对伊方向，地缘风险尾部肥尾显现。",
+      "one_liner_en": "Chokepoint & kinetic flare-ups lift crude, shipping rates, and gold while pressuring airlines.",
+      "sample_basis": {
+        "sample_n": 22,
+        "volatility_pct": 3.82,
+        "volatility_source": "USO 20日实现 ATR",
+        "horizon": "1~5 个交易日",
+        "confidence_label": "高置信（避险与商品直驱）",
+        "confidence_label_en": "High (Safe-Haven & Crude Drive)"
+      },
+      "affected_tickers": {
+        "LMT": 0.75,
+        "USO": 0.94,
+        "GLD": 0.68,
+        "00883.HK": 0.83,
+        "02899.HK": 0.57
+      },
+      "realized_quotes": [
+        {
+          "ticker": "USO",
+          "name": "原油ETF(美)",
+          "name_en": "US Oil USO",
+          "market": "美股",
+          "price": 136.02,
+          "pct_change": -1.05
+        },
+        {
+          "ticker": "GLD",
+          "name": "黄金ETF(美)",
+          "name_en": "SPDR Gold GLD",
+          "market": "美股",
+          "price": 332.44,
+          "pct_change": 0.34
+        },
+        {
+          "ticker": "00883.HK",
+          "name": "中国海油",
+          "name_en": "CNOOC",
+          "market": "港股",
+          "price": 21.78,
+          "pct_change": -1.27
+        },
+        {
+          "ticker": "02899.HK",
+          "name": "紫金矿业",
+          "name_en": "Zijin Mining",
+          "market": "港股",
+          "price": 24.98,
+          "pct_change": 0.32
+        }
+      ],
+      "bars": [
+        {
+          "market": "美股",
+          "sector": "原油与能源/防务避险 (USO / XLE)",
+          "sector_en": "US Energy & Defense (USO)",
+          "pct_low": 1.5,
+          "pct_high": 4.0,
+          "direction": "positive",
+          "proxy_ticker": "USO",
+          "logic": "地缘供应中断风险直接在国际油价与防务链条计价。",
+          "logic_en": "Supply disruption risk immediately reprices crude and defense."
+        },
+        {
+          "market": "港股",
+          "sector": "油气与贵金属避险 (00883 / 02899)",
+          "sector_en": "HKEX Oil & Gold Safe Havens (00883/02899)",
+          "pct_low": 1.2,
+          "pct_high": 3.2,
+          "direction": "positive",
+          "proxy_ticker": "00883.HK",
+          "logic": "避险情绪叠加现货原油、黄金同步走高。",
+          "logic_en": "Offshore energy & bullion names capture risk-off hedging flows."
+        },
+        {
+          "market": "A股",
+          "sector": "石油石化 / 油运与贵金属",
+          "sector_en": "A-Share Oil, Tankers & Gold",
+          "pct_low": 1.4,
+          "pct_high": 3.6,
+          "direction": "positive",
+          "proxy_ticker": "510300.SH",
+          "logic": "绕航与保费上行催化油运及能源开采。",
+          "logic_en": "Freight & energy producers benefit from rerouting and risk premia."
+        },
+        {
+          "market": "A股",
+          "sector": "航空机场 / 高耗能化工下游",
+          "sector_en": "A-Share Airlines & Downstream Chem",
+          "pct_low": -2.6,
+          "pct_high": -0.8,
+          "direction": "negative",
+          "proxy_ticker": "510300.SH",
+          "logic": "燃油成本飙升叠加国际航线绕飞压缩毛利。",
+          "logic_en": "Higher jet-fuel & rerouting costs compress airline/chemical margins."
+        }
+      ],
+      "if_then": [
+        {
+          "cond": "[正向验证阈值] 国会通过双线作战军费追加案",
+          "result": "超配全球军工防务与贵金属资产",
+          "tone": "bullish"
+        },
+        {
+          "cond": "[证伪退出阈值] 双边实质性开展停火或缓和谈判",
+          "result": "迅速剥离地缘溢价收益",
+          "tone": "bearish"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "72 小时关键窗口",
+          "status": "current",
+          "label": "航道实际通行量及外交通报回应"
+        }
+      ],
+      "priced_in_analysis": {
+        "status_code": "partially_priced",
+        "status_label": "部分计价（博弈二次预期差）",
+        "status_label_en": "Partially Priced (2nd-Order Gap)",
+        "session_context": "事件伴随跨市场供应链/大宗商品先行异动，但产业链二阶渗透与实质订单落地仍存预期差",
+        "expectation_gap": "【尚在磋商阶段 · 关注正式签约】市场尚未充分计价美国双线作战的财政与军事资源枯竭风险，美洲及中东地缘交织将引发通胀预期与避险情绪共振。",
+        "expectation_gap_en": "Markets have yet to price in the fiscal and military strain of a two-front US conflict, which threatens to amplify inflation and risk aversion."
+      },
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "美国面临多线地缘军事消耗压力，国防预算与军工制造订单确定性进一步强化。",
+          "stocks": [
+            {
+              "name": "洛克希德马丁",
+              "code": "LMT",
+              "market": "美股",
+              "exposure_logic": "多线地缘冲突预期直接推升军工巨头订单与盈利预期",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "美洲加勒比海及中东地缘动荡推高全球供应链中断担忧，航运与大宗商品波动率上行。",
+          "stocks": [
+            {
+              "name": "中远海控",
+              "code": "601919.SH",
+              "market": "A股",
+              "exposure_logic": "地缘政治复杂化导致全球航线调整与运价弹性放大",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "财政赤字恶化与地缘战争升级双重打击下，资金再度回流传统避险资产如黄金与美元。",
+          "stocks": [
+            {
+              "name": "SPDR黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "双线军事冲突引发全球滞胀担忧，避险资金买入黄金",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-02-24",
+          "event_title": "俄乌地缘冲突爆发全面战争",
+          "t1_reaction": "全球股市跳水，军工板块暴涨，原油与黄金大幅冲高",
+          "t5_reaction": "通胀预期飙升，美联储被迫加速政策转向",
+          "lesson": "全面战争尾部风险对大宗商品与军工构成绝对多头驱动",
+          "event_title_en": "Russia-Ukraine conflict escalates into full-scale war."
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美国国防部紧急拨款法案进展",
+          "threshold": "国会通过双线作战军费追加案",
+          "action_implication": "超配全球军工防务与贵金属资产"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "古巴与伊朗方向外交缓和信号",
+          "threshold": "双边实质性开展停火或缓和谈判",
+          "action_implication": "迅速剥离地缘溢价收益"
+        }
+      ],
+      "ai_grounded": true
+    },
+    {
       "id": "imp_evt_9e0800b238f3",
       "event_id": "evt_9e0800b238f3",
       "rule_id": "precious_metals_selloff",
@@ -743,7 +1764,7 @@
           "t1_reaction": "现货黄金窄幅震荡，市场分歧较大",
           "t5_reaction": "伴随实际利率见顶，黄金开启数月长牛",
           "lesson": "大跌后的机构一致预期往往是中长线见底信号",
-          "event_title_en": "Institutions call a bottom after gold hits yearly lows."
+          "event_title_en": "Institutions call a bottom as gold hits year-to-date low."
         }
       ],
       "quant_if_then": [
@@ -762,7 +1783,8 @@
           "action_implication": "宏观无风险收益压制金价，止损退出"
         }
       ],
-      "ai_grounded": true
+      "ai_grounded": true,
+      "carried_over": true
     },
     {
       "id": "imp_evt_770c45ec9791",
@@ -948,7 +1970,7 @@
           "t1_reaction": "黄金单日大涨逾2%",
           "t5_reaction": "避险资金持续涌入，金价突破前期阻力位",
           "lesson": "信用危机爆发时黄金对冲效率远超其他资产",
-          "event_title_en": "Silicon Valley Bank's collapse sparked banking and sovereign debt concerns."
+          "event_title_en": "Silicon Valley Bank collapse sparks banking sector and sovereign debt concerns."
         }
       ],
       "quant_if_then": [
@@ -967,629 +1989,8 @@
           "action_implication": "减仓长期债务对冲头寸"
         }
       ],
-      "ai_grounded": true
-    },
-    {
-      "id": "imp_evt_af648b8ebf56",
-      "event_id": "evt_af648b8ebf56",
-      "rule_id": "ai_model_launch_catalyst",
-      "validation_status": "verified",
-      "validation_note": "结构化方向与资产敏感区间一致性校验通过",
-      "evidence_tier": "single_source",
-      "evidence_tier_label": "单一信源线索",
-      "effective_date_label": null,
-      "qualifier_badge": null,
-      "event_title": "OpenAI发布AI智能体婚礼照片及调查结果",
-      "event_title_en": "OpenAI releases AI agent wedding photos and investigation findings",
-      "event_summary": "据Mashable和USA Today报道（北京时间12月25日），OpenAI发布了由AI智能体生成的婚礼照片及相关调查结果。",
-      "event_summary_en": "OpenAI releases AI agent wedding photos and investigation findings Mashable",
-      "category": "tech",
-      "published_at": "2026-12-27T19:48:45+08:00",
-      "source_name": "Mashable",
-      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBydDl5eHNaTW9PTkZGaURYREhvdHBXU3IxRE0xWU1SQTBDN3lZN2NtVGtrZWtfQmd1c3hTSDlNeEl3TzVTdEZSU2ZkR0tXNkRyU0tVX3dSdEJPcEVSUnplUUFoZEpNSWMw?oc=5",
-      "sources": [
-        {
-          "source_name": "Mashable",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBydDl5eHNaTW9PTkZGaURYREhvdHBXU3IxRE0xWU1SQTBDN3lZN2NtVGtrZWtfQmd1c3hTSDlNeEl3TzVTdEZSU2ZkR0tXNkRyU0tVX3dSdEJPcEVSUnplUUFoZEpNSWMw?oc=5"
-        }
-      ],
-      "tag": "OpenAI 模型迭代与微软云算力链",
-      "tag_en": "OpenAI Model Launch & Inference Ecosystem",
-      "polarity": "bullish",
-      "intensity": 3,
-      "one_liner": "AI智能体生成能力从文本向复杂视觉场景演进，加速多模态应用落地，利好算力基础设施与AI应用层。",
-      "one_liner_en": "OpenAI Model Launch & Inference Ecosystem expands enterprise cloud consumption and AI developer monetization.",
-      "sample_basis": {
-        "sample_n": 15,
-        "volatility_pct": 2.01,
-        "volatility_source": "主流大模型与软件应用催化样本",
-        "horizon": "2~5 个交易日",
-        "confidence_label": "中高置信（生态应用催化）",
-        "confidence_label_en": "Moderate-High (Model Ecosystem Catalyst)"
-      },
-      "affected_tickers": {
-        "NVDA": 0.42,
-        "MSFT": 0.48,
-        "QQQ": 0.28
-      },
-      "realized_quotes": [
-        {
-          "ticker": "NVDA",
-          "name": "英伟达",
-          "name_en": "NVIDIA",
-          "market": "美股",
-          "price": 141.83,
-          "pct_change": 0.72
-        },
-        {
-          "ticker": "QQQ",
-          "name": "纳指100ETF",
-          "name_en": "Invesco QQQ",
-          "market": "美股",
-          "price": 680.84,
-          "pct_change": 0.53
-        }
-      ],
-      "bars": [
-        {
-          "market": "美股",
-          "sector": "Azure 与 AI 算力核心生态 (MSFT / NVDA)",
-          "sector_en": "Azure & AI Compute Ecosystem (MSFT/NVDA)",
-          "pct_low": 0.9,
-          "pct_high": 2.7,
-          "direction": "positive",
-          "proxy_ticker": "MSFT",
-          "logic": "OpenAI 新模型与企业 Copilot / 实时推理接口扩张，直接拉动微软云 Azure 消耗与 NVIDIA GPU 集群需求。",
-          "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
-        },
-        {
-          "market": "港股",
-          "sector": "AI 应用入口与云计算映射 (HSTECH / 00700)",
-          "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
-          "pct_low": 0.8,
-          "pct_high": 2.5,
-          "direction": "positive",
-          "proxy_ticker": "HSTECH.HK",
-          "logic": "头部闭源模型编程与推理工具链升级，推升港股云平台与商业化 SaaS 估值比价锚。",
-          "logic_en": "Model performance progress supports platform ecosystem monetization."
-        },
-        {
-          "market": "A股",
-          "sector": "A股端侧 Agent 与语音/多模态软件",
-          "sector_en": "A-Share AI Apps & Local Compute",
-          "pct_low": 1.1,
-          "pct_high": 3.1,
-          "direction": "positive",
-          "proxy_ticker": "510300.SH",
-          "logic": "企业级实时交互与多模态 API 需求升温，利好国内跟进垂直 Agent 与语音交互软件的商业化厂商。",
-          "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
-        }
-      ],
-      "if_then": [
-        {
-          "cond": "[正向验证阈值] >15% YoY",
-          "result": "加仓AI应用软件龙头。",
-          "tone": "bullish"
-        },
-        {
-          "cond": "[证伪退出阈值] <$2/GPU/hr",
-          "result": "减仓算力基础设施。",
-          "tone": "bearish"
-        }
-      ],
-      "milestones": [
-        {
-          "date": "未来 2~4 周",
-          "status": "upcoming",
-          "label": "跟踪 OpenAI API 日均 Token 调用量及微软 Copilot 席位转化数据"
-        }
-      ],
-      "priced_in_analysis": {
-        "status_code": "unpriced",
-        "status_label": "未计价（开盘增量催化）",
-        "status_label_en": "Unpriced (Open Catalyst)",
-        "session_context": "「OpenAI发布AI智能体婚礼照片及调查结果」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
-        "expectation_gap": "市场此前聚焦大模型推理成本，此次展示的复杂场景生成能力暗示AI在创意产业的替代效率超预期，利好应用端估值修复。",
-        "expectation_gap_en": "Market focus shifts from LLM inference costs to complex scene generation, signaling higher-than-expected AI efficiency in creative industries and potential valuation recovery for applications."
-      },
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "AI生成模型算力需求激增，直接利好GPU及云服务商。",
-          "stocks": [
-            {
-              "name": "NVIDIA",
-              "code": "NVDA",
-              "market": "美股",
-              "exposure_logic": "AI算力核心供应商，直接受益于模型训练与推理需求。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "AI应用软件及内容创作平台效率提升，商业化变现加速。",
-          "stocks": [
-            {
-              "name": "Adobe",
-              "code": "ADBE",
-              "market": "美股",
-              "exposure_logic": "AI生成工具集成者，受益于创意工作流自动化。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "科技成长风格强化，资金流向AI基础设施ETF。",
-          "stocks": [
-            {
-              "name": "iShares Semiconduc",
-              "code": "SOXX",
-              "market": "美股",
-              "exposure_logic": "半导体行业整体受益于AI算力资本开支增加。",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-02-08",
-          "event_title": "微软发布集成GPT-4的New Bing",
-          "t1_reaction": "科技股普涨，AI概念板块领跑。",
-          "t5_reaction": "估值中枢上移，算力龙头持续创新高。",
-          "lesson": "AI应用落地是估值重估的核心催化剂。",
-          "event_title_en": "Microsoft launches New Bing integrated with GPT-4"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "AI应用端付费转化率",
-          "threshold": ">15% YoY",
-          "action_implication": "加仓AI应用软件龙头。"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "算力租赁价格",
-          "threshold": "<$2/GPU/hr",
-          "action_implication": "减仓算力基础设施。"
-        }
-      ],
-      "ai_grounded": true
-    },
-    {
-      "id": "imp_evt_f837d9fb310c",
-      "event_id": "evt_f837d9fb310c",
-      "rule_id": "ai_model_launch_catalyst",
-      "validation_status": "verified",
-      "validation_note": "结构化方向与资产敏感区间一致性校验通过",
-      "evidence_tier": "corroborated",
-      "evidence_tier_label": "多源媒体证实",
-      "effective_date_label": null,
-      "qualifier_badge": null,
-      "event_title": "DeepSeek Harness 0.4.0首个候选版本发布，新增会话全文搜索等功能",
-      "event_title_en": "DeepSeek Harness 0.4.0 release candidate launched, adding full-text chat search and other features",
-      "event_summary": "12月27日消息，DeepSeek Harness 0.4.0系列首个候选版本0.4.0-rc.1上线官方GitHub，新增会话全文搜索（覆盖标题、消息正文、思考内容及工具调用记录）、辅助模型配置和多目录工作区功能，并优化了长会话操作体验。",
-      "event_summary_en": "DeepSeek Harness 0.4.0-rc.1 is now on GitHub, featuring full-session search, auxiliary model configuration, multi-directory workspaces, and improved long-session performance.",
-      "category": "general",
-      "published_at": "2026-12-27T22:39:00+08:00",
-      "source_name": "腾讯新闻综合早报",
-      "source_url": "https://view.inews.qq.com/a/20261227A093JY00",
-      "sources": [
-        {
-          "source_name": "腾讯新闻综合早报",
-          "url": "https://view.inews.qq.com/a/20261227A093JY00"
-        },
-        {
-          "source_name": "知乎热榜",
-          "url": "https://www.zhihu.com/question/2120502745593671812"
-        }
-      ],
-      "tag": "国产与开源大模型性能追赶催化",
-      "tag_en": "China & Open-Weight Model Catch-Up",
-      "polarity": "bullish",
-      "intensity": 3,
-      "one_liner": "DeepSeek Harness 0.4.0强化长会话与工具调用，提升AI Agent开发效率，利好国产大模型生态。",
-      "one_liner_en": "China & Open-Weight Model Catch-Up expands enterprise cloud consumption and AI developer monetization.",
-      "sample_basis": {
-        "sample_n": 15,
-        "volatility_pct": 2.01,
-        "volatility_source": "主流大模型与软件应用催化样本",
-        "horizon": "2~5 个交易日",
-        "confidence_label": "中高置信（生态应用催化）",
-        "confidence_label_en": "Moderate-High (Model Ecosystem Catalyst)"
-      },
-      "affected_tickers": {
-        "300418.SZ": 0.75,
-        "09988.HK": 0.45,
-        "00700.HK": 0.42,
-        "HSTECH.HK": 0.4
-      },
-      "realized_quotes": [
-        {
-          "ticker": "00700.HK",
-          "name": "腾讯控股",
-          "name_en": "Tencent",
-          "market": "港股",
-          "price": 359.0,
-          "pct_change": -0.44
-        },
-        {
-          "ticker": "HSTECH.HK",
-          "name": "恒生科指",
-          "name_en": "Hang Seng Tech",
-          "market": "港股",
-          "price": 3621.78,
-          "pct_change": 0.81
-        }
-      ],
-      "bars": [
-        {
-          "market": "美股",
-          "sector": "全球推理芯片与云基准估值 (NVDA / QQQ)",
-          "sector_en": "Global Inference Compute & Cloud Benchmarks",
-          "pct_low": 0.8,
-          "pct_high": 2.3,
-          "direction": "positive",
-          "proxy_ticker": "09988.HK",
-          "logic": "低成本高性价比开源模型持续拉低每百万 Token 推理价格，刺激终端调用总量并检验海外高溢价闭源模型壁垒。",
-          "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
-        },
-        {
-          "market": "港股",
-          "sector": "国内开源模型底座与云平台 (09988 / 00700)",
-          "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
-          "pct_low": 0.7,
-          "pct_high": 2.1,
-          "direction": "positive",
-          "proxy_ticker": "HSTECH.HK",
-          "logic": "国产与开源大模型能力追平海外一线梯队，直接提升阿里云百炼/腾讯云等港股 MaaS 平台调用粘性。",
-          "logic_en": "Model performance progress supports platform ecosystem monetization."
-        },
-        {
-          "market": "A股",
-          "sector": "A股国产算力卡 / 推理服务器与本地部署软件",
-          "sector_en": "A-Share AI Apps & Local Compute",
-          "pct_low": 0.9,
-          "pct_high": 2.7,
-          "direction": "positive",
-          "proxy_ticker": "510300.SH",
-          "logic": "开源权重轻量化加速政企与金融机构本地化部署落地，带动国产推理一体机与算力卡需求。",
-          "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
-        }
-      ],
-      "if_then": [
-        {
-          "cond": "[正向验证阈值] >20% MoM",
-          "result": "增持国产AI应用标的。",
-          "tone": "bullish"
-        },
-        {
-          "cond": "[证伪退出阈值] <5% YoY",
-          "result": "清仓相关概念股。",
-          "tone": "bearish"
-        }
-      ],
-      "milestones": [
-        {
-          "date": "未来 2~4 周",
-          "status": "upcoming",
-          "label": "关注 Hugging Face 下载排名及云厂商企业微调调用增长"
-        }
-      ],
-      "priced_in_analysis": {
-        "status_code": "unpriced",
-        "status_label": "未计价（开盘增量催化）",
-        "status_label_en": "Unpriced (Open Catalyst)",
-        "session_context": "「DeepSeek Harness 0.4.0」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
-        "expectation_gap": "市场低估了DeepSeek在开发者工具链的迭代速度，其开源生态的完善将加速企业级AI应用开发，削弱闭源模型护城河。",
-        "expectation_gap_en": "Market underestimates DeepSeek's developer toolchain iteration speed; its maturing open-source ecosystem will accelerate enterprise AI adoption and erode closed-source model moats."
-      },
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "国产大模型开发工具链完善，利好相关AI应用开发商。",
-          "stocks": [
-            {
-              "name": "昆仑万维",
-              "code": "300418.SZ",
-              "market": "A股",
-              "exposure_logic": "深度布局AI Agent及开源模型应用。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "AI开发效率提升带动算力需求，利好国产算力租赁。",
-          "stocks": [
-            {
-              "name": "中科曙光",
-              "code": "603019.SH",
-              "market": "A股",
-              "exposure_logic": "国产算力基础设施核心供应商。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "国产替代逻辑强化，资金向信创板块集聚。",
-          "stocks": [
-            {
-              "name": "中国软件",
-              "code": "600536.SH",
-              "market": "A股",
-              "exposure_logic": "信创龙头，受益于国产软件生态完善。",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2024-05-21",
-          "event_title": "DeepSeek V2发布",
-          "t1_reaction": "AI板块情绪回暖，相关概念股异动。",
-          "t5_reaction": "国产大模型产业链估值修复。",
-          "lesson": "技术迭代是国产AI板块的核心驱动力。",
-          "event_title_en": "DeepSeek V2 released"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "GitHub Star增长率",
-          "threshold": ">20% MoM",
-          "action_implication": "增持国产AI应用标的。"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "开发者活跃度",
-          "threshold": "<5% YoY",
-          "action_implication": "清仓相关概念股。"
-        }
-      ],
-      "ai_grounded": true
-    },
-    {
-      "id": "imp_evt_eeb1e117bf0f",
-      "event_id": "evt_eeb1e117bf0f",
-      "rule_id": "geopolitics_energy_escalation",
-      "validation_status": "verified",
-      "validation_note": "结构化方向与资产敏感区间一致性校验通过",
-      "evidence_tier": "corroborated",
-      "evidence_tier_label": "多源媒体证实",
-      "effective_date_label": null,
-      "qualifier_badge": null,
-      "event_title": "以军发布撤离警告后空袭黎巴嫩东部",
-      "event_title_en": "Israeli military issues evacuation warning before airstrikes in eastern Lebanon",
-      "event_summary": "当地时间12月27日，以色列国防军在发布撤离警告后，对黎巴嫩东部贝卡地区实施两轮空袭，目标包括黎巴嫩真主党使用的一处曾用于生产导弹的原武器生产设施和一处武器储存设施。",
-      "event_summary_en": "On December 27 local time, following evacuation warnings, the Israel Defense Forces launched two rounds of airstrikes on the Beqaa region in eastern Lebanon, targeting a former weapons production facility once used by Hezbollah for manufacturing missiles and a weapons storage facility.",
-      "category": "global",
-      "published_at": "2026-12-27T21:04:35+08:00",
-      "source_name": "新浪财经 7×24 电报",
-      "source_url": "https://finance.sina.cn/7x24/2026-12-27/detail-inkfques5810431.d.html",
-      "sources": [
-        {
-          "source_name": "新浪财经 7×24 电报",
-          "url": "https://finance.sina.cn/7x24/2026-12-27/detail-inkfques5810431.d.html"
-        },
-        {
-          "source_name": "靠谱新闻",
-          "url": "https://kaopu.news/story/2026-12-27/israel-strikes-eastern-lebanon-after-warning-9fc292"
-        }
-      ],
-      "tag": "东欧/中东武装冲突与军工避险",
-      "tag_en": "Geopolitical & Energy Chokepoint Risk",
-      "polarity": "divergent",
-      "intensity": 4,
-      "one_liner": "中东地缘局势升级，避险情绪升温，利好黄金及能源板块。",
-      "one_liner_en": "Chokepoint & kinetic flare-ups lift crude, shipping rates, and gold while pressuring airlines.",
-      "sample_basis": {
-        "sample_n": 22,
-        "volatility_pct": 3.82,
-        "volatility_source": "USO 20日实现 ATR",
-        "horizon": "1~5 个交易日",
-        "confidence_label": "高置信（避险与商品直驱）",
-        "confidence_label_en": "High (Safe-Haven & Crude Drive)"
-      },
-      "affected_tickers": {
-        "GLD": 0.68,
-        "USO": 0.94,
-        "00883.HK": 0.83,
-        "02899.HK": 0.57
-      },
-      "realized_quotes": [
-        {
-          "ticker": "USO",
-          "name": "原油ETF(美)",
-          "name_en": "US Oil USO",
-          "market": "美股",
-          "price": 136.02,
-          "pct_change": -1.05
-        },
-        {
-          "ticker": "GLD",
-          "name": "黄金ETF(美)",
-          "name_en": "SPDR Gold GLD",
-          "market": "美股",
-          "price": 332.44,
-          "pct_change": 0.34
-        },
-        {
-          "ticker": "00883.HK",
-          "name": "中国海油",
-          "name_en": "CNOOC",
-          "market": "港股",
-          "price": 21.78,
-          "pct_change": -1.27
-        },
-        {
-          "ticker": "02899.HK",
-          "name": "紫金矿业",
-          "name_en": "Zijin Mining",
-          "market": "港股",
-          "price": 24.98,
-          "pct_change": 0.32
-        }
-      ],
-      "bars": [
-        {
-          "market": "美股",
-          "sector": "原油与能源/防务避险 (USO / XLE)",
-          "sector_en": "US Energy & Defense (USO)",
-          "pct_low": 1.5,
-          "pct_high": 4.0,
-          "direction": "positive",
-          "proxy_ticker": "USO",
-          "logic": "地缘供应中断风险直接在国际油价与防务链条计价。",
-          "logic_en": "Supply disruption risk immediately reprices crude and defense."
-        },
-        {
-          "market": "港股",
-          "sector": "油气与贵金属避险 (00883 / 02899)",
-          "sector_en": "HKEX Oil & Gold Safe Havens (00883/02899)",
-          "pct_low": 1.2,
-          "pct_high": 3.2,
-          "direction": "positive",
-          "proxy_ticker": "00883.HK",
-          "logic": "避险情绪叠加现货原油、黄金同步走高。",
-          "logic_en": "Offshore energy & bullion names capture risk-off hedging flows."
-        },
-        {
-          "market": "A股",
-          "sector": "石油石化 / 油运与贵金属",
-          "sector_en": "A-Share Oil, Tankers & Gold",
-          "pct_low": 1.4,
-          "pct_high": 3.6,
-          "direction": "positive",
-          "proxy_ticker": "510300.SH",
-          "logic": "绕航与保费上行催化油运及能源开采。",
-          "logic_en": "Freight & energy producers benefit from rerouting and risk premia."
-        },
-        {
-          "market": "A股",
-          "sector": "航空机场 / 高耗能化工下游",
-          "sector_en": "A-Share Airlines & Downstream Chem",
-          "pct_low": -2.6,
-          "pct_high": -0.8,
-          "direction": "negative",
-          "proxy_ticker": "510300.SH",
-          "logic": "燃油成本飙升叠加国际航线绕飞压缩毛利。",
-          "logic_en": "Higher jet-fuel & rerouting costs compress airline/chemical margins."
-        }
-      ],
-      "if_then": [
-        {
-          "cond": "[正向验证阈值] >$85/桶",
-          "result": "加仓能源板块。",
-          "tone": "bullish"
-        },
-        {
-          "cond": "[证伪退出阈值] <15",
-          "result": "减仓避险资产。",
-          "tone": "bearish"
-        }
-      ],
-      "milestones": [
-        {
-          "date": "72 小时关键窗口",
-          "status": "current",
-          "label": "航道实际通行量及外交通报回应"
-        }
-      ],
-      "priced_in_analysis": {
-        "status_code": "partially_priced",
-        "status_label": "部分计价（博弈二次预期差）",
-        "status_label_en": "Partially Priced (2nd-Order Gap)",
-        "session_context": "事件伴随跨市场供应链/大宗商品先行异动，但产业链二阶渗透与实质订单落地仍存预期差",
-        "expectation_gap": "市场对地缘冲突的钝化可能被低估，若冲突波及能源供应设施，油价存在超预期反弹风险。",
-        "expectation_gap_en": "Market complacency regarding geopolitical conflict may be misplaced; potential damage to energy infrastructure poses a risk of an oil price rebound."
-      },
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "避险资产需求增加，黄金价格受支撑。",
-          "stocks": [
-            {
-              "name": "SPDR Gold Shares",
-              "code": "GLD",
-              "market": "美股",
-              "exposure_logic": "黄金ETF，直接对冲地缘政治风险。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "能源供应担忧推升油价，利好上游油气开采。",
-          "stocks": [
-            {
-              "name": "中国石油股份",
-              "code": "00857.HK",
-              "market": "港股",
-              "exposure_logic": "油气开采龙头，受益于油价上涨。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "全球风险偏好下降，资金撤出高Beta资产。",
-          "stocks": [
-            {
-              "name": "标普500指数ETF",
-              "code": "SPY",
-              "market": "美股",
-              "exposure_logic": "风险资产代表，地缘冲突加剧时面临回调压力。",
-              "direction": "negative"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-10-07",
-          "event_title": "巴以冲突爆发",
-          "t1_reaction": "黄金大涨，油价跳空高开。",
-          "t5_reaction": "避险情绪持续，能源股表现优于大盘。",
-          "lesson": "地缘冲突初期避险资产配置价值极高。",
-          "event_title_en": "Israel-Palestine conflict erupts"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "布伦特原油价格",
-          "threshold": ">$85/桶",
-          "action_implication": "加仓能源板块。"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "VIX波动率指数",
-          "threshold": "<15",
-          "action_implication": "减仓避险资产。"
-        }
-      ],
-      "ai_grounded": true
+      "ai_grounded": true,
+      "carried_over": true
     },
     {
       "id": "imp_evt_6bd9a4a9d48c",
@@ -2017,7 +2418,7 @@
           "t1_reaction": "美股先扬后抑，纳指单日大幅震荡下跌",
           "t5_reaction": "流动性收紧逻辑主导，市场震荡下行探底",
           "lesson": "紧缩预期实质落地前，成长股估值杀跌动能极强",
-          "event_title_en": "The Federal Reserve unexpectedly raised interest rates by 75 basis points."
+          "event_title_en": "Federal Reserve delivers surprise 75-basis-point rate hike."
         }
       ],
       "quant_if_then": [
@@ -3128,391 +3529,190 @@
       ],
       "ai_grounded": true,
       "carried_over": true
-    },
-    {
-      "id": "imp_evt_f8b9d67c25ed",
-      "event_id": "evt_f8b9d67c25ed",
-      "rule_id": "russia_ukraine_peace_deescalation",
+    }
+  ],
+  "event_impact_map": {
+    "evt_f6f68b5a6a8a": {
+      "event_id": "evt_f6f68b5a6a8a",
+      "tag": "头部大模型 IPO 破发 / 估值重锚",
+      "tag_en": "AI IPO Valuation Pullback",
+      "polarity": "bearish",
+      "intensity": 3,
       "validation_status": "verified",
-      "validation_note": "结构化方向与资产敏感区间一致性校验通过",
-      "evidence_tier": "corroborated",
-      "evidence_tier_label": "多源媒体证实",
+      "evidence_tier": "single_source",
+      "evidence_tier_label": "单一信源线索",
       "effective_date_label": null,
       "qualifier_badge": null,
-      "event_title": "泽连斯基和普京称停火协议大致得到遵守，乌克兰及盟友呼吁延长停火",
-      "event_title_en": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
-      "event_summary": "截至2026年12月25日，乌克兰总统泽连斯基与俄罗斯总统普京均表示圣诞停火协议大致得到遵守，但乌俄双方均指责对方存在零星炮击与无人机违规行为，乌方及盟友呼吁延长停火。",
-      "event_summary_en": "Ukraine and Russia trade blame over violations as Christmas truce begins Reuters Ukraine war briefing: Russia has received ‘no other’ truce requests, Putin says, as first ceasefire appears to hold The…",
-      "category": "global",
-      "published_at": "2026-12-25T07:41:37+08:00",
-      "source_name": "BBC News World",
-      "source_url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
-      "sources": [
-        {
-          "source_name": "BBC News World",
-          "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss"
-        },
-        {
-          "source_name": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOZjJqdDRvMENMTUtWTThNOGJCT1ZlMDd3dGpkUnV3SDJ6aVJvaW9nQ0NFaEJvVTcyYkJ2OFlBem1ITXMtSkdkdElIZllvTGR4cmJfX3FReERjZGo0V0tTeExyT2x2YjZQVFcwYXhRS3NrS2F3TVVqZzNiakJsYWIxeU54Tm10d21BTEtxT3k0Nkt0MzNVcXRSTEw5MTlRZw?oc=5"
-        }
-      ],
-      "tag": "地缘缓和 / 停火预期升温",
-      "tag_en": "Geopolitical De-escalation / Peace Talks",
-      "polarity": "divergent",
-      "intensity": 3,
-      "one_liner": "乌俄圣诞停火协议初步遵守，地缘风险溢价边际回落。",
-      "one_liner_en": "Peace-deal optimism compresses war risk premia in crude/defense while lifting airlines & risk appetite.",
-      "sample_basis": {
-        "sample_n": 11,
-        "volatility_pct": 3.82,
-        "volatility_source": "USO 20日实现 ATR",
-        "horizon": "2~5 个交易日",
-        "confidence_label": "中高置信（供需与风险溢价逆转）",
-        "confidence_label_en": "Moderate-High (Risk-Premium Unwind)"
+      "one_liner": "美股盘面高位跳水叠加贵金属重挫，Anthropic首秀大涨映射一级AI估值向二级溢出。",
+      "top_a": {
+        "market": "A股",
+        "sector": "AI 大模型应用 / 通用 SaaS 概念",
+        "sector_en": "A-Share AI Apps & SaaS",
+        "pct_low": -2.1,
+        "pct_high": -0.6,
+        "direction": "negative",
+        "proxy_ticker": "510300.SH",
+        "logic": "高估值纯概念应用板块受情绪外溢回吐，但现金流硬件相对企稳。",
+        "logic_en": "Story-driven domestic AI application names pull back with overseas IPO weakness."
       },
-      "affected_tickers": {
-        "EWG": 0.75,
-        "USO": -0.8,
-        "GLD": -0.45,
-        "00883.HK": -0.75,
-        "02899.HK": -0.35
+      "top_us": {
+        "market": "美股",
+        "sector": "AI 大模型与企业级 SaaS 软件 (QQQ / App)",
+        "sector_en": "US AI Foundation & Enterprise SaaS",
+        "pct_low": -4.9,
+        "pct_high": -1.8,
+        "direction": "negative",
+        "proxy_ticker": "QQQ",
+        "logic": "一线大模型次新上市承压直接触发高 PS 倍数 AI 应用股估值下修。",
+        "logic_en": "Secondary pressure on marquee AI IPO triggers multiple compression in AI SaaS."
       },
-      "realized_quotes": [
-        {
-          "ticker": "USO",
-          "name": "原油ETF(美)",
-          "name_en": "US Oil USO",
-          "market": "美股",
-          "price": 136.02,
-          "pct_change": -1.05
-        },
-        {
-          "ticker": "GLD",
-          "name": "黄金ETF(美)",
-          "name_en": "SPDR Gold GLD",
-          "market": "美股",
-          "price": 332.44,
-          "pct_change": 0.34
-        },
-        {
-          "ticker": "00883.HK",
-          "name": "中国海油",
-          "name_en": "CNOOC",
-          "market": "港股",
-          "price": 21.78,
-          "pct_change": -1.27
-        },
-        {
-          "ticker": "HSI.HK",
-          "name": "恒生指数",
-          "name_en": "Hang Seng Index",
-          "market": "港股",
-          "price": 22697.41,
-          "pct_change": 0.46
-        }
-      ],
+      "top_hk": {
+        "market": "港股",
+        "sector": "港股大模型生态与云计算 (HSTECH / 00700)",
+        "sector_en": "HKEX AI Cloud & Apps (HSTECH)",
+        "pct_low": -1.7,
+        "pct_high": -0.5,
+        "direction": "negative",
+        "proxy_ticker": "HSTECH.HK",
+        "logic": "一级市场估值锚松动压制港股 AI 应用与商业化平台溢价。",
+        "logic_en": "Lower global LLM valuation benchmarks weigh on HK cloud/AI ecosystems."
+      },
       "bars": [
         {
           "market": "美股",
-          "sector": "原油与能源期货代理 (USO)",
-          "sector_en": "US Crude Oil & Energy (USO)",
-          "pct_low": -4.2,
-          "pct_high": -1.5,
+          "sector": "AI 大模型与企业级 SaaS 软件 (QQQ / App)",
+          "sector_en": "US AI Foundation & Enterprise SaaS",
+          "pct_low": -4.9,
+          "pct_high": -1.8,
           "direction": "negative",
-          "proxy_ticker": "USO",
-          "logic": "停火期待压低制裁溢价预期，油价风偏下修。",
-          "logic_en": "Ceasefire expectations ease supply-risk premium in crude oil."
-        },
-        {
-          "market": "A股",
-          "sector": "航空机场 / 航运及重建基建链",
-          "sector_en": "A-Share Airlines & Reconstruction",
-          "pct_low": 1.4,
-          "pct_high": 3.8,
-          "direction": "positive",
-          "proxy_ticker": "510300.SH",
-          "logic": "航油成本回落预期叠加跨境重建/外贸风险缓解。",
-          "logic_en": "Lower jet-fuel costs and reconstruction demand benefit aviation & engineering."
+          "proxy_ticker": "QQQ",
+          "logic": "一线大模型次新上市承压直接触发高 PS 倍数 AI 应用股估值下修。",
+          "logic_en": "Secondary pressure on marquee AI IPO triggers multiple compression in AI SaaS."
         },
         {
           "market": "港股",
-          "sector": "三桶油上游能源 (00883.HK)",
-          "sector_en": "HKEX Upstream Oil (00883.HK)",
-          "pct_low": -3.6,
-          "pct_high": -1.2,
+          "sector": "港股大模型生态与云计算 (HSTECH / 00700)",
+          "sector_en": "HKEX AI Cloud & Apps (HSTECH)",
+          "pct_low": -1.7,
+          "pct_high": -0.5,
           "direction": "negative",
-          "proxy_ticker": "00883.HK",
-          "logic": "原油风偏溢价收敛，高弹性能源权重大概率承压回吐。",
-          "logic_en": "Upstream oil producers retrace as geopolitical risk premia fade."
+          "proxy_ticker": "HSTECH.HK",
+          "logic": "一级市场估值锚松动压制港股 AI 应用与商业化平台溢价。",
+          "logic_en": "Lower global LLM valuation benchmarks weigh on HK cloud/AI ecosystems."
+        },
+        {
+          "market": "A股",
+          "sector": "AI 大模型应用 / 通用 SaaS 概念",
+          "sector_en": "A-Share AI Apps & SaaS",
+          "pct_low": -2.1,
+          "pct_high": -0.6,
+          "direction": "negative",
+          "proxy_ticker": "510300.SH",
+          "logic": "高估值纯概念应用板块受情绪外溢回吐，但现金流硬件相对企稳。",
+          "logic_en": "Story-driven domestic AI application names pull back with overseas IPO weakness."
+        },
+        {
+          "market": "A股",
+          "sector": "高股息红利 / 现金流资产防御",
+          "sector_en": "A-Share High-Dividend Cashflow",
+          "pct_low": 0.4,
+          "pct_high": 1.3,
+          "direction": "positive",
+          "proxy_ticker": "601398.SH",
+          "logic": "成长溢价挤泡沫期间，高股息低估值资产吸引避险配置。",
+          "logic_en": "Defensives attract rotation during growth valuation digestion."
         }
       ],
       "if_then": [
         {
-          "cond": "[正向验证阈值] <30欧元/兆瓦时",
-          "result": "加仓欧洲制造业及出口链",
+          "cond": "[正向验证阈值] 放量企稳于50日均线上方",
+          "result": "逢低吸纳基本面强劲的AI应用标的",
           "tone": "bullish"
         },
         {
-          "cond": "[证伪退出阈值] 大规模军事行动重启",
-          "result": "立即减仓风险资产",
+          "cond": "[证伪退出阈值] 突破4.5%关口",
+          "result": "全面降低权益仓位，增持现金防御",
           "tone": "bearish"
         }
       ],
       "milestones": [
         {
-          "date": "明年1月前目标窗口",
+          "date": "上市首周 (T+5)",
+          "status": "current",
+          "label": "观察发行价保卫战成交量与做空仓位变化"
+        },
+        {
+          "date": "锁定期满前",
           "status": "upcoming",
-          "label": "各方安全保障文本能否落地签字"
+          "label": "核对企业级 ARR 签约与毛利率财报兑现"
+        }
+      ],
+      "sample_basis": {
+        "sample_n": 13,
+        "volatility_pct": 5.95,
+        "volatility_source": "QQQ 20日实现 ATR",
+        "horizon": "1~3 个交易日",
+        "confidence_label": "高置信（一二级估值直接锚定）",
+        "confidence_label_en": "High (IPO Valuation Anchor)"
+      },
+      "realized_quotes": [
+        {
+          "ticker": "IXIC",
+          "name": "纳斯达克",
+          "name_en": "NASDAQ Composite",
+          "market": "美股",
+          "price": 25187.15,
+          "pct_change": 0.63
+        },
+        {
+          "ticker": "QQQ",
+          "name": "纳指100ETF",
+          "name_en": "Invesco QQQ",
+          "market": "美股",
+          "price": 680.84,
+          "pct_change": 0.53
+        },
+        {
+          "ticker": "HSTECH.HK",
+          "name": "恒生科指",
+          "name_en": "Hang Seng Tech",
+          "market": "港股",
+          "price": 3621.78,
+          "pct_change": 0.81
         }
       ],
       "priced_in_analysis": {
         "status_code": "unpriced",
         "status_label": "未计价（开盘增量催化）",
         "status_label_en": "Unpriced (Open Catalyst)",
-        "session_context": "「泽连斯基和普京称停火协议大致得到遵守，乌克兰」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
-        "expectation_gap": "市场此前已计入长期冲突预期，停火协议的遵守将引发风险资产的估值修复。",
-        "expectation_gap_en": "Market had priced in long-term conflict; adherence to the ceasefire will drive a valuation recovery in risk assets."
+        "session_context": "「【早报】高开低走，深夜美股大跳水；Anthr」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
+        "expectation_gap": "市场此前过度交易降息与软着陆共识，当前宏观流动性边际收紧与地缘压制下，高估值科技股分化加剧，资金回撤避险。"
       },
       "transmission_layers": [
         {
           "tier": 1,
           "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "欧洲能源及粮食供应担忧缓解，利好欧洲资产。",
+          "summary": "AI新股Anthropic逆势暴涨，传统美股大盘高位跳水，贵金属遭遇多头踩踏抛售。",
           "stocks": [
             {
-              "name": "iShares MSCI Germa",
-              "code": "EWG",
+              "name": "现货黄金",
+              "code": "GLD",
               "market": "美股",
-              "exposure_logic": "欧洲经济复苏预期改善，能源成本下降",
-              "direction": "positive"
+              "exposure_logic": "实际利率反弹与获利盘回吐导致贵金属资产迅速走弱",
+              "direction": "negative"
             }
           ]
         },
         {
           "tier": 2,
           "tier_label": "二阶产业链传导",
-          "summary": "大宗商品价格回落，利好下游制造业。",
+          "summary": "美股科技股龙头估值承压，算力与应用端分化，高位筹码松动引发全球风险偏好回落。",
           "stocks": [
             {
-              "name": "三一重工",
-              "code": "600031.SH",
-              "market": "A股",
-              "exposure_logic": "原材料成本压力减轻，出口环境改善",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "避险资产需求下降，资金流向风险资产。",
-          "stocks": [
-            {
-              "name": "纳斯达克100ETF",
-              "code": "513300.SH",
-              "market": "A股",
-              "exposure_logic": "风险偏好回升，科技股估值修复",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2022-03-29",
-          "event_title": "伊斯坦布尔谈判",
-          "t1_reaction": "欧洲股市大涨，油价下跌",
-          "t5_reaction": "谈判破裂，市场回吐涨幅",
-          "lesson": "停火协议的持续性是关键，需警惕反复",
-          "event_title_en": "Istanbul negotiations"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "欧洲天然气价格",
-          "threshold": "<30欧元/兆瓦时",
-          "action_implication": "加仓欧洲制造业及出口链"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "冲突升级报道",
-          "threshold": "大规模军事行动重启",
-          "action_implication": "立即减仓风险资产"
-        }
-      ],
-      "ai_grounded": true,
-      "carried_over": true
-    },
-    {
-      "id": "imp_evt_df39d37d1a69",
-      "event_id": "evt_df39d37d1a69",
-      "rule_id": "chip_smuggling_export_compliance",
-      "validation_status": "verified",
-      "validation_note": "结构化方向与资产敏感区间一致性校验通过",
-      "evidence_tier": "single_source",
-      "evidence_tier_label": "单一信源线索",
-      "effective_date_label": null,
-      "qualifier_badge": null,
-      "event_title": "新加坡将起诉英伟达芯片走私丑闻核心企业Megaspeed及相关云服务公司",
-      "event_title_en": "Singapore to charge Megaspeed, cloud firm at centre of Nvidia chip-smuggling scandal",
-      "event_summary": "新加坡政府决定起诉涉嫌英伟达芯片走私案的核心企业Megaspeed及其关联云服务提供商。",
-      "event_summary_en": "Singapore to charge Megaspeed, cloud firm at centre of Nvidia chip-smuggling scandal Reuters",
-      "category": "global",
-      "published_at": "2026-12-25T01:06:54+08:00",
-      "source_name": "Reuters",
-      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbjZaT19aUWotZWlvS2QtUlNGamt5YVJsWkpHUUE2T3RUY3ZuNUVlcXhRSURFNkhqNXBVeVYtUzBSUFc0Uk5HaUticm5jbVpwOTF1bkZXd0FuRFJDTC1kWkFWNTAwa0JRN0JoREQ2eFZ3SGZ4a2ZZMW5hcGFRbHRjX3FXZElmX0NIN1dEZncwUmZrTzAzUFJYV2ZobnM1Qmo3SDVlX0s1eWctX25TcHZrTmR3?oc=5",
-      "sources": [
-        {
-          "source_name": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbjZaT19aUWotZWlvS2QtUlNGamt5YVJsWkpHUUE2T3RUY3ZuNUVlcXhRSURFNkhqNXBVeVYtUzBSUFc0Uk5HaUticm5jbVpwOTF1bkZXd0FuRFJDTC1kWkFWNTAwa0JRN0JoREQ2eFZ3SGZ4a2ZZMW5hcGFRbHRjX3FXZElmX0NIN1dEZncwUmZrTzAzUFJYV2ZobnM1Qmo3SDVlX0s1eWctX25TcHZrTmR3?oc=5"
-        }
-      ],
-      "tag": "芯片出口合规审查与灰色渠道执法风险",
-      "tag_en": "Export Compliance & Grey-Market Crackdown",
-      "polarity": "bearish",
-      "intensity": 4,
-      "one_liner": "新加坡严查芯片走私，全球半导体供应链合规压力增大，短期利空相关贸易商及云服务商。",
-      "one_liner_en": "Chip-smuggling revelations heighten BIS third-country transshipment scrutiny, squeezing grey channels while boosting China localization.",
-      "sample_basis": {
-        "sample_n": 13,
-        "volatility_pct": 14.0,
-        "volatility_source": "NVDA 20日实现 ATR",
-        "horizon": "2~7 个交易日",
-        "confidence_label": "高置信（直击转口需求与国产替代预期）",
-        "confidence_label_en": "High (Direct Export-Control Enforcement)"
-      },
-      "affected_tickers": {
-        "NVDA": -0.8,
-        "TSM": -0.6,
-        "AMD": -0.5,
-        "00981.HK": 0.7,
-        "512480.SH": 0.75
-      },
-      "realized_quotes": [
-        {
-          "ticker": "NVDA",
-          "name": "英伟达",
-          "name_en": "NVIDIA",
-          "market": "美股",
-          "price": 141.83,
-          "pct_change": 0.72
-        },
-        {
-          "ticker": "TSM",
-          "name": "台积电",
-          "name_en": "TSMC",
-          "market": "美股",
-          "price": 348.11,
-          "pct_change": -0.5
-        },
-        {
-          "ticker": "00981.HK",
-          "name": "中芯国际",
-          "name_en": "SMIC",
-          "market": "港股",
-          "price": 44.06,
-          "pct_change": -0.94
-        },
-        {
-          "ticker": "512480.SH",
-          "name": "A股半导体ETF",
-          "name_en": "CN Semi ETF",
-          "market": "A股",
-          "price": 0.728,
-          "pct_change": -3.19
-        }
-      ],
-      "bars": [
-        {
-          "market": "美股",
-          "sector": "受转口核查敏感半导体厂商 (NVDA / TSM)",
-          "sector_en": "US Export-Sensitive GPU Vendors (NVDA/TSM)",
-          "pct_low": -4.3,
-          "pct_high": -1.4,
-          "direction": "negative",
-          "proxy_ticker": "NVDA",
-          "logic": "东南亚/中东转口审核收紧削弱边缘市场 GPU 增量出货弹性。",
-          "logic_en": "Stricter BIS transshipment audits curb grey-market GPU demand."
-        },
-        {
-          "market": "港股",
-          "sector": "港股先进制程替代核心 (00981.HK 中芯)",
-          "sector_en": "HKEX Domestic Foundry (00981.HK)",
-          "pct_low": 1.0,
-          "pct_high": 3.5,
-          "direction": "positive",
-          "proxy_ticker": "00981.HK",
-          "logic": "海外算力外部采购通道收窄倒逼境内大模型加速绑定本土代工产能。",
-          "logic_en": "Tighter external channels lock in domestic foundry utilization."
-        },
-        {
-          "market": "A股",
-          "sector": "半导体设备 / 先进封装与国产算力卡",
-          "sector_en": "A-Share Semi Equipment & Domestic Accelerators",
-          "pct_low": 1.3,
-          "pct_high": 3.8,
-          "direction": "positive",
-          "proxy_ticker": "512480.SH",
-          "logic": "绕道通路受堵进一步确认光刻/刻蚀设备与本土算力集群高景气。",
-          "logic_en": "Localization urgency accelerates capital flow into domestic semi gear."
-        }
-      ],
-      "if_then": [
-        {
-          "cond": "[正向验证阈值] >95%",
-          "result": "回补半导体仓位。",
-          "tone": "bullish"
-        },
-        {
-          "cond": "[证伪退出阈值] 扩大至中端芯片",
-          "result": "清仓半导体相关资产。",
-          "tone": "bearish"
-        }
-      ],
-      "milestones": [
-        {
-          "date": "1~2 周内",
-          "status": "current",
-          "label": "美国商务部 BIS 执法通报与英伟达合规声明"
-        }
-      ],
-      "priced_in_analysis": {
-        "status_code": "unpriced",
-        "status_label": "未计价（开盘增量催化）",
-        "status_label_en": "Unpriced (Open Catalyst)",
-        "session_context": "「新加坡将起诉英伟达芯片走私丑闻核心企业Meg」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
-        "expectation_gap": "市场此前未充分计价出口管制执行的严厉程度，此次起诉可能引发全球半导体贸易合规成本上升，影响相关企业利润率。",
-        "expectation_gap_en": "Markets underestimated the impact of geopolitical scrutiny on AI hardware supply chains; rising compliance costs are set to squeeze intermediary margins."
-      },
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "涉事企业面临法律风险及业务中断，直接利空相关贸易商。",
-          "stocks": [
-            {
-              "name": "NVIDIA",
+              "name": "英伟达",
               "code": "NVDA",
               "market": "美股",
-              "exposure_logic": "芯片出口合规压力增大，可能影响短期出货节奏。",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "供应链合规成本上升，影响下游云服务商利润。",
-          "stocks": [
-            {
-              "name": "阿里云(阿里巴巴)",
-              "code": "09988.HK",
-              "market": "港股",
-              "exposure_logic": "算力获取成本可能因合规审查增加。",
+              "exposure_logic": "大盘跳水拖累硬件算力龙头，高位震荡加剧",
               "direction": "negative"
             }
           ]
@@ -3520,51 +3720,54 @@
         {
           "tier": 3,
           "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "半导体板块情绪承压，资金流向防御性板块。",
+          "summary": "大宗商品与贵金属回撤资金阶段性流向美元现金或短端美债以对冲波动率上升。",
           "stocks": [
             {
-              "name": "公用事业ETF",
-              "code": "XLU",
+              "name": "标普500ETF",
+              "code": "SPY",
               "market": "美股",
-              "exposure_logic": "防御性资产，在科技股波动时具备配置价值。",
-              "direction": "positive"
+              "exposure_logic": "宏观情绪恶化导致被动指数资金流出",
+              "direction": "negative"
             }
           ]
         }
       ],
       "historical_precedents": [
         {
-          "date": "2022-09-01",
-          "event_title": "美国限制高端GPU出口",
-          "t1_reaction": "半导体板块大幅下挫。",
-          "t5_reaction": "供应链重构，相关企业估值承压。",
-          "lesson": "出口管制是半导体板块最大的政策风险。",
-          "event_title_en": "U.S. restricts high-end GPU exports"
+          "date": "2024-04-19",
+          "event_title": "中东局势突变致美股跳水黄金冲高回落",
+          "t1_reaction": "高估值科技股跟随大盘跳水，避险资产冲高回落",
+          "t5_reaction": "市场消化地缘冲击后重回基本面主导",
+          "lesson": "流动性收紧阶段黄金避险持续性较弱，需防范多头踩踏"
         }
       ],
       "quant_if_then": [
         {
           "case": "bull",
           "label": "正向验证阈值",
-          "trigger_metric": "芯片合规审查通过率",
-          "threshold": ">95%",
-          "action_implication": "回补半导体仓位。"
+          "trigger_metric": "标普500成交量能",
+          "threshold": "放量企稳于50日均线上方",
+          "action_implication": "逢低吸纳基本面强劲的AI应用标的"
         },
         {
           "case": "bear",
           "label": "证伪退出阈值",
-          "trigger_metric": "半导体贸易限制范围",
-          "threshold": "扩大至中端芯片",
-          "action_implication": "清仓半导体相关资产。"
+          "trigger_metric": "美国10年期国债收益率",
+          "threshold": "突破4.5%关口",
+          "action_implication": "全面降低权益仓位，增持现金防御"
         }
       ],
-      "ai_grounded": true,
-      "carried_over": true
-    }
-  ],
-  "event_impact_map": {
-    "evt_beea6d8f7c6a": {
-      "event_id": "evt_beea6d8f7c6a",
+      "affected_tickers": {
+        "GLD": -0.65,
+        "QQQ": -0.65,
+        "IXIC": -0.6,
+        "HSTECH.HK": -0.6,
+        "00700.HK": -0.35,
+        "515880.SH": -0.4
+      }
+    },
+    "evt_798bc303b6a3": {
+      "event_id": "evt_798bc303b6a3",
       "tag": "霍尔木兹航道触雷与油运飙升",
       "tag_en": "Geopolitical & Energy Chokepoint Risk",
       "polarity": "divergent",
@@ -3574,7 +3777,7 @@
       "evidence_tier_label": "多源媒体证实",
       "effective_date_label": null,
       "qualifier_badge": null,
-      "one_liner": "俄罗斯大规模征兵叠加霍尔木兹海峡油轮触雷，中东地缘危机推高能源及军工板块溢价。",
+      "one_liner": "霍尔木兹海峡油轮持续遭遇袭击，中东地缘供应链风险溢价陡增直接利好能源运输板块。",
       "top_a": {
         "market": "A股",
         "sector": "石油石化 / 油运与贵金属",
@@ -3656,13 +3859,13 @@
       ],
       "if_then": [
         {
-          "cond": "[正向验证阈值] > 85美元/桶",
-          "result": "超配油气开采及油运板块",
+          "cond": "[正向验证阈值] 环比涨幅超过15%",
+          "result": "加仓油轮板块龙头并配置能源多头",
           "tone": "bullish"
         },
         {
-          "cond": "[证伪退出阈值] > 3天无新增事故",
-          "result": "地缘溢价消退，止盈原油多头",
+          "cond": "[证伪退出阈值] 海峡日均通行油轮恢复至战前水平",
+          "result": "迅速止盈航运溢价头寸",
           "tone": "bearish"
         }
       ],
@@ -3720,19 +3923,19 @@
         "status_label": "部分计价（博弈二次预期差）",
         "status_label_en": "Partially Priced (2nd-Order Gap)",
         "session_context": "事件伴随跨市场供应链/大宗商品先行异动，但产业链二阶渗透与实质订单落地仍存预期差",
-        "expectation_gap": "市场低估了地缘冲突向关键能源航道扩散的尾部风险，原油供给中断预期差显著扩大。"
+        "expectation_gap": "此前市场计价中东冲突为局部扰动，高频袭击事件验证实质性航运受阻，运费与油价存在超预期冲高动能。"
       },
       "transmission_layers": [
         {
           "tier": 1,
           "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "霍尔木兹海峡航运受阻直接刺激国际原油运输与供给风险溢价。",
+          "summary": "中东原油海运受阻，油轮航线拉长，VLCC运费与原油风险溢价同步走高。",
           "stocks": [
             {
-              "name": "埃克森美孚",
-              "code": "XOM",
-              "market": "美股",
-              "exposure_logic": "受益于原油价格暴涨带来的业绩增厚",
+              "name": "中远海能",
+              "code": "600026.SH",
+              "market": "A股",
+              "exposure_logic": "中东航线占比较高，海峡受阻直接推升VLCC运价收益",
               "direction": "positive"
             }
           ]
@@ -3740,13 +3943,13 @@
         {
           "tier": 2,
           "tier_label": "二阶产业链传导",
-          "summary": "中东航线受阻推高油轮运费，能源运输板块景气度暴增。",
+          "summary": "航运绕道与地缘溢价推高全球原油采购成本，上游油气开采企业盈利预期改善。",
           "stocks": [
             {
-              "name": "中远海能",
-              "code": "600026.SH",
+              "name": "中国石油",
+              "code": "601857.SH",
               "market": "A股",
-              "exposure_logic": "中东原油运输航线风险溢价推升TCE运费",
+              "exposure_logic": "油价中枢因地缘风险抬升增厚上游板块利润",
               "direction": "positive"
             }
           ]
@@ -3754,13 +3957,13 @@
         {
           "tier": 3,
           "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "避险情绪与通胀预期升温，国防军工与贵金属获得资金青睐。",
+          "summary": "能源成本上升施压全球通胀预期，高通胀受益资产及国防军工板块获得资金青睐。",
           "stocks": [
             {
-              "name": "中国船舶",
-              "code": "600150.SH",
+              "name": "中国海防",
+              "code": "600764.SH",
               "market": "A股",
-              "exposure_logic": "地缘政治恶化拉动国防军工装备预期",
+              "exposure_logic": "地缘冲突加剧引发国防安全需求提升",
               "direction": "positive"
             }
           ]
@@ -3769,30 +3972,30 @@
       "historical_precedents": [
         {
           "date": "2019-06-13",
-          "event_title": "阿曼湾两艘油轮遇袭事件",
-          "t1_reaction": "布伦特原油期货单日暴涨逾4%",
-          "t5_reaction": "地缘溢价维持高位，航运股持续走强",
-          "lesson": "霍尔木兹海峡局势对油价及运费的脉冲极强"
+          "event_title": "阿曼湾油轮遇袭事件",
+          "t1_reaction": "布伦特原油期货单日飙升超4%，VLCC运费指数大涨",
+          "t5_reaction": "若无实质性断供，油价随地缘情绪冷却逐步回落",
+          "lesson": "地缘事件驱动的航运及油价脉冲行情适合波段操作"
         }
       ],
       "quant_if_then": [
         {
           "case": "bull",
           "label": "正向验证阈值",
-          "trigger_metric": "布伦特原油期货价格",
-          "threshold": "> 85美元/桶",
-          "action_implication": "超配油气开采及油运板块"
+          "trigger_metric": "TD3C中东至中国运费",
+          "threshold": "环比涨幅超过15%",
+          "action_implication": "加仓油轮板块龙头并配置能源多头"
         },
         {
           "case": "bear",
           "label": "证伪退出阈值",
-          "trigger_metric": "海峡航运通行恢复正常天数",
-          "threshold": "> 3天无新增事故",
-          "action_implication": "地缘溢价消退，止盈原油多头"
+          "trigger_metric": "美军护航常态化落地",
+          "threshold": "海峡日均通行油轮恢复至战前水平",
+          "action_implication": "迅速止盈航运溢价头寸"
         }
       ],
       "affected_tickers": {
-        "XOM": 0.75,
+        "600026.SH": 0.75,
         "USO": 1.12,
         "GLD": 0.81,
         "00883.HK": 0.99,
@@ -4036,6 +4239,841 @@
         "518880.SH": -0.55
       }
     },
+    "evt_bb77d1583e1a": {
+      "event_id": "evt_bb77d1583e1a",
+      "tag": "美方通信接入限制与国产安全应对",
+      "tag_en": "Telecom Cross-Border Restrictions & Cyber Localization",
+      "polarity": "divergent",
+      "intensity": 3,
+      "validation_status": "verified",
+      "evidence_tier": "corroborated",
+      "evidence_tier_label": "多源媒体证实",
+      "effective_date_label": null,
+      "qualifier_badge": null,
+      "one_liner": "沃达丰数字业务遭遇网络攻击，凸显全球电信与数字基础设施面临的持续安全威胁。",
+      "top_a": {
+        "market": "A股",
+        "sector": "自主通信设备与涉外加密网安 (中兴/深信服)",
+        "sector_en": "A-Share Telecom Gear & Cyber Compliance (000063)",
+        "pct_low": 0.8,
+        "pct_high": 2.5,
+        "direction": "positive",
+        "proxy_ticker": "000063.SZ",
+        "logic": "外部通信节点限制强化政企跨境专线加密替代与核心设备自主可控优先级。",
+        "logic_en": "Cross-border telecom restrictions reinforce domestic network-gear & security demand."
+      },
+      "top_us": {
+        "market": "港股",
+        "sector": "中资电信与国产云计算基建 (HSTECH)",
+        "sector_en": "HKEX Telecom & Cloud Infra (HSTECH)",
+        "pct_low": -0.5,
+        "pct_high": 0.6,
+        "direction": "mixed",
+        "proxy_ticker": "HSTECH.HK",
+        "logic": "短线地缘消息干扰下港股电信权重多于数日内被低估值红利买盘消化。",
+        "logic_en": "Dividend buyers historically absorb short-lived geopolitical headlines in HK carriers."
+      },
+      "top_hk": {
+        "market": "港股",
+        "sector": "中资电信与国产云计算基建 (HSTECH)",
+        "sector_en": "HKEX Telecom & Cloud Infra (HSTECH)",
+        "pct_low": -0.5,
+        "pct_high": 0.6,
+        "direction": "mixed",
+        "proxy_ticker": "HSTECH.HK",
+        "logic": "短线地缘消息干扰下港股电信权重多于数日内被低估值红利买盘消化。",
+        "logic_en": "Dividend buyers historically absorb short-lived geopolitical headlines in HK carriers."
+      },
+      "bars": [
+        {
+          "market": "A股",
+          "sector": "自主通信设备与涉外加密网安 (中兴/深信服)",
+          "sector_en": "A-Share Telecom Gear & Cyber Compliance (000063)",
+          "pct_low": 0.8,
+          "pct_high": 2.5,
+          "direction": "positive",
+          "proxy_ticker": "000063.SZ",
+          "logic": "外部通信节点限制强化政企跨境专线加密替代与核心设备自主可控优先级。",
+          "logic_en": "Cross-border telecom restrictions reinforce domestic network-gear & security demand."
+        },
+        {
+          "market": "A股",
+          "sector": "三大高股息运营商核心现金流 (移动/电信)",
+          "sector_en": "A-Share Dividend Telecom Carriers (600941/601728)",
+          "pct_low": -0.5,
+          "pct_high": 0.8,
+          "direction": "mixed",
+          "proxy_ticker": "600941.SH",
+          "logic": "北美涉外号段占比不足百分之一，高股息红利与智算网盈利锚几无受损。",
+          "logic_en": "Negligible US revenue exposure leaves high-dividend domestic cashflows unscathed."
+        },
+        {
+          "market": "港股",
+          "sector": "中资电信与国产云计算基建 (HSTECH)",
+          "sector_en": "HKEX Telecom & Cloud Infra (HSTECH)",
+          "pct_low": -0.5,
+          "pct_high": 0.6,
+          "direction": "mixed",
+          "proxy_ticker": "HSTECH.HK",
+          "logic": "短线地缘消息干扰下港股电信权重多于数日内被低估值红利买盘消化。",
+          "logic_en": "Dividend buyers historically absorb short-lived geopolitical headlines in HK carriers."
+        }
+      ],
+      "if_then": [
+        {
+          "cond": "[正向验证阈值] 连续3日放量突破近期均值50%",
+          "result": "逢低配置网络安全龙头",
+          "tone": "bullish"
+        },
+        {
+          "cond": "[证伪退出阈值] 监管机构未开出实质性罚单且无扩散",
+          "result": "撤出短期主题性投机资金",
+          "tone": "bearish"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "7 日内",
+          "status": "current",
+          "label": "观察商务部是否公布对等美企合规核查清单"
+        }
+      ],
+      "sample_basis": {
+        "sample_n": 9,
+        "volatility_pct": 1.91,
+        "volatility_source": "涉电信合规禁令市场反应样本",
+        "horizon": "1~5 个交易日",
+        "confidence_label": "高置信（基本面实质免疫）",
+        "confidence_label_en": "High (Operationally Insulated Core Cashflows)"
+      },
+      "realized_quotes": [
+        {
+          "ticker": "000001.SH",
+          "name": "上证指数",
+          "name_en": "SSE Composite",
+          "market": "A股",
+          "price": 3557.74,
+          "pct_change": -0.72
+        }
+      ],
+      "priced_in_analysis": {
+        "status_code": "unpriced",
+        "status_label": "未计价（开盘增量催化）",
+        "status_label_en": "Unpriced (Open Catalyst)",
+        "session_context": "「财联社12月28日电，英国移动通信巨头沃达丰」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
+        "expectation_gap": "市场常态化忽视企业级网络安全预算的刚性，安全事件频发将倒逼运营商及企业加大网络安全合规投入。"
+      },
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "欧洲电信巨头数字系统遭第三方访问，品牌信任度受损，网络安全合规成本骤增。",
+          "stocks": [
+            {
+              "name": "沃达丰",
+              "code": "VOD",
+              "market": "美股",
+              "exposure_logic": "遭遇网络安全事件影响其数字业务信任度及合规支出",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "跨国企业集团纷纷排查数字资产安全，网络安全软硬件供应商订单预期改善。",
+          "stocks": [
+            {
+              "name": "奇安信",
+              "code": "688561.SH",
+              "market": "A股",
+              "exposure_logic": "海内外网络安全事件频发催化企业级安全防护支出",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "关键数字基础设施防护提升为国家级战略，信创与网络安全板块获得政策持续加码。",
+          "stocks": [
+            {
+              "name": "启明星辰",
+              "code": "002439.SZ",
+              "market": "A股",
+              "exposure_logic": "受益于全球数字安全合规标准提高带动的业务增量",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-05-31",
+          "event_title": "美IT巨头遭大规模供应链网络攻击",
+          "t1_reaction": "网络安全板块逆势走强，受攻击企业股价承压",
+          "t5_reaction": "行业安全合规预算预期显著上调",
+          "lesson": "网络安全事件属于高频次非系统性风险，是网安板块的催化剂"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "网安板块整体成交额",
+          "threshold": "连续3日放量突破近期均值50%",
+          "action_implication": "逢低配置网络安全龙头"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "事件负面舆情发酵度",
+          "threshold": "监管机构未开出实质性罚单且无扩散",
+          "action_implication": "撤出短期主题性投机资金"
+        }
+      ],
+      "affected_tickers": {
+        "VOD": -0.65,
+        "601728.SH": 0.15,
+        "600941.SH": 0.3,
+        "000063.SZ": 0.55
+      }
+    },
+    "evt_e3c75611547a": {
+      "event_id": "evt_e3c75611547a",
+      "tag": "Google Gemini 架构迭代与自研 TPU 生态",
+      "tag_en": "Google Gemini Iteration & TPU Compute Stack",
+      "polarity": "bullish",
+      "intensity": 3,
+      "validation_status": "verified",
+      "evidence_tier": "corroborated",
+      "evidence_tier_label": "多源媒体证实",
+      "effective_date_label": null,
+      "qualifier_badge": null,
+      "one_liner": "谷歌推出Gemini专用密码分析保护及后量子密码学更新，加速AI与量子安全融合。",
+      "top_a": {
+        "market": "A股",
+        "sector": "A股高密度光模块 / ASIC 测试与端侧软件",
+        "sector_en": "A-Share AI Apps & Local Compute",
+        "pct_low": 1.1,
+        "pct_high": 3.1,
+        "direction": "positive",
+        "proxy_ticker": "510300.SH",
+        "logic": "高吞吐 TPU 集群与端云推理带旺光通信模块与 ASIC 封装测试链。",
+        "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
+      },
+      "top_us": {
+        "market": "美股",
+        "sector": "Google 与定制 ASIC/TPU 算力链 (GOOGL / AVGO)",
+        "sector_en": "Google & Custom TPU Stack (GOOGL/AVGO)",
+        "pct_low": 0.9,
+        "pct_high": 2.7,
+        "direction": "positive",
+        "proxy_ticker": "GOOGL",
+        "logic": "谷歌全栈多模态与端云推理效率升级，加固搜索广告防线并利好博通 (AVGO) 定制 TPU ASIC 出货。",
+        "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
+      },
+      "top_hk": {
+        "market": "港股",
+        "sector": "多模态消费应用与移动生态 (HSTECH)",
+        "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
+        "pct_low": 0.8,
+        "pct_high": 2.5,
+        "direction": "positive",
+        "proxy_ticker": "HSTECH.HK",
+        "logic": "端云协同轻量化模型能力提升，改善港股互联网端侧分发与海外广告变现效率。",
+        "logic_en": "Model performance progress supports platform ecosystem monetization."
+      },
+      "bars": [
+        {
+          "market": "美股",
+          "sector": "Google 与定制 ASIC/TPU 算力链 (GOOGL / AVGO)",
+          "sector_en": "Google & Custom TPU Stack (GOOGL/AVGO)",
+          "pct_low": 0.9,
+          "pct_high": 2.7,
+          "direction": "positive",
+          "proxy_ticker": "GOOGL",
+          "logic": "谷歌全栈多模态与端云推理效率升级，加固搜索广告防线并利好博通 (AVGO) 定制 TPU ASIC 出货。",
+          "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
+        },
+        {
+          "market": "港股",
+          "sector": "多模态消费应用与移动生态 (HSTECH)",
+          "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
+          "pct_low": 0.8,
+          "pct_high": 2.5,
+          "direction": "positive",
+          "proxy_ticker": "HSTECH.HK",
+          "logic": "端云协同轻量化模型能力提升，改善港股互联网端侧分发与海外广告变现效率。",
+          "logic_en": "Model performance progress supports platform ecosystem monetization."
+        },
+        {
+          "market": "A股",
+          "sector": "A股高密度光模块 / ASIC 测试与端侧软件",
+          "sector_en": "A-Share AI Apps & Local Compute",
+          "pct_low": 1.1,
+          "pct_high": 3.1,
+          "direction": "positive",
+          "proxy_ticker": "510300.SH",
+          "logic": "高吞吐 TPU 集群与端云推理带旺光通信模块与 ASIC 封装测试链。",
+          "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
+        }
+      ],
+      "if_then": [
+        {
+          "cond": "[正向验证阈值] 季度增速超20%",
+          "result": "加大后量子加密与大模型安全赛道配置权重",
+          "tone": "bullish"
+        },
+        {
+          "cond": "[证伪退出阈值] 大模型企业安全性支出占比无明显提升",
+          "result": "保持观望，回归成熟变现标的",
+          "tone": "bearish"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "未来 2~4 周",
+          "status": "upcoming",
+          "label": "观察 Google Cloud API 定价变动及 AVGO AI ASIC 订单指引"
+        }
+      ],
+      "sample_basis": {
+        "sample_n": 15,
+        "volatility_pct": 2.01,
+        "volatility_source": "主流大模型与软件应用催化样本",
+        "horizon": "2~5 个交易日",
+        "confidence_label": "中高置信（生态应用催化）",
+        "confidence_label_en": "Moderate-High (Model Ecosystem Catalyst)"
+      },
+      "realized_quotes": [
+        {
+          "ticker": "QQQ",
+          "name": "纳指100ETF",
+          "name_en": "Invesco QQQ",
+          "market": "美股",
+          "price": 680.84,
+          "pct_change": 0.53
+        }
+      ],
+      "priced_in_analysis": {
+        "status_code": "unpriced",
+        "status_label": "未计价（开盘增量催化）",
+        "status_label_en": "Unpriced (Open Catalyst)",
+        "session_context": "「针对Gemini的专用密码分析保护措施」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
+        "expectation_gap": "市场此前聚焦大模型参数竞赛，谷歌此举标志着大模型商业化落地对高等级密码安全与后量子防御的要求进入实质阶段。"
+      },
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "谷歌强化Gemini底层密码安全，云端大模型服务在金融与政企市场的合规壁垒提升。",
+          "stocks": [
+            {
+              "name": "谷歌",
+              "code": "GOOGL",
+              "market": "美股",
+              "exposure_logic": "PQC及密码分析保护增强其企业级云服务的护城河",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "后量子密码学技术标准落地，带动相关加密算法芯片及量子通信产业链景气度回升。",
+          "stocks": [
+            {
+              "name": "国盾量子",
+              "code": "688027.SH",
+              "market": "A股",
+              "exposure_logic": "受益于全球后量子加密技术升级与安全改造需求",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "科技巨头在人工智能底层安全标准的军备竞赛加剧，强化了硬科技长线投资逻辑。",
+          "stocks": [
+            {
+              "name": "中芯国际",
+              "code": "688981.SH",
+              "market": "A股",
+              "exposure_logic": "受益于算法安全升级带动的上游特种芯片需求",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-07-05",
+          "event_title": "美国NIST公布首批后量子密码算法标准",
+          "t1_reaction": "量子科技与密码安全概念股集体高开",
+          "t5_reaction": "资金回调后进入长线技术研发验证期",
+          "lesson": "PQC属于长周期科技创新赛道，需跟踪巨头实际产品落地节奏"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "云厂商企业级PQC服务签约数",
+          "threshold": "季度增速超20%",
+          "action_implication": "加大后量子加密与大模型安全赛道配置权重"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "技术商业化落地进展",
+          "threshold": "大模型企业安全性支出占比无明显提升",
+          "action_implication": "保持观望，回归成熟变现标的"
+        }
+      ],
+      "affected_tickers": {
+        "GOOGL": 0.55,
+        "AVGO": 0.38,
+        "QQQ": 0.28
+      }
+    },
+    "evt_4387d5bc3a2b": {
+      "event_id": "evt_4387d5bc3a2b",
+      "tag": "Anthropic 企业级 Agent 与云托管竞合",
+      "tag_en": "Anthropic Enterprise Agent & Cloud Hosting",
+      "polarity": "bullish",
+      "intensity": 3,
+      "validation_status": "verified",
+      "evidence_tier": "single_source",
+      "evidence_tier_label": "单一信源线索",
+      "effective_date_label": null,
+      "qualifier_badge": null,
+      "one_liner": "Anthropic测试显示4.3万智能体仍需人类管理者，证伪纯自动化泡沫，确立“AI+人类”协同范式。",
+      "top_a": {
+        "market": "A股",
+        "sector": "A股代码辅助 / 企业知识库与国产大模型",
+        "sector_en": "A-Share AI Apps & Local Compute",
+        "pct_low": 0.9,
+        "pct_high": 2.7,
+        "direction": "positive",
+        "proxy_ticker": "510300.SH",
+        "logic": "复杂代码重构与企业知识库合规托管需求升温，利好国内垂直行业 Agent 服务商。",
+        "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
+      },
+      "top_us": {
+        "market": "美股",
+        "sector": "AWS / 云代码 Agent 托管生态 (AMZN / GOOGL)",
+        "sector_en": "AWS & Enterprise Coding AI Stack (AMZN/GOOGL)",
+        "pct_low": 0.8,
+        "pct_high": 2.3,
+        "direction": "positive",
+        "proxy_ticker": "AMZN",
+        "logic": "企业级长上下文与安全编码 Agent 渗透深化，直接放量 AWS Bedrock 与 GCP 的高毛利调用营收。",
+        "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
+      },
+      "top_hk": {
+        "market": "港股",
+        "sector": "企业软件与港股云计算龙头 (HSTECH)",
+        "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
+        "pct_low": 0.7,
+        "pct_high": 2.1,
+        "direction": "positive",
+        "proxy_ticker": "HSTECH.HK",
+        "logic": "海外企业级订阅与 Agent 客单价抬升，改善市场对港股云计算平台 B 端变现的预期。",
+        "logic_en": "Model performance progress supports platform ecosystem monetization."
+      },
+      "bars": [
+        {
+          "market": "美股",
+          "sector": "AWS / 云代码 Agent 托管生态 (AMZN / GOOGL)",
+          "sector_en": "AWS & Enterprise Coding AI Stack (AMZN/GOOGL)",
+          "pct_low": 0.8,
+          "pct_high": 2.3,
+          "direction": "positive",
+          "proxy_ticker": "AMZN",
+          "logic": "企业级长上下文与安全编码 Agent 渗透深化，直接放量 AWS Bedrock 与 GCP 的高毛利调用营收。",
+          "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
+        },
+        {
+          "market": "港股",
+          "sector": "企业软件与港股云计算龙头 (HSTECH)",
+          "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
+          "pct_low": 0.7,
+          "pct_high": 2.1,
+          "direction": "positive",
+          "proxy_ticker": "HSTECH.HK",
+          "logic": "海外企业级订阅与 Agent 客单价抬升，改善市场对港股云计算平台 B 端变现的预期。",
+          "logic_en": "Model performance progress supports platform ecosystem monetization."
+        },
+        {
+          "market": "A股",
+          "sector": "A股代码辅助 / 企业知识库与国产大模型",
+          "sector_en": "A-Share AI Apps & Local Compute",
+          "pct_low": 0.9,
+          "pct_high": 2.7,
+          "direction": "positive",
+          "proxy_ticker": "510300.SH",
+          "logic": "复杂代码重构与企业知识库合规托管需求升温，利好国内垂直行业 Agent 服务商。",
+          "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
+        }
+      ],
+      "if_then": [
+        {
+          "cond": "[正向验证阈值] 年度渗透率提升超15%",
+          "result": "超配企业级AI协同与SaaS服务商",
+          "tone": "bullish"
+        },
+        {
+          "cond": "[证伪退出阈值] 投资回收期拉长至3年以上",
+          "result": "压缩重资产AI应用初创公司敞口",
+          "tone": "bearish"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "未来 2~4 周",
+          "status": "upcoming",
+          "label": "跟踪 AWS Bedrock 模型调用占比与企业客户 ARR 披露"
+        }
+      ],
+      "sample_basis": {
+        "sample_n": 15,
+        "volatility_pct": 2.01,
+        "volatility_source": "主流大模型与软件应用催化样本",
+        "horizon": "2~5 个交易日",
+        "confidence_label": "中高置信（生态应用催化）",
+        "confidence_label_en": "Moderate-High (Model Ecosystem Catalyst)"
+      },
+      "realized_quotes": [
+        {
+          "ticker": "QQQ",
+          "name": "纳指100ETF",
+          "name_en": "Invesco QQQ",
+          "market": "美股",
+          "price": 680.84,
+          "pct_change": 0.53
+        }
+      ],
+      "priced_in_analysis": {
+        "status_code": "unpriced",
+        "status_label": "未计价（开盘增量催化）",
+        "status_label_en": "Unpriced (Open Catalyst)",
+        "session_context": "「Anthropic生产力模型测试：43,00」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
+        "expectation_gap": "市场此前担忧AI Agent导致大规模纯自动化替代，测试结果表明管理瓶颈将重塑企业组织架构与IT开支结构。"
+      },
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "大模型智能体规模化部署暴露出管理瓶颈，垂直领域AI统筹与编排软件需求凸显。",
+          "stocks": [
+            {
+              "name": "微软",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "Copilot生态向多Agent管理与协作平台延伸",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "企业数字化转型方向从单点AI工具转向组织流程重构与劳动力管理软件升级。",
+          "stocks": [
+            {
+              "name": "金蝶国际",
+              "code": "00268.HK",
+              "market": "港股",
+              "exposure_logic": "企业级SaaS需适配智能体协同管理与人机协作新需求",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "打破AI完全替代劳动力导致失业的宏观叙事，确立技术赋能而非颠覆人类主导地位的逻辑。",
+          "stocks": [
+            {
+              "name": "纳斯达克100ETF",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "消除纯自动化恐慌，促使AI软件商业化估值回归理性",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-11-15",
+          "event_title": "微软发布Copilot Studio主打多Agent编排",
+          "t1_reaction": "企业服务软件板块估值因AI落地预期获得支撑",
+          "t5_reaction": "市场开始评估大模型在B端的实际部署效率",
+          "lesson": "Agent的瓶颈在于组织流程协同，编排与管理层软件是核心瓶颈"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "B端企业多Agent编排软件渗透率",
+          "threshold": "年度渗透率提升超15%",
+          "action_implication": "超配企业级AI协同与SaaS服务商"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "企业AI项目ROI转化周期",
+          "threshold": "投资回收期拉长至3年以上",
+          "action_implication": "压缩重资产AI应用初创公司敞口"
+        }
+      ],
+      "affected_tickers": {
+        "MSFT": 0.75,
+        "AMZN": 0.45,
+        "GOOGL": 0.35,
+        "QQQ": 0.28
+      }
+    },
+    "evt_3f15881cfcdc": {
+      "event_id": "evt_3f15881cfcdc",
+      "tag": "东欧/中东武装冲突与军工避险",
+      "tag_en": "Geopolitical & Energy Chokepoint Risk",
+      "polarity": "divergent",
+      "intensity": 4,
+      "validation_status": "verified",
+      "evidence_tier": "corroborated",
+      "evidence_tier_label": "多源媒体证实",
+      "effective_date_label": null,
+      "qualifier_badge": "尚在磋商阶段 · 关注正式签约",
+      "one_liner": "前防长警告对古巴动武可能演变为全面战争，且美军资源正深陷对伊方向，地缘风险尾部肥尾显现。",
+      "top_a": {
+        "market": "A股",
+        "sector": "石油石化 / 油运与贵金属",
+        "sector_en": "A-Share Oil, Tankers & Gold",
+        "pct_low": 1.4,
+        "pct_high": 3.6,
+        "direction": "positive",
+        "proxy_ticker": "510300.SH",
+        "logic": "绕航与保费上行催化油运及能源开采。",
+        "logic_en": "Freight & energy producers benefit from rerouting and risk premia."
+      },
+      "top_us": {
+        "market": "美股",
+        "sector": "原油与能源/防务避险 (USO / XLE)",
+        "sector_en": "US Energy & Defense (USO)",
+        "pct_low": 1.5,
+        "pct_high": 4.0,
+        "direction": "positive",
+        "proxy_ticker": "USO",
+        "logic": "地缘供应中断风险直接在国际油价与防务链条计价。",
+        "logic_en": "Supply disruption risk immediately reprices crude and defense."
+      },
+      "top_hk": {
+        "market": "港股",
+        "sector": "油气与贵金属避险 (00883 / 02899)",
+        "sector_en": "HKEX Oil & Gold Safe Havens (00883/02899)",
+        "pct_low": 1.2,
+        "pct_high": 3.2,
+        "direction": "positive",
+        "proxy_ticker": "00883.HK",
+        "logic": "避险情绪叠加现货原油、黄金同步走高。",
+        "logic_en": "Offshore energy & bullion names capture risk-off hedging flows."
+      },
+      "bars": [
+        {
+          "market": "美股",
+          "sector": "原油与能源/防务避险 (USO / XLE)",
+          "sector_en": "US Energy & Defense (USO)",
+          "pct_low": 1.5,
+          "pct_high": 4.0,
+          "direction": "positive",
+          "proxy_ticker": "USO",
+          "logic": "地缘供应中断风险直接在国际油价与防务链条计价。",
+          "logic_en": "Supply disruption risk immediately reprices crude and defense."
+        },
+        {
+          "market": "港股",
+          "sector": "油气与贵金属避险 (00883 / 02899)",
+          "sector_en": "HKEX Oil & Gold Safe Havens (00883/02899)",
+          "pct_low": 1.2,
+          "pct_high": 3.2,
+          "direction": "positive",
+          "proxy_ticker": "00883.HK",
+          "logic": "避险情绪叠加现货原油、黄金同步走高。",
+          "logic_en": "Offshore energy & bullion names capture risk-off hedging flows."
+        },
+        {
+          "market": "A股",
+          "sector": "石油石化 / 油运与贵金属",
+          "sector_en": "A-Share Oil, Tankers & Gold",
+          "pct_low": 1.4,
+          "pct_high": 3.6,
+          "direction": "positive",
+          "proxy_ticker": "510300.SH",
+          "logic": "绕航与保费上行催化油运及能源开采。",
+          "logic_en": "Freight & energy producers benefit from rerouting and risk premia."
+        },
+        {
+          "market": "A股",
+          "sector": "航空机场 / 高耗能化工下游",
+          "sector_en": "A-Share Airlines & Downstream Chem",
+          "pct_low": -2.6,
+          "pct_high": -0.8,
+          "direction": "negative",
+          "proxy_ticker": "510300.SH",
+          "logic": "燃油成本飙升叠加国际航线绕飞压缩毛利。",
+          "logic_en": "Higher jet-fuel & rerouting costs compress airline/chemical margins."
+        }
+      ],
+      "if_then": [
+        {
+          "cond": "[正向验证阈值] 国会通过双线作战军费追加案",
+          "result": "超配全球军工防务与贵金属资产",
+          "tone": "bullish"
+        },
+        {
+          "cond": "[证伪退出阈值] 双边实质性开展停火或缓和谈判",
+          "result": "迅速剥离地缘溢价收益",
+          "tone": "bearish"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "72 小时关键窗口",
+          "status": "current",
+          "label": "航道实际通行量及外交通报回应"
+        }
+      ],
+      "sample_basis": {
+        "sample_n": 22,
+        "volatility_pct": 3.82,
+        "volatility_source": "USO 20日实现 ATR",
+        "horizon": "1~5 个交易日",
+        "confidence_label": "高置信（避险与商品直驱）",
+        "confidence_label_en": "High (Safe-Haven & Crude Drive)"
+      },
+      "realized_quotes": [
+        {
+          "ticker": "USO",
+          "name": "原油ETF(美)",
+          "name_en": "US Oil USO",
+          "market": "美股",
+          "price": 136.02,
+          "pct_change": -1.05
+        },
+        {
+          "ticker": "GLD",
+          "name": "黄金ETF(美)",
+          "name_en": "SPDR Gold GLD",
+          "market": "美股",
+          "price": 332.44,
+          "pct_change": 0.34
+        },
+        {
+          "ticker": "00883.HK",
+          "name": "中国海油",
+          "name_en": "CNOOC",
+          "market": "港股",
+          "price": 21.78,
+          "pct_change": -1.27
+        },
+        {
+          "ticker": "02899.HK",
+          "name": "紫金矿业",
+          "name_en": "Zijin Mining",
+          "market": "港股",
+          "price": 24.98,
+          "pct_change": 0.32
+        }
+      ],
+      "priced_in_analysis": {
+        "status_code": "partially_priced",
+        "status_label": "部分计价（博弈二次预期差）",
+        "status_label_en": "Partially Priced (2nd-Order Gap)",
+        "session_context": "事件伴随跨市场供应链/大宗商品先行异动，但产业链二阶渗透与实质订单落地仍存预期差",
+        "expectation_gap": "【尚在磋商阶段 · 关注正式签约】市场尚未充分计价美国双线作战的财政与军事资源枯竭风险，美洲及中东地缘交织将引发通胀预期与避险情绪共振。"
+      },
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "美国面临多线地缘军事消耗压力，国防预算与军工制造订单确定性进一步强化。",
+          "stocks": [
+            {
+              "name": "洛克希德马丁",
+              "code": "LMT",
+              "market": "美股",
+              "exposure_logic": "多线地缘冲突预期直接推升军工巨头订单与盈利预期",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "美洲加勒比海及中东地缘动荡推高全球供应链中断担忧，航运与大宗商品波动率上行。",
+          "stocks": [
+            {
+              "name": "中远海控",
+              "code": "601919.SH",
+              "market": "A股",
+              "exposure_logic": "地缘政治复杂化导致全球航线调整与运价弹性放大",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "财政赤字恶化与地缘战争升级双重打击下，资金再度回流传统避险资产如黄金与美元。",
+          "stocks": [
+            {
+              "name": "SPDR黄金ETF",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "双线军事冲突引发全球滞胀担忧，避险资金买入黄金",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-02-24",
+          "event_title": "俄乌地缘冲突爆发全面战争",
+          "t1_reaction": "全球股市跳水，军工板块暴涨，原油与黄金大幅冲高",
+          "t5_reaction": "通胀预期飙升，美联储被迫加速政策转向",
+          "lesson": "全面战争尾部风险对大宗商品与军工构成绝对多头驱动"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "美国国防部紧急拨款法案进展",
+          "threshold": "国会通过双线作战军费追加案",
+          "action_implication": "超配全球军工防务与贵金属资产"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "古巴与伊朗方向外交缓和信号",
+          "threshold": "双边实质性开展停火或缓和谈判",
+          "action_implication": "迅速剥离地缘溢价收益"
+        }
+      ],
+      "affected_tickers": {
+        "LMT": 0.75,
+        "USO": 0.94,
+        "GLD": 0.68,
+        "00883.HK": 0.83,
+        "02899.HK": 0.57
+      }
+    },
     "evt_9e0800b238f3": {
       "event_id": "evt_9e0800b238f3",
       "tag": "贵金属剧震与杠杆去化",
@@ -4174,7 +5212,8 @@
         "status_label": "未计价（开盘增量催化）",
         "status_label_en": "Unpriced (Open Catalyst)",
         "session_context": "「黄金年内暴跌16% 华尔街齐声唱多：明年将迎」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
-        "expectation_gap": "市场前期因强美元计价过度悲观，机构一致唱多暗示长线资金正在左侧布局避险头寸。"
+        "expectation_gap": "市场前期因强美元计价过度悲观，机构一致唱多暗示长线资金正在左侧布局避险头寸。",
+        "expectation_gap_en": "The market was overly pessimistic due to strong-dollar pricing; institutional consensus bullishness suggests long-term funds are building safe-haven positions on the left side."
       },
       "transmission_layers": [
         {
@@ -4390,7 +5429,8 @@
         "status_label": "未计价（开盘增量催化）",
         "status_label_en": "Unpriced (Open Catalyst)",
         "session_context": "「加息预期“打压”金价？专家：主权债务危机环伺」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
-        "expectation_gap": "市场过度交易短期加息利空，忽视了全球高杠杆下的主权债务违约尾部风险。"
+        "expectation_gap": "市场过度交易短期加息利空，忽视了全球高杠杆下的主权债务违约尾部风险。",
+        "expectation_gap_en": "The market overtraded short-term rate-hike headwinds, ignoring the tail risk of sovereign debt defaults under global high leverage."
       },
       "transmission_layers": [
         {
@@ -4467,656 +5507,6 @@
         "518880.SH": -1.0,
         "02899.HK": -0.85,
         "601398.SH": 0.2
-      }
-    },
-    "evt_af648b8ebf56": {
-      "event_id": "evt_af648b8ebf56",
-      "tag": "OpenAI 模型迭代与微软云算力链",
-      "tag_en": "OpenAI Model Launch & Inference Ecosystem",
-      "polarity": "bullish",
-      "intensity": 3,
-      "validation_status": "verified",
-      "evidence_tier": "single_source",
-      "evidence_tier_label": "单一信源线索",
-      "effective_date_label": null,
-      "qualifier_badge": null,
-      "one_liner": "AI智能体生成能力从文本向复杂视觉场景演进，加速多模态应用落地，利好算力基础设施与AI应用层。",
-      "top_a": {
-        "market": "A股",
-        "sector": "A股端侧 Agent 与语音/多模态软件",
-        "sector_en": "A-Share AI Apps & Local Compute",
-        "pct_low": 1.1,
-        "pct_high": 3.1,
-        "direction": "positive",
-        "proxy_ticker": "510300.SH",
-        "logic": "企业级实时交互与多模态 API 需求升温，利好国内跟进垂直 Agent 与语音交互软件的商业化厂商。",
-        "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
-      },
-      "top_us": {
-        "market": "美股",
-        "sector": "Azure 与 AI 算力核心生态 (MSFT / NVDA)",
-        "sector_en": "Azure & AI Compute Ecosystem (MSFT/NVDA)",
-        "pct_low": 0.9,
-        "pct_high": 2.7,
-        "direction": "positive",
-        "proxy_ticker": "MSFT",
-        "logic": "OpenAI 新模型与企业 Copilot / 实时推理接口扩张，直接拉动微软云 Azure 消耗与 NVIDIA GPU 集群需求。",
-        "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
-      },
-      "top_hk": {
-        "market": "港股",
-        "sector": "AI 应用入口与云计算映射 (HSTECH / 00700)",
-        "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
-        "pct_low": 0.8,
-        "pct_high": 2.5,
-        "direction": "positive",
-        "proxy_ticker": "HSTECH.HK",
-        "logic": "头部闭源模型编程与推理工具链升级，推升港股云平台与商业化 SaaS 估值比价锚。",
-        "logic_en": "Model performance progress supports platform ecosystem monetization."
-      },
-      "bars": [
-        {
-          "market": "美股",
-          "sector": "Azure 与 AI 算力核心生态 (MSFT / NVDA)",
-          "sector_en": "Azure & AI Compute Ecosystem (MSFT/NVDA)",
-          "pct_low": 0.9,
-          "pct_high": 2.7,
-          "direction": "positive",
-          "proxy_ticker": "MSFT",
-          "logic": "OpenAI 新模型与企业 Copilot / 实时推理接口扩张，直接拉动微软云 Azure 消耗与 NVIDIA GPU 集群需求。",
-          "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
-        },
-        {
-          "market": "港股",
-          "sector": "AI 应用入口与云计算映射 (HSTECH / 00700)",
-          "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
-          "pct_low": 0.8,
-          "pct_high": 2.5,
-          "direction": "positive",
-          "proxy_ticker": "HSTECH.HK",
-          "logic": "头部闭源模型编程与推理工具链升级，推升港股云平台与商业化 SaaS 估值比价锚。",
-          "logic_en": "Model performance progress supports platform ecosystem monetization."
-        },
-        {
-          "market": "A股",
-          "sector": "A股端侧 Agent 与语音/多模态软件",
-          "sector_en": "A-Share AI Apps & Local Compute",
-          "pct_low": 1.1,
-          "pct_high": 3.1,
-          "direction": "positive",
-          "proxy_ticker": "510300.SH",
-          "logic": "企业级实时交互与多模态 API 需求升温，利好国内跟进垂直 Agent 与语音交互软件的商业化厂商。",
-          "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
-        }
-      ],
-      "if_then": [
-        {
-          "cond": "[正向验证阈值] >15% YoY",
-          "result": "加仓AI应用软件龙头。",
-          "tone": "bullish"
-        },
-        {
-          "cond": "[证伪退出阈值] <$2/GPU/hr",
-          "result": "减仓算力基础设施。",
-          "tone": "bearish"
-        }
-      ],
-      "milestones": [
-        {
-          "date": "未来 2~4 周",
-          "status": "upcoming",
-          "label": "跟踪 OpenAI API 日均 Token 调用量及微软 Copilot 席位转化数据"
-        }
-      ],
-      "sample_basis": {
-        "sample_n": 15,
-        "volatility_pct": 2.01,
-        "volatility_source": "主流大模型与软件应用催化样本",
-        "horizon": "2~5 个交易日",
-        "confidence_label": "中高置信（生态应用催化）",
-        "confidence_label_en": "Moderate-High (Model Ecosystem Catalyst)"
-      },
-      "realized_quotes": [
-        {
-          "ticker": "NVDA",
-          "name": "英伟达",
-          "name_en": "NVIDIA",
-          "market": "美股",
-          "price": 141.83,
-          "pct_change": 0.72
-        },
-        {
-          "ticker": "QQQ",
-          "name": "纳指100ETF",
-          "name_en": "Invesco QQQ",
-          "market": "美股",
-          "price": 680.84,
-          "pct_change": 0.53
-        }
-      ],
-      "priced_in_analysis": {
-        "status_code": "unpriced",
-        "status_label": "未计价（开盘增量催化）",
-        "status_label_en": "Unpriced (Open Catalyst)",
-        "session_context": "「OpenAI发布AI智能体婚礼照片及调查结果」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
-        "expectation_gap": "市场此前聚焦大模型推理成本，此次展示的复杂场景生成能力暗示AI在创意产业的替代效率超预期，利好应用端估值修复。"
-      },
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "AI生成模型算力需求激增，直接利好GPU及云服务商。",
-          "stocks": [
-            {
-              "name": "NVIDIA",
-              "code": "NVDA",
-              "market": "美股",
-              "exposure_logic": "AI算力核心供应商，直接受益于模型训练与推理需求。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "AI应用软件及内容创作平台效率提升，商业化变现加速。",
-          "stocks": [
-            {
-              "name": "Adobe",
-              "code": "ADBE",
-              "market": "美股",
-              "exposure_logic": "AI生成工具集成者，受益于创意工作流自动化。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "科技成长风格强化，资金流向AI基础设施ETF。",
-          "stocks": [
-            {
-              "name": "iShares Semiconduc",
-              "code": "SOXX",
-              "market": "美股",
-              "exposure_logic": "半导体行业整体受益于AI算力资本开支增加。",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-02-08",
-          "event_title": "微软发布集成GPT-4的New Bing",
-          "t1_reaction": "科技股普涨，AI概念板块领跑。",
-          "t5_reaction": "估值中枢上移，算力龙头持续创新高。",
-          "lesson": "AI应用落地是估值重估的核心催化剂。"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "AI应用端付费转化率",
-          "threshold": ">15% YoY",
-          "action_implication": "加仓AI应用软件龙头。"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "算力租赁价格",
-          "threshold": "<$2/GPU/hr",
-          "action_implication": "减仓算力基础设施。"
-        }
-      ],
-      "affected_tickers": {
-        "NVDA": 0.42,
-        "MSFT": 0.48,
-        "QQQ": 0.28
-      }
-    },
-    "evt_f837d9fb310c": {
-      "event_id": "evt_f837d9fb310c",
-      "tag": "国产与开源大模型性能追赶催化",
-      "tag_en": "China & Open-Weight Model Catch-Up",
-      "polarity": "bullish",
-      "intensity": 3,
-      "validation_status": "verified",
-      "evidence_tier": "corroborated",
-      "evidence_tier_label": "多源媒体证实",
-      "effective_date_label": null,
-      "qualifier_badge": null,
-      "one_liner": "DeepSeek Harness 0.4.0强化长会话与工具调用，提升AI Agent开发效率，利好国产大模型生态。",
-      "top_a": {
-        "market": "A股",
-        "sector": "A股国产算力卡 / 推理服务器与本地部署软件",
-        "sector_en": "A-Share AI Apps & Local Compute",
-        "pct_low": 0.9,
-        "pct_high": 2.7,
-        "direction": "positive",
-        "proxy_ticker": "510300.SH",
-        "logic": "开源权重轻量化加速政企与金融机构本地化部署落地，带动国产推理一体机与算力卡需求。",
-        "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
-      },
-      "top_us": {
-        "market": "美股",
-        "sector": "全球推理芯片与云基准估值 (NVDA / QQQ)",
-        "sector_en": "Global Inference Compute & Cloud Benchmarks",
-        "pct_low": 0.8,
-        "pct_high": 2.3,
-        "direction": "positive",
-        "proxy_ticker": "09988.HK",
-        "logic": "低成本高性价比开源模型持续拉低每百万 Token 推理价格，刺激终端调用总量并检验海外高溢价闭源模型壁垒。",
-        "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
-      },
-      "top_hk": {
-        "market": "港股",
-        "sector": "国内开源模型底座与云平台 (09988 / 00700)",
-        "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
-        "pct_low": 0.7,
-        "pct_high": 2.1,
-        "direction": "positive",
-        "proxy_ticker": "HSTECH.HK",
-        "logic": "国产与开源大模型能力追平海外一线梯队，直接提升阿里云百炼/腾讯云等港股 MaaS 平台调用粘性。",
-        "logic_en": "Model performance progress supports platform ecosystem monetization."
-      },
-      "bars": [
-        {
-          "market": "美股",
-          "sector": "全球推理芯片与云基准估值 (NVDA / QQQ)",
-          "sector_en": "Global Inference Compute & Cloud Benchmarks",
-          "pct_low": 0.8,
-          "pct_high": 2.3,
-          "direction": "positive",
-          "proxy_ticker": "09988.HK",
-          "logic": "低成本高性价比开源模型持续拉低每百万 Token 推理价格，刺激终端调用总量并检验海外高溢价闭源模型壁垒。",
-          "logic_en": "Model ecosystem upgrades expand enterprise cloud consumption."
-        },
-        {
-          "market": "港股",
-          "sector": "国内开源模型底座与云平台 (09988 / 00700)",
-          "sector_en": "HKEX AI Ecosystem & Cloud Platforms",
-          "pct_low": 0.7,
-          "pct_high": 2.1,
-          "direction": "positive",
-          "proxy_ticker": "HSTECH.HK",
-          "logic": "国产与开源大模型能力追平海外一线梯队，直接提升阿里云百炼/腾讯云等港股 MaaS 平台调用粘性。",
-          "logic_en": "Model performance progress supports platform ecosystem monetization."
-        },
-        {
-          "market": "A股",
-          "sector": "A股国产算力卡 / 推理服务器与本地部署软件",
-          "sector_en": "A-Share AI Apps & Local Compute",
-          "pct_low": 0.9,
-          "pct_high": 2.7,
-          "direction": "positive",
-          "proxy_ticker": "510300.SH",
-          "logic": "开源权重轻量化加速政企与金融机构本地化部署落地，带动国产推理一体机与算力卡需求。",
-          "logic_en": "Expanded capabilities accelerate domestic enterprise adoption."
-        }
-      ],
-      "if_then": [
-        {
-          "cond": "[正向验证阈值] >20% MoM",
-          "result": "增持国产AI应用标的。",
-          "tone": "bullish"
-        },
-        {
-          "cond": "[证伪退出阈值] <5% YoY",
-          "result": "清仓相关概念股。",
-          "tone": "bearish"
-        }
-      ],
-      "milestones": [
-        {
-          "date": "未来 2~4 周",
-          "status": "upcoming",
-          "label": "关注 Hugging Face 下载排名及云厂商企业微调调用增长"
-        }
-      ],
-      "sample_basis": {
-        "sample_n": 15,
-        "volatility_pct": 2.01,
-        "volatility_source": "主流大模型与软件应用催化样本",
-        "horizon": "2~5 个交易日",
-        "confidence_label": "中高置信（生态应用催化）",
-        "confidence_label_en": "Moderate-High (Model Ecosystem Catalyst)"
-      },
-      "realized_quotes": [
-        {
-          "ticker": "00700.HK",
-          "name": "腾讯控股",
-          "name_en": "Tencent",
-          "market": "港股",
-          "price": 359.0,
-          "pct_change": -0.44
-        },
-        {
-          "ticker": "HSTECH.HK",
-          "name": "恒生科指",
-          "name_en": "Hang Seng Tech",
-          "market": "港股",
-          "price": 3621.78,
-          "pct_change": 0.81
-        }
-      ],
-      "priced_in_analysis": {
-        "status_code": "unpriced",
-        "status_label": "未计价（开盘增量催化）",
-        "status_label_en": "Unpriced (Open Catalyst)",
-        "session_context": "「DeepSeek Harness 0.4.0」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
-        "expectation_gap": "市场低估了DeepSeek在开发者工具链的迭代速度，其开源生态的完善将加速企业级AI应用开发，削弱闭源模型护城河。"
-      },
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "国产大模型开发工具链完善，利好相关AI应用开发商。",
-          "stocks": [
-            {
-              "name": "昆仑万维",
-              "code": "300418.SZ",
-              "market": "A股",
-              "exposure_logic": "深度布局AI Agent及开源模型应用。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "AI开发效率提升带动算力需求，利好国产算力租赁。",
-          "stocks": [
-            {
-              "name": "中科曙光",
-              "code": "603019.SH",
-              "market": "A股",
-              "exposure_logic": "国产算力基础设施核心供应商。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "国产替代逻辑强化，资金向信创板块集聚。",
-          "stocks": [
-            {
-              "name": "中国软件",
-              "code": "600536.SH",
-              "market": "A股",
-              "exposure_logic": "信创龙头，受益于国产软件生态完善。",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2024-05-21",
-          "event_title": "DeepSeek V2发布",
-          "t1_reaction": "AI板块情绪回暖，相关概念股异动。",
-          "t5_reaction": "国产大模型产业链估值修复。",
-          "lesson": "技术迭代是国产AI板块的核心驱动力。"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "GitHub Star增长率",
-          "threshold": ">20% MoM",
-          "action_implication": "增持国产AI应用标的。"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "开发者活跃度",
-          "threshold": "<5% YoY",
-          "action_implication": "清仓相关概念股。"
-        }
-      ],
-      "affected_tickers": {
-        "300418.SZ": 0.75,
-        "09988.HK": 0.45,
-        "00700.HK": 0.42,
-        "HSTECH.HK": 0.4
-      }
-    },
-    "evt_eeb1e117bf0f": {
-      "event_id": "evt_eeb1e117bf0f",
-      "tag": "东欧/中东武装冲突与军工避险",
-      "tag_en": "Geopolitical & Energy Chokepoint Risk",
-      "polarity": "divergent",
-      "intensity": 4,
-      "validation_status": "verified",
-      "evidence_tier": "corroborated",
-      "evidence_tier_label": "多源媒体证实",
-      "effective_date_label": null,
-      "qualifier_badge": null,
-      "one_liner": "中东地缘局势升级，避险情绪升温，利好黄金及能源板块。",
-      "top_a": {
-        "market": "A股",
-        "sector": "石油石化 / 油运与贵金属",
-        "sector_en": "A-Share Oil, Tankers & Gold",
-        "pct_low": 1.4,
-        "pct_high": 3.6,
-        "direction": "positive",
-        "proxy_ticker": "510300.SH",
-        "logic": "绕航与保费上行催化油运及能源开采。",
-        "logic_en": "Freight & energy producers benefit from rerouting and risk premia."
-      },
-      "top_us": {
-        "market": "美股",
-        "sector": "原油与能源/防务避险 (USO / XLE)",
-        "sector_en": "US Energy & Defense (USO)",
-        "pct_low": 1.5,
-        "pct_high": 4.0,
-        "direction": "positive",
-        "proxy_ticker": "USO",
-        "logic": "地缘供应中断风险直接在国际油价与防务链条计价。",
-        "logic_en": "Supply disruption risk immediately reprices crude and defense."
-      },
-      "top_hk": {
-        "market": "港股",
-        "sector": "油气与贵金属避险 (00883 / 02899)",
-        "sector_en": "HKEX Oil & Gold Safe Havens (00883/02899)",
-        "pct_low": 1.2,
-        "pct_high": 3.2,
-        "direction": "positive",
-        "proxy_ticker": "00883.HK",
-        "logic": "避险情绪叠加现货原油、黄金同步走高。",
-        "logic_en": "Offshore energy & bullion names capture risk-off hedging flows."
-      },
-      "bars": [
-        {
-          "market": "美股",
-          "sector": "原油与能源/防务避险 (USO / XLE)",
-          "sector_en": "US Energy & Defense (USO)",
-          "pct_low": 1.5,
-          "pct_high": 4.0,
-          "direction": "positive",
-          "proxy_ticker": "USO",
-          "logic": "地缘供应中断风险直接在国际油价与防务链条计价。",
-          "logic_en": "Supply disruption risk immediately reprices crude and defense."
-        },
-        {
-          "market": "港股",
-          "sector": "油气与贵金属避险 (00883 / 02899)",
-          "sector_en": "HKEX Oil & Gold Safe Havens (00883/02899)",
-          "pct_low": 1.2,
-          "pct_high": 3.2,
-          "direction": "positive",
-          "proxy_ticker": "00883.HK",
-          "logic": "避险情绪叠加现货原油、黄金同步走高。",
-          "logic_en": "Offshore energy & bullion names capture risk-off hedging flows."
-        },
-        {
-          "market": "A股",
-          "sector": "石油石化 / 油运与贵金属",
-          "sector_en": "A-Share Oil, Tankers & Gold",
-          "pct_low": 1.4,
-          "pct_high": 3.6,
-          "direction": "positive",
-          "proxy_ticker": "510300.SH",
-          "logic": "绕航与保费上行催化油运及能源开采。",
-          "logic_en": "Freight & energy producers benefit from rerouting and risk premia."
-        },
-        {
-          "market": "A股",
-          "sector": "航空机场 / 高耗能化工下游",
-          "sector_en": "A-Share Airlines & Downstream Chem",
-          "pct_low": -2.6,
-          "pct_high": -0.8,
-          "direction": "negative",
-          "proxy_ticker": "510300.SH",
-          "logic": "燃油成本飙升叠加国际航线绕飞压缩毛利。",
-          "logic_en": "Higher jet-fuel & rerouting costs compress airline/chemical margins."
-        }
-      ],
-      "if_then": [
-        {
-          "cond": "[正向验证阈值] >$85/桶",
-          "result": "加仓能源板块。",
-          "tone": "bullish"
-        },
-        {
-          "cond": "[证伪退出阈值] <15",
-          "result": "减仓避险资产。",
-          "tone": "bearish"
-        }
-      ],
-      "milestones": [
-        {
-          "date": "72 小时关键窗口",
-          "status": "current",
-          "label": "航道实际通行量及外交通报回应"
-        }
-      ],
-      "sample_basis": {
-        "sample_n": 22,
-        "volatility_pct": 3.82,
-        "volatility_source": "USO 20日实现 ATR",
-        "horizon": "1~5 个交易日",
-        "confidence_label": "高置信（避险与商品直驱）",
-        "confidence_label_en": "High (Safe-Haven & Crude Drive)"
-      },
-      "realized_quotes": [
-        {
-          "ticker": "USO",
-          "name": "原油ETF(美)",
-          "name_en": "US Oil USO",
-          "market": "美股",
-          "price": 136.02,
-          "pct_change": -1.05
-        },
-        {
-          "ticker": "GLD",
-          "name": "黄金ETF(美)",
-          "name_en": "SPDR Gold GLD",
-          "market": "美股",
-          "price": 332.44,
-          "pct_change": 0.34
-        },
-        {
-          "ticker": "00883.HK",
-          "name": "中国海油",
-          "name_en": "CNOOC",
-          "market": "港股",
-          "price": 21.78,
-          "pct_change": -1.27
-        },
-        {
-          "ticker": "02899.HK",
-          "name": "紫金矿业",
-          "name_en": "Zijin Mining",
-          "market": "港股",
-          "price": 24.98,
-          "pct_change": 0.32
-        }
-      ],
-      "priced_in_analysis": {
-        "status_code": "partially_priced",
-        "status_label": "部分计价（博弈二次预期差）",
-        "status_label_en": "Partially Priced (2nd-Order Gap)",
-        "session_context": "事件伴随跨市场供应链/大宗商品先行异动，但产业链二阶渗透与实质订单落地仍存预期差",
-        "expectation_gap": "市场对地缘冲突的钝化可能被低估，若冲突波及能源供应设施，油价存在超预期反弹风险。"
-      },
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "避险资产需求增加，黄金价格受支撑。",
-          "stocks": [
-            {
-              "name": "SPDR Gold Shares",
-              "code": "GLD",
-              "market": "美股",
-              "exposure_logic": "黄金ETF，直接对冲地缘政治风险。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "能源供应担忧推升油价，利好上游油气开采。",
-          "stocks": [
-            {
-              "name": "中国石油股份",
-              "code": "00857.HK",
-              "market": "港股",
-              "exposure_logic": "油气开采龙头，受益于油价上涨。",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "全球风险偏好下降，资金撤出高Beta资产。",
-          "stocks": [
-            {
-              "name": "标普500指数ETF",
-              "code": "SPY",
-              "market": "美股",
-              "exposure_logic": "风险资产代表，地缘冲突加剧时面临回调压力。",
-              "direction": "negative"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-10-07",
-          "event_title": "巴以冲突爆发",
-          "t1_reaction": "黄金大涨，油价跳空高开。",
-          "t5_reaction": "避险情绪持续，能源股表现优于大盘。",
-          "lesson": "地缘冲突初期避险资产配置价值极高。"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "布伦特原油价格",
-          "threshold": ">$85/桶",
-          "action_implication": "加仓能源板块。"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "VIX波动率指数",
-          "threshold": "<15",
-          "action_implication": "减仓避险资产。"
-        }
-      ],
-      "affected_tickers": {
-        "GLD": 0.68,
-        "USO": 0.94,
-        "00883.HK": 0.83,
-        "02899.HK": 0.57
       }
     },
     "evt_6bd9a4a9d48c": {
@@ -6717,458 +7107,6 @@
         "300750.SZ": 0.45,
         "512480.SH": 0.55,
         "HSTECH.HK": 0.4
-      }
-    },
-    "evt_f8b9d67c25ed": {
-      "event_id": "evt_f8b9d67c25ed",
-      "tag": "地缘缓和 / 停火预期升温",
-      "tag_en": "Geopolitical De-escalation / Peace Talks",
-      "polarity": "divergent",
-      "intensity": 3,
-      "validation_status": "verified",
-      "evidence_tier": "corroborated",
-      "evidence_tier_label": "多源媒体证实",
-      "effective_date_label": null,
-      "qualifier_badge": null,
-      "one_liner": "乌俄圣诞停火协议初步遵守，地缘风险溢价边际回落。",
-      "top_a": {
-        "market": "A股",
-        "sector": "航空机场 / 航运及重建基建链",
-        "sector_en": "A-Share Airlines & Reconstruction",
-        "pct_low": 1.4,
-        "pct_high": 3.8,
-        "direction": "positive",
-        "proxy_ticker": "510300.SH",
-        "logic": "航油成本回落预期叠加跨境重建/外贸风险缓解。",
-        "logic_en": "Lower jet-fuel costs and reconstruction demand benefit aviation & engineering."
-      },
-      "top_us": {
-        "market": "美股",
-        "sector": "原油与能源期货代理 (USO)",
-        "sector_en": "US Crude Oil & Energy (USO)",
-        "pct_low": -4.2,
-        "pct_high": -1.5,
-        "direction": "negative",
-        "proxy_ticker": "USO",
-        "logic": "停火期待压低制裁溢价预期，油价风偏下修。",
-        "logic_en": "Ceasefire expectations ease supply-risk premium in crude oil."
-      },
-      "top_hk": {
-        "market": "港股",
-        "sector": "三桶油上游能源 (00883.HK)",
-        "sector_en": "HKEX Upstream Oil (00883.HK)",
-        "pct_low": -3.6,
-        "pct_high": -1.2,
-        "direction": "negative",
-        "proxy_ticker": "00883.HK",
-        "logic": "原油风偏溢价收敛，高弹性能源权重大概率承压回吐。",
-        "logic_en": "Upstream oil producers retrace as geopolitical risk premia fade."
-      },
-      "bars": [
-        {
-          "market": "美股",
-          "sector": "原油与能源期货代理 (USO)",
-          "sector_en": "US Crude Oil & Energy (USO)",
-          "pct_low": -4.2,
-          "pct_high": -1.5,
-          "direction": "negative",
-          "proxy_ticker": "USO",
-          "logic": "停火期待压低制裁溢价预期，油价风偏下修。",
-          "logic_en": "Ceasefire expectations ease supply-risk premium in crude oil."
-        },
-        {
-          "market": "A股",
-          "sector": "航空机场 / 航运及重建基建链",
-          "sector_en": "A-Share Airlines & Reconstruction",
-          "pct_low": 1.4,
-          "pct_high": 3.8,
-          "direction": "positive",
-          "proxy_ticker": "510300.SH",
-          "logic": "航油成本回落预期叠加跨境重建/外贸风险缓解。",
-          "logic_en": "Lower jet-fuel costs and reconstruction demand benefit aviation & engineering."
-        },
-        {
-          "market": "港股",
-          "sector": "三桶油上游能源 (00883.HK)",
-          "sector_en": "HKEX Upstream Oil (00883.HK)",
-          "pct_low": -3.6,
-          "pct_high": -1.2,
-          "direction": "negative",
-          "proxy_ticker": "00883.HK",
-          "logic": "原油风偏溢价收敛，高弹性能源权重大概率承压回吐。",
-          "logic_en": "Upstream oil producers retrace as geopolitical risk premia fade."
-        }
-      ],
-      "if_then": [
-        {
-          "cond": "[正向验证阈值] <30欧元/兆瓦时",
-          "result": "加仓欧洲制造业及出口链",
-          "tone": "bullish"
-        },
-        {
-          "cond": "[证伪退出阈值] 大规模军事行动重启",
-          "result": "立即减仓风险资产",
-          "tone": "bearish"
-        }
-      ],
-      "milestones": [
-        {
-          "date": "明年1月前目标窗口",
-          "status": "upcoming",
-          "label": "各方安全保障文本能否落地签字"
-        }
-      ],
-      "sample_basis": {
-        "sample_n": 11,
-        "volatility_pct": 3.82,
-        "volatility_source": "USO 20日实现 ATR",
-        "horizon": "2~5 个交易日",
-        "confidence_label": "中高置信（供需与风险溢价逆转）",
-        "confidence_label_en": "Moderate-High (Risk-Premium Unwind)"
-      },
-      "realized_quotes": [
-        {
-          "ticker": "USO",
-          "name": "原油ETF(美)",
-          "name_en": "US Oil USO",
-          "market": "美股",
-          "price": 136.02,
-          "pct_change": -1.05
-        },
-        {
-          "ticker": "GLD",
-          "name": "黄金ETF(美)",
-          "name_en": "SPDR Gold GLD",
-          "market": "美股",
-          "price": 332.44,
-          "pct_change": 0.34
-        },
-        {
-          "ticker": "00883.HK",
-          "name": "中国海油",
-          "name_en": "CNOOC",
-          "market": "港股",
-          "price": 21.78,
-          "pct_change": -1.27
-        },
-        {
-          "ticker": "HSI.HK",
-          "name": "恒生指数",
-          "name_en": "Hang Seng Index",
-          "market": "港股",
-          "price": 22697.41,
-          "pct_change": 0.46
-        }
-      ],
-      "priced_in_analysis": {
-        "status_code": "unpriced",
-        "status_label": "未计价（开盘增量催化）",
-        "status_label_en": "Unpriced (Open Catalyst)",
-        "session_context": "「泽连斯基和普京称停火协议大致得到遵守，乌克兰」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
-        "expectation_gap": "市场此前已计入长期冲突预期，停火协议的遵守将引发风险资产的估值修复。",
-        "expectation_gap_en": "Market had priced in long-term conflict; adherence to the ceasefire will drive a valuation recovery in risk assets."
-      },
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "欧洲能源及粮食供应担忧缓解，利好欧洲资产。",
-          "stocks": [
-            {
-              "name": "iShares MSCI Germa",
-              "code": "EWG",
-              "market": "美股",
-              "exposure_logic": "欧洲经济复苏预期改善，能源成本下降",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "大宗商品价格回落，利好下游制造业。",
-          "stocks": [
-            {
-              "name": "三一重工",
-              "code": "600031.SH",
-              "market": "A股",
-              "exposure_logic": "原材料成本压力减轻，出口环境改善",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "避险资产需求下降，资金流向风险资产。",
-          "stocks": [
-            {
-              "name": "纳斯达克100ETF",
-              "code": "513300.SH",
-              "market": "A股",
-              "exposure_logic": "风险偏好回升，科技股估值修复",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2022-03-29",
-          "event_title": "伊斯坦布尔谈判",
-          "t1_reaction": "欧洲股市大涨，油价下跌",
-          "t5_reaction": "谈判破裂，市场回吐涨幅",
-          "lesson": "停火协议的持续性是关键，需警惕反复"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "欧洲天然气价格",
-          "threshold": "<30欧元/兆瓦时",
-          "action_implication": "加仓欧洲制造业及出口链"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "冲突升级报道",
-          "threshold": "大规模军事行动重启",
-          "action_implication": "立即减仓风险资产"
-        }
-      ],
-      "affected_tickers": {
-        "EWG": 0.75,
-        "USO": -0.8,
-        "GLD": -0.45,
-        "00883.HK": -0.75,
-        "02899.HK": -0.35
-      }
-    },
-    "evt_df39d37d1a69": {
-      "event_id": "evt_df39d37d1a69",
-      "tag": "芯片出口合规审查与灰色渠道执法风险",
-      "tag_en": "Export Compliance & Grey-Market Crackdown",
-      "polarity": "bearish",
-      "intensity": 4,
-      "validation_status": "verified",
-      "evidence_tier": "single_source",
-      "evidence_tier_label": "单一信源线索",
-      "effective_date_label": null,
-      "qualifier_badge": null,
-      "one_liner": "新加坡严查芯片走私，全球半导体供应链合规压力增大，短期利空相关贸易商及云服务商。",
-      "top_a": {
-        "market": "A股",
-        "sector": "半导体设备 / 先进封装与国产算力卡",
-        "sector_en": "A-Share Semi Equipment & Domestic Accelerators",
-        "pct_low": 1.3,
-        "pct_high": 3.8,
-        "direction": "positive",
-        "proxy_ticker": "512480.SH",
-        "logic": "绕道通路受堵进一步确认光刻/刻蚀设备与本土算力集群高景气。",
-        "logic_en": "Localization urgency accelerates capital flow into domestic semi gear."
-      },
-      "top_us": {
-        "market": "美股",
-        "sector": "受转口核查敏感半导体厂商 (NVDA / TSM)",
-        "sector_en": "US Export-Sensitive GPU Vendors (NVDA/TSM)",
-        "pct_low": -4.3,
-        "pct_high": -1.4,
-        "direction": "negative",
-        "proxy_ticker": "NVDA",
-        "logic": "东南亚/中东转口审核收紧削弱边缘市场 GPU 增量出货弹性。",
-        "logic_en": "Stricter BIS transshipment audits curb grey-market GPU demand."
-      },
-      "top_hk": {
-        "market": "港股",
-        "sector": "港股先进制程替代核心 (00981.HK 中芯)",
-        "sector_en": "HKEX Domestic Foundry (00981.HK)",
-        "pct_low": 1.0,
-        "pct_high": 3.5,
-        "direction": "positive",
-        "proxy_ticker": "00981.HK",
-        "logic": "海外算力外部采购通道收窄倒逼境内大模型加速绑定本土代工产能。",
-        "logic_en": "Tighter external channels lock in domestic foundry utilization."
-      },
-      "bars": [
-        {
-          "market": "美股",
-          "sector": "受转口核查敏感半导体厂商 (NVDA / TSM)",
-          "sector_en": "US Export-Sensitive GPU Vendors (NVDA/TSM)",
-          "pct_low": -4.3,
-          "pct_high": -1.4,
-          "direction": "negative",
-          "proxy_ticker": "NVDA",
-          "logic": "东南亚/中东转口审核收紧削弱边缘市场 GPU 增量出货弹性。",
-          "logic_en": "Stricter BIS transshipment audits curb grey-market GPU demand."
-        },
-        {
-          "market": "港股",
-          "sector": "港股先进制程替代核心 (00981.HK 中芯)",
-          "sector_en": "HKEX Domestic Foundry (00981.HK)",
-          "pct_low": 1.0,
-          "pct_high": 3.5,
-          "direction": "positive",
-          "proxy_ticker": "00981.HK",
-          "logic": "海外算力外部采购通道收窄倒逼境内大模型加速绑定本土代工产能。",
-          "logic_en": "Tighter external channels lock in domestic foundry utilization."
-        },
-        {
-          "market": "A股",
-          "sector": "半导体设备 / 先进封装与国产算力卡",
-          "sector_en": "A-Share Semi Equipment & Domestic Accelerators",
-          "pct_low": 1.3,
-          "pct_high": 3.8,
-          "direction": "positive",
-          "proxy_ticker": "512480.SH",
-          "logic": "绕道通路受堵进一步确认光刻/刻蚀设备与本土算力集群高景气。",
-          "logic_en": "Localization urgency accelerates capital flow into domestic semi gear."
-        }
-      ],
-      "if_then": [
-        {
-          "cond": "[正向验证阈值] >95%",
-          "result": "回补半导体仓位。",
-          "tone": "bullish"
-        },
-        {
-          "cond": "[证伪退出阈值] 扩大至中端芯片",
-          "result": "清仓半导体相关资产。",
-          "tone": "bearish"
-        }
-      ],
-      "milestones": [
-        {
-          "date": "1~2 周内",
-          "status": "current",
-          "label": "美国商务部 BIS 执法通报与英伟达合规声明"
-        }
-      ],
-      "sample_basis": {
-        "sample_n": 13,
-        "volatility_pct": 14.0,
-        "volatility_source": "NVDA 20日实现 ATR",
-        "horizon": "2~7 个交易日",
-        "confidence_label": "高置信（直击转口需求与国产替代预期）",
-        "confidence_label_en": "High (Direct Export-Control Enforcement)"
-      },
-      "realized_quotes": [
-        {
-          "ticker": "NVDA",
-          "name": "英伟达",
-          "name_en": "NVIDIA",
-          "market": "美股",
-          "price": 141.83,
-          "pct_change": 0.72
-        },
-        {
-          "ticker": "TSM",
-          "name": "台积电",
-          "name_en": "TSMC",
-          "market": "美股",
-          "price": 348.11,
-          "pct_change": -0.5
-        },
-        {
-          "ticker": "00981.HK",
-          "name": "中芯国际",
-          "name_en": "SMIC",
-          "market": "港股",
-          "price": 44.06,
-          "pct_change": -0.94
-        },
-        {
-          "ticker": "512480.SH",
-          "name": "A股半导体ETF",
-          "name_en": "CN Semi ETF",
-          "market": "A股",
-          "price": 0.752,
-          "pct_change": 0.8
-        }
-      ],
-      "priced_in_analysis": {
-        "status_code": "unpriced",
-        "status_label": "未计价（开盘增量催化）",
-        "status_label_en": "Unpriced (Open Catalyst)",
-        "session_context": "「新加坡将起诉英伟达芯片走私丑闻核心企业Meg」落于休市/跨时区窗口，开盘将集中兑现首次定价比差",
-        "expectation_gap": "市场此前未充分计价出口管制执行的严厉程度，此次起诉可能引发全球半导体贸易合规成本上升，影响相关企业利润率。",
-        "expectation_gap_en": "Markets underestimated the impact of geopolitical scrutiny on AI hardware supply chains; rising compliance costs are set to squeeze intermediary margins."
-      },
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击",
-          "summary": "涉事企业面临法律风险及业务中断，直接利空相关贸易商。",
-          "stocks": [
-            {
-              "name": "NVIDIA",
-              "code": "NVDA",
-              "market": "美股",
-              "exposure_logic": "芯片出口合规压力增大，可能影响短期出货节奏。",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "供应链合规成本上升，影响下游云服务商利润。",
-          "stocks": [
-            {
-              "name": "阿里云(阿里巴巴)",
-              "code": "09988.HK",
-              "market": "港股",
-              "exposure_logic": "算力获取成本可能因合规审查增加。",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "半导体板块情绪承压，资金流向防御性板块。",
-          "stocks": [
-            {
-              "name": "公用事业ETF",
-              "code": "XLU",
-              "market": "美股",
-              "exposure_logic": "防御性资产，在科技股波动时具备配置价值。",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2022-09-01",
-          "event_title": "美国限制高端GPU出口",
-          "t1_reaction": "半导体板块大幅下挫。",
-          "t5_reaction": "供应链重构，相关企业估值承压。",
-          "lesson": "出口管制是半导体板块最大的政策风险。"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "芯片合规审查通过率",
-          "threshold": ">95%",
-          "action_implication": "回补半导体仓位。"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "半导体贸易限制范围",
-          "threshold": "扩大至中端芯片",
-          "action_implication": "清仓半导体相关资产。"
-        }
-      ],
-      "affected_tickers": {
-        "NVDA": -0.8,
-        "TSM": -0.6,
-        "AMD": -0.5,
-        "00981.HK": 0.7,
-        "512480.SH": 0.75
       }
     }
   }
