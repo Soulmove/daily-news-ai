@@ -646,7 +646,7 @@ async function copySummary() {
       </div>
     </div>
 
-    <div class="pt-1">
+    <div id="email-subscribe-anchor" class="pt-1 scroll-mt-16">
       <EmailSubscribeStrip default-topic="tech_daily" />
     </div>
   </section>

@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { ensureLatest21hAiSnapshot, getAdminAiUsageReport } from '../aiTelemetry'
 import { requireAdmin, requireSuperAdmin } from '../authMiddleware'
+import { getOrCreateCreatorMetricsToken } from '../creatorApi'
 import { nowShanghaiIso, verifyPassword } from '../crypto'
 import {
   GROWTH_SUPER_ADMIN_KEYS,
@@ -1066,4 +1067,54 @@ adminRoutes.get('/subscribers', async (c) => {
   } catch {
     return c.json({ total_active: 0, total_unsubscribed: 0, items: [] }, 200, { 'Cache-Control': 'no-store' })
   }
+})
+
+// ---------------- Muse & Dot Creator API Config & Token Rotation ----------------
+
+function formatCreatorConfigPayload(token: string) {
+  const origin = 'https://www.mirrorinfo.xyz'
+  return {
+    daily_pack_url: `${origin}/api/creator/daily-pack`,
+    daily_pack_tech_url: `${origin}/api/creator/daily-pack?focus=tech&lang=both`,
+    daily_pack_finance_url: `${origin}/api/creator/daily-pack?focus=finance&lang=zh`,
+    metrics_base_url: `${origin}/api/creator/metrics`,
+    metrics_url: `${origin}/api/creator/metrics?token=${token}&range=all`,
+    metrics_token: token,
+    zero_pii: true,
+    short_link_templates: {
+      muse: {
+        xueqiu_finance: `${origin}/t/muse?s=xueqiu&tab=finance`,
+        xhs_tech_daily: `${origin}/t/muse?s=xhs&tab=tech_daily`,
+        douyin_tech_daily: `${origin}/t/muse?s=douyin&tab=tech_daily`,
+        bili_tech_daily: `${origin}/t/muse?s=bili&tab=tech_daily`,
+        weibo_today: `${origin}/t/muse?s=weibo&tab=today`,
+      },
+      dot: {
+        medium_tech_en: `${origin}/t/dot?s=medium&tab=tech_daily&lang=en`,
+        yt_shorts_en: `${origin}/t/dot?s=yt&tab=tech_daily&lang=en`,
+        devto_tech_en: `${origin}/t/dot?s=devto&tab=tech_daily&lang=en`,
+        hashnode_tech_en: `${origin}/t/dot?s=hashnode&tab=tech_daily&lang=en`,
+        reddit_tech_en: `${origin}/t/dot?s=reddit&tab=tech_daily&lang=en`,
+        xhs_infographic_zh: `${origin}/t/dot?s=xhs&tab=tech_daily&lang=zh`,
+      },
+    },
+  }
+}
+
+adminRoutes.get('/creator-config', async (c) => {
+  const token = await getOrCreateCreatorMetricsToken(c.env.DB, false)
+  return c.json(formatCreatorConfigPayload(token), 200, { 'Cache-Control': 'no-store' })
+})
+
+adminRoutes.post('/creator-config/rotate-token', async (c) => {
+  const admin = c.get('user')!
+  const token = await getOrCreateCreatorMetricsToken(c.env.DB, true)
+  await logAudit(c.env.DB, {
+    action: 'admin_rotate_creator_token',
+    userId: admin.id,
+    username: admin.username,
+    detail: 'Rotated creator_metrics_token for Muse & Dot zero-PII metrics API',
+    ip: c.get('clientIp'),
+  })
+  return c.json({ ok: true, ...formatCreatorConfigPayload(token) }, 200, { 'Cache-Control': 'no-store' })
 })

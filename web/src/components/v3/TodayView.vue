@@ -1820,7 +1820,7 @@ const cocoonDiversityPanel = computed(() => {
       </div>
     </Teleport>
 
-    <div class="pt-2">
+    <div id="email-subscribe-anchor" class="pt-2 scroll-mt-16">
       <EmailSubscribeStrip default-topic="today" />
     </div>
   </section>

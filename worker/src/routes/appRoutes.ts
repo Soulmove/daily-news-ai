@@ -1,6 +1,14 @@
 import { Hono } from 'hono'
 import { requireUser } from '../authMiddleware'
 import { nowShanghaiIso } from '../crypto'
+import {
+  buildCreatorDailyPack,
+  buildCreatorMetricsReport,
+  verifyCreatorMetricsToken,
+  type CreatorFocus,
+  type CreatorLang,
+  type CreatorMetricsRange,
+} from '../creatorApi'
 import { getSiteSettings, getUserState, logAudit, sanitizeAvatarValue, saveUserState } from '../db'
 import {
   PRESENCE_STATUS_CACHE_KEY,
@@ -1060,4 +1068,44 @@ publicAndCoreRoutes.post('/qa/ask', async (c) => {
     extraQaQuota: user ? Number(user.extra_qa_quota ?? 0) + bonusQa : 0,
   })
   return c.json(result.payload, result.status as 200 | 400 | 429)
+})
+
+// ---------------- Muse & Dot Creator API (Zero-PII + Read-Only Material Pack) ----------------
+
+publicAndCoreRoutes.get('/creator/daily-pack', async (c) => {
+  const rawFocus = (c.req.query('focus') || 'all').trim().toLowerCase()
+  const focus: CreatorFocus = rawFocus === 'tech' || rawFocus === 'finance' ? rawFocus : 'all'
+  const rawLang = (c.req.query('lang') || 'both').trim().toLowerCase()
+  const lang: CreatorLang = rawLang === 'zh' || rawLang === 'en' ? rawLang : 'both'
+  const rawLimit = Number(c.req.query('limit') || 12)
+  const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(20, Math.round(rawLimit))) : 12
+
+  const pack = await buildCreatorDailyPack(c.env, { focus, lang, limit })
+  return c.json(pack, 200, {
+    'Cache-Control': 'public, max-age=120',
+  })
+})
+
+publicAndCoreRoutes.get('/creator/metrics', async (c) => {
+  const user = c.get('user')
+  const isAdmin = Boolean(user && (user.role === 'admin' || user.role === 'super_admin'))
+  if (!isAdmin) {
+    const candidate = (c.req.header('x-creator-token') || c.req.query('token') || '').trim()
+    const valid = await verifyCreatorMetricsToken(c.env.DB, candidate)
+    if (!valid) {
+      return c.json(
+        { ok: false, detail: '需要有效的 Creator Token（?token= 或 X-Creator-Token）或管理员身份' },
+        401,
+        { 'Cache-Control': 'no-store' },
+      )
+    }
+  }
+  const rawRange = (c.req.query('range') || 'all').trim().toLowerCase()
+  const range: CreatorMetricsRange =
+    rawRange === 'today' || rawRange === '7d' || rawRange === '30d' ? rawRange : 'all'
+  const settings = await getSiteSettings(c.env.DB, c.env.SITE_ACCESS_MODE)
+  const report = await buildCreatorMetricsReport(c.env.DB, settings, { range })
+  return c.json(report, 200, {
+    'Cache-Control': 'private, no-store',
+  })
 })

@@ -1877,3 +1877,25 @@ export async function apiPublicSubscribe(payload: {
 export async function apiAdminSubscribers(token: string): Promise<AdminSubscribersResponse> {
   return apiRequest('/api/admin/subscribers', { method: 'GET' }, token)
 }
+
+export interface AdminCreatorConfigResponse {
+  daily_pack_url: string
+  daily_pack_tech_url: string
+  daily_pack_finance_url: string
+  metrics_base_url: string
+  metrics_url: string
+  metrics_token: string
+  zero_pii: boolean
+  short_link_templates: {
+    muse: Record<string, string>
+    dot: Record<string, string>
+  }
+}
+
+export async function apiAdminCreatorConfig(token: string): Promise<AdminCreatorConfigResponse> {
+  return apiRequest('/api/admin/creator-config', { method: 'GET' }, token)
+}
+
+export async function apiAdminRotateCreatorToken(token: string): Promise<AdminCreatorConfigResponse & { ok: boolean }> {
+  return apiRequest('/api/admin/creator-config/rotate-token', { method: 'POST' }, token)
+}

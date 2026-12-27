@@ -55,6 +55,7 @@ import {
   apiAdminContentList,
   apiAdminCreateInviteCodes,
   apiAdminCreateUser,
+  apiAdminCreatorConfig,
   apiAdminDeleteEditorialOverride,
   apiAdminDeleteFeedback,
   apiAdminFeedbackList,
@@ -73,6 +74,7 @@ import {
   apiAdminRejectWaitlist,
   apiAdminRevealUserPassword,
   apiAdminRevokeInviteCode,
+  apiAdminRotateCreatorToken,
   apiAdminRunDailyPredictionCron,
   apiAdminSaveEditorialOverride,
   apiAdminSavePushConfig,
@@ -96,6 +98,7 @@ import {
   type AdminAiUsageResponse,
   type AdminContentEventRow,
   type AdminContentWireRow,
+  type AdminCreatorConfigResponse,
   type AdminInviteCodeRow,
   type AdminOverviewResponse,
   type AdminPushConfig,
@@ -249,6 +252,45 @@ const expandedEntityKeys = ref<Set<string>>(new Set())
 const hoveredHour = ref<number | null>(null)
 const liveNowMs = ref(Date.now())
 const subscribersReport = ref<AdminSubscribersResponse | null>(null)
+const creatorConfig = ref<AdminCreatorConfigResponse | null>(null)
+const creatorTokenRevealed = ref(false)
+const creatorTokenRotating = ref(false)
+const maskedCreatorMetricsUrl = computed(() => {
+  const cfg = creatorConfig.value
+  if (!cfg) return ''
+  if (creatorTokenRevealed.value) return cfg.metrics_url
+  const tok = cfg.metrics_token || ''
+  const masked = tok.length > 10 ? `${tok.slice(0, 8)}****${tok.slice(-4)}` : '****'
+  return `${cfg.metrics_base_url}?token=${masked}&range=all`
+})
+
+async function copyCreatorText(text: string, label: string) {
+  if (!text) return
+  try {
+    await navigator.clipboard.writeText(text)
+    showToast(`已复制${label}`)
+  } catch {
+    showToast(`请手动复制${label}`)
+  }
+}
+
+async function rotateCreatorToken() {
+  if (!session.value || !isAdmin.value || creatorTokenRotating.value) return
+  if (typeof window !== 'undefined' && !window.confirm('轮换后旧 Token 将立即失效，需同步更新 Muse 与 Dot 的战报 API 地址。确认轮换？')) {
+    return
+  }
+  creatorTokenRotating.value = true
+  try {
+    const res = await apiAdminRotateCreatorToken(session.value.token)
+    creatorConfig.value = res
+    creatorTokenRevealed.value = true
+    showToast('已轮换 Creator Token，请同步更新给 Muse 与 Dot')
+  } catch (err) {
+    showToast(err instanceof Error ? err.message : '轮换 Creator Token 失败')
+  } finally {
+    creatorTokenRotating.value = false
+  }
+}
 const shortLinkAssistant = ref<'muse' | 'dot' | 'manual'>('muse')
 const shortLinkPlatform = ref('xhs')
 const shortLinkTab = ref('tech_daily')
@@ -1054,7 +1096,7 @@ async function loadAllAdminData() {
   authError.value = ''
   try {
     const token = session.value.token
-    const [ov, ul, pc, pl, al, ss, fb, ct, invRes, wlRes, propRes, dpRes, trRes, aiRes, subRes] = await Promise.all([
+    const [ov, ul, pc, pl, al, ss, fb, ct, invRes, wlRes, propRes, dpRes, trRes, aiRes, subRes, creatorRes] = await Promise.all([
       apiAdminOverview(token),
       apiAdminUsers(token),
       apiAdminGetPushConfig(token),
@@ -1081,9 +1123,13 @@ async function loadAllAdminData() {
         day: aiWindowMode.value === 'settled_21h' ? (aiSelectedDay.value || undefined) : undefined,
       }).catch(() => null),
       apiAdminSubscribers(token).catch(() => null),
+      apiAdminCreatorConfig(token).catch(() => null),
     ])
     if (subRes) {
       subscribersReport.value = subRes
+    }
+    if (creatorRes) {
+      creatorConfig.value = creatorRes
     }
     inviteCodes.value = invRes.items || []
     waitlistItems.value = wlRes.items || []
@@ -3906,6 +3952,87 @@ onBeforeUnmount(() => {
                   <Copy class="w-3.5 h-3.5" />
                   <span>复制短链</span>
                 </button>
+              </div>
+            </div>
+
+            <!-- Muse & Dot Creator API Hub -->
+            <div
+              v-if="creatorConfig"
+              class="rounded-xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20 p-3.5 space-y-2.5"
+              data-testid="admin-creator-api-hub"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <KeyRound class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>Muse &amp; Dot 专属素材/战报 API 接入信息</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">
+                  只读 · 零个人隐私字段 · 零额外 D1 写入
+                </span>
+              </div>
+              <div class="space-y-2 text-[11.5px]">
+                <div class="space-y-1">
+                  <div class="text-slate-600 dark:text-slate-300 font-medium">每日创作素材包（免登录，2 分钟边缘缓存）</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <code class="flex-1 min-w-[220px] px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-[11px] text-emerald-700 dark:text-emerald-300 select-all break-all">{{ creatorConfig.daily_pack_url }}</code>
+                    <button
+                      type="button"
+                      @click="copyCreatorText(creatorConfig.daily_pack_url, '全量素材 API')"
+                      class="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shrink-0"
+                    >
+                      <Copy class="w-3 h-3" />
+                      <span>全量</span>
+                    </button>
+                    <button
+                      type="button"
+                      @click="copyCreatorText(creatorConfig.daily_pack_tech_url, '科技素材 API（Dot/抖音）')"
+                      class="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/60 dark:hover:bg-emerald-900/40 font-semibold shrink-0"
+                    >
+                      <Copy class="w-3 h-3" />
+                      <span>科技双语</span>
+                    </button>
+                    <button
+                      type="button"
+                      @click="copyCreatorText(creatorConfig.daily_pack_finance_url, '财经素材 API（Muse/雪球）')"
+                      class="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/60 dark:hover:bg-emerald-900/40 font-semibold shrink-0"
+                    >
+                      <Copy class="w-3 h-3" />
+                      <span>财经中文</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <div class="text-slate-600 dark:text-slate-300 font-medium">只读战报 API（含真实/本人/节点分离、今日新增用户与订阅数，不含任何原始 IP 或邮箱）</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <code class="flex-1 min-w-[220px] px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[11px] text-slate-800 dark:text-slate-200 select-all break-all">{{ maskedCreatorMetricsUrl }}</code>
+                    <button
+                      type="button"
+                      @click="creatorTokenRevealed = !creatorTokenRevealed"
+                      class="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold shrink-0"
+                    >
+                      <EyeOff v-if="creatorTokenRevealed" class="w-3 h-3" />
+                      <Eye v-else class="w-3 h-3" />
+                      <span>{{ creatorTokenRevealed ? '隐藏' : '显示' }}</span>
+                    </button>
+                    <button
+                      type="button"
+                      @click="copyCreatorText(creatorConfig.metrics_url, '战报 API 地址（含 Token）')"
+                      class="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 font-semibold shrink-0"
+                    >
+                      <Copy class="w-3 h-3" />
+                      <span>复制战报 URL</span>
+                    </button>
+                    <button
+                      type="button"
+                      :disabled="creatorTokenRotating"
+                      @click="rotateCreatorToken"
+                      class="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-semibold shrink-0 disabled:opacity-50"
+                    >
+                      <RefreshCw class="w-3 h-3" :class="creatorTokenRotating ? 'animate-spin' : ''" />
+                      <span>轮换 Token</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 

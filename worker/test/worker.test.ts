@@ -3738,4 +3738,232 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
       .first<{ status: string }>()
     expect(afterRow?.status).toBe('unsubscribed')
   })
+
+  it('v3.6.0 Stage 2: serves creator daily-pack with questions-only hooks, protects creator metrics with rotatable zero-PII token', async () => {
+    const { env, r2 } = createTestEnv({ SITE_ACCESS_MODE: 'private_gate' })
+    const app = createWorkerApp()
+
+    const futureIso = new Date(Date.now() + 2 * 86_400_000).toISOString()
+    const pastIso = new Date(Date.now() - 2 * 86_400_000).toISOString()
+
+    await r2.put(
+      'data/tech_daily.json',
+      JSON.stringify({
+        generated_at: '2026-12-27T12:00:00+08:00',
+        items: [
+          {
+            id: 'td_1',
+            event_id: 'ev_tech_1',
+            occurred_at: '2026-12-27T10:30:00+08:00',
+            entity: 'Anthropic',
+            region: 'global',
+            domain: 'ai_model',
+            importance: 'milestone',
+            headline_zh: 'Anthropic 发布「Claude 5.6」同价提速',
+            headline_en: 'Anthropic ships Claude 5.6 at same price',
+            detail_zh: '推理效率提升并降低单任务调用成本',
+            detail_en: 'Faster reasoning with lower cost per task',
+            source_count: 3,
+            sources: [{ name: 'Official Blog', url: 'https://anthropic.com/news' }],
+          },
+        ],
+      }),
+    )
+    await r2.put(
+      'analysis_tech.json',
+      JSON.stringify({
+        events: [
+          {
+            event_id: 'ev_tech_1',
+            category: 'tech',
+            severity_tier: 'S',
+            importance: 'high',
+            title_zh: 'Claude 5.6 同价升级',
+            title_en: 'Claude 5.6 same-price upgrade',
+            summary_zh: '单次复杂任务消耗 token 下降',
+            summary_en: 'Lower tokens per complex task',
+            source_count: 4,
+            radar_score: 92,
+            deep_qa: [
+              {
+                question: '为什么同价升级反而降低了单任务总成本',
+                question_en: 'Why does a same-price upgrade cut total cost per task',
+              },
+            ],
+          },
+        ],
+      }),
+    )
+    await r2.put(
+      'data/finance_impact.json',
+      JSON.stringify({
+        generated_at: '2026-12-27T12:00:00+08:00',
+        event_impacts: [
+          {
+            id: 'imp_empty',
+            event_id: 'ev_empty',
+            validation_status: 'insufficient_evidence',
+            event_title: '占位无数据事件',
+            bars: [],
+            transmission_layers: [],
+          },
+          {
+            id: 'imp_real',
+            event_id: 'ev_tech_1',
+            validation_status: 'verified',
+            event_title: 'Claude 5.6 同价升级',
+            category: 'tech',
+            tag: 'AI 算力',
+            polarity: 'bullish',
+            intensity: 4,
+            one_liner: '推理吞吐提升利好云厂商毛利',
+            bars: [{ market: 'US', sector: 'Cloud AI', pct_low: 1.5, pct_high: 3.5, direction: 'positive' }],
+            transmission_layers: [
+              { tier: 1, tier_label: '核心受益', stocks: [{ name: 'Amazon', code: 'AMZN', market: 'US', direction: 'positive' }] },
+            ],
+          },
+        ],
+        event_impact_map: {
+          ev_tech_1: {
+            event_id: 'ev_tech_1',
+            validation_status: 'verified',
+            tag: 'AI 算力',
+            polarity: 'bullish',
+            one_liner: '推理吞吐提升利好云厂商毛利',
+            bars: [{ market: 'US', sector: 'Cloud AI', pct_low: 1.5, pct_high: 3.5, direction: 'positive' }],
+          },
+        },
+      }),
+    )
+    await r2.put(
+      'data/calendar.json',
+      JSON.stringify({
+        generated_at: '2026-12-27T12:00:00+08:00',
+        events: [
+          { calendar_id: 'cal_past', title: '已过去事件', scheduled_at: pastIso, is_past: true },
+          { calendar_id: 'cal_future', title: '即将公布 CPI', title_en: 'Upcoming CPI print', scheduled_at: futureIso, is_past: false, region: 'US' },
+        ],
+      }),
+    )
+
+    // 1. daily-pack works even under private_gate (allowlisted) & enforces questions-only hooks
+    const packRes = await app.request('https://www.mirrorinfo.xyz/api/creator/daily-pack?focus=tech&lang=both', {}, env)
+    expect(packRes.status).toBe(200)
+    const pack = (await packRes.json()) as {
+      schema_version: string
+      hot_tech_breakthroughs: Array<{ deep_link_muse: string; deep_link_dot: string; share_url: string }>
+      top_stories: Array<{
+        event_id: string
+        has_market_impact: boolean
+        curiosity_hooks: { zh: string[]; en: string[] }
+      }>
+      market_impacts: Array<{ event_id: string }>
+      upcoming_catalysts: Array<{ calendar_id: string }>
+      ready_short_links: { muse: Record<string, string>; dot: Record<string, string> }
+    }
+    expect(pack.schema_version).toBe('1.0')
+    expect(pack.hot_tech_breakthroughs).toHaveLength(1)
+    expect(pack.hot_tech_breakthroughs[0].deep_link_muse).toContain('/t/muse?')
+    expect(pack.hot_tech_breakthroughs[0].deep_link_dot).toContain('/t/dot?')
+    expect(pack.top_stories).toHaveLength(1)
+    expect(pack.top_stories[0].has_market_impact).toBe(true)
+    expect(pack.top_stories[0].curiosity_hooks.zh[0]).toMatch(/[？?]$/)
+    expect(pack.top_stories[0].curiosity_hooks.en[0]).toMatch(/[？?]$/)
+    expect(pack.market_impacts.map((m) => m.event_id)).toEqual(['ev_tech_1'])
+    expect(pack.upcoming_catalysts.map((c) => c.calendar_id)).toEqual(['cal_future'])
+    expect(Object.values(pack.ready_short_links.muse).every((u) => u.includes('/t/muse?'))).toBe(true)
+    expect(Object.values(pack.ready_short_links.dot).every((u) => u.includes('/t/dot?'))).toBe(true)
+
+    // 2. /api/creator/metrics returns 401 without token/admin
+    const unauthMetrics = await app.request('https://www.mirrorinfo.xyz/api/creator/metrics', {}, env)
+    expect(unauthMetrics.status).toBe(401)
+
+    // Seed a visitor IP and a subscriber to confirm zero PII leakage
+    await app.request(
+      'https://mirrorinfo.xyz/api/presence/ping',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.77', 'X-Device-ID': 'ext-dev-77' },
+        body: JSON.stringify({ is_visit: true, platform: 'mobile', tab: 'tech_daily', utm_source: 'medium', utm_medium: 'dot' }),
+      },
+      env,
+    )
+    await app.request(
+      'https://mirrorinfo.xyz/api/public/subscribe',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.78' },
+        body: JSON.stringify({ email: 'secret-reader@example.com', lang: 'en', topics: ['tech_daily'], utm_medium: 'dot' }),
+      },
+      env,
+    )
+
+    // 3. Admin creator-config returns token & valid metrics URL
+    const loginRes = await app.request(
+      'https://mirrorinfo.xyz/api/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'admin', password: 'AdminPass123!' }),
+      },
+      env,
+    )
+    const adminToken = ((await loginRes.json()) as { token: string }).token
+    const cfgRes = await app.request(
+      'https://mirrorinfo.xyz/api/admin/creator-config',
+      { headers: { Authorization: `Bearer ${adminToken}` } },
+      env,
+    )
+    expect(cfgRes.status).toBe(200)
+    const cfg = (await cfgRes.json()) as { metrics_token: string; zero_pii: boolean }
+    expect(cfg.metrics_token).toMatch(/^mb_cr_[a-f0-9]{32}$/)
+    expect(cfg.zero_pii).toBe(true)
+
+    // 4. Token-authenticated /api/creator/metrics returns 200 with zero raw IP/email/username
+    const metricsRes = await app.request(
+      `https://www.mirrorinfo.xyz/api/creator/metrics?token=${cfg.metrics_token}&range=all`,
+      {},
+      env,
+    )
+    expect(metricsRes.status).toBe(200)
+    const rawMetricsText = await metricsRes.text()
+    expect(rawMetricsText).not.toContain('203.0.113.77')
+    expect(rawMetricsText).not.toContain('secret-reader@example.com')
+    expect(rawMetricsText).not.toContain('ext-dev-77')
+    const metricsJson = JSON.parse(rawMetricsText) as {
+      zero_pii: boolean
+      subscribers: { total_active: number }
+      channel_stats: { total_attributed_visits: number }
+    }
+    expect(metricsJson.zero_pii).toBe(true)
+    expect(metricsJson.subscribers.total_active).toBe(1)
+    expect(metricsJson.channel_stats.total_attributed_visits).toBe(1)
+
+    // 5. Public settings must NOT expose creator_metrics_token
+    const pubSettingsText = await (await app.request('https://mirrorinfo.xyz/api/public/settings', {}, env)).text()
+    expect(pubSettingsText).not.toContain(cfg.metrics_token)
+
+    // 6. Rotating token immediately invalidates old token and validates new token
+    const rotRes = await app.request(
+      'https://mirrorinfo.xyz/api/admin/creator-config/rotate-token',
+      { method: 'POST', headers: { Authorization: `Bearer ${adminToken}` } },
+      env,
+    )
+    expect(rotRes.status).toBe(200)
+    const rotCfg = (await rotRes.json()) as { ok: boolean; metrics_token: string }
+    expect(rotCfg.metrics_token).not.toBe(cfg.metrics_token)
+
+    const oldTokRes = await app.request(
+      `https://www.mirrorinfo.xyz/api/creator/metrics?token=${cfg.metrics_token}`,
+      {},
+      env,
+    )
+    expect(oldTokRes.status).toBe(401)
+    const newTokRes = await app.request(
+      'https://www.mirrorinfo.xyz/api/creator/metrics?range=today',
+      { headers: { 'X-Creator-Token': rotCfg.metrics_token } },
+      env,
+    )
+    expect(newTokRes.status).toBe(200)
+  })
 })

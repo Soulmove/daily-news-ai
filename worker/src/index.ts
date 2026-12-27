@@ -20,6 +20,8 @@ const PRIVATE_GATE_PUBLIC_ALLOWLIST = new Set([
   '/api/public/waitlist',
   '/api/public/subscribe',
   '/api/public/unsubscribe',
+  '/api/creator/daily-pack',
+  '/api/creator/metrics',
   '/api/presence/ping',
   '/api/presence/leave',
   '/api/presence/status',
@@ -53,7 +55,7 @@ export function createWorkerApp() {
         return allowedList[0] || 'https://mirrorinfo.xyz'
       },
       allowMethods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowHeaders: ['Authorization', 'Content-Type', 'X-Device-ID', 'If-None-Match'],
+      allowHeaders: ['Authorization', 'Content-Type', 'X-Device-ID', 'X-Creator-Token', 'If-None-Match'],
       exposeHeaders: ['ETag', 'X-MirrorBrief-Source', 'X-MirrorBrief-Cache'],
       maxAge: 86400,
     }),

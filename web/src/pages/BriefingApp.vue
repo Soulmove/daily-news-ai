@@ -31,6 +31,7 @@ import {
   Keyboard,
   Layers,
   Lightbulb,
+  Mail,
   MapPin,
   MessageSquarePlus,
   PanelLeftClose,
@@ -123,6 +124,7 @@ import {
   apiSubmitPredictionProposal,
   apiSubmitPredictionVote,
   apiUpdatePreferences,
+  captureUtmAttribution,
   clearAuthSession,
   isAdminRole,
   loadAuthSession,
@@ -1237,6 +1239,64 @@ const guestStagedVotes = ref<Record<string, number>>(loadGuestStagedVotes())
 const welcomeHeroDismissed = ref<boolean>(
   typeof window !== 'undefined' && window.localStorage.getItem(WELCOME_HERO_DISMISSED_KEY) === '1',
 )
+const CREATOR_BANNER_DISMISSED_KEY = 'mirrorbrief_creator_banner_dismissed_v1'
+const creatorArrivalCtx = ref(typeof window !== 'undefined' ? captureUtmAttribution() : null)
+const creatorBannerDismissed = ref<boolean>(
+  typeof window !== 'undefined' && window.sessionStorage?.getItem(CREATOR_BANNER_DISMISSED_KEY) === '1',
+)
+const showCreatorArrivalBanner = computed(() => {
+  if (authSession.value || creatorBannerDismissed.value) return false
+  const ctx = creatorArrivalCtx.value
+  return Boolean(ctx && (ctx.utm_source || ctx.utm_medium))
+})
+const creatorArrivalSourceLabel = computed(() => {
+  const src = creatorArrivalCtx.value?.utm_source || ''
+  const map: Record<string, string> = {
+    xueqiu: t('雪球', 'Xueqiu'),
+    xhs: t('小红书', 'Xiaohongshu'),
+    douyin: t('抖音', 'Douyin'),
+    bili: t('B站', 'Bilibili'),
+    weibo: t('微博', 'Weibo'),
+    medium: 'Medium',
+    yt: 'YouTube',
+    devto: 'Dev.to',
+    hashnode: 'Hashnode',
+    reddit: 'Reddit',
+    tg: 'Telegram',
+  }
+  return map[src] || (src ? src.toUpperCase() : '')
+})
+
+function dismissCreatorBanner() {
+  creatorBannerDismissed.value = true
+  if (typeof window !== 'undefined') {
+    try {
+      window.sessionStorage?.setItem(CREATOR_BANNER_DISMISSED_KEY, '1')
+    } catch {
+      // ignore
+    }
+  }
+}
+
+function scrollToSubscribeAnchor() {
+  if (typeof document === 'undefined') return
+  const el = document.getElementById('email-subscribe-anchor')
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    const input = el.querySelector('input[type="email"]') as HTMLInputElement | null
+    if (input) {
+      window.setTimeout(() => input.focus({ preventScroll: true }), 420)
+    }
+  }
+}
+
+async function handleCreatorJumpToSubscribe() {
+  if (activeTab.value !== 'tech_daily' && activeTab.value !== 'today') {
+    await switchTab('tech_daily')
+  }
+  await nextTick()
+  window.setTimeout(scrollToSubscribeAnchor, 120)
+}
 const pendingRefCode = ref<string>(
   typeof window !== 'undefined' ? (window.localStorage.getItem(PENDING_REF_STORAGE_KEY) || '') : '',
 )
@@ -4854,6 +4914,83 @@ onBeforeUnmount(() => {
 
       <Transition name="jx-tab" mode="out-in">
       <div :key="activeTab" class="space-y-2.5">
+      <!-- External Creator Arrival Context Banner (guest + UTM source/medium only, dismissible) -->
+      <section
+        v-if="showCreatorArrivalBanner"
+        class="ios-card border border-indigo-200/80 dark:border-indigo-800/70 bg-gradient-to-r from-indigo-50/90 via-white to-blue-50/70 dark:from-indigo-950/40 dark:via-[#1C1C1E] dark:to-slate-900 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 relative"
+        data-testid="creator-arrival-banner"
+      >
+        <div class="min-w-0 flex-1 pr-7 space-y-0.5">
+          <div class="text-[12.5px] font-bold text-zinc-900 dark:text-white leading-snug">
+            <template v-if="activeTab === 'tech_daily'">
+              {{ t(
+                `欢迎从${creatorArrivalSourceLabel ? ' ' + creatorArrivalSourceLabel + ' ' : '外部推荐'}来到镜信科技圈速览`,
+                `Welcome from ${creatorArrivalSourceLabel || 'our channel'} to MirrorBrief Tech Daily`,
+              ) }}
+            </template>
+            <template v-else>
+              {{ t(
+                `欢迎从${creatorArrivalSourceLabel ? ' ' + creatorArrivalSourceLabel + ' ' : '外部推荐'}来到镜信工作台`,
+                `Welcome from ${creatorArrivalSourceLabel || 'our channel'} to MirrorBrief`,
+              ) }}
+            </template>
+          </div>
+          <p class="text-[11px] text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            <template v-if="activeTab === 'tech_daily'">
+              {{ t(
+                '这里按时间线汇总近 24h 硬核 AI 与科技突破，自动去重合并。留个邮箱每天免费收精选速览。',
+                'Verified 24h AI & hard-tech breakthroughs, deduplicated on one timeline. Drop your email for the free daily digest.',
+              ) }}
+            </template>
+            <template v-else>
+              {{ t(
+                '直看每日 AI 科技突破速览，或往下滑动免注册订阅每日精选简报。',
+                'Jump straight to today’s AI breakthroughs, or scroll down for the free daily email digest.',
+              ) }}
+            </template>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0 pr-6 sm:pr-7">
+          <button
+            v-if="activeTab === 'tech_daily'"
+            type="button"
+            @click="scrollToSubscribeAnchor"
+            class="ios-tap inline-flex items-center gap-1 px-2.5 min-h-[30px] rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-[11.5px] font-semibold whitespace-nowrap transition-colors"
+            data-testid="creator-banner-subscribe-btn"
+          >
+            <Mail class="w-3.5 h-3.5 shrink-0" :stroke-width="1.75" />
+            <span>{{ t('订阅每日速览', 'Get Daily Email') }}</span>
+          </button>
+          <template v-else>
+            <button
+              type="button"
+              @click="void switchTab('tech_daily')"
+              class="ios-tap inline-flex items-center gap-1 px-2.5 min-h-[30px] rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-[11.5px] font-semibold whitespace-nowrap transition-colors"
+              data-testid="creator-banner-tech-btn"
+            >
+              <Zap class="w-3.5 h-3.5 shrink-0" :stroke-width="1.75" />
+              <span>{{ t('看科技圈每日速览', 'Open Tech Daily') }}</span>
+            </button>
+            <button
+              type="button"
+              @click="void handleCreatorJumpToSubscribe()"
+              class="ios-tap inline-flex items-center gap-1 px-2.5 min-h-[30px] rounded-full bg-white dark:bg-[#2C2C2E] border border-indigo-200 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 text-[11.5px] font-semibold whitespace-nowrap hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition-colors"
+            >
+              <Mail class="w-3.5 h-3.5 shrink-0" :stroke-width="1.75" />
+              <span>{{ t('邮件订阅', 'Email Digest') }}</span>
+            </button>
+          </template>
+        </div>
+        <button
+          type="button"
+          @click="dismissCreatorBanner"
+          class="absolute top-2 right-2 w-6 h-6 inline-flex items-center justify-center rounded-full text-zinc-400 hover:bg-black/[0.06] dark:hover:bg-white/[0.08] hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
+          :aria-label="t('关闭提示条', 'Dismiss banner')"
+        >
+          <X class="w-3.5 h-3.5" :stroke-width="1.75" />
+        </button>
+      </section>
+
       <!-- TAB 1: Personalized My Today Workbench -->
       <template v-if="activeTab === 'today'">
         <!-- Cold-Start 30-Second Value Hero (guest-only, compact & permanently dismissible) -->
