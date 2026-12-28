@@ -15,6 +15,16 @@ const HEARTBEAT_INTERVAL_MS = 90_000
 const STATUS_POLL_INTERVAL_MS = 25_000
 const IDLE_SLEEP_MS = 10 * 60_000
 
+const FRONTEND_BOT_UA_RE =
+  /(bot|crawler|spider|headless|googlebot|bingbot|bingpreview|slurp|duckduckbot|baiduspider|yandexbot|sogou|bytespider|petalbot|gptbot|claudebot|anthropic-ai|oai-searchbot|perplexitybot|applebot|amazonbot|facebookexternalhit|twitterbot|telegrambot|slackbot|discordbot|whatsapp|linkedinbot|lighthouse|pagespeed|curl\/|wget\/|scrapy|ahrefs|semrush|mj12bot|meta-externalagent|ccbot|google-inspectiontool|googleother|adsbot-google)/i
+
+export function isBotBrowserAgent(ua?: string): boolean {
+  const raw = ua !== undefined ? ua : (typeof navigator !== 'undefined' ? navigator.userAgent : '')
+  const clean = String(raw || '').trim()
+  if (!clean) return false
+  return FRONTEND_BOT_UA_RE.test(clean)
+}
+
 export interface PresenceClientState {
   enabled: boolean
   count: number
@@ -174,6 +184,7 @@ export async function refreshPresenceStatusNow(): Promise<void> {
 }
 
 export async function triggerPresenceHeartbeat(isVisit = false): Promise<void> {
+  if (isBotBrowserAgent()) return
   const tab = currentTabGetter()
   const now = Date.now()
   if (!isVisit && tab === lastPingTab && now - lastPingAtMs < 4_000) {
@@ -284,6 +295,7 @@ export function startPresenceTracking(opts: {
   getToken: () => string | null
   getTab: () => string
 }): void {
+  if (isBotBrowserAgent()) return
   currentTokenGetter = opts.getToken
   currentTabGetter = opts.getTab
   lastActivityAtMs = Date.now()

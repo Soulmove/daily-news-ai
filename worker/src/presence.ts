@@ -240,7 +240,7 @@ const DATACENTER_ORG_RE =
   /(amazon|aws|google\s*cloud|microsoft|azure|digitalocean|vultr|choopa|linode|akamai\s*connected|oracle\s*cloud|hetzner|ovh\b|cloudflare|warp|contabo|leaseweb|scaleway|upcloud|racknerd|colocrossing|multacom|zenlayer|alibaba\s*cloud|aliyun|tencent\s*cloud|huawei\s*cloud|ucloud|dmit|it7\b|bandwagon|cogent|m247|datacamp|packethub|gsl\s*networks|xtom|misaka|cdn77|psychz|quadranet|sharktech|voxility|frantech|buyvm|hosthatch|greencloud|nordvpn|surfshark|expressvpn|mullvad|proton\s*(ag|vpn)|private\s*internet|vpn|proxy|hosting|datacenter|data\s*center|dedicated|vps\b|cloud\s*server|colocation|server\s*host|g-core|sakura\s*internet|netcup|clouvider)/i
 
 const BOT_UA_RE =
-  /(bot|crawler|spider|headless|curl\/|wget\/|python-requests|python-urllib|go-http-client|scrapy|lighthouse|bingpreview|uptime|pingdom|censys|shodan|zgrab|httpx|nmap|masscan|ahrefs|semrush|mj12bot|bytespider|petalbot|gptbot|claudebot|anthropic-ai)/i
+  /(bot|crawler|spider|headless|curl\/|wget\/|python-requests|python-urllib|go-http-client|scrapy|lighthouse|bingpreview|uptime|pingdom|censys|shodan|zgrab|httpx|nmap|masscan|ahrefs|semrush|mj12bot|bytespider|petalbot|gptbot|claudebot|anthropic-ai|oai-searchbot|perplexitybot|amazonbot|applebot|yandexbot|baiduspider|duckduckbot|slurp|facebookexternalhit|twitterbot|telegrambot|slackbot|discordbot|whatsapp|linkedinbot|meta-externalagent|ccbot|diffbot|omgili|google-inspectiontool|googleother|adsbot-google)/i
 
 export function isProxyOrDatacenterNetwork(
   asn: number,

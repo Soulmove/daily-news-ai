@@ -13,6 +13,7 @@ import { getSiteSettings, getUserState, logAudit, sanitizeAvatarValue, saveUserS
 import {
   PRESENCE_STATUS_CACHE_KEY,
   getRealOnlineCounts,
+  isBotUserAgent,
   markPresenceLeave,
   normalizeCountryCode,
   purgePresenceStatusEdgeCache,
@@ -164,6 +165,25 @@ publicAndCoreRoutes.post('/presence/ping', async (c) => {
   if (aborted) {
     return new Response(null, { status: 204 })
   }
+  const userAgent = c.req.header('user-agent') || ''
+  if (!c.get('user') && isBotUserAgent(userAgent)) {
+    return c.json(
+      {
+        ok: true,
+        skipped_bot: true,
+        enabled: false,
+        count: 0,
+        label: '在线',
+        mode: 'real',
+        real_scope: 'all',
+        server_time_ms: Date.now(),
+        poll_interval_sec: 90,
+        sim_drift: null,
+      },
+      200,
+      { 'Cache-Control': 'public, max-age=300' },
+    )
+  }
   const hasDevHeader = Boolean((c.req.header('x-device-id') || '').trim())
   const rawDev = typeof body.device_id === 'string' ? body.device_id.trim() : ''
   const sessionKey =
@@ -186,7 +206,7 @@ publicAndCoreRoutes.post('/presence/ping', async (c) => {
     user: c.get('user'),
     platform: body.platform,
     tab: body.tab,
-    userAgent: c.req.header('user-agent') || '',
+    userAgent,
     isVisit: Boolean(body.is_visit),
     utmSource: body.is_visit ? body.utm_source : undefined,
     utmMedium: body.is_visit ? body.utm_medium : undefined,
@@ -210,6 +230,9 @@ publicAndCoreRoutes.post('/presence/leave', async (c) => {
   const { aborted, body } = await readJsonBodySafe<{ device_id?: string }>(c)
   if (aborted) {
     return new Response(null, { status: 204 })
+  }
+  if (!c.get('user') && isBotUserAgent(c.req.header('user-agent') || '')) {
+    return c.json({ ok: true, skipped_bot: true }, 200, { 'Cache-Control': 'no-store' })
   }
   const rawDev = typeof body.device_id === 'string' ? body.device_id.trim() : ''
   const sessionKey =

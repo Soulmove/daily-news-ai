@@ -3966,4 +3966,91 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     )
     expect(newTokRes.status).toBe(200)
   })
+
+  it('v3.6.1: short-circuits bot/crawler presence pings with zero D1 writes and sets edge-cache headers on sitemap/feed', async () => {
+    const { env, r2 } = createTestEnv({ SITE_ACCESS_MODE: 'public' })
+    const app = createWorkerApp()
+
+    // Seed one real visitor session first
+    const realRes = await app.request(
+      'https://www.mirrorinfo.xyz/api/presence/ping',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'CF-Connecting-IP': '198.51.100.42',
+          'X-Device-ID': 'real-user-dev-42',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
+        },
+        body: JSON.stringify({ is_visit: true, platform: 'desktop', tab: 'today' }),
+      },
+      env,
+    )
+    expect(realRes.status).toBe(200)
+
+    // Bot ping must return skipped_bot: true and write 0 rows to presence_sessions / daily_ip_visits / ip_profiles
+    const botPing = await app.request(
+      'https://www.mirrorinfo.xyz/api/presence/ping',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'CF-Connecting-IP': '66.249.66.1',
+          'X-Device-ID': 'googlebot-dev-1',
+          'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+        },
+        body: JSON.stringify({ is_visit: true, platform: 'desktop', tab: 'tech_daily' }),
+      },
+      env,
+    )
+    expect(botPing.status).toBe(200)
+    const botPingJson = (await botPing.json()) as { ok: boolean; skipped_bot?: boolean }
+    expect(botPingJson.ok).toBe(true)
+    expect(botPingJson.skipped_bot).toBe(true)
+
+    const [sessCnt, dailyCnt, profCnt] = await Promise.all([
+      env.DB.prepare('SELECT COUNT(*) AS cnt FROM presence_sessions').first<{ cnt: number }>(),
+      env.DB.prepare('SELECT COUNT(*) AS cnt FROM daily_ip_visits').first<{ cnt: number }>(),
+      env.DB.prepare('SELECT COUNT(*) AS cnt FROM ip_profiles').first<{ cnt: number }>(),
+    ])
+    expect(sessCnt?.cnt).toBe(1)
+    expect(dailyCnt?.cnt).toBe(1)
+    expect(profCnt?.cnt).toBe(1)
+
+    // Bot leave must return skipped_bot: true without deleting real user session
+    const botLeave = await app.request(
+      'https://www.mirrorinfo.xyz/api/presence/leave',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Device-ID': 'real-user-dev-42',
+          'User-Agent': 'GPTBot/1.0 (+https://openai.com/gptbot)',
+        },
+        body: JSON.stringify({ device_id: 'real-user-dev-42' }),
+      },
+      env,
+    )
+    expect(botLeave.status).toBe(200)
+    expect(((await botLeave.json()) as { skipped_bot?: boolean }).skipped_bot).toBe(true)
+    const sessAfter = await env.DB.prepare('SELECT COUNT(*) AS cnt FROM presence_sessions').first<{ cnt: number }>()
+    expect(sessAfter?.cnt).toBe(1)
+
+    // /sitemap.xml and /feed.xml return valid XML with X-MirrorBrief-Cache header
+    await r2.put(
+      'data/tech_daily.json',
+      JSON.stringify({
+        items: [{ id: 'td_c1', headline_zh: '测试科技突破条目', detail_zh: '详情', occurred_at: '2026-12-28T08:00:00+08:00' }],
+      }),
+    )
+    const smRes = await app.request('https://www.mirrorinfo.xyz/sitemap.xml', {}, env)
+    expect(smRes.status).toBe(200)
+    expect(smRes.headers.get('X-MirrorBrief-Cache')).toMatch(/^(HIT|MISS)$/)
+    expect(await smRes.text()).toContain('<urlset')
+
+    const rssRes = await app.request('https://www.mirrorinfo.xyz/feed.xml', {}, env)
+    expect(rssRes.status).toBe(200)
+    expect(rssRes.headers.get('X-MirrorBrief-Cache')).toMatch(/^(HIT|MISS)$/)
+    expect(await rssRes.text()).toContain('<rss')
+  })
 })

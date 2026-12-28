@@ -20,7 +20,7 @@ import {
 } from '../../web/src/core/uiPrefs'
 import { createLiveWireController } from '../../web/src/core/wireStream'
 import { dedupeAndMergeWireItems } from '../../web/src/core/wireDedup'
-import { computeSimulatedOnlineCount } from '../../web/src/core/presenceStore'
+import { computeSimulatedOnlineCount, isBotBrowserAgent } from '../../web/src/core/presenceStore'
 import { centerPillIntoView } from '../../web/src/core/dom'
 import { clusterRawPlatforms, computeTitleSimilarity, sanitizeExcerptText } from '../../web/src/core/dedup'
 import {
@@ -3016,5 +3016,21 @@ describe('dataBase & fetcher weak-network fallback and audit fixes', () => {
     } finally {
       ;(globalThis as Record<string, unknown>).window = prevWin
     }
+  })
+
+  it('v3.6.1: detects crawler user agents in isBotBrowserAgent without blocking normal browsers', () => {
+    expect(isBotBrowserAgent('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)')).toBe(true)
+    expect(isBotBrowserAgent('Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)')).toBe(true)
+    expect(isBotBrowserAgent('GPTBot/1.0 (+https://openai.com/gptbot)')).toBe(true)
+    expect(
+      isBotBrowserAgent(
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      ),
+    ).toBe(false)
+    expect(
+      isBotBrowserAgent(
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
+      ),
+    ).toBe(false)
   })
 })

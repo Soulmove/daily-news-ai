@@ -1,9 +1,14 @@
 import { Hono } from 'hono'
 import { getEffectiveAccessMode } from './db'
 import { findPredictionDeadline } from './predictionArena'
+import { getDefaultEdgeCache, safeWaitUntil, type WaitUntilHost } from './quotes'
 import type { Env, HonoVariables } from './types'
 
 export const shareMetaRoutes = new Hono<{ Bindings: Env; Variables: HonoVariables }>()
+
+const SITEMAP_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/sitemap_xml_v1'
+const RSS_FEED_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/rss_feed_xml_v1'
+const TECH_DAILY_OG_CACHE_KEY = 'https://mirrorinfo.xyz/__edge_cache/tech_daily_og_v1'
 
 const CRAWLER_UA_RE =
   /(twitterbot|facebookexternalhit|facebot|telegrambot|slackbot|whatsapp|linkedinbot|discordbot|lark|feishu|micromessenger|dingtalk|qq\/|bingbot|googlebot|baiduspider|curl\/|wget\/)/i
@@ -302,6 +307,7 @@ async function handleTechDailyShare(c: {
     url: string
   }
   env: Env
+  executionCtx?: WaitUntilHost['executionCtx']
 }) {
   const siteUrl = getSiteOrigin(c.env)
   const dest = new URL(`${siteUrl}/`)
@@ -315,6 +321,27 @@ async function handleTechDailyShare(c: {
   const previewFlag = c.req.query('preview') === '1'
   if (!previewFlag && !CRAWLER_UA_RE.test(ua)) {
     return Response.redirect(dest.toString(), 302)
+  }
+
+  const useEdgeCache = !incoming.search
+  const cache = useEdgeCache ? getDefaultEdgeCache() : null
+  const cacheReq = cache ? new Request(TECH_DAILY_OG_CACHE_KEY) : null
+  if (cache && cacheReq) {
+    try {
+      const hit = await cache.match(cacheReq)
+      if (hit) {
+        return new Response(hit.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'public, max-age=180',
+            'X-MirrorBrief-Cache': 'HIT',
+          },
+        })
+      }
+    } catch {
+      // Ignore cache miss error
+    }
   }
 
   const highlights: Array<{ title: string; time?: string }> = []
@@ -350,11 +377,22 @@ async function handleTechDailyShare(c: {
     share_url: c.req.url,
     highlights,
   })
+  if (cache && cacheReq) {
+    const cacheResp = new Response(html, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'public, max-age=180',
+      },
+    })
+    await safeWaitUntil(c, cache.put(cacheReq, cacheResp.clone()))
+  }
   return new Response(html, {
     status: 200,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'public, max-age=180',
+      ...(useEdgeCache ? { 'X-MirrorBrief-Cache': 'MISS' } : {}),
     },
   })
 }
@@ -425,6 +463,25 @@ ${rows}
 
 export function registerSeoAndRedirectRoutes(app: Hono<{ Bindings: Env; Variables: HonoVariables }>) {
   app.get('/sitemap.xml', async (c) => {
+    const cache = getDefaultEdgeCache()
+    const cacheReq = cache ? new Request(SITEMAP_CACHE_KEY) : null
+    if (cache && cacheReq) {
+      try {
+        const hit = await cache.match(cacheReq)
+        if (hit) {
+          return new Response(hit.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/xml; charset=utf-8',
+              'Cache-Control': 'public, max-age=1800',
+              'X-MirrorBrief-Cache': 'HIT',
+            },
+          })
+        }
+      } catch {
+        // Ignore cache miss error
+      }
+    }
     const base = 'https://www.mirrorinfo.xyz'
     const todayIso = new Date().toISOString().slice(0, 10)
     const entries: Array<{ loc: string; lastmod?: string; changefreq: string; priority: string }> = [
@@ -508,27 +565,68 @@ ${entries
   )
   .join('\n')}
 </urlset>`
+    if (cache && cacheReq) {
+      const cacheResp = new Response(xml, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/xml; charset=utf-8',
+          'Cache-Control': 'public, max-age=1800',
+        },
+      })
+      await safeWaitUntil(c, cache.put(cacheReq, cacheResp.clone()))
+    }
     return new Response(xml, {
       status: 200,
       headers: {
         'Content-Type': 'application/xml; charset=utf-8',
         'Cache-Control': 'public, max-age=1800',
+        'X-MirrorBrief-Cache': 'MISS',
       },
     })
   })
 
-  const serveRssFeed = async (c: { env: Env }) => {
+  const serveRssFeed = async (c: { env: Env; executionCtx?: WaitUntilHost['executionCtx'] }) => {
+    const cache = getDefaultEdgeCache()
+    const cacheReq = cache ? new Request(RSS_FEED_CACHE_KEY) : null
+    if (cache && cacheReq) {
+      try {
+        const hit = await cache.match(cacheReq)
+        if (hit) {
+          return new Response(hit.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/rss+xml; charset=utf-8',
+              'Cache-Control': 'public, max-age=300',
+              'X-MirrorBrief-Cache': 'HIT',
+            },
+          })
+        }
+      } catch {
+        // Ignore cache miss error
+      }
+    }
     for (const key of ['data/feed.xml', 'feed.xml']) {
       try {
         const obj = await c.env.R2_DATA.get(key)
         if (obj) {
           const text = await obj.text()
           if (text && text.includes('<rss')) {
+            if (cache && cacheReq) {
+              const cacheResp = new Response(text, {
+                status: 200,
+                headers: {
+                  'Content-Type': 'application/rss+xml; charset=utf-8',
+                  'Cache-Control': 'public, max-age=300',
+                },
+              })
+              await safeWaitUntil(c, cache.put(cacheReq, cacheResp.clone()))
+            }
             return new Response(text, {
               status: 200,
               headers: {
                 'Content-Type': 'application/rss+xml; charset=utf-8',
                 'Cache-Control': 'public, max-age=300',
+                'X-MirrorBrief-Cache': 'MISS',
               },
             })
           }
@@ -584,11 +682,23 @@ ${entries
         // ignore
       }
     }
-    return new Response(buildFallbackRssXml('https://www.mirrorinfo.xyz', items), {
+    const rssXml = buildFallbackRssXml('https://www.mirrorinfo.xyz', items)
+    if (cache && cacheReq) {
+      const cacheResp = new Response(rssXml, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/rss+xml; charset=utf-8',
+          'Cache-Control': 'public, max-age=300',
+        },
+      })
+      await safeWaitUntil(c, cache.put(cacheReq, cacheResp.clone()))
+    }
+    return new Response(rssXml, {
       status: 200,
       headers: {
         'Content-Type': 'application/rss+xml; charset=utf-8',
         'Cache-Control': 'public, max-age=300',
+        'X-MirrorBrief-Cache': 'MISS',
       },
     })
   }
