@@ -7,6 +7,7 @@ import {
   ExternalLink,
   Globe,
   Pin,
+  Share2,
   Sparkles,
   Zap,
 } from 'lucide-vue-next'
@@ -14,6 +15,7 @@ import EmailSubscribeStrip from '../EmailSubscribeStrip.vue'
 import LoadingSkeleton from '../LoadingSkeleton.vue'
 import { appLang, pickBiText, t } from '../../core/i18n'
 import { normalizeExternalUrl } from '../../core/legacyAdapter'
+import type { TechDailyPosterPayload } from '../../core/techDailyPoster'
 import {
   detectedVisitorCountry,
   explicitTechTz,
@@ -33,6 +35,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'jump-event-id', eventId: string): void
+  (e: 'open-poster', payload: TechDailyPosterPayload): void
 }>()
 
 type WindowPreset = '24h' | 'today' | 'yesterday' | '3d' | '7d'
@@ -310,6 +313,50 @@ async function copySummary() {
     // ignore clipboard errors in restricted browsers
   }
 }
+
+function openPoster() {
+  if (!displayedItems.value.length) return
+  const isEn = appLang.value === 'en'
+  const tzCode: 'CST' | 'PT' = techPulseTz.value === 'America/Los_Angeles' ? 'PT' : 'CST'
+  const tzLabel =
+    tzCode === 'PT' ? (isEn ? 'Pacific Time (PT)' : '太平洋时间 (PT)') : isEn ? 'Beijing Time (CST)' : '北京时间 (CST)'
+  const winLabels: Record<WindowPreset, { zh: string; en: string }> = {
+    '24h': { zh: '近 24h', en: 'Last 24h' },
+    today: { zh: '今日', en: 'Today' },
+    yesterday: { zh: '昨日', en: 'Yesterday' },
+    '3d': { zh: '近 3 天', en: 'Past 3 Days' },
+    '7d': { zh: '近 7 天', en: 'Past 7 Days' },
+  }
+  const regionLabels: Record<RegionPreset, { zh: string; en: string }> = {
+    all: { zh: '全球', en: 'All Regions' },
+    china: { zh: '中国', en: 'China' },
+    global: { zh: '国外', en: 'Global' },
+  }
+  const shareUrl = `https://www.mirrorinfo.xyz/t/go?s=poster&tab=tech_daily${isEn ? '&lang=en' : ''}&c=tech_poster`
+  const payload: TechDailyPosterPayload = {
+    kind: 'tech_daily',
+    lang: isEn ? 'en' : 'zh',
+    tzCode,
+    tzLabel,
+    windowLabel: isEn ? winLabels[windowPreset.value].en : winLabels[windowPreset.value].zh,
+    regionLabel: isEn ? regionLabels[regionPreset.value].en : regionLabels[regionPreset.value].zh,
+    summaryHeadline: summaryHeadline.value,
+    totalCount: displayedItems.value.length,
+    items: displayedItems.value.map((it) => ({
+      id: it.id,
+      hhmm: getTimeMeta(it.occurred_at).hhmm,
+      headline: pickBiText(it.headline_zh, it.headline_en),
+      region: resolveItemRegion(it),
+      entity: it.entity || '',
+      domainLabel: domainLabel(it.domain).label,
+      importance: it.importance,
+      breakthrough: pickBiText(it.breakthrough_zh, it.breakthrough_en),
+      sourceCount: Number(it.source_count || 1),
+    })),
+    shareUrl,
+  }
+  emit('open-poster', payload)
+}
 </script>
 
 <template>
@@ -375,6 +422,16 @@ async function copySummary() {
               <Check v-if="copied" class="w-3.5 h-3.5 text-emerald-600" />
               <Copy v-else class="w-3.5 h-3.5" />
               <span>{{ copied ? t('已复制', 'Copied') : t('复制清单', 'Copy List') }}</span>
+            </button>
+            <button
+              type="button"
+              @click="openPoster"
+              :disabled="!displayedItems.length"
+              class="ios-tap inline-flex items-center gap-1 h-[34px] px-2.5 rounded-xl bg-[#007AFF] hover:bg-[#0066D6] text-white text-[11.5px] font-semibold whitespace-nowrap transition-colors disabled:opacity-45 disabled:pointer-events-none"
+              data-testid="tech-daily-poster-btn"
+            >
+              <Share2 class="w-3.5 h-3.5" />
+              <span>{{ t('生成长图', 'Share Poster') }}</span>
             </button>
           </div>
           <div class="inline-flex items-center gap-1 text-[10.5px] text-zinc-400">

@@ -55,6 +55,7 @@ import AppShell from '../components/AppShell.vue'
 import EmptySearchState from '../components/EmptySearchState.vue'
 import LoadingSkeleton from '../components/LoadingSkeleton.vue'
 import type { ShareCardPayload } from '../components/ShareCardModal.vue'
+import type { TechDailyPosterPayload } from '../core/techDailyPoster'
 import SmartTime from '../components/SmartTime.vue'
 import type { SoftAuthScenario } from '../components/SoftAuthPromptModal.vue'
 const AuthModal = defineAsyncComponent(() => import('../components/AuthModal.vue'))
@@ -1528,6 +1529,11 @@ function openEventBriefShareCard(ev: SmartEvent) {
     bearishPoints: cols.find((c) => c.lane === 'bearish')?.points.slice(0, 2) || [],
     shareUrl: `${origin}/s/event/${encodeURIComponent(ev.event_id)}`,
   }
+  shareCardOpen.value = true
+}
+
+function openTechDailyPoster(payload: TechDailyPosterPayload) {
+  shareCardPayload.value = payload
   shareCardOpen.value = true
 }
 
@@ -5611,6 +5617,7 @@ onBeforeUnmount(() => {
           :now-ms="nowMs"
           :loading="techDailyLoading && !techDailyDoc"
           @jump-event-id="handleJumpToEventId"
+          @open-poster="openTechDailyPoster"
         />
       </template>
 

@@ -3034,3 +3034,115 @@ describe('dataBase & fetcher weak-network fallback and audit fixes', () => {
     ).toBe(false)
   })
 })
+
+describe('techDailyPoster helpers', () => {
+  it('splits bracketed highlight tokens and plain text', async () => {
+    const mod = await import('../../web/src/core/techDailyPoster')
+    expect(mod.splitTechHeadlineTokens('OpenAI 公布「GPT-Ada」新架构')).toEqual([
+      { text: 'OpenAI 公布', highlighted: false },
+      { text: '「GPT-Ada」', highlighted: true },
+      { text: '新架构', highlighted: false },
+    ])
+    expect(mod.splitTechHeadlineTokens('Plain headline without quotes')).toEqual([
+      { text: 'Plain headline without quotes', highlighted: false },
+    ])
+  })
+
+  it('caps visible poster items and computes omittedCount', async () => {
+    const mod = await import('../../web/src/core/techDailyPoster')
+    const makeItems = (n: number) =>
+      Array.from({ length: n }, (_, i) => ({
+        id: `it-${i}`,
+        hhmm: `0${i % 10}:00`,
+        headline: `Item ${i}`,
+        region: i % 2 === 0 ? ('china' as const) : ('global' as const),
+        entity: 'OpenAI',
+        domainLabel: 'AI 模型',
+        importance: i === 0 ? 'milestone' : 'notable',
+        sourceCount: 2,
+      }))
+    const small = mod.selectTechPosterItems(makeItems(5), 10)
+    expect(small.visible).toHaveLength(5)
+    expect(small.omittedCount).toBe(0)
+    const large = mod.selectTechPosterItems(makeItems(14), 10)
+    expect(large.visible).toHaveLength(10)
+    expect(large.omittedCount).toBe(4)
+  })
+
+  it('generates zero-URL copy in xhs_clean mode and tracked human copy in share mode', async () => {
+    const mod = await import('../../web/src/core/techDailyPoster')
+    const basePayload = {
+      kind: 'tech_daily' as const,
+      tzCode: 'CST' as const,
+      tzLabel: '北京时间 (CST)',
+      windowLabel: '近 24h',
+      regionLabel: '全球',
+      summaryHeadline: '北京时间近 24 小时，科技圈发生了 2 件核心突破：',
+      totalCount: 2,
+      shareUrl: 'https://www.mirrorinfo.xyz/t/go?s=poster&tab=tech_daily&c=tech_poster',
+      items: [
+        {
+          id: '1',
+          hhmm: '09:54',
+          headline: 'OpenAI 宣称完成「强 BSD 猜想」证明',
+          region: 'global' as const,
+          entity: 'OpenAI',
+          domainLabel: '前沿科研',
+          importance: 'milestone',
+          sourceCount: 3,
+        },
+        {
+          id: '2',
+          hhmm: '08:10',
+          headline: '腾讯混元发布「Hypa」并同步开源 openai.com',
+          region: 'china' as const,
+          entity: 'Tencent',
+          domainLabel: 'AI 模型',
+          importance: 'notable',
+          sourceCount: 2,
+        },
+      ],
+    }
+
+    const cleanZh = mod.buildTechDailyShareCopy({ ...basePayload, lang: 'zh' }, 'xhs_clean')
+    expect(mod.assertZeroUrlInText(cleanZh)).toBe(true)
+    expect(cleanZh).toContain('镜信')
+    expect(cleanZh).not.toContain('mirrorinfo.xyz')
+
+    const cleanEn = mod.buildTechDailyShareCopy({ ...basePayload, lang: 'en' }, 'xhs_clean')
+    expect(mod.assertZeroUrlInText(cleanEn)).toBe(true)
+    expect(cleanEn).toContain('MirrorBrief')
+    expect(cleanEn).not.toContain('http')
+
+    const shareZh = mod.buildTechDailyShareCopy({ ...basePayload, lang: 'zh' }, 'share')
+    expect(shareZh).toContain('/t/go?s=poster&tab=tech_daily')
+    expect(shareZh).not.toMatch(/今日为您汇总|综上所述|值得注意的是/)
+
+    const shareEn = mod.buildTechDailyShareCopy({ ...basePayload, lang: 'en' }, 'share')
+    expect(shareEn).toContain('MirrorBrief (mirrorinfo.xyz)')
+    expect(shareEn).toContain('/t/go?s=poster&tab=tech_daily')
+
+    expect(mod.assertZeroUrlInText('https://mirrorinfo.xyz')).toBe(false)
+    expect(mod.assertZeroUrlInText('visit www.example.org')).toBe(false)
+    expect(mod.assertZeroUrlInText('mirrorinfo.xyz')).toBe(false)
+    expect(mod.assertZeroUrlInText('QuSlim 1.0 released today')).toBe(true)
+  })
+
+  it('computes bounded canvas heights for 1, 5, and 10 items in both modes', async () => {
+    const mod = await import('../../web/src/core/techDailyPoster')
+    for (const mode of ['share', 'xhs_clean'] as const) {
+      const h1 = mod.computeTechPosterCanvasHeight(1, true, mode)
+      const h5 = mod.computeTechPosterCanvasHeight(5, true, mode)
+      const h10 = mod.computeTechPosterCanvasHeight(10, false, mode, 3)
+      expect(h1).toBeGreaterThanOrEqual(880)
+      expect(h1).toBeLessThanOrEqual(1520)
+      expect(h5).toBeGreaterThanOrEqual(880)
+      expect(h5).toBeLessThanOrEqual(1520)
+      expect(h10).toBeGreaterThanOrEqual(h5)
+      expect(h10).toBeLessThanOrEqual(1520)
+    }
+    expect(mod.computeTechPosterCanvasHeight(10, false, 'share', 0)).toBeGreaterThan(
+      mod.computeTechPosterCanvasHeight(10, false, 'xhs_clean', 0),
+    )
+  })
+})

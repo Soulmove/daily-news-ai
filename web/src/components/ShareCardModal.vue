@@ -3,6 +3,16 @@ import { computed, nextTick, ref, watch } from 'vue'
 import QRCode from 'qrcode'
 import { Check, Copy, Download, Maximize2, MessageSquareShare, Share2, Sparkles, X } from 'lucide-vue-next'
 import { t } from '../core/i18n'
+import {
+  buildTechDailyShareCopy,
+  computeTechPosterCanvasHeight,
+  selectTechPosterItems,
+  splitTechHeadlineTokens,
+  type TechDailyPosterMode,
+  type TechDailyPosterPayload,
+  type TechDailyPosterTheme,
+  type TechHeadlineToken,
+} from '../core/techDailyPoster'
 import { formatShanghaiDateOnly } from '../core/time'
 
 export type ShareCardPayload =
@@ -82,6 +92,7 @@ export type ShareCardPayload =
       }[]
       shareUrl: string
     }
+  | TechDailyPosterPayload
 
 const props = defineProps<{
   isOpen: boolean
@@ -97,6 +108,8 @@ const copiedImageState = ref<'idle' | 'copied' | 'fallback'>('idle')
 const copiedCopywriting = ref(false)
 const downloaded = ref(false)
 const lightboxUrl = ref<string | null>(null)
+const techPosterMode = ref<TechDailyPosterMode>('share')
+const techPosterTheme = ref<TechDailyPosterTheme>('dark')
 
 const modalTitle = computed(() => {
   if (!props.payload) return t('生成分享海报', 'Share Poster')
@@ -104,6 +117,9 @@ const modalTitle = computed(() => {
   if (props.payload.kind === 'portfolio_radar') return t('今日持仓传导雷达卡（已脱敏）', 'Portfolio Radar Poster')
   if (props.payload.kind === 'event_brief') return t('重大事件三视角核验简报卡', 'Event Brief Poster')
   if (props.payload.kind === 'weekly_digest') return t('一周大事盘点周刊海报', 'Weekly Digest Poster')
+  if (props.payload.kind === 'tech_daily') {
+    return props.payload.lang === 'en' ? 'Tech Pulse Magazine Poster' : '科技圈每日总结长图海报'
+  }
   return t('信息茧房盲区诊断报告卡', 'Echo-Chamber Diagnosis Poster')
 })
 
@@ -215,10 +231,524 @@ function drawCanvasQrCode(
   }
 }
 
+function drawMirrorBriefVectorIcon(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+) {
+  const s = size / 512
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.scale(s, s)
+
+  drawRoundRect(ctx, 0, 0, 512, 512, 112)
+  ctx.fillStyle = '#FAFAFA'
+  ctx.fill()
+
+  drawRoundRect(ctx, 8, 8, 496, 496, 104)
+  ctx.lineWidth = 6
+  ctx.strokeStyle = '#E2E8F0'
+  ctx.stroke()
+
+  const orbGrad = ctx.createRadialGradient(244, 144, 4, 256, 158, 46)
+  orbGrad.addColorStop(0, '#0055FF')
+  orbGrad.addColorStop(0.58, '#0095FF')
+  orbGrad.addColorStop(1, '#00E1FF')
+  ctx.beginPath()
+  ctx.arc(256, 158, 38, 0, Math.PI * 2)
+  ctx.fillStyle = orbGrad
+  ctx.fill()
+
+  ctx.beginPath()
+  ctx.moveTo(224, 218)
+  ctx.lineTo(266, 218)
+  ctx.lineTo(288, 240)
+  ctx.lineTo(288, 394)
+  ctx.lineTo(224, 394)
+  ctx.closePath()
+  ctx.fillStyle = '#FF6600'
+  ctx.fill()
+
+  ctx.restore()
+}
+
+function drawRichWrappedHeadline(
+  ctx: CanvasRenderingContext2D,
+  tokens: TechHeadlineToken[],
+  x: number,
+  y: number,
+  maxWidth: number,
+  lineHeight: number,
+  maxLines: number,
+  fontSize: number,
+  baseColor: string,
+  highlightColor: string,
+): number {
+  const family = '"Inter", "PingFang SC", "Microsoft YaHei", sans-serif'
+  const baseFont = `600 ${fontSize}px ${family}`
+  const hiFont = `700 ${fontSize}px ${family}`
+
+  type Glyph = { ch: string; highlighted: boolean; w: number }
+  const glyphs: Glyph[] = []
+  for (const tok of tokens) {
+    ctx.font = tok.highlighted ? hiFont : baseFont
+    for (const ch of Array.from(String(tok.text || ''))) {
+      glyphs.push({ ch, highlighted: tok.highlighted, w: ctx.measureText(ch).width })
+    }
+  }
+  if (glyphs.length === 0) return y
+
+  const lines: Glyph[][] = []
+  let current: Glyph[] = []
+  let widthSum = 0
+  for (let i = 0; i < glyphs.length; i += 1) {
+    const g = glyphs[i]
+    if (widthSum + g.w > maxWidth && current.length > 0) {
+      if (lines.length === maxLines - 1) {
+        ctx.font = baseFont
+        const ellW = ctx.measureText('…').width
+        while (current.length > 1 && widthSum + ellW > maxWidth) {
+          const popped = current.pop()!
+          widthSum -= popped.w
+        }
+        current.push({ ch: '…', highlighted: false, w: ellW })
+        lines.push(current)
+        current = []
+        break
+      }
+      lines.push(current)
+      current = [g]
+      widthSum = g.w
+    } else {
+      current.push(g)
+      widthSum += g.w
+    }
+  }
+  if (current.length > 0 && lines.length < maxLines) {
+    lines.push(current)
+  }
+
+  let curY = y
+  for (const line of lines) {
+    let curX = x
+    let idx = 0
+    while (idx < line.length) {
+      const hi = line[idx].highlighted
+      let run = ''
+      while (idx < line.length && line[idx].highlighted === hi) {
+        run += line[idx].ch
+        idx += 1
+      }
+      ctx.font = hi ? hiFont : baseFont
+      ctx.fillStyle = hi ? highlightColor : baseColor
+      ctx.fillText(run, curX, curY)
+      curX += ctx.measureText(run).width
+    }
+    curY += lineHeight
+  }
+  return curY
+}
+
+function drawPill(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  h: number,
+  bg: string,
+  fg: string,
+  border?: string,
+  fontSize = 11.5,
+): number {
+  ctx.font = `600 ${fontSize}px "Inter", "PingFang SC", "Microsoft YaHei", sans-serif`
+  const padX = 9
+  const w = Math.ceil(ctx.measureText(text).width + padX * 2)
+  drawRoundRect(ctx, x, y, w, h, h / 2)
+  ctx.fillStyle = bg
+  ctx.fill()
+  if (border) {
+    ctx.lineWidth = 1
+    ctx.strokeStyle = border
+    ctx.stroke()
+  }
+  ctx.fillStyle = fg
+  ctx.textAlign = 'left'
+  ctx.fillText(text, x + padX, y + h / 2 + fontSize * 0.34)
+  return w
+}
+
+function renderTechDailyCard(canvas: HTMLCanvasElement, data: TechDailyPosterPayload) {
+  const mode = techPosterMode.value
+  const isLight = techPosterTheme.value === 'light'
+  const isEn = data.lang === 'en'
+  const { visible, omittedCount } = selectTechPosterItems(data.items, 10)
+  const showBreakthrough =
+    visible.length <= 5 && visible.some((it) => Boolean(it.breakthrough && it.breakthrough.trim()))
+
+  const W = 750
+  const H = computeTechPosterCanvasHeight(visible.length, showBreakthrough, mode, omittedCount)
+  const dpr = 2
+  canvas.width = W * dpr
+  canvas.height = H * dpr
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  ctx.scale(dpr, dpr)
+  ctx.textAlign = 'left'
+
+  const fontSans = '"Inter", "PingFang SC", "Microsoft YaHei", sans-serif'
+  const fontMono = '"JetBrains Mono", "SFMono-Regular", Consolas, monospace'
+
+  // Background
+  const grad = ctx.createLinearGradient(0, 0, W, H)
+  if (isLight) {
+    grad.addColorStop(0, '#F8FAFC')
+    grad.addColorStop(0.55, '#EFF4FA')
+    grad.addColorStop(1, '#E9F0F8')
+  } else {
+    grad.addColorStop(0, '#09111F')
+    grad.addColorStop(0.55, '#111D35')
+    grad.addColorStop(1, '#0A0F1A')
+  }
+  ctx.fillStyle = grad
+  ctx.fillRect(0, 0, W, H)
+
+  const glow = ctx.createRadialGradient(620, 120, 20, 620, 120, 360)
+  glow.addColorStop(0, isLight ? 'rgba(0, 122, 255, 0.09)' : 'rgba(37, 99, 235, 0.28)')
+  glow.addColorStop(1, 'rgba(37, 99, 235, 0)')
+  ctx.fillStyle = glow
+  ctx.fillRect(0, 0, W, H)
+
+  // Outer Frame Card
+  drawRoundRect(ctx, 28, 28, W - 56, H - 56, 26)
+  ctx.fillStyle = isLight ? '#FFFFFF' : 'rgba(255, 255, 255, 0.04)'
+  ctx.fill()
+  ctx.lineWidth = 1.5
+  ctx.strokeStyle = isLight ? '#E2E8F0' : 'rgba(255, 255, 255, 0.12)'
+  ctx.stroke()
+
+  const textPrimary = isLight ? '#0F172A' : '#FFFFFF'
+  const textSecondary = isLight ? '#475569' : 'rgba(255, 255, 255, 0.65)'
+  const textMuted = isLight ? '#64748B' : 'rgba(255, 255, 255, 0.48)'
+  const accentBlue = isLight ? '#0066D6' : '#60A5FA'
+  const dividerColor = isLight ? '#E2E8F0' : 'rgba(255, 255, 255, 0.1)'
+
+  // Header Brand Bar
+  drawMirrorBriefVectorIcon(ctx, 56, 52, 40)
+  ctx.fillStyle = isLight ? '#0F172A' : '#FFFFFF'
+  ctx.font = `bold 20px ${fontSans}`
+  ctx.fillText(isEn ? 'MirrorBrief' : '镜信 MIRRORBRIEF', 108, 72)
+
+  ctx.fillStyle = textMuted
+  ctx.font = `600 12px ${fontSans}`
+  ctx.fillText(isEn ? 'DAILY TECH PULSE' : '科技圈每日总结', 108, 91)
+
+  const todayStr = formatShanghaiDateOnly(new Date().toISOString())
+  ctx.textAlign = 'right'
+  ctx.fillStyle = textSecondary
+  ctx.font = `600 13.5px ${fontSans}`
+  ctx.fillText(`${todayStr} · ${data.tzLabel}`, W - 56, 78)
+  ctx.textAlign = 'left'
+
+  ctx.strokeStyle = dividerColor
+  ctx.lineWidth = 1
+  ctx.beginPath()
+  ctx.moveTo(56, 108)
+  ctx.lineTo(W - 56, 108)
+  ctx.stroke()
+
+  // Scope Pills
+  let px = 56
+  px +=
+    drawPill(
+      ctx,
+      data.regionLabel,
+      px,
+      122,
+      24,
+      isLight ? '#E0F2FE' : 'rgba(56, 189, 248, 0.16)',
+      isLight ? '#0369A1' : '#7DD3FC',
+      isLight ? '#BAE6FD' : 'rgba(56, 189, 248, 0.35)',
+    ) + 8
+  px +=
+    drawPill(
+      ctx,
+      data.windowLabel,
+      px,
+      122,
+      24,
+      isLight ? '#F1F5F9' : 'rgba(255, 255, 255, 0.08)',
+      isLight ? '#334155' : 'rgba(255, 255, 255, 0.82)',
+      isLight ? '#CBD5E1' : 'rgba(255, 255, 255, 0.14)',
+    ) + 8
+  drawPill(
+    ctx,
+    isEn ? 'Hard-tech only · Auto-deduped' : '仅留硬核突破 · 自动去重',
+    px,
+    122,
+    24,
+    isLight ? '#EEF2FF' : 'rgba(99, 102, 241, 0.16)',
+    isLight ? '#4338CA' : '#C7D2FE',
+    isLight ? '#C7D2FE' : 'rgba(129, 140, 248, 0.35)',
+  )
+
+  // Hero Headline
+  ctx.fillStyle = textPrimary
+  ctx.font = `bold 24px ${fontSans}`
+  drawWrappedText(ctx, data.summaryHeadline, 56, 182, W - 112, 32, 2)
+
+  // Timeline Rows
+  const footerZoneH = mode === 'xhs_clean' ? 124 : 182
+  const footerY = H - footerZoneH + 6
+  const startY = 236
+  const rowHeight = showBreakthrough ? 114 : 94
+  const cardH = showBreakthrough ? 104 : 86
+  let curY = startY
+
+  for (const it of visible) {
+    if (curY + cardH > footerY - (omittedCount > 0 ? 44 : 12)) break
+
+    drawRoundRect(ctx, 52, curY, W - 104, cardH, 14)
+    ctx.fillStyle = isLight ? '#F8FAFC' : 'rgba(255, 255, 255, 0.045)'
+    ctx.fill()
+    ctx.lineWidth = 1
+    ctx.strokeStyle = isLight ? '#E2E8F0' : 'rgba(255, 255, 255, 0.08)'
+    ctx.stroke()
+
+    // Milestone Dot
+    const dotX = 72
+    const dotY = curY + 23
+    if (it.importance === 'milestone') {
+      ctx.beginPath()
+      ctx.arc(dotX, dotY, 7.5, 0, Math.PI * 2)
+      ctx.fillStyle = isLight ? 'rgba(0, 122, 255, 0.18)' : 'rgba(96, 165, 250, 0.25)'
+      ctx.fill()
+      ctx.beginPath()
+      ctx.arc(dotX, dotY, 4, 0, Math.PI * 2)
+      ctx.fillStyle = isLight ? '#007AFF' : '#38BDF8'
+      ctx.fill()
+    } else {
+      ctx.beginPath()
+      ctx.arc(dotX, dotY, 3.5, 0, Math.PI * 2)
+      ctx.fillStyle = isLight ? '#94A3B8' : 'rgba(255, 255, 255, 0.32)'
+      ctx.fill()
+    }
+
+    // Time HH:MM
+    ctx.fillStyle = textSecondary
+    ctx.font = `700 13px ${fontMono}`
+    ctx.fillText(it.hhmm, 86, curY + 27)
+
+    // Highlighted Headline
+    const headlineX = 140
+    const headlineMaxW = W - 208
+    const tokens = splitTechHeadlineTokens(it.headline)
+    drawRichWrappedHeadline(
+      ctx,
+      tokens,
+      headlineX,
+      curY + 26,
+      headlineMaxW,
+      21,
+      showBreakthrough ? 1 : 2,
+      showBreakthrough ? 15 : 14.5,
+      textPrimary,
+      accentBlue,
+    )
+
+    // Optional Breakthrough Line (compact mode <= 5 items)
+    if (showBreakthrough) {
+      const btText = String(it.breakthrough || '').trim()
+      if (btText) {
+        drawRoundRect(ctx, headlineX, curY + 37, headlineMaxW, 25, 8)
+        ctx.fillStyle = isLight ? '#EFF6FF' : 'rgba(56, 189, 248, 0.11)'
+        ctx.fill()
+        ctx.fillStyle = isLight ? '#1D4ED8' : '#7DD3FC'
+        ctx.font = `500 12px ${fontSans}`
+        drawWrappedText(
+          ctx,
+          `${isEn ? 'Breakthrough: ' : '核心突破：'}${btText}`,
+          headlineX + 10,
+          curY + 53,
+          headlineMaxW - 20,
+          16,
+          1,
+        )
+      }
+    }
+
+    // Metadata Pills
+    const pillY = showBreakthrough ? curY + 72 : curY + 56
+    let mx = headlineX
+    const regText = it.region === 'china' ? (isEn ? 'CN' : '中国') : isEn ? 'Global' : '国外'
+    mx +=
+      drawPill(
+        ctx,
+        regText,
+        mx,
+        pillY,
+        20,
+        it.region === 'china'
+          ? isLight
+            ? '#FFE4E6'
+            : 'rgba(244, 63, 94, 0.18)'
+          : isLight
+            ? '#E0E7FF'
+            : 'rgba(99, 102, 241, 0.2)',
+        it.region === 'china'
+          ? isLight
+            ? '#BE123C'
+            : '#FDA4AF'
+          : isLight
+            ? '#3730A3'
+            : '#C7D2FE',
+        undefined,
+        10.5,
+      ) + 6
+
+    if (it.entity && it.entity !== 'Tech') {
+      mx +=
+        drawPill(
+          ctx,
+          it.entity,
+          mx,
+          pillY,
+          20,
+          isLight ? '#E2E8F0' : 'rgba(255, 255, 255, 0.1)',
+          isLight ? '#1E293B' : 'rgba(255, 255, 255, 0.88)',
+          undefined,
+          10.5,
+        ) + 6
+    }
+
+    mx +=
+      drawPill(
+        ctx,
+        it.domainLabel,
+        mx,
+        pillY,
+        20,
+        isLight ? '#DBEAFE' : 'rgba(59, 130, 246, 0.16)',
+        isLight ? '#1D4ED8' : '#93C5FD',
+        undefined,
+        10.5,
+      ) + 6
+
+    if (it.sourceCount >= 2 && mx < W - 132) {
+      drawPill(
+        ctx,
+        isEn ? `${it.sourceCount} src` : `${it.sourceCount} 源`,
+        mx,
+        pillY,
+        20,
+        isLight ? '#D1FAE5' : 'rgba(16, 185, 129, 0.16)',
+        isLight ? '#047857' : '#6EE7B7',
+        undefined,
+        10.5,
+      )
+    }
+
+    curY += rowHeight
+  }
+
+  // Omitted Items Notice (strictly 0 URLs in xhs_clean mode)
+  if (omittedCount > 0) {
+    const bannerY = footerY - 38
+    const note =
+      mode === 'xhs_clean'
+        ? isEn
+          ? `+${omittedCount} more breakthroughs on MirrorBrief`
+          : `另有 ${omittedCount} 条未展开 · 主页搜「镜信」看完整清单`
+        : isEn
+          ? `+${omittedCount} more — scan for the full 24h timeline`
+          : `另有 ${omittedCount} 条未展开，扫码看完整 24h 时间线与官方原链`
+    ctx.font = `600 12px ${fontSans}`
+    const nw = Math.min(W - 120, ctx.measureText(note).width + 32)
+    drawRoundRect(ctx, (W - nw) / 2, bannerY, nw, 26, 13)
+    ctx.fillStyle = isLight ? '#F1F5F9' : 'rgba(255, 255, 255, 0.08)'
+    ctx.fill()
+    ctx.fillStyle = textSecondary
+    ctx.textAlign = 'center'
+    ctx.fillText(note, W / 2, bannerY + 17)
+    ctx.textAlign = 'left'
+  }
+
+  // Footer
+  ctx.strokeStyle = dividerColor
+  ctx.lineWidth = 1
+  ctx.beginPath()
+  ctx.moveTo(56, footerY - 4)
+  ctx.lineTo(W - 56, footerY - 4)
+  ctx.stroke()
+
+  if (mode === 'xhs_clean') {
+    // Strictly NO URL, NO domain, NO QR code in Xiaohongshu clean mode
+    const centerBrand = isEn
+      ? 'MirrorBrief · Verified Daily Tech Breakthroughs'
+      : '镜信 · 每日科技圈硬核突破清单'
+    ctx.font = `bold 19px ${fontSans}`
+    const brandW = ctx.measureText(centerBrand).width
+    const totalW = 28 + 10 + brandW
+    const startX = (W - totalW) / 2
+    drawMirrorBriefVectorIcon(ctx, startX, footerY + 20, 28)
+    ctx.fillStyle = textPrimary
+    ctx.textAlign = 'left'
+    ctx.fillText(centerBrand, startX + 38, footerY + 41)
+
+    ctx.textAlign = 'center'
+    ctx.fillStyle = textMuted
+    ctx.font = `500 13.5px ${fontSans}`
+    ctx.fillText(
+      isEn
+        ? 'AI, chips, space & robotics breakthroughs · auto-deduped'
+        : '仅留 AI / 芯片 / 航天 / 机器人一手突破 · 自动去重',
+      W / 2,
+      footerY + 68,
+    )
+    ctx.textAlign = 'left'
+  } else {
+    drawMirrorBriefVectorIcon(ctx, 56, footerY + 22, 28)
+    ctx.fillStyle = textPrimary
+    ctx.font = `bold 20px ${fontSans}`
+    ctx.fillText(
+      isEn ? 'MirrorBrief (mirrorinfo.xyz)' : '镜信 mirrorinfo.xyz · 零广告免登录',
+      94,
+      footerY + 43,
+    )
+
+    ctx.fillStyle = accentBlue
+    ctx.font = `bold 15.5px ${fontSans}`
+    ctx.fillText(
+      isEn
+        ? 'Scan for full 24h timeline & primary sources'
+        : '扫码直达 24h 科技突破与官方原链',
+      56,
+      footerY + 76,
+    )
+
+    ctx.fillStyle = textMuted
+    ctx.font = `500 13.5px ${fontSans}`
+    ctx.fillText(
+      isEn
+        ? '75+ primary sources · Free · Ad-free · No login'
+        : '75+ 一手源交叉核验 · 免费无广告 · 免登录直读',
+      56,
+      footerY + 106,
+    )
+
+    drawCanvasQrCode(ctx, data.shareUrl, W - 52 - 116, footerY + 14, 116)
+  }
+}
+
 function renderCard() {
   const canvas = canvasRef.value
   const data = props.payload
   if (!canvas || !data) return
+
+  if (data.kind === 'tech_daily') {
+    renderTechDailyCard(canvas, data)
+    return
+  }
 
   const W = 750
   const H = 980
@@ -701,11 +1231,16 @@ function renderCard() {
 
 watch(
   () => [props.isOpen, props.payload],
-  async ([open]) => {
+  async ([open, nextPayload]) => {
     copiedImageState.value = 'idle'
     copiedCopywriting.value = false
     downloaded.value = false
     lightboxUrl.value = null
+    if (nextPayload && typeof nextPayload === 'object' && 'kind' in nextPayload && nextPayload.kind === 'tech_daily') {
+      techPosterMode.value = nextPayload.defaultMode || 'share'
+    } else {
+      techPosterMode.value = 'share'
+    }
     if (!open || !props.payload) return
     await nextTick()
     renderCard()
@@ -713,9 +1248,24 @@ watch(
   { immediate: true, deep: true },
 )
 
+watch(
+  () => [techPosterMode.value, techPosterTheme.value],
+  async () => {
+    if (!props.isOpen || props.payload?.kind !== 'tech_daily') return
+    copiedImageState.value = 'idle'
+    copiedCopywriting.value = false
+    downloaded.value = false
+    await nextTick()
+    renderCard()
+  },
+)
+
 function buildGroupShareText(): string {
   const data = props.payload
   if (!data) return ''
+  if (data.kind === 'tech_daily') {
+    return buildTechDailyShareCopy(data, techPosterMode.value)
+  }
   if (data.kind === 'prediction_pk') {
     const title = data.title || data.question
     const aiPct = Math.round(data.aiProbPct ?? 50)
@@ -753,7 +1303,9 @@ function downloadPng() {
   if (!canvas || !props.payload) return
   const link = document.createElement('a')
   const stamp = formatShanghaiDateOnly(new Date().toISOString())
-  link.download = `mirrorbrief-${props.payload.kind}-${stamp}.png`
+  const suffix =
+    props.payload.kind === 'tech_daily' && techPosterMode.value === 'xhs_clean' ? '-xhs' : ''
+  link.download = `mirrorbrief-${props.payload.kind}${suffix}-${stamp}.png`
   link.href = canvas.toDataURL('image/png')
   link.click()
   downloaded.value = true
@@ -825,7 +1377,60 @@ function openZoomLightbox() {
           </button>
         </div>
 
-        <div class="relative overflow-y-auto rounded-2xl bg-[#09111F] p-2.5 flex items-center justify-center">
+        <div
+          v-if="payload.kind === 'tech_daily'"
+          class="flex flex-wrap items-center justify-between gap-2 shrink-0"
+        >
+          <div
+            class="ios-segmented inline-flex items-center"
+            role="group"
+            data-testid="tech-poster-mode-toggle"
+          >
+            <button
+              type="button"
+              @click="techPosterMode = 'share'"
+              class="ios-segmented-btn min-h-[30px] px-2.5 text-[11px] font-semibold whitespace-nowrap"
+              :class="techPosterMode === 'share' ? 'ios-segmented-btn-active' : 'text-zinc-600 dark:text-zinc-400'"
+            >
+              {{ t('社群分享版（带二维码）', 'Share (with QR)') }}
+            </button>
+            <button
+              type="button"
+              @click="techPosterMode = 'xhs_clean'"
+              class="ios-segmented-btn min-h-[30px] px-2.5 text-[11px] font-semibold whitespace-nowrap"
+              :class="techPosterMode === 'xhs_clean' ? 'ios-segmented-btn-active' : 'text-zinc-600 dark:text-zinc-400'"
+            >
+              {{ t('小红书纯净版（0 网址）', 'Clean Card (0 URL)') }}
+            </button>
+          </div>
+          <div
+            class="ios-segmented inline-flex items-center"
+            role="group"
+            data-testid="tech-poster-theme-toggle"
+          >
+            <button
+              type="button"
+              @click="techPosterTheme = 'dark'"
+              class="ios-segmented-btn min-h-[30px] px-2.5 text-[11px] font-semibold whitespace-nowrap"
+              :class="techPosterTheme === 'dark' ? 'ios-segmented-btn-active' : 'text-zinc-600 dark:text-zinc-400'"
+            >
+              {{ t('暗夜杂志', 'Dark') }}
+            </button>
+            <button
+              type="button"
+              @click="techPosterTheme = 'light'"
+              class="ios-segmented-btn min-h-[30px] px-2.5 text-[11px] font-semibold whitespace-nowrap"
+              :class="techPosterTheme === 'light' ? 'ios-segmented-btn-active' : 'text-zinc-600 dark:text-zinc-400'"
+            >
+              {{ t('宣纸亮色', 'Light') }}
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="relative overflow-y-auto rounded-2xl p-2.5 flex items-center justify-center"
+          :class="payload.kind === 'tech_daily' && techPosterTheme === 'light' ? 'bg-[#E2E8F0]' : 'bg-[#09111F]'"
+        >
           <canvas
             ref="canvasRef"
             @click="openZoomLightbox"
@@ -887,7 +1492,13 @@ function openZoomLightbox() {
 
         <p class="text-[11px] text-zinc-400 text-center flex items-center justify-center gap-1">
           <Sparkles class="w-3 h-3 text-[#007AFF] shrink-0" :stroke-width="1.5" />
-          <span>{{ t('海报内置实时可扫二维码（本地零隐私绘制），复制图片后可直接粘贴到微信群聊', 'Built-in scannable QR rendered locally with zero private amounts exposed') }}</span>
+          <span>
+            {{
+              payload.kind === 'tech_daily' && techPosterMode === 'xhs_clean'
+                ? t('小红书纯净版已剔除全部网址与二维码，图片和文案均支持一键直发', 'Clean card mode strips all URLs and QR codes for safe social posting')
+                : t('海报内置实时可扫二维码（本地零隐私绘制），复制图片后可直接粘贴到微信群聊', 'Built-in scannable QR rendered locally with zero private amounts exposed')
+            }}
+          </span>
         </p>
       </div>
     </div>
