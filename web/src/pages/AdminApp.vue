@@ -849,7 +849,7 @@ async function loadTrafficReport() {
     const res = await apiAdminTraffic(session.value.token, {
       range: trafficRange.value,
       category: trafficCategory.value,
-      day: trafficRange.value === 'day' ? (trafficDay.value || undefined) : undefined,
+      day: trafficDay.value || undefined,
       filter: trafficFilter.value,
       sort: trafficSort.value,
       q: trafficSearch.value.trim(),
@@ -865,6 +865,12 @@ async function loadTrafficReport() {
   } finally {
     trafficLoading.value = false
   }
+}
+
+function onTrafficDayChange(e: Event) {
+  const nextDay = (e.target as HTMLSelectElement | null)?.value || ''
+  if (nextDay) trafficDay.value = nextDay
+  void loadTrafficReport()
 }
 
 function selectTrafficRange(next: TrafficRange) {
@@ -1112,7 +1118,7 @@ async function loadAllAdminData() {
       apiAdminTraffic(token, {
         range: trafficRange.value,
         category: trafficCategory.value,
-        day: trafficRange.value === 'day' ? (trafficDay.value || undefined) : undefined,
+        day: trafficDay.value || undefined,
         filter: trafficFilter.value,
         sort: trafficSort.value,
         q: trafficSearch.value.trim(),
@@ -1455,7 +1461,7 @@ async function refreshTrafficSilently() {
     const res = await apiAdminTraffic(session.value.token, {
       range: trafficRange.value,
       category: trafficCategory.value,
-      day: trafficRange.value === 'day' ? (trafficDay.value || undefined) : undefined,
+      day: trafficDay.value || undefined,
       filter: trafficFilter.value,
       sort: trafficSort.value,
       q: trafficSearch.value.trim(),
@@ -3102,8 +3108,8 @@ onBeforeUnmount(() => {
               </div>
               <div class="flex flex-wrap items-center gap-2 text-xs">
                 <select
-                  v-model="trafficDay"
-                  @change="loadTrafficReport"
+                  :value="trafficDay"
+                  @change="onTrafficDayChange"
                   class="h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
                 >
                   <option v-for="d in trafficReport?.available_days || (trafficDay ? [trafficDay] : [])" :key="d" :value="d">
@@ -3252,8 +3258,8 @@ onBeforeUnmount(() => {
                 </button>
                 <select
                   v-if="trafficRange === 'day'"
-                  v-model="trafficDay"
-                  @change="loadTrafficReport"
+                  :value="trafficDay"
+                  @change="onTrafficDayChange"
                   class="h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-[11px]"
                 >
                   <option v-for="d in trafficReport?.available_days || (trafficDay ? [trafficDay] : [])" :key="d" :value="d">
@@ -3367,7 +3373,7 @@ onBeforeUnmount(() => {
                   {{ (trafficRange === 'all' ? trafficReport.all_time_summary.total_visits : trafficReport.all_time_summary.period_total_visits) }} 次
                 </div>
                 <div class="text-[11px] text-slate-500 mt-1 tabular-nums">
-                  {{ trafficReport.all_time_summary.unique_ips }} 个独立 IP · 归并 {{ trafficReport.all_time_summary.unique_entities }} 人
+                  {{ trafficRange === 'all' ? trafficReport.all_time_summary.unique_ips : (trafficReport.all_time_summary.period_unique_ips ?? trafficReport.all_time_summary.unique_ips) }} 个独立 IP · 归并 {{ trafficRange === 'all' ? trafficReport.all_time_summary.unique_entities : (trafficReport.all_time_summary.period_unique_entities ?? trafficReport.all_time_summary.unique_entities) }} 人
                 </div>
               </button>
 
@@ -3380,13 +3386,16 @@ onBeforeUnmount(() => {
               >
                 <div class="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold flex items-center justify-between gap-1">
                   <span class="inline-flex items-center gap-1"><UserCheck class="w-3.5 h-3.5" /> 净真实访客</span>
-                  <span class="text-[10px] tabular-nums">今日 +{{ activeSummaryBuckets.real_visitor.today_visits }}</span>
+                  <span class="text-[10px] tabular-nums">今日 +{{ trafficReport.all_time_summary.by_category.real_visitor.today_visits }}</span>
                 </div>
                 <div class="text-xl font-bold text-emerald-700 dark:text-emerald-300 mt-1 tabular-nums">
                   {{ activeSummaryBuckets.real_visitor.visits }} 次
                 </div>
                 <div class="text-[11px] text-emerald-700/80 dark:text-emerald-400 mt-1 tabular-nums">
                   {{ activeSummaryBuckets.real_visitor.unique_entities }} 位真实自然人 ({{ activeSummaryBuckets.real_visitor.unique_ips }} IP)
+                  <span v-if="(trafficReport.all_time_summary.unverified_asn_real_ips ?? 0) > 0" class="block text-[10px] text-amber-700 dark:text-amber-300/90 mt-0.5">
+                    含 {{ trafficReport.all_time_summary.unverified_asn_real_ips }} 个历史缺 ASN 待核验
+                  </span>
                 </div>
               </button>
 
@@ -3399,7 +3408,7 @@ onBeforeUnmount(() => {
               >
                 <div class="text-[11px] text-blue-700 dark:text-blue-300 font-semibold flex items-center justify-between gap-1">
                   <span class="inline-flex items-center gap-1"><Laptop class="w-3.5 h-3.5" /> 站长自己访问</span>
-                  <span class="text-[10px] tabular-nums">今日 +{{ activeSummaryBuckets.self.today_visits }}</span>
+                  <span class="text-[10px] tabular-nums">今日 +{{ trafficReport.all_time_summary.by_category.self.today_visits }}</span>
                 </div>
                 <div class="text-xl font-bold text-blue-700 dark:text-blue-300 mt-1 tabular-nums">
                   {{ activeSummaryBuckets.self.visits }} 次
@@ -3418,7 +3427,7 @@ onBeforeUnmount(() => {
               >
                 <div class="text-[11px] text-amber-800 dark:text-amber-300 font-semibold flex items-center justify-between gap-1">
                   <span class="inline-flex items-center gap-1"><Server class="w-3.5 h-3.5" /> 代理/机房节点</span>
-                  <span class="text-[10px] tabular-nums">今日 +{{ activeSummaryBuckets.proxy_node.today_visits }}</span>
+                  <span class="text-[10px] tabular-nums">今日 +{{ trafficReport.all_time_summary.by_category.proxy_node.today_visits }}</span>
                 </div>
                 <div class="text-xl font-bold text-amber-700 dark:text-amber-300 mt-1 tabular-nums">
                   {{ activeSummaryBuckets.proxy_node.visits }} 次
@@ -3659,6 +3668,9 @@ onBeforeUnmount(() => {
                             @{{ uname }}
                           </span>
                         </div>
+                        <span v-else-if="row.total_auth_visits > 0" class="px-1.5 py-0.5 rounded bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-[10.5px]">
+                          曾登录（旧记录缺用户名）
+                        </span>
                         <span v-else class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10.5px]">
                           未登录访客
                         </span>
@@ -3749,6 +3761,12 @@ onBeforeUnmount(() => {
                     </tr>
                   </tbody>
                 </table>
+                <div
+                  v-if="(trafficReport?.filtered_total ?? 0) > filteredTrafficRows.length"
+                  class="mt-2 px-3 py-2 rounded-lg bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 text-[11px] text-amber-800 dark:text-amber-300"
+                >
+                  当前仅展示按排序前 {{ filteredTrafficRows.length }} 条（共 {{ trafficReport?.filtered_total }} 条匹配记录），请使用上方筛选/搜索或导出 CSV 查看完整数据。
+                </div>
               </div>
             </template>
 
@@ -3783,7 +3801,7 @@ onBeforeUnmount(() => {
                         <div class="text-[10.5px] text-slate-500 mt-0.5">{{ ent.auto_reason }}</div>
                         <div v-if="expandedEntityKeys.has(ent.entity_key)" class="mt-2 flex flex-wrap gap-1">
                           <span
-                            v-for="subIp in ent.ips"
+                            v-for="subIp in (trafficRange === 'all' ? ent.ips : (ent.period_ips?.length ? ent.period_ips : ent.ips))"
                             :key="subIp"
                             class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[10px] text-slate-600 dark:text-slate-300"
                           >
@@ -3801,13 +3819,16 @@ onBeforeUnmount(() => {
                       </td>
                       <td class="py-2.5 px-3 whitespace-nowrap tabular-nums">
                         <div class="flex items-center gap-1.5">
-                          <span class="font-bold text-slate-900 dark:text-white text-[13px]">{{ ent.total_visits }} 次</span>
+                          <span class="font-bold text-slate-900 dark:text-white text-[13px]">{{ trafficRange === 'all' ? ent.total_visits : ent.period_visits }} 次</span>
                           <span
                             v-if="ent.today_visits > 0"
                             class="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold"
                           >
                             今日 +{{ ent.today_visits }}
                           </span>
+                        </div>
+                        <div v-if="trafficRange !== 'all'" class="text-[10px] text-slate-400 mt-0.5">
+                          历史累计 {{ ent.total_visits }} 次
                         </div>
                         <div class="text-[10.5px] text-slate-500 mt-0.5">活跃 {{ ent.active_days }} 天</div>
                       </td>
@@ -3832,12 +3853,18 @@ onBeforeUnmount(() => {
                           @click="toggleEntityExpand(ent.entity_key)"
                           class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-medium hover:border-blue-400"
                         >
-                          {{ ent.ip_count }} 个 IP {{ expandedEntityKeys.has(ent.entity_key) ? '收起' : '展开' }}
+                          {{ trafficRange === 'all' ? ent.ip_count : (ent.period_ip_count ?? ent.ip_count) }} 个 IP {{ expandedEntityKeys.has(ent.entity_key) ? '收起' : '展开' }}
                         </button>
                       </td>
                     </tr>
                   </tbody>
                 </table>
+                <div
+                  v-if="(trafficReport?.filtered_entities_total ?? 0) > filteredEntityRows.length"
+                  class="mt-2 px-3 py-2 rounded-lg bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 text-[11px] text-amber-800 dark:text-amber-300"
+                >
+                  当前仅展示按排序前 {{ filteredEntityRows.length }} 位（共 {{ trafficReport?.filtered_entities_total }} 位匹配实体），请使用上方筛选或搜索缩小范围。
+                </div>
               </div>
             </template>
           </div>
@@ -5486,6 +5513,9 @@ onBeforeUnmount(() => {
                       <div>
                         <div class="font-bold text-slate-900 dark:text-white">#{{ u.id }} {{ u.username }}</div>
                         <div class="text-[11px] text-slate-500">{{ u.display_name }} · 登录 {{ u.login_count }} 次</div>
+                        <div class="text-[10px] font-mono text-slate-400 mt-0.5">
+                          注册 {{ String(u.created_at || '').slice(0, 10) || '-' }} · 末登 {{ u.last_login_at ? String(u.last_login_at).slice(5, 16).replace('T', ' ') : '从未' }}
+                        </div>
                       </div>
                     </div>
                   </td>
