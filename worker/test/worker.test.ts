@@ -4053,4 +4053,147 @@ describe('MirrorBrief Worker Crypto & API Suite', () => {
     expect(rssRes.headers.get('X-MirrorBrief-Cache')).toMatch(/^(HIT|MISS)$/)
     expect(await rssRes.text()).toContain('<rss')
   })
+
+  it('v3.6.2: inherits admin IPv6 /64 prefix as self, detects hosting/security ASNs and legacy cloud prefixes, and scopes day/country/entity stats', async () => {
+    const { env } = createTestEnv({ SITE_ACCESS_MODE: 'public' })
+    const app = createWorkerApp()
+
+    const loginRes = await app.request(
+      'https://mirrorinfo.xyz/api/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'admin', password: 'AdminPass123!' }),
+      },
+      env,
+    )
+    const adminToken = ((await loginRes.json()) as { token: string }).token
+    const adminRow = await env.DB.prepare("SELECT * FROM users WHERE username = 'admin'").first<Record<string, unknown>>()
+
+    // 1. Admin home residential IPv6 /64 prefix (logged in once on ::aa, guest on ::bb)
+    await recordPresencePing(env.DB, {
+      sessionKey: 'dev:admin-home-v6',
+      ip: '2605:e000:4fc0:45::aa',
+      country: 'US',
+      asn: 20001,
+      asOrg: 'Charter Communications LLC',
+      user: adminRow as never,
+      platform: 'desktop',
+      tab: 'today',
+      isVisit: true,
+      nowMs: Date.parse('2026-12-22T02:00:00Z'),
+    })
+    await recordPresencePing(env.DB, {
+      sessionKey: 'dev:admin-home-v6-rotated',
+      ip: '2605:e000:4fc0:45::bb',
+      country: 'US',
+      asn: 20001,
+      asOrg: 'Charter Communications LLC',
+      user: null,
+      platform: 'mobile',
+      tab: 'today',
+      isVisit: true,
+      nowMs: Date.parse('2026-12-28T02:00:00Z'),
+    })
+
+    // 2. Hosting/security ASNs & legacy asn=0 cloud prefixes
+    await recordPresencePing(env.DB, {
+      sessionKey: 'dev:host-nj',
+      ip: '205.209.122.10',
+      country: 'US',
+      asn: 19318,
+      asOrg: 'Host Department NJ, LLC',
+      user: null,
+      platform: 'desktop',
+      tab: 'today',
+      isVisit: true,
+      nowMs: Date.parse('2026-12-28T03:00:00Z'),
+    })
+    await recordPresencePing(env.DB, {
+      sessionKey: 'dev:palo-alto',
+      ip: '205.169.39.8',
+      country: 'US',
+      asn: 3356,
+      asOrg: 'Palo Alto Networks, Inc',
+      user: null,
+      platform: 'desktop',
+      tab: 'today',
+      isVisit: true,
+      nowMs: Date.parse('2026-12-28T03:10:00Z'),
+    })
+    await recordPresencePing(env.DB, {
+      sessionKey: 'dev:ovh-legacy',
+      ip: '2001:41d0:1:2::3',
+      country: 'FR',
+      asn: 0,
+      asOrg: '',
+      user: null,
+      platform: 'desktop',
+      tab: 'today',
+      isVisit: true,
+      nowMs: Date.parse('2026-12-28T03:20:00Z'),
+    })
+    await recordPresencePing(env.DB, {
+      sessionKey: 'dev:aws-legacy',
+      ip: '44.227.127.2',
+      country: 'US',
+      asn: 0,
+      asOrg: '',
+      user: null,
+      platform: 'desktop',
+      tab: 'today',
+      isVisit: true,
+      nowMs: Date.parse('2026-12-28T03:30:00Z'),
+    })
+
+    // 3. One genuine residential real visitor in CN
+    await recordPresencePing(env.DB, {
+      sessionKey: 'dev:cn-real',
+      ip: '111.196.56.149',
+      country: 'CN',
+      asn: 4808,
+      asOrg: 'China Unicom Beijing',
+      user: null,
+      platform: 'mobile',
+      tab: 'tech_daily',
+      isVisit: true,
+      nowMs: Date.parse('2026-12-28T04:00:00Z'),
+    })
+
+    // range=all + day=2026-12-22 keeps range=all while serving day=2026-12-22 chart
+    const allWithDayRes = await app.request(
+      'https://mirrorinfo.xyz/api/admin/traffic?range=all&day=2026-12-22&category=real_visitor',
+      { headers: { Authorization: `Bearer ${adminToken}` } },
+      env,
+    )
+    expect(allWithDayRes.status).toBe(200)
+    const body = (await allWithDayRes.json()) as {
+      range: string
+      day: string
+      filtered_total: number
+      filtered_entities_total: number
+      summary: { total_visits: number }
+      all_time_summary: {
+        period_unique_ips: number
+        period_unique_entities: number
+        by_category: Record<string, { visits: number; unique_ips: number }>
+      }
+      country_stats: Array<{ country: string; unique_ips: number }>
+      ip_rows: Array<{ ip: string; category: string }>
+      grouped_entities: Array<{ category: string; period_ip_count: number }>
+    }
+    expect(body.range).toBe('all')
+    expect(body.day).toBe('2026-12-22')
+    expect(body.summary.total_visits).toBe(1)
+
+    // Sibling ::bb inherited self; AS19318, AS3356, OVH, AWS all classified proxy_node; only 111.196.56.149 is real_visitor
+    expect(body.ip_rows.map((r) => r.ip)).toEqual(['111.196.56.149'])
+    expect(body.country_stats).toEqual([{ country: 'CN', unique_ips: 1, total_visits: 1, online_ips: 0 }])
+    expect(body.all_time_summary.by_category.self.unique_ips).toBe(2)
+    expect(body.all_time_summary.by_category.proxy_node.unique_ips).toBe(4)
+    expect(body.filtered_entities_total).toBe(1)
+    expect(body.grouped_entities[0]?.period_ip_count).toBe(1)
+    expect(body.all_time_summary.period_unique_ips).toBe(7)
+    expect(body.all_time_summary.period_unique_entities).toBeGreaterThanOrEqual(5)
+  })
 })

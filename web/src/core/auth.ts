@@ -1379,6 +1379,8 @@ export interface AdminTrafficEntityRow {
   label: string
   ips: string[]
   ip_count: number
+  period_ips?: string[]
+  period_ip_count?: number
   countries: string[]
   as_orgs: string[]
   usernames: string[]
@@ -1458,6 +1460,9 @@ export interface AdminTrafficResponse {
     active_days_max: number
     by_category: Record<IpIdentityCategory, AdminTrafficCategoryBucket>
     period_total_visits: number
+    period_unique_ips?: number
+    period_unique_entities?: number
+    unverified_asn_real_ips?: number
     period_by_category: Record<IpIdentityCategory, AdminTrafficCategoryBucket>
   }
   hourly: AdminTrafficHourlyRow[]
@@ -1485,6 +1490,7 @@ export interface AdminTrafficResponse {
     }>
   }
   filtered_total: number
+  filtered_entities_total?: number
   active_sessions: AdminActiveSessionRow[]
   server_time_ms: number
 }

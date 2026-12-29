@@ -234,10 +234,50 @@ const DATACENTER_ASN_SET = new Set<number>([
   136907, 55960, 59028, 199524, 49981, 60781, 206092, 9370, 51167, 12876,
   16265, 3257, 137409, 202425, 46562, 35916, 8100, 29761, 46844, 62240,
   197540, 24429,
+  19318, 3356, 138915, 24282, 3949, 19551, 20940, 54113, 132892, 63023,
+  398324, 40676, 29802, 32097, 46606, 26496,
 ])
 
 const DATACENTER_ORG_RE =
-  /(amazon|aws|google\s*cloud|microsoft|azure|digitalocean|vultr|choopa|linode|akamai\s*connected|oracle\s*cloud|hetzner|ovh\b|cloudflare|warp|contabo|leaseweb|scaleway|upcloud|racknerd|colocrossing|multacom|zenlayer|alibaba\s*cloud|aliyun|tencent\s*cloud|huawei\s*cloud|ucloud|dmit|it7\b|bandwagon|cogent|m247|datacamp|packethub|gsl\s*networks|xtom|misaka|cdn77|psychz|quadranet|sharktech|voxility|frantech|buyvm|hosthatch|greencloud|nordvpn|surfshark|expressvpn|mullvad|proton\s*(ag|vpn)|private\s*internet|vpn|proxy|hosting|datacenter|data\s*center|dedicated|vps\b|cloud\s*server|colocation|server\s*host|g-core|sakura\s*internet|netcup|clouvider)/i
+  /(amazon|aws|google\s*cloud|google\s*llc|microsoft\s*corp|microsoft|azure|digitalocean|vultr|choopa|linode|akamai\s*connected|oracle\s*cloud|oracle\s*corp|hetzner|ovh\b|cloudflare|warp|contabo|leaseweb|scaleway|upcloud|racknerd|colocrossing|multacom|zenlayer|alibaba\s*cloud|aliyun|tencent\s*cloud|huawei\s*cloud|ucloud|dmit|it7\b|bandwagon|cogent|m247|datacamp|packethub|gsl\s*networks|xtom|misaka|cdn77|psychz|quadranet|sharktech|voxility|frantech|buyvm|hosthatch|greencloud|nordvpn|surfshark|expressvpn|mullvad|proton\s*(ag|vpn)|private\s*internet|vpn|proxy|hosting|datacenter|data\s*center|dedicated|vps\b|cloud\s*server|colocation|server\s*host|g-core|sakura\s*internet|netcup|clouvider|\bhost\s+department\b|\bweb\s*host|palo\s*alto\s*networks|zscaler|netskope|fortinet|kaopu|kagoya|airenetworks|incapsula|imperva|\bcloud\b)/i
+
+const KNOWN_CLOUD_IPV6_PREFIXES: Array<[string, string]> = [
+  ['2606:54c0:', 'Cloudflare'],
+  ['2606:54c1:', 'Cloudflare'],
+  ['2606:4700:', 'Cloudflare'],
+  ['2a06:98c0:', 'Cloudflare'],
+  ['2a06:98c1:', 'Cloudflare'],
+  ['2001:41d0:', 'OVHcloud'],
+  ['2a01:4f8:', 'Hetzner'],
+  ['2a01:4f9:', 'Hetzner'],
+]
+
+const KNOWN_CLOUD_IPV4_PREFIXES: Array<[string, string]> = [
+  ['205.209.122.', 'Host Department NJ'],
+  ['205.169.39.', 'Palo Alto Networks'],
+  ['154.206.87.', 'Kaopu Cloud'],
+  ['133.18.143.', 'KAGOYA JAPAN'],
+  ['44.227.', 'AWS EC2'],
+  ['45.77.', 'Vultr'],
+  ['81.71.', 'Tencent Cloud'],
+  ['129.151.', 'Oracle Cloud'],
+]
+
+export function isKnownCloudIpPrefix(ip: string | null | undefined): { matched: boolean; reason: string } {
+  const clean = String(ip || '').trim().toLowerCase()
+  if (!clean || clean === 'unknown') return { matched: false, reason: '' }
+  for (const [pref, label] of KNOWN_CLOUD_IPV6_PREFIXES) {
+    if (clean.startsWith(pref)) {
+      return { matched: true, reason: `已知云/机房 IPv6 网段: ${label}` }
+    }
+  }
+  for (const [pref, label] of KNOWN_CLOUD_IPV4_PREFIXES) {
+    if (clean.startsWith(pref)) {
+      return { matched: true, reason: `已知云/机房 IPv4 网段: ${label}` }
+    }
+  }
+  return { matched: false, reason: '' }
+}
 
 const BOT_UA_RE =
   /(bot|crawler|spider|headless|curl\/|wget\/|python-requests|python-urllib|go-http-client|scrapy|lighthouse|bingpreview|uptime|pingdom|censys|shodan|zgrab|httpx|nmap|masscan|ahrefs|semrush|mj12bot|bytespider|petalbot|gptbot|claudebot|anthropic-ai|oai-searchbot|perplexitybot|amazonbot|applebot|yandexbot|baiduspider|duckduckbot|slurp|facebookexternalhit|twitterbot|telegrambot|slackbot|discordbot|whatsapp|linkedinbot|meta-externalagent|ccbot|diffbot|omgili|google-inspectiontool|googleother|adsbot-google)/i
@@ -282,6 +322,7 @@ export function classifyIpIdentity(
     selfDeviceMap: Map<string, AdminSelfDevice>
     adminUsernames: Set<string>
     multiHopDevices?: Set<string>
+    adminSelfV6Prefixes?: Map<string, string>
   },
 ): {
   category: IpIdentityCategory
@@ -291,12 +332,22 @@ export function classifyIpIdentity(
   is_manual: boolean
   manual_category: '' | IpIdentityCategory
 } {
-  const proxyMatch = isProxyOrDatacenterNetwork(input.asn, input.asOrg)
+  const asnProxyMatch = isProxyOrDatacenterNetwork(input.asn, input.asOrg)
+  const cloudPrefixMatch =
+    !asnProxyMatch.matched && (!input.asn || input.asn <= 0) && !String(input.asOrg || '').trim()
+      ? isKnownCloudIpPrefix(input.ip)
+      : { matched: false, reason: '' }
+  const proxyMatch = asnProxyMatch.matched ? asnProxyMatch : cloudPrefixMatch
+  const ipPrefix = computeIpPrefix(input.ip)
   const matchedSelfDevice = input.deviceIds
     .map((d) => ctx.selfDeviceMap.get(normalizeDeviceIdKey(d)))
     .find(Boolean)
   const adminMatchName = input.usernames.find((u) => ctx.adminUsernames.has(u))
   const isSelfByAdmin = input.hasAdminLogin || Boolean(adminMatchName)
+  const selfV6Owner =
+    !matchedSelfDevice && !isSelfByAdmin && ipPrefix.endsWith('::/64') && ctx.adminSelfV6Prefixes
+      ? ctx.adminSelfV6Prefixes.get(ipPrefix) || ''
+      : ''
   const isMultiHop = input.deviceIds.some((d) => ctx.multiHopDevices?.has(normalizeDeviceIdKey(d)))
   const botMatch = isBotUserAgent(input.userAgent)
 
@@ -308,8 +359,11 @@ export function classifyIpIdentity(
     const parts: string[] = []
     if (matchedSelfDevice) parts.push(`已认领设备「${matchedSelfDevice.label}」`)
     if (isSelfByAdmin) parts.push(adminMatchName ? `曾登录管理员 @${adminMatchName}` : '曾登录管理员账号')
-    if (proxyMatch.matched) parts.push(`经代理节点 (${input.asOrg || `AS${input.asn}`})`)
+    if (proxyMatch.matched) parts.push(`经代理节点 (${input.asOrg || `AS${input.asn}` || cloudPrefixMatch.reason})`)
     autoReason = parts.join(' · ')
+  } else if (selfV6Owner) {
+    autoCategory = 'self'
+    autoReason = `同管理员家庭 IPv6 /64 网段 (${selfV6Owner})`
   } else if (botMatch) {
     autoCategory = 'bot'
     autoReason = '命中爬虫 / 扫描探针特征 UA'
@@ -325,7 +379,7 @@ export function classifyIpIdentity(
     if (org) {
       autoReason = RESIDENTIAL_ISP_RE.test(org) ? `住宅/移动宽带: ${org}` : `常规网络: ${org}`
     } else {
-      autoReason = '常规浏览器访问（待采集 ASN）'
+      autoReason = '历史记录（待采集 ASN，可手动核验）'
     }
   }
 
@@ -989,7 +1043,7 @@ export async function getAdminTrafficReport(
         : range === 'today'
           ? todayCst
           : reqDay
-  const chartDay = range === 'day' ? reqDay : todayCst
+  const chartDay = typeof opts.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(opts.day.trim()) ? opts.day.trim() : todayCst
 
   const [
     realCounts,
@@ -1167,6 +1221,29 @@ export async function getAdminTrafficReport(
   }
 
   const rawProfiles = profilesRes.results || []
+  // Collect residential/non-cloud IPv6 /64 prefixes belonging to admins or claimed self devices
+  const adminSelfV6Prefixes = new Map<string, string>()
+  for (const p of rawProfiles) {
+    const pref = p.ip_prefix || computeIpPrefix(p.ip)
+    if (!pref.endsWith('::/64')) continue
+    const asnNum = Number(p.asn ?? 0)
+    const orgStr = p.as_org || ''
+    if (isProxyOrDatacenterNetwork(asnNum, orgStr).matched || isKnownCloudIpPrefix(p.ip).matched) continue
+    const uList = parseJsonStringArray(p.usernames_json)
+    const dList = parseJsonStringArray(p.device_ids_json).map(normalizeDeviceIdKey).filter(Boolean)
+    const adminName = uList.find((u) => adminUsernames.has(u))
+    const selfDev = dList.map((d) => selfDeviceMap.get(d)).find(Boolean)
+    const isAdminOrSelf =
+      Number(p.has_admin_login ?? 0) === 1 ||
+      Boolean(adminName) ||
+      Boolean(selfDev) ||
+      String(p.manual_category || '').trim().toLowerCase() === 'self'
+    if (isAdminOrSelf && !adminSelfV6Prefixes.has(pref)) {
+      const ownerLabel = adminName ? `@${adminName}` : selfDev ? `设备「${selfDev.label}」` : '管理员账号'
+      adminSelfV6Prefixes.set(pref, ownerLabel)
+    }
+  }
+
   // Detect devices hopping across >= 3 countries or >= 4 distinct prefixes
   const devCountries = new Map<string, Set<string>>()
   const devPrefixes = new Map<string, Set<string>>()
@@ -1225,7 +1302,7 @@ export async function getAdminTrafficReport(
         userAgent: p.last_user_agent || '',
         manualCategory: p.manual_category || '',
       },
-      { selfDeviceMap, adminUsernames, multiHopDevices },
+      { selfDeviceMap, adminUsernames, multiHopDevices, adminSelfV6Prefixes },
     )
     const todayHit = todayMap.get(p.ip)
     const periodHit = range === 'all' ? null : periodMap.get(p.ip)
@@ -1344,6 +1421,7 @@ export async function getAdminTrafficReport(
     const usernames = Array.from(new Set(members.flatMap((m) => m.usernames).filter(Boolean)))
     const platforms = Array.from(new Set(members.flatMap((m) => m.platforms).filter(Boolean)))
     const ips = members.map((m) => m.ip)
+    const periodIps = range === 'all' ? ips : members.filter((m) => m.period_visits > 0).map((m) => m.ip)
     const hasSharedV6 = members.length > 1 && members.every((m) => m.ip_prefix === primary.ip_prefix) && primary.ip_prefix.endsWith('::/64')
     const hasSharedDev = members.length > 1 && !hasSharedV6 && primary.device_ids.length > 0
     const entityType: 'self' | 'device' | 'ipv6_subnet' | 'ip' =
@@ -1375,6 +1453,8 @@ export async function getAdminTrafficReport(
       label,
       ips,
       ip_count: members.length,
+      period_ips: periodIps,
+      period_ip_count: periodIps.length,
       countries,
       as_orgs: asOrgs,
       usernames,
@@ -1427,9 +1507,12 @@ export async function getAdminTrafficReport(
 
   // Scope rows for current range (non-'all' ranges only show IPs with visits in that window)
   const scopedRows = range === 'all' ? enrichedAll : enrichedAll.filter((r) => r.period_visits > 0)
+  const periodUniqueEntities = allGroupedEntities.filter((ent) => range === 'all' || ent.period_visits > 0).length
+  const unverifiedAsnRealIps = scopedRows.filter((r) => r.category === 'real_visitor' && (!r.asn || r.asn <= 0) && !r.as_org).length
 
+  const countrySourceRows = categoryFilter === 'all' ? scopedRows : scopedRows.filter((r) => r.category === categoryFilter)
   const countryStatsMap = new Map<string, { country: string; unique_ips: number; total_visits: number; online_ips: number }>()
-  for (const row of scopedRows) {
+  for (const row of countrySourceRows) {
     const cc = normalizeCountryCode(row.country) || 'UNKNOWN'
     const cur = countryStatsMap.get(cc) || { country: cc, unique_ips: 0, total_visits: 0, online_ips: 0 }
     cur.unique_ips += 1
@@ -1532,6 +1615,9 @@ export async function getAdminTrafficReport(
       active_days_max: activeDaysMax,
       by_category: allByCat,
       period_total_visits: periodTotalVisits,
+      period_unique_ips: scopedRows.length,
+      period_unique_entities: periodUniqueEntities,
+      unverified_asn_real_ips: unverifiedAsnRealIps,
       period_by_category: periodByCat,
     },
     hourly,
@@ -1540,6 +1626,7 @@ export async function getAdminTrafficReport(
     ip_rows: filtered.slice(0, limit),
     grouped_entities: filteredEntities.slice(0, limit),
     filtered_total: filtered.length,
+    filtered_entities_total: filteredEntities.length,
     active_sessions: activeSessions.map((s) => ({
       session_key: s.session_key,
       ip: s.ip,
