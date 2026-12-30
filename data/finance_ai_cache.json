@@ -1,895 +1,7 @@
 {
-  "ts": 1798644200.4396791,
-  "updated_at": "2026-12-30T23:09:47+08:00",
+  "ts": 1798666367.8444805,
+  "updated_at": "2026-12-31T05:23:50+08:00",
   "items": {
-    "evt_f6f68b5a6a8a": {
-      "one_liner": "美股盘面高位跳水叠加贵金属重挫，Anthropic首秀大涨映射一级AI估值向二级溢出。",
-      "expectation_gap": "市场此前过度交易降息与软着陆共识，当前宏观流动性边际收紧与地缘压制下，高估值科技股分化加剧，资金回撤避险。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "AI新股Anthropic逆势暴涨，传统美股大盘高位跳水，贵金属遭遇多头踩踏抛售。",
-          "stocks": [
-            {
-              "name": "现货黄金",
-              "code": "GLD",
-              "market": "美股",
-              "exposure_logic": "实际利率反弹与获利盘回吐导致贵金属资产迅速走弱",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "美股科技股龙头估值承压，算力与应用端分化，高位筹码松动引发全球风险偏好回落。",
-          "stocks": [
-            {
-              "name": "英伟达",
-              "code": "NVDA",
-              "market": "美股",
-              "exposure_logic": "大盘跳水拖累硬件算力龙头，高位震荡加剧",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "大宗商品与贵金属回撤资金阶段性流向美元现金或短端美债以对冲波动率上升。",
-          "stocks": [
-            {
-              "name": "标普500ETF",
-              "code": "SPY",
-              "market": "美股",
-              "exposure_logic": "宏观情绪恶化导致被动指数资金流出",
-              "direction": "negative"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2024-04-19",
-          "event_title": "中东局势突变致美股跳水黄金冲高回落",
-          "t1_reaction": "高估值科技股跟随大盘跳水，避险资产冲高回落",
-          "t5_reaction": "市场消化地缘冲击后重回基本面主导",
-          "lesson": "流动性收紧阶段黄金避险持续性较弱，需防范多头踩踏"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "标普500成交量能",
-          "threshold": "放量企稳于50日均线上方",
-          "action_implication": "逢低吸纳基本面强劲的AI应用标的"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "美国10年期国债收益率",
-          "threshold": "突破4.5%关口",
-          "action_implication": "全面降低权益仓位，增持现金防御"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
-    "早报高开低走深夜美股大跳水anthropic上市首秀收涨": {
-      "one_liner": "美股盘面高位跳水叠加贵金属重挫，Anthropic首秀大涨映射一级AI估值向二级溢出。",
-      "expectation_gap": "市场此前过度交易降息与软着陆共识，当前宏观流动性边际收紧与地缘压制下，高估值科技股分化加剧，资金回撤避险。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "AI新股Anthropic逆势暴涨，传统美股大盘高位跳水，贵金属遭遇多头踩踏抛售。",
-          "stocks": [
-            {
-              "name": "现货黄金",
-              "code": "GLD",
-              "market": "美股",
-              "exposure_logic": "实际利率反弹与获利盘回吐导致贵金属资产迅速走弱",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "美股科技股龙头估值承压，算力与应用端分化，高位筹码松动引发全球风险偏好回落。",
-          "stocks": [
-            {
-              "name": "英伟达",
-              "code": "NVDA",
-              "market": "美股",
-              "exposure_logic": "大盘跳水拖累硬件算力龙头，高位震荡加剧",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "大宗商品与贵金属回撤资金阶段性流向美元现金或短端美债以对冲波动率上升。",
-          "stocks": [
-            {
-              "name": "标普500ETF",
-              "code": "SPY",
-              "market": "美股",
-              "exposure_logic": "宏观情绪恶化导致被动指数资金流出",
-              "direction": "negative"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2024-04-19",
-          "event_title": "中东局势突变致美股跳水黄金冲高回落",
-          "t1_reaction": "高估值科技股跟随大盘跳水，避险资产冲高回落",
-          "t5_reaction": "市场消化地缘冲击后重回基本面主导",
-          "lesson": "流动性收紧阶段黄金避险持续性较弱，需防范多头踩踏"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "标普500成交量能",
-          "threshold": "放量企稳于50日均线上方",
-          "action_implication": "逢低吸纳基本面强劲的AI应用标的"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "美国10年期国债收益率",
-          "threshold": "突破4.5%关口",
-          "action_implication": "全面降低权益仓位，增持现金防御"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
-    "evt_798bc303b6a3": {
-      "one_liner": "霍尔木兹海峡油轮持续遭遇袭击，中东地缘供应链风险溢价陡增直接利好能源运输板块。",
-      "expectation_gap": "此前市场计价中东冲突为局部扰动，高频袭击事件验证实质性航运受阻，运费与油价存在超预期冲高动能。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "中东原油海运受阻，油轮航线拉长，VLCC运费与原油风险溢价同步走高。",
-          "stocks": [
-            {
-              "name": "中远海能",
-              "code": "600026.SH",
-              "market": "A股",
-              "exposure_logic": "中东航线占比较高，海峡受阻直接推升VLCC运价收益",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "航运绕道与地缘溢价推高全球原油采购成本，上游油气开采企业盈利预期改善。",
-          "stocks": [
-            {
-              "name": "中国石油",
-              "code": "601857.SH",
-              "market": "A股",
-              "exposure_logic": "油价中枢因地缘风险抬升增厚上游板块利润",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "能源成本上升施压全球通胀预期，高通胀受益资产及国防军工板块获得资金青睐。",
-          "stocks": [
-            {
-              "name": "中国海防",
-              "code": "600764.SH",
-              "market": "A股",
-              "exposure_logic": "地缘冲突加剧引发国防安全需求提升",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2019-06-13",
-          "event_title": "阿曼湾油轮遇袭事件",
-          "t1_reaction": "布伦特原油期货单日飙升超4%，VLCC运费指数大涨",
-          "t5_reaction": "若无实质性断供，油价随地缘情绪冷却逐步回落",
-          "lesson": "地缘事件驱动的航运及油价脉冲行情适合波段操作"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "TD3C中东至中国运费",
-          "threshold": "环比涨幅超过15%",
-          "action_implication": "加仓油轮板块龙头并配置能源多头"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "美军护航常态化落地",
-          "threshold": "海峡日均通行油轮恢复至战前水平",
-          "action_implication": "迅速止盈航运溢价头寸"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
-    "联合海事信息中心过去三天每天有35艘油轮通过霍尔木兹海峡": {
-      "one_liner": "霍尔木兹海峡油轮持续遭遇袭击，中东地缘供应链风险溢价陡增直接利好能源运输板块。",
-      "expectation_gap": "此前市场计价中东冲突为局部扰动，高频袭击事件验证实质性航运受阻，运费与油价存在超预期冲高动能。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "中东原油海运受阻，油轮航线拉长，VLCC运费与原油风险溢价同步走高。",
-          "stocks": [
-            {
-              "name": "中远海能",
-              "code": "600026.SH",
-              "market": "A股",
-              "exposure_logic": "中东航线占比较高，海峡受阻直接推升VLCC运价收益",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "航运绕道与地缘溢价推高全球原油采购成本，上游油气开采企业盈利预期改善。",
-          "stocks": [
-            {
-              "name": "中国石油",
-              "code": "601857.SH",
-              "market": "A股",
-              "exposure_logic": "油价中枢因地缘风险抬升增厚上游板块利润",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "能源成本上升施压全球通胀预期，高通胀受益资产及国防军工板块获得资金青睐。",
-          "stocks": [
-            {
-              "name": "中国海防",
-              "code": "600764.SH",
-              "market": "A股",
-              "exposure_logic": "地缘冲突加剧引发国防安全需求提升",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2019-06-13",
-          "event_title": "阿曼湾油轮遇袭事件",
-          "t1_reaction": "布伦特原油期货单日飙升超4%，VLCC运费指数大涨",
-          "t5_reaction": "若无实质性断供，油价随地缘情绪冷却逐步回落",
-          "lesson": "地缘事件驱动的航运及油价脉冲行情适合波段操作"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "TD3C中东至中国运费",
-          "threshold": "环比涨幅超过15%",
-          "action_implication": "加仓油轮板块龙头并配置能源多头"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "美军护航常态化落地",
-          "threshold": "海峡日均通行油轮恢复至战前水平",
-          "action_implication": "迅速止盈航运溢价头寸"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
-    "evt_bb77d1583e1a": {
-      "one_liner": "沃达丰数字业务遭遇网络攻击，凸显全球电信与数字基础设施面临的持续安全威胁。",
-      "expectation_gap": "市场常态化忽视企业级网络安全预算的刚性，安全事件频发将倒逼运营商及企业加大网络安全合规投入。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "欧洲电信巨头数字系统遭第三方访问，品牌信任度受损，网络安全合规成本骤增。",
-          "stocks": [
-            {
-              "name": "沃达丰",
-              "code": "VOD",
-              "market": "美股",
-              "exposure_logic": "遭遇网络安全事件影响其数字业务信任度及合规支出",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "跨国企业集团纷纷排查数字资产安全，网络安全软硬件供应商订单预期改善。",
-          "stocks": [
-            {
-              "name": "奇安信",
-              "code": "688561.SH",
-              "market": "A股",
-              "exposure_logic": "海内外网络安全事件频发催化企业级安全防护支出",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "关键数字基础设施防护提升为国家级战略，信创与网络安全板块获得政策持续加码。",
-          "stocks": [
-            {
-              "name": "启明星辰",
-              "code": "002439.SZ",
-              "market": "A股",
-              "exposure_logic": "受益于全球数字安全合规标准提高带动的业务增量",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-05-31",
-          "event_title": "美IT巨头遭大规模供应链网络攻击",
-          "t1_reaction": "网络安全板块逆势走强，受攻击企业股价承压",
-          "t5_reaction": "行业安全合规预算预期显著上调",
-          "lesson": "网络安全事件属于高频次非系统性风险，是网安板块的催化剂"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "网安板块整体成交额",
-          "threshold": "连续3日放量突破近期均值50%",
-          "action_implication": "逢低配置网络安全龙头"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "事件负面舆情发酵度",
-          "threshold": "监管机构未开出实质性罚单且无扩散",
-          "action_implication": "撤出短期主题性投机资金"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
-    "财联社12月28日电英国移动通信巨头沃达丰表示公司数字业": {
-      "one_liner": "沃达丰数字业务遭遇网络攻击，凸显全球电信与数字基础设施面临的持续安全威胁。",
-      "expectation_gap": "市场常态化忽视企业级网络安全预算的刚性，安全事件频发将倒逼运营商及企业加大网络安全合规投入。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "欧洲电信巨头数字系统遭第三方访问，品牌信任度受损，网络安全合规成本骤增。",
-          "stocks": [
-            {
-              "name": "沃达丰",
-              "code": "VOD",
-              "market": "美股",
-              "exposure_logic": "遭遇网络安全事件影响其数字业务信任度及合规支出",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "跨国企业集团纷纷排查数字资产安全，网络安全软硬件供应商订单预期改善。",
-          "stocks": [
-            {
-              "name": "奇安信",
-              "code": "688561.SH",
-              "market": "A股",
-              "exposure_logic": "海内外网络安全事件频发催化企业级安全防护支出",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "关键数字基础设施防护提升为国家级战略，信创与网络安全板块获得政策持续加码。",
-          "stocks": [
-            {
-              "name": "启明星辰",
-              "code": "002439.SZ",
-              "market": "A股",
-              "exposure_logic": "受益于全球数字安全合规标准提高带动的业务增量",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-05-31",
-          "event_title": "美IT巨头遭大规模供应链网络攻击",
-          "t1_reaction": "网络安全板块逆势走强，受攻击企业股价承压",
-          "t5_reaction": "行业安全合规预算预期显著上调",
-          "lesson": "网络安全事件属于高频次非系统性风险，是网安板块的催化剂"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "网安板块整体成交额",
-          "threshold": "连续3日放量突破近期均值50%",
-          "action_implication": "逢低配置网络安全龙头"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "事件负面舆情发酵度",
-          "threshold": "监管机构未开出实质性罚单且无扩散",
-          "action_implication": "撤出短期主题性投机资金"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
-    "evt_e3c75611547a": {
-      "one_liner": "谷歌推出Gemini专用密码分析保护及后量子密码学更新，加速AI与量子安全融合。",
-      "expectation_gap": "市场此前聚焦大模型参数竞赛，谷歌此举标志着大模型商业化落地对高等级密码安全与后量子防御的要求进入实质阶段。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "谷歌强化Gemini底层密码安全，云端大模型服务在金融与政企市场的合规壁垒提升。",
-          "stocks": [
-            {
-              "name": "谷歌",
-              "code": "GOOGL",
-              "market": "美股",
-              "exposure_logic": "PQC及密码分析保护增强其企业级云服务的护城河",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "后量子密码学技术标准落地，带动相关加密算法芯片及量子通信产业链景气度回升。",
-          "stocks": [
-            {
-              "name": "国盾量子",
-              "code": "688027.SH",
-              "market": "A股",
-              "exposure_logic": "受益于全球后量子加密技术升级与安全改造需求",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "科技巨头在人工智能底层安全标准的军备竞赛加剧，强化了硬科技长线投资逻辑。",
-          "stocks": [
-            {
-              "name": "中芯国际",
-              "code": "688981.SH",
-              "market": "A股",
-              "exposure_logic": "受益于算法安全升级带动的上游特种芯片需求",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2022-07-05",
-          "event_title": "美国NIST公布首批后量子密码算法标准",
-          "t1_reaction": "量子科技与密码安全概念股集体高开",
-          "t5_reaction": "资金回调后进入长线技术研发验证期",
-          "lesson": "PQC属于长周期科技创新赛道，需跟踪巨头实际产品落地节奏"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "云厂商企业级PQC服务签约数",
-          "threshold": "季度增速超20%",
-          "action_implication": "加大后量子加密与大模型安全赛道配置权重"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "技术商业化落地进展",
-          "threshold": "大模型企业安全性支出占比无明显提升",
-          "action_implication": "保持观望，回归成熟变现标的"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
-    "针对gemini的专用密码分析保护措施": {
-      "one_liner": "谷歌推出Gemini专用密码分析保护及后量子密码学更新，加速AI与量子安全融合。",
-      "expectation_gap": "市场此前聚焦大模型参数竞赛，谷歌此举标志着大模型商业化落地对高等级密码安全与后量子防御的要求进入实质阶段。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "谷歌强化Gemini底层密码安全，云端大模型服务在金融与政企市场的合规壁垒提升。",
-          "stocks": [
-            {
-              "name": "谷歌",
-              "code": "GOOGL",
-              "market": "美股",
-              "exposure_logic": "PQC及密码分析保护增强其企业级云服务的护城河",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "后量子密码学技术标准落地，带动相关加密算法芯片及量子通信产业链景气度回升。",
-          "stocks": [
-            {
-              "name": "国盾量子",
-              "code": "688027.SH",
-              "market": "A股",
-              "exposure_logic": "受益于全球后量子加密技术升级与安全改造需求",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "科技巨头在人工智能底层安全标准的军备竞赛加剧，强化了硬科技长线投资逻辑。",
-          "stocks": [
-            {
-              "name": "中芯国际",
-              "code": "688981.SH",
-              "market": "A股",
-              "exposure_logic": "受益于算法安全升级带动的上游特种芯片需求",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2022-07-05",
-          "event_title": "美国NIST公布首批后量子密码算法标准",
-          "t1_reaction": "量子科技与密码安全概念股集体高开",
-          "t5_reaction": "资金回调后进入长线技术研发验证期",
-          "lesson": "PQC属于长周期科技创新赛道，需跟踪巨头实际产品落地节奏"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "云厂商企业级PQC服务签约数",
-          "threshold": "季度增速超20%",
-          "action_implication": "加大后量子加密与大模型安全赛道配置权重"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "技术商业化落地进展",
-          "threshold": "大模型企业安全性支出占比无明显提升",
-          "action_implication": "保持观望，回归成熟变现标的"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
-    "evt_4387d5bc3a2b": {
-      "one_liner": "Anthropic测试显示4.3万智能体仍需人类管理者，证伪纯自动化泡沫，确立“AI+人类”协同范式。",
-      "expectation_gap": "市场此前担忧AI Agent导致大规模纯自动化替代，测试结果表明管理瓶颈将重塑企业组织架构与IT开支结构。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "大模型智能体规模化部署暴露出管理瓶颈，垂直领域AI统筹与编排软件需求凸显。",
-          "stocks": [
-            {
-              "name": "微软",
-              "code": "MSFT",
-              "market": "美股",
-              "exposure_logic": "Copilot生态向多Agent管理与协作平台延伸",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "企业数字化转型方向从单点AI工具转向组织流程重构与劳动力管理软件升级。",
-          "stocks": [
-            {
-              "name": "金蝶国际",
-              "code": "00268.HK",
-              "market": "港股",
-              "exposure_logic": "企业级SaaS需适配智能体协同管理与人机协作新需求",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "打破AI完全替代劳动力导致失业的宏观叙事，确立技术赋能而非颠覆人类主导地位的逻辑。",
-          "stocks": [
-            {
-              "name": "纳斯达克100ETF",
-              "code": "QQQ",
-              "market": "美股",
-              "exposure_logic": "消除纯自动化恐慌，促使AI软件商业化估值回归理性",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-11-15",
-          "event_title": "微软发布Copilot Studio主打多Agent编排",
-          "t1_reaction": "企业服务软件板块估值因AI落地预期获得支撑",
-          "t5_reaction": "市场开始评估大模型在B端的实际部署效率",
-          "lesson": "Agent的瓶颈在于组织流程协同，编排与管理层软件是核心瓶颈"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "B端企业多Agent编排软件渗透率",
-          "threshold": "年度渗透率提升超15%",
-          "action_implication": "超配企业级AI协同与SaaS服务商"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "企业AI项目ROI转化周期",
-          "threshold": "投资回收期拉长至3年以上",
-          "action_implication": "压缩重资产AI应用初创公司敞口"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
-    "anthropic生产力模型测试43000个智能体需要管": {
-      "one_liner": "Anthropic测试显示4.3万智能体仍需人类管理者，证伪纯自动化泡沫，确立“AI+人类”协同范式。",
-      "expectation_gap": "市场此前担忧AI Agent导致大规模纯自动化替代，测试结果表明管理瓶颈将重塑企业组织架构与IT开支结构。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "大模型智能体规模化部署暴露出管理瓶颈，垂直领域AI统筹与编排软件需求凸显。",
-          "stocks": [
-            {
-              "name": "微软",
-              "code": "MSFT",
-              "market": "美股",
-              "exposure_logic": "Copilot生态向多Agent管理与协作平台延伸",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "企业数字化转型方向从单点AI工具转向组织流程重构与劳动力管理软件升级。",
-          "stocks": [
-            {
-              "name": "金蝶国际",
-              "code": "00268.HK",
-              "market": "港股",
-              "exposure_logic": "企业级SaaS需适配智能体协同管理与人机协作新需求",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "打破AI完全替代劳动力导致失业的宏观叙事，确立技术赋能而非颠覆人类主导地位的逻辑。",
-          "stocks": [
-            {
-              "name": "纳斯达克100ETF",
-              "code": "QQQ",
-              "market": "美股",
-              "exposure_logic": "消除纯自动化恐慌，促使AI软件商业化估值回归理性",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-11-15",
-          "event_title": "微软发布Copilot Studio主打多Agent编排",
-          "t1_reaction": "企业服务软件板块估值因AI落地预期获得支撑",
-          "t5_reaction": "市场开始评估大模型在B端的实际部署效率",
-          "lesson": "Agent的瓶颈在于组织流程协同，编排与管理层软件是核心瓶颈"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "B端企业多Agent编排软件渗透率",
-          "threshold": "年度渗透率提升超15%",
-          "action_implication": "超配企业级AI协同与SaaS服务商"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "企业AI项目ROI转化周期",
-          "threshold": "投资回收期拉长至3年以上",
-          "action_implication": "压缩重资产AI应用初创公司敞口"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
-    "evt_3f15881cfcdc": {
-      "one_liner": "前防长警告对古巴动武可能演变为全面战争，且美军资源正深陷对伊方向，地缘风险尾部肥尾显现。",
-      "expectation_gap": "市场尚未充分计价美国双线作战的财政与军事资源枯竭风险，美洲及中东地缘交织将引发通胀预期与避险情绪共振。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "美国面临多线地缘军事消耗压力，国防预算与军工制造订单确定性进一步强化。",
-          "stocks": [
-            {
-              "name": "洛克希德马丁",
-              "code": "LMT",
-              "market": "美股",
-              "exposure_logic": "多线地缘冲突预期直接推升军工巨头订单与盈利预期",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "美洲加勒比海及中东地缘动荡推高全球供应链中断担忧，航运与大宗商品波动率上行。",
-          "stocks": [
-            {
-              "name": "中远海控",
-              "code": "601919.SH",
-              "market": "A股",
-              "exposure_logic": "地缘政治复杂化导致全球航线调整与运价弹性放大",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "财政赤字恶化与地缘战争升级双重打击下，资金再度回流传统避险资产如黄金与美元。",
-          "stocks": [
-            {
-              "name": "SPDR黄金ETF",
-              "code": "GLD",
-              "market": "美股",
-              "exposure_logic": "双线军事冲突引发全球滞胀担忧，避险资金买入黄金",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2022-02-24",
-          "event_title": "俄乌地缘冲突爆发全面战争",
-          "t1_reaction": "全球股市跳水，军工板块暴涨，原油与黄金大幅冲高",
-          "t5_reaction": "通胀预期飙升，美联储被迫加速政策转向",
-          "lesson": "全面战争尾部风险对大宗商品与军工构成绝对多头驱动"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "美国国防部紧急拨款法案进展",
-          "threshold": "国会通过双线作战军费追加案",
-          "action_implication": "超配全球军工防务与贵金属资产"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "古巴与伊朗方向外交缓和信号",
-          "threshold": "双边实质性开展停火或缓和谈判",
-          "action_implication": "迅速剥离地缘溢价收益"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
-    "美前防长对古巴动武或成全面战争": {
-      "one_liner": "前防长警告对古巴动武可能演变为全面战争，且美军资源正深陷对伊方向，地缘风险尾部肥尾显现。",
-      "expectation_gap": "市场尚未充分计价美国双线作战的财政与军事资源枯竭风险，美洲及中东地缘交织将引发通胀预期与避险情绪共振。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "美国面临多线地缘军事消耗压力，国防预算与军工制造订单确定性进一步强化。",
-          "stocks": [
-            {
-              "name": "洛克希德马丁",
-              "code": "LMT",
-              "market": "美股",
-              "exposure_logic": "多线地缘冲突预期直接推升军工巨头订单与盈利预期",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "美洲加勒比海及中东地缘动荡推高全球供应链中断担忧，航运与大宗商品波动率上行。",
-          "stocks": [
-            {
-              "name": "中远海控",
-              "code": "601919.SH",
-              "market": "A股",
-              "exposure_logic": "地缘政治复杂化导致全球航线调整与运价弹性放大",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "财政赤字恶化与地缘战争升级双重打击下，资金再度回流传统避险资产如黄金与美元。",
-          "stocks": [
-            {
-              "name": "SPDR黄金ETF",
-              "code": "GLD",
-              "market": "美股",
-              "exposure_logic": "双线军事冲突引发全球滞胀担忧，避险资金买入黄金",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2022-02-24",
-          "event_title": "俄乌地缘冲突爆发全面战争",
-          "t1_reaction": "全球股市跳水，军工板块暴涨，原油与黄金大幅冲高",
-          "t5_reaction": "通胀预期飙升，美联储被迫加速政策转向",
-          "lesson": "全面战争尾部风险对大宗商品与军工构成绝对多头驱动"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "美国国防部紧急拨款法案进展",
-          "threshold": "国会通过双线作战军费追加案",
-          "action_implication": "超配全球军工防务与贵金属资产"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "古巴与伊朗方向外交缓和信号",
-          "threshold": "双边实质性开展停火或缓和谈判",
-          "action_implication": "迅速剥离地缘溢价收益"
-        }
-      ],
-      "_ts": 1798401357.9188883
-    },
     "evt_cc2cd1e310ba": {
       "one_liner": "监管稳市与券商风控背离，融资杠杆收紧压制市场流动性预期。",
       "expectation_gap": "市场博弈监管层“政策底”与券商“信用底”的错位，券商收紧保证金反映其对存量风险的防御性，短期压制高杠杆资金入场。",
@@ -8049,6 +7161,894 @@
         }
       ],
       "_ts": 1798644200.4396791
+    },
+    "evt_7cb4608433fc": {
+      "one_liner": "美联储鹰派纪要超预期，长端利率上行压力增大，压制成长股估值。",
+      "expectation_gap": "市场此前定价2027年降息，纪要显示加息路径延续，美债收益率曲线将进一步熊平，利空高估值科技股。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "美债收益率上行，直接压制无风险利率敏感型资产。",
+          "stocks": [
+            {
+              "name": "iShares 20+ Year T",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "长债价格与利率反向，直接受损。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "融资成本上升，高杠杆科技成长股估值承压。",
+          "stocks": [
+            {
+              "name": "Invesco QQQ Trust",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "科技股折现率提升，估值回撤。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "美元指数走强，非美货币及新兴市场资产承压。",
+          "stocks": [
+            {
+              "name": "Invesco DB US Doll",
+              "code": "UUP",
+              "market": "美股",
+              "exposure_logic": "加息预期支撑美元汇率。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-05-04",
+          "event_title": "美联储超预期加息50BP",
+          "t1_reaction": "美股先涨后跌，波动率激增。",
+          "t5_reaction": "纳指开启持续下行趋势。",
+          "lesson": "纪要鹰派程度决定流动性收缩预期。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "<4.0%",
+          "action_implication": "加息预期证伪，增配成长股。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": ">4.5%",
+          "action_implication": "流动性紧缩确认，减仓科技股。"
+        }
+      ],
+      "_ts": 1798666367.8444805
+    },
+    "美联储会议纪要几乎所有人认为继续加息可能适宜少数人谈及加": {
+      "one_liner": "美联储鹰派纪要超预期，长端利率上行压力增大，压制成长股估值。",
+      "expectation_gap": "市场此前定价2027年降息，纪要显示加息路径延续，美债收益率曲线将进一步熊平，利空高估值科技股。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "美债收益率上行，直接压制无风险利率敏感型资产。",
+          "stocks": [
+            {
+              "name": "iShares 20+ Year T",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "长债价格与利率反向，直接受损。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "融资成本上升，高杠杆科技成长股估值承压。",
+          "stocks": [
+            {
+              "name": "Invesco QQQ Trust",
+              "code": "QQQ",
+              "market": "美股",
+              "exposure_logic": "科技股折现率提升，估值回撤。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "美元指数走强，非美货币及新兴市场资产承压。",
+          "stocks": [
+            {
+              "name": "Invesco DB US Doll",
+              "code": "UUP",
+              "market": "美股",
+              "exposure_logic": "加息预期支撑美元汇率。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-05-04",
+          "event_title": "美联储超预期加息50BP",
+          "t1_reaction": "美股先涨后跌，波动率激增。",
+          "t5_reaction": "纳指开启持续下行趋势。",
+          "lesson": "纪要鹰派程度决定流动性收缩预期。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "<4.0%",
+          "action_implication": "加息预期证伪，增配成长股。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": ">4.5%",
+          "action_implication": "流动性紧缩确认，减仓科技股。"
+        }
+      ],
+      "_ts": 1798666367.8444805
+    },
+    "evt_11991ad66062": {
+      "one_liner": "地缘政治缓和预期升温，大宗商品避险溢价回落。",
+      "expectation_gap": "市场此前计价冲突长期化，停火协议若能维持，将缓解能源与粮食供应担忧。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "能源价格避险溢价消退，油气板块承压。",
+          "stocks": [
+            {
+              "name": "United States Oil",
+              "code": "USO",
+              "market": "美股",
+              "exposure_logic": "地缘溢价回落，油价下行。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "欧洲工业用能成本预期下降，利好欧洲制造业。",
+          "stocks": [
+            {
+              "name": "iShares MSCI Germa",
+              "code": "EWG",
+              "market": "美股",
+              "exposure_logic": "能源成本下降改善企业盈利。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险资金流出黄金，回归风险资产。",
+          "stocks": [
+            {
+              "name": "SPDR Gold Shares",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "地缘避险需求减弱。",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-03-29",
+          "event_title": "伊斯坦布尔谈判进展",
+          "t1_reaction": "油价大跌，股市反弹。",
+          "t5_reaction": "地缘反复导致波动加剧。",
+          "lesson": "停火协议的持续性优于签署本身。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "布伦特原油价格",
+          "threshold": "<70美元/桶",
+          "action_implication": "通胀预期降温，利好消费股。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "地缘冲突升级指数",
+          "threshold": "显著上升",
+          "action_implication": "避险资产重新配置。"
+        }
+      ],
+      "_ts": 1798666367.8444805
+    },
+    "乌克兰与俄罗斯之间的第二轮48小时停火协议正式生效": {
+      "one_liner": "地缘政治缓和预期升温，大宗商品避险溢价回落。",
+      "expectation_gap": "市场此前计价冲突长期化，停火协议若能维持，将缓解能源与粮食供应担忧。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "能源价格避险溢价消退，油气板块承压。",
+          "stocks": [
+            {
+              "name": "United States Oil",
+              "code": "USO",
+              "market": "美股",
+              "exposure_logic": "地缘溢价回落，油价下行。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "欧洲工业用能成本预期下降，利好欧洲制造业。",
+          "stocks": [
+            {
+              "name": "iShares MSCI Germa",
+              "code": "EWG",
+              "market": "美股",
+              "exposure_logic": "能源成本下降改善企业盈利。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险资金流出黄金，回归风险资产。",
+          "stocks": [
+            {
+              "name": "SPDR Gold Shares",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "地缘避险需求减弱。",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-03-29",
+          "event_title": "伊斯坦布尔谈判进展",
+          "t1_reaction": "油价大跌，股市反弹。",
+          "t5_reaction": "地缘反复导致波动加剧。",
+          "lesson": "停火协议的持续性优于签署本身。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "布伦特原油价格",
+          "threshold": "<70美元/桶",
+          "action_implication": "通胀预期降温，利好消费股。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "地缘冲突升级指数",
+          "threshold": "显著上升",
+          "action_implication": "避险资产重新配置。"
+        }
+      ],
+      "_ts": 1798666367.8444805
+    },
+    "evt_6c7bd4851f76": {
+      "one_liner": "国产算力实现关键突破，DeepSeek生态加速国产替代。",
+      "expectation_gap": "市场低估了国产GPU在推理侧的性能表现，S6000的落地将重塑国内AI算力供应链格局。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "摩尔线程相关产业链及国产算力集成商受益。",
+          "stocks": [
+            {
+              "name": "海光信息",
+              "code": "688041.SH",
+              "market": "A股",
+              "exposure_logic": "国产算力龙头，直接受益国产化率提升。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "AI应用端推理成本下降，利好大模型应用公司。",
+          "stocks": [
+            {
+              "name": "昆仑万维",
+              "code": "300418.SZ",
+              "market": "A股",
+              "exposure_logic": "算力成本下降提升模型盈利能力。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "科技自主可控逻辑强化，国产软件板块联动。",
+          "stocks": [
+            {
+              "name": "中国软件",
+              "code": "600536.SH",
+              "market": "A股",
+              "exposure_logic": "信创生态受益于算力底座完善。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-08-29",
+          "event_title": "华为Mate60发布",
+          "t1_reaction": "半导体板块集体涨停。",
+          "t5_reaction": "国产替代逻辑持续发酵。",
+          "lesson": "核心技术突破是板块估值重塑的催化剂。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "国产GPU出货量",
+          "threshold": ">10万片/季度",
+          "action_implication": "加仓国产算力产业链。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "推理性能测试",
+          "threshold": "低于预期",
+          "action_implication": "减仓相关概念股。"
+        }
+      ],
+      "_ts": 1798666367.8444805
+    },
+    "国芯训国模摩尔线程发布旗舰gpus6000deepsee": {
+      "one_liner": "国产算力实现关键突破，DeepSeek生态加速国产替代。",
+      "expectation_gap": "市场低估了国产GPU在推理侧的性能表现，S6000的落地将重塑国内AI算力供应链格局。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "摩尔线程相关产业链及国产算力集成商受益。",
+          "stocks": [
+            {
+              "name": "海光信息",
+              "code": "688041.SH",
+              "market": "A股",
+              "exposure_logic": "国产算力龙头，直接受益国产化率提升。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "AI应用端推理成本下降，利好大模型应用公司。",
+          "stocks": [
+            {
+              "name": "昆仑万维",
+              "code": "300418.SZ",
+              "market": "A股",
+              "exposure_logic": "算力成本下降提升模型盈利能力。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "科技自主可控逻辑强化，国产软件板块联动。",
+          "stocks": [
+            {
+              "name": "中国软件",
+              "code": "600536.SH",
+              "market": "A股",
+              "exposure_logic": "信创生态受益于算力底座完善。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-08-29",
+          "event_title": "华为Mate60发布",
+          "t1_reaction": "半导体板块集体涨停。",
+          "t5_reaction": "国产替代逻辑持续发酵。",
+          "lesson": "核心技术突破是板块估值重塑的催化剂。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "国产GPU出货量",
+          "threshold": ">10万片/季度",
+          "action_implication": "加仓国产算力产业链。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "推理性能测试",
+          "threshold": "低于预期",
+          "action_implication": "减仓相关概念股。"
+        }
+      ],
+      "_ts": 1798666367.8444805
+    },
+    "evt_9bd8b704844a": {
+      "one_liner": "国家队万亿级增持落地，A股底部支撑逻辑进一步夯实。",
+      "expectation_gap": "市场此前对国家队增持力度存疑，1300亿规模超预期，将有效对冲外资流出压力。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "高股息央国企及权重股获得强力托底。",
+          "stocks": [
+            {
+              "name": "中国神华",
+              "code": "601088.SH",
+              "market": "A股",
+              "exposure_logic": "高股息央企，国家队增持核心标的。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "市场流动性预期改善，券商板块估值修复。",
+          "stocks": [
+            {
+              "name": "中信证券",
+              "code": "600030.SH",
+              "market": "A股",
+              "exposure_logic": "市场活跃度提升，直接利好经纪业务。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "中字头资产重估，吸引长线资金入场。",
+          "stocks": [
+            {
+              "name": "中国建筑",
+              "code": "601668.SH",
+              "market": "A股",
+              "exposure_logic": "低估值中字头，国家队配置重点。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2015-07-06",
+          "event_title": "证金公司入场救市",
+          "t1_reaction": "大盘强力反弹。",
+          "t5_reaction": "市场波动率下降，进入震荡筑底。",
+          "lesson": "国家队入场是政策底的强信号。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "上证指数",
+          "threshold": ">3200点",
+          "action_implication": "确认反转，加仓顺周期。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "北向资金",
+          "threshold": "持续净流出",
+          "action_implication": "减仓防御性资产。"
+        }
+      ],
+      "_ts": 1798666367.8444805
+    },
+    "国家队出手中国诚通中国国新已累计增持约1300亿元坚定看": {
+      "one_liner": "国家队万亿级增持落地，A股底部支撑逻辑进一步夯实。",
+      "expectation_gap": "市场此前对国家队增持力度存疑，1300亿规模超预期，将有效对冲外资流出压力。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "高股息央国企及权重股获得强力托底。",
+          "stocks": [
+            {
+              "name": "中国神华",
+              "code": "601088.SH",
+              "market": "A股",
+              "exposure_logic": "高股息央企，国家队增持核心标的。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "市场流动性预期改善，券商板块估值修复。",
+          "stocks": [
+            {
+              "name": "中信证券",
+              "code": "600030.SH",
+              "market": "A股",
+              "exposure_logic": "市场活跃度提升，直接利好经纪业务。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "中字头资产重估，吸引长线资金入场。",
+          "stocks": [
+            {
+              "name": "中国建筑",
+              "code": "601668.SH",
+              "market": "A股",
+              "exposure_logic": "低估值中字头，国家队配置重点。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2015-07-06",
+          "event_title": "证金公司入场救市",
+          "t1_reaction": "大盘强力反弹。",
+          "t5_reaction": "市场波动率下降，进入震荡筑底。",
+          "lesson": "国家队入场是政策底的强信号。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "上证指数",
+          "threshold": ">3200点",
+          "action_implication": "确认反转，加仓顺周期。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "北向资金",
+          "threshold": "持续净流出",
+          "action_implication": "减仓防御性资产。"
+        }
+      ],
+      "_ts": 1798666367.8444805
+    },
+    "evt_a41c9024305c": {
+      "one_liner": "地缘摩擦升级风险犹存，芬兰与俄罗斯关系进入敏感期。",
+      "expectation_gap": "市场此前认为北约边境相对稳定，此次误入事件显示冲突外溢风险被低估。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "北欧地区地缘风险溢价上升。",
+          "stocks": [
+            {
+              "name": "iShares MSCI Finla",
+              "code": "EFNL",
+              "market": "美股",
+              "exposure_logic": "地缘风险直接影响芬兰资产估值。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "欧洲国防开支预期进一步增加。",
+          "stocks": [
+            {
+              "name": "Rheinmetall AG",
+              "code": "RHM.DE",
+              "market": "美股",
+              "exposure_logic": "欧洲军工需求持续增长。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险资金流向美元与贵金属。",
+          "stocks": [
+            {
+              "name": "SPDR Gold Shares",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "地缘不确定性推升避险需求。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-11-15",
+          "event_title": "导弹落入波兰境内",
+          "t1_reaction": "全球股市短线跳水。",
+          "t5_reaction": "局势未升级，市场快速修复。",
+          "lesson": "地缘误判事件短期冲击大，但需关注后续外交定性。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "VIX波动率指数",
+          "threshold": ">20",
+          "action_implication": "避险配置，买入黄金。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "外交沟通频率",
+          "threshold": "恢复正常",
+          "action_implication": "平仓避险头寸。"
+        }
+      ],
+      "_ts": 1798666367.8444805
+    },
+    "芬兰总统回应俄罗斯导弹误入领空普京道歉确实相当罕见俄方曾": {
+      "one_liner": "地缘摩擦升级风险犹存，芬兰与俄罗斯关系进入敏感期。",
+      "expectation_gap": "市场此前认为北约边境相对稳定，此次误入事件显示冲突外溢风险被低估。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "北欧地区地缘风险溢价上升。",
+          "stocks": [
+            {
+              "name": "iShares MSCI Finla",
+              "code": "EFNL",
+              "market": "美股",
+              "exposure_logic": "地缘风险直接影响芬兰资产估值。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "欧洲国防开支预期进一步增加。",
+          "stocks": [
+            {
+              "name": "Rheinmetall AG",
+              "code": "RHM.DE",
+              "market": "美股",
+              "exposure_logic": "欧洲军工需求持续增长。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险资金流向美元与贵金属。",
+          "stocks": [
+            {
+              "name": "SPDR Gold Shares",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "地缘不确定性推升避险需求。",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-11-15",
+          "event_title": "导弹落入波兰境内",
+          "t1_reaction": "全球股市短线跳水。",
+          "t5_reaction": "局势未升级，市场快速修复。",
+          "lesson": "地缘误判事件短期冲击大，但需关注后续外交定性。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "VIX波动率指数",
+          "threshold": ">20",
+          "action_implication": "避险配置，买入黄金。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "外交沟通频率",
+          "threshold": "恢复正常",
+          "action_implication": "平仓避险头寸。"
+        }
+      ],
+      "_ts": 1798666367.8444805
+    },
+    "evt_a21912ed2d70": {
+      "one_liner": "AI服务器挤占产能，移动DRAM涨价周期开启。",
+      "expectation_gap": "市场此前预期存储芯片价格平稳，AI需求带来的结构性短缺将导致移动DRAM毛利超预期改善。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "存储芯片厂商议价能力提升，盈利改善。",
+          "stocks": [
+            {
+              "name": "Samsung Electronic",
+              "code": "005930.KS",
+              "market": "港股",
+              "exposure_logic": "DRAM涨价直接提升营收与毛利。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "下游手机厂商成本压力增大，利润空间受挤压。",
+          "stocks": [
+            {
+              "name": "Apple Inc.",
+              "code": "AAPL",
+              "market": "美股",
+              "exposure_logic": "零部件成本上升，毛利率承压。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "半导体板块分化，存储龙头相对强势。",
+          "stocks": [
+            {
+              "name": "VanEck Semiconduct",
+              "code": "SMH",
+              "market": "美股",
+              "exposure_logic": "存储权重股表现优于消费电子。",
+              "direction": "mixed"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2021-01-15",
+          "event_title": "存储芯片涨价周期",
+          "t1_reaction": "存储板块领涨半导体。",
+          "t5_reaction": "相关公司股价持续创新高。",
+          "lesson": "存储涨价是半导体周期的核心驱动力。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "DRAM合约价格",
+          "threshold": ">30%涨幅",
+          "action_implication": "加仓存储芯片龙头。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "手机出货量",
+          "threshold": "同比下滑>10%",
+          "action_implication": "减仓存储产业链。"
+        }
+      ],
+      "_ts": 1798666367.8444805
+    },
+    "苹果接受三星报价移动dram采购价上调约30ai服务器挤": {
+      "one_liner": "AI服务器挤占产能，移动DRAM涨价周期开启。",
+      "expectation_gap": "市场此前预期存储芯片价格平稳，AI需求带来的结构性短缺将导致移动DRAM毛利超预期改善。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "存储芯片厂商议价能力提升，盈利改善。",
+          "stocks": [
+            {
+              "name": "Samsung Electronic",
+              "code": "005930.KS",
+              "market": "港股",
+              "exposure_logic": "DRAM涨价直接提升营收与毛利。",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "下游手机厂商成本压力增大，利润空间受挤压。",
+          "stocks": [
+            {
+              "name": "Apple Inc.",
+              "code": "AAPL",
+              "market": "美股",
+              "exposure_logic": "零部件成本上升，毛利率承压。",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "半导体板块分化，存储龙头相对强势。",
+          "stocks": [
+            {
+              "name": "VanEck Semiconduct",
+              "code": "SMH",
+              "market": "美股",
+              "exposure_logic": "存储权重股表现优于消费电子。",
+              "direction": "mixed"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2021-01-15",
+          "event_title": "存储芯片涨价周期",
+          "t1_reaction": "存储板块领涨半导体。",
+          "t5_reaction": "相关公司股价持续创新高。",
+          "lesson": "存储涨价是半导体周期的核心驱动力。"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "DRAM合约价格",
+          "threshold": ">30%涨幅",
+          "action_implication": "加仓存储芯片龙头。"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "手机出货量",
+          "threshold": "同比下滑>10%",
+          "action_implication": "减仓存储产业链。"
+        }
+      ],
+      "_ts": 1798666367.8444805
     }
   }
 }

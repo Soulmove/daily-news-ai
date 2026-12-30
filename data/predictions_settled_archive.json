@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-30T23:09:47+08:00",
+  "updated_at": "2026-12-31T05:23:50+08:00",
   "settled": {
     "pred_seed_nvda_sec_502": {
       "prediction_id": "pred_seed_nvda_sec_502",
@@ -999,6 +999,58 @@
         "evidence_title": "《纽时》：美对华晶片出口管制可拉大AI优势多两个半月",
         "note": "2026年12月27日证据显示，美国总统特朗普已表明将签署国会通过的人工智能晶片出口管制法案，满足了针对敏感科技出口限制的开奖条件。",
         "brier_score": 0.3136
+      }
+    },
+    "pred_live_tesla_fsd_cn_2026": {
+      "prediction_id": "pred_live_tesla_fsd_cn_2026",
+      "mode": "live",
+      "status": "settled",
+      "category": "tech_ai",
+      "title": "特斯拉 FSD V15 能否在 2026 年底前正式开启中国市场首批用户推送？",
+      "title_en": "Will Tesla begin first customer FSD V15 rollout in China before end of 2026?",
+      "target_entity_id": "ent_spacex_tesla",
+      "target_entity": "特斯拉 (Tesla)",
+      "question": "12 月 31 日前，特斯拉官方或中国监管渠道是否确认 FSD V15 向中国车主正式推送？",
+      "question_en": "By Dec 31, 2026, will Tesla push FSD V15 to first China customer vehicles?",
+      "created_at": "2026-11-24T12:11:51+08:00",
+      "due_at": "2026-12-31T22:00:00+08:00",
+      "win_rule": "特斯拉中国官方微博/官网确认开启 FSD 中国区城市道路智驾推送",
+      "lose_rule": "截至 2026 年 12 月 31 日仍仅限内部测试或未获批准向零售车主推送",
+      "indeterminate_rule": "仅开放极小范围员工车队且无公开软件更新说明",
+      "supporting_evidence": [
+        "广州车展与年底交付冲刺窗口下，国产高阶智驾竞争倒逼特斯拉加速 FSD 入华审批"
+      ],
+      "opposing_evidence": [
+        "跨境数据合规、地图测绘资质及算法本地安全备案流程门槛仍高"
+      ],
+      "core_assumption": "以特斯拉中国官方发布及车主 OTA 实际更新公告为准",
+      "invalidation_trigger": "监管明确驳回或延后至 2027 年一季度",
+      "probability_pct": 36,
+      "probability_note": "基于公开官方日程与权威信源建立的客观验证观察题，事件实锤或到期后自动核验开奖",
+      "current_judgment": "截至2026年12月31日，特斯拉中国官方未发布FSD正式推送公告，且证据显示特斯拉在中国市场交付量下滑，未达成FSD推送条件。",
+      "versions": [
+        {
+          "version": 1,
+          "updated_at": "2026-11-24T12:11:51+08:00",
+          "judgment": "智驾竞赛压力推动加速沟通，但今年仅剩最后 5 周，FSD V15 年内全量或首批合规推送仍有难度",
+          "probability_pct": 36,
+          "reason": "广州车展智驾密集发布窗口下的特斯拉 FSD 落地预期"
+        },
+        {
+          "version": 2,
+          "updated_at": "2026-12-31T05:23:50+08:00",
+          "judgment": "截至2026年12月31日，特斯拉中国官方未发布FSD正式推送公告，且证据显示特斯拉在中国市场交付量下滑，未达成FSD推送条件。",
+          "probability_pct": 0,
+          "reason": "事件实锤达成开奖条件，自动结算完成"
+        }
+      ],
+      "settlement": {
+        "outcome": "incorrect",
+        "settled_at": "2026-12-31T05:23:50+08:00",
+        "evidence_url": "https://www.ithome.com/1/050/046.htm",
+        "evidence_title": "欧洲市场复苏抵消中美下滑，特斯拉有望三年来首次实现年度交付量增长",
+        "note": "截至2026年12月31日，特斯拉中国官方未发布FSD正式推送公告，且证据显示特斯拉在中国市场交付量下滑，未达成FSD推送条件。",
+        "brier_score": 0.1296
       }
     }
   }
