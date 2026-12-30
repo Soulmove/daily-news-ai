@@ -1,7 +1,7 @@
 {
   "labs": {
     "google": {
-      "sig": "b7ade140958208dd",
+      "sig": "8dfae7213cf740b6",
       "flagship_model": "Gemini Helium / Gemini 4 (Neon / Argon / Hydrogen / Carbon) / Genie 4 & Veo 3",
       "extra_nodes": []
     },
@@ -11,32 +11,41 @@
       "extra_nodes": []
     },
     "qwen": {
-      "sig": "90b45fa5df4b17bc",
+      "sig": "208680d9799ac914",
       "flagship_model": "Qwen4-Max-Preview",
       "extra_nodes": [
         {
-          "generation": "Qwen4-35B-A3B",
+          "generation": "Qwen-Audio-4",
+          "release_date": "2026-12",
+          "status": "最新主力",
+          "specs": "实时交互与语音合成专项模型",
+          "pricing_or_license": "商用授权",
+          "filter_keyword": "Qwen-Audio-4",
+          "highlight": "发布全新一代语音模型Qwen-Audio-4系列，语音合成登顶全球第一。"
+        },
+        {
+          "generation": "Qwen4-35B-A3B-FP8",
           "release_date": "2026-12",
           "status": "开源权重",
-          "specs": "35B参数 MoE架构",
-          "pricing_or_license": "Apache-2.0",
-          "filter_keyword": "Qwen4-35B-A3B",
-          "highlight": "阿里开源的35B档MoE稀疏激活图文多模态模型，支持FP8量化与精准视觉理解。"
+          "specs": "35B参数档 MoE架构 FP8量化",
+          "pricing_or_license": "APACHE-2.0",
+          "filter_keyword": "Qwen4-35B-A3B-FP8",
+          "highlight": "图文多模态理解与对话生成，支持输入图像与文本并生成精准分析回复。"
         }
       ]
     },
     "kimi": {
-      "sig": "f323745f43a43329",
-      "flagship_model": "Kimi K3.1 Pro",
+      "sig": "2827f9e551236b04",
+      "flagship_model": "Kimi K3.2 Flash",
       "extra_nodes": [
         {
           "generation": "Kimi K3.2 Flash",
           "release_date": "2026-12",
           "status": "最新主力",
-          "specs": "支持100万上下文",
+          "specs": "支持100万上下文长文本",
           "pricing_or_license": "输入价格0.30美元",
           "filter_keyword": "Kimi K3.2 Flash",
-          "highlight": "月之暗面首款面向日常工作的Flash小模型，较旗舰模型价格下降超85%。"
+          "highlight": "月之暗面首款面向日常工作的Flash模型，支持百万级上下文。"
         }
       ]
     },
@@ -95,13 +104,13 @@
       ]
     },
     "baidu_ernie": {
-      "sig": "2c6ca2588fb2d722",
-      "flagship_model": "ERNIE 5.0 (Omni) / ERNIE 4.5 开源家族 & X1 深度思考",
+      "sig": "02c82c94f3c90710",
+      "flagship_model": "ERNIE 5.0 (Omni)",
       "extra_nodes": []
     },
     "huawei_pangu": {
-      "sig": "3c27628b02f07d36",
-      "flagship_model": "盘古大模型 5.5",
+      "sig": "25f2aaff4f908571",
+      "flagship_model": "盘古大模型 5.5 / openPangu 开源权重 & Ascend CloudMatrix",
       "extra_nodes": []
     },
     "mistral": {
@@ -135,13 +144,13 @@
       ]
     },
     "tencent_hunyuan": {
-      "sig": "6a76eaf1d801d60b",
-      "flagship_model": "混元 Hy4 新一代开源权重 / Hy4 Flash / Hunyuan-TurboS & 3D 世界模型",
+      "sig": "470b9a3dd4a5439d",
+      "flagship_model": "混元 Hy4 & Hy4 Flash / Hy World 3",
       "extra_nodes": [
         {
           "generation": "Hy World 3",
           "release_date": "2026-12",
-          "status": "预览",
+          "status": "最新主力",
           "specs": "单图生成3D世界",
           "pricing_or_license": "商业闭源",
           "filter_keyword": "Hy World 3",
@@ -151,10 +160,19 @@
           "generation": "Hy Image 3.5",
           "release_date": "2026-12",
           "status": "最新主力",
-          "specs": "支持5图连续参考",
+          "specs": "多图参考连续改图",
           "pricing_or_license": "商业闭源",
           "filter_keyword": "Hy Image 3.5",
-          "highlight": "腾讯混元图像生成模型3.5版本，支持一次参考5张图连续改图，综合盲测能力提升超30%。"
+          "highlight": "支持一次参考5张图进行连续图像生成与编辑。"
+        },
+        {
+          "generation": "HyDeNovo-1.0",
+          "release_date": "2026-12",
+          "status": "最新主力",
+          "specs": "多模态生物分子设计",
+          "pricing_or_license": "科研与商业",
+          "filter_keyword": "HyDeNovo-1.0",
+          "highlight": "面向多模态生物分子设计的通用生成模型。"
         }
       ]
     },
@@ -174,14 +192,24 @@
       ]
     },
     "indie_opensource": {
-      "sig": "52493b6ac007fd26",
+      "sig": "e6a414f165f89a60",
       "flagship_model": "Ollama / vLLM / SGLang / llama.cpp / NWM 3.0 & 独立黑马",
       "extra_nodes": []
     },
     "openai": {
-      "sig": "a0653e611410d833",
+      "sig": "2d36823e83d611f8",
       "flagship_model": "GPT-6.2 (Astra / Sol) / GPT-6 & o3/o4 深度推理系列",
-      "extra_nodes": []
+      "extra_nodes": [
+        {
+          "generation": "GPT-Ada",
+          "release_date": "2026-12",
+          "status": "最新主力",
+          "specs": "支持半导体设备和具身智能",
+          "pricing_or_license": "商用授权",
+          "filter_keyword": "GPT-Ada",
+          "highlight": "OpenAI针对半导体设备与具身智能领域发布的最新专用AI模型。"
+        }
+      ]
     }
   }
 }
