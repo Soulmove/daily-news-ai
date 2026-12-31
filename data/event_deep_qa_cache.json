@@ -1,302 +1,7 @@
 {
-  "ts": 1798715347.7253,
-  "updated_at": "2026-12-31T18:54:56+08:00",
+  "ts": 1798743414.8497794,
+  "updated_at": "2027-01-01T02:45:25+08:00",
   "items": {
-    "evt_b53ab221119d": [
-      {
-        "question": "防欺诈安全机制为何在 AI 桌面客户端中容易演变为隐私信任危机？",
-        "answer": "防欺诈测试通常需要采集客户端运行环境特征或用户交互行为指纹以识别自动化滥用和账号倒卖，但在桌面端未经显式授权即静默执行此类采集，其技术手段在用户视角下极易与恶意监控软件混淆。",
-        "historical_parallel": "2005 年索尼 BMG 在音乐光盘中静默植入防盗版 Rootkit 程序，由于未向用户明示且深度介入系统底层并引入安全隐患，最终遭用户集体诉讼并被迫全面召回产品。",
-        "question_en": "Why do anti-fraud security mechanisms easily evolve into privacy trust crises in AI desktop clients?",
-        "answer_en": "Anti-fraud testing usually requires collecting client runtime environment characteristics or user interaction behavior fingerprints to identify automated abuse and account reselling. However, silently executing such collection without explicit authorization on desktop clients is easily confused with malicious spyware from the user's perspective.",
-        "historical_parallel_en": "In 2005, Sony BMG silently implanted an anti-piracy rootkit into music CDs. Failing to disclose it to users while deeply intervening in the underlying system and introducing security risks, it ultimately faced a class-action lawsuit and was forced into a full product recall."
-      },
-      {
-        "question": "此次公开致歉后，桌面端 AI 工具的合规设计将面临何种强制约束？",
-        "answer": "厂商必须在反滥用风控与知情同意之间建立硬性技术边界，例如将风险检测限制在服务端异常行为分析，或针对本地客户端遥测数据提供明确开关与开源审计日志。",
-        "historical_parallel": "2024 年微软推出 Windows Recall 屏幕快照功能时因默认开启且缺乏加密隔离遭安全界强烈反对，最终被迫推迟发布并改为默认关闭且需生物识别解锁的强隐私方案。",
-        "question_en": "What mandatory constraints will the compliance design of desktop AI tools face after this public apology?",
-        "answer_en": "Vendors must establish hard technical boundaries between anti-abuse risk control and informed consent, such as limiting risk detection to server-side abnormal behavior analysis, or providing clear switches and open-source audit logs for local client telemetry data.",
-        "historical_parallel_en": "When Microsoft launched the Windows Recall screenshot feature in 2024, it faced strong opposition from the security community due to being enabled by default and lacking encryption isolation. It was ultimately forced to postpone the release and switch to a strong privacy scheme that is disabled by default and requires biometric unlocking."
-      }
-    ],
-    "evt_8e4f4ac9dc5e": [
-      {
-        "question": "Meta 选择向谷歌与黑石集团的合资企业 Crux AI 租赁算力，背后的商业考量是什么？",
-        "answer": "通过合资公司 Crux AI 租赁算力，Meta 无需在资产负债表上一次性承担庞大的自建数据中心资本开支，同时又能锁定 2027 年的大规模 TPU 供给，在保持模型训练算力扩张的同时对冲单一 GPU 供应商的断供或涨价风险。",
-        "historical_parallel": "2010 年代中后期，部分大型互联网企业在自建与公有云之间采取联合基础设施租赁与定制芯片采购策略，例如苹果在自研芯片前长期通过联合投资供应链产能来制衡高通与英特尔的议价能力。",
-        "question_en": "What are the commercial considerations behind Meta's choice to lease computing power from Crux AI, a joint venture between Google and Blackstone Group?",
-        "answer_en": "By leasing computing power through the joint venture Crux AI, Meta avoids bearing massive capital expenditures for self-built data centers on its balance sheet while locking in large-scale TPU supply for 2027, hedging against supply cutoffs or price hikes by a single GPU supplier while maintaining the expansion of model training compute.",
-        "historical_parallel_en": "In the mid-to-late 2010s, some major internet companies adopted joint infrastructure leasing and custom chip procurement strategies between self-built and public clouds. For example, Apple long leveraged joint investments in supply chain capacity to curb the bargaining power of Qualcomm and Intel prior to developing its own chips."
-      },
-      {
-        "question": "若谷歌 TPU 明年在代工厂的产量追平英伟达，台积电等上游晶圆代工格局将发生什么变化？",
-        "answer": "台积电先进制程及 CoWoS 等先进封装产能的客户集中度将从英伟达一枝独秀转向谷歌等自研 ASIC 阵营并驾齐驱，代工厂在扩产分配上的博弈对象增多，而定制芯片对通用 GPU 的挤出效应将率先在大型推理与训练集群中显现。",
-        "historical_parallel": "2020 年苹果将 Mac 产品线从英特尔处理器全面切换至自研 M 系列芯片后，台积电 5 纳米及后续先进制程的产能分配重心迅速向自研大客户倾斜，压缩了传统通用芯片厂商的份额。",
-        "question_en": "If Google's TPU production capacity at foundries matches Nvidia's next year, how will the upstream wafer foundry landscape including TSMC change?",
-        "answer_en": "Customer concentration in TSMC's advanced processes and advanced packaging capacity like CoWoS will shift from Nvidia's dominance to a head-to-head rivalry with self-developed ASIC camps like Google. Foundries will face diversified bargaining counterparts in capacity expansion allocation, and the crowding-out effect of custom chips on general-purpose GPUs will first emerge in large-scale inference and training clusters.",
-        "historical_parallel_en": "After Apple completely transitioned its Mac product line from Intel processors to self-developed M-series chips in 2020, the capacity allocation focus of TSMC's 5-nanometer and subsequent advanced processes rapidly tilted toward major self-developed clients, compressing the market share of traditional general-purpose chip vendors."
-      }
-    ],
-    "evt_e59d4a27c662": [
-      {
-        "question": "Gemini 4模型代码泄露对头部大模型厂商商业护城河有何直接破坏？",
-        "answer": "模型底层代码失窃意味着核心架构与对齐机制面临逆向工程和针对性越狱攻击风险，不仅大幅削弱谷歌的商业独占期，还迫使企业将研发资源向安全合规与防御重构转移，推高后续商业化部署的审计成本。",
-        "historical_parallel": "2023年Meta开源大模型LLaMA权重文件泄露事件，导致开源社区迅速衍生出海量微调变种并打破私有模型的商业壁垒。",
-        "question_en": "What direct damage does the leakage of Gemini 4 model code inflict on the commercial moats of leading large model vendors?",
-        "answer_en": "The theft of underlying model code implies that core architectures and alignment mechanisms face reverse engineering and targeted jailbreak risks, which not only drastically weakens Google's commercial exclusivity period but also forces enterprises to redirect R&D resources toward security compliance and defense reconstruction, driving up audit costs for subsequent commercial deployment.",
-        "historical_parallel_en": "The 2023 leak of Meta's open-source large model LLaMA weight files led to a rapid proliferation of fine-tuned variants in the open-source community, breaking the commercial barriers of proprietary models."
-      },
-      {
-        "question": "标普500年内首次‘死亡交叉’是否会诱发系统性流动性踩踏？",
-        "answer": "技术指标死亡交叉会触发部分趋势型CTA策略与量化风险平价基金的硬性止损卖盘，但流动性是否彻底恶化主要取决于美债收益率高企下隔夜回购市场的承压能力与美联储贴现窗口使用规模。",
-        "historical_parallel": "2022年3月标普500指数形成死亡交叉，伴随美联储激进加息周期开启，美股随后陷入长达数月的下行通道与流动性收缩。",
-        "question_en": "Will the S&P 500's first 'death cross' of the year induce a systemic liquidity stampede?",
-        "answer_en": "Technical indicator death crosses trigger hard stop-loss sell-offs from some trend-following CTA strategies and quantitative risk parity funds, but whether liquidity thoroughly deteriorates mainly depends on the overnight repo market's stress tolerance under high U.S. Treasury yields and the scale of Federal Reserve discount window usage.",
-        "historical_parallel_en": "In March 2022, the S&P 500 index formed a death cross. Accompanied by the launch of the Federal Reserve's aggressive rate-hike cycle, U.S. stocks subsequently plunged into a months-long downward channel and liquidity contraction."
-      }
-    ],
-    "evt_9912a828b79f": [
-      {
-        "question": "古巴外长为何强调安理会会议表明美国遭到广泛谴责？",
-        "answer": "因为在紧急会议上，除美国外的多数成员国及联合国秘书长均对动武表示担忧或反对，美方未能提供合法性证据，导致其在国际法理层面陷入孤立。",
-        "historical_parallel": "2003年伊拉克战争前夕，美国在安理会因证据不足面临多国质疑。"
-      }
-    ],
-    "evt_8f69f8c60fb4": [
-      {
-        "question": "F-16滑行碰撞事故反映了哪些潜在的安全管理漏洞？",
-        "answer": "事故反映了地面滑行过程中战机间距保持不当以及对交通管制指令执行的协同偏差，暴露了高强度训练环境下的地面安全管理疏忽。",
-        "historical_parallel": "1977年特内里费空难，起因亦涉及地面滑行指令误解与视线受阻。"
-      }
-    ],
-    "evt_58d5518709f5": [
-      {
-        "question": "谷歌Gemini 4模型代码失窃对AI行业竞争格局有何影响？",
-        "answer": "代码泄露可能导致谷歌的核心算法逻辑被竞争对手或黑客掌握，削弱其技术壁垒，并引发市场对云端AI模型安全性的普遍信任危机。",
-        "historical_parallel": "2020年SolarWinds黑客攻击事件，严重打击了全球对供应链安全的信心。"
-      }
-    ],
-    "evt_030391e63853": [
-      {
-        "question": "为什么SpaceX能为Future Ventures等投资者创造如此巨额的回报？",
-        "answer": "得益于SpaceX在可回收火箭技术上的垄断地位以及Starlink卫星互联网的全球扩张，其估值随发射频率和商业应用场景的增加而呈指数级增长。",
-        "historical_parallel": "早期投资者在特斯拉实现量产前后的资产增值逻辑与之高度相似。"
-      }
-    ],
-    "evt_fc28cd89ccdc": [
-      {
-        "question": "舆论中所谓的“最尴尬的人”具体指代哪类群体？",
-        "answer": "主要指代事先未获通报的美国盟友外交官，以及在空袭前刚公开宣称地区局势稳定的美方高级官员，军事行动令其外交承诺瞬间失效。",
-        "historical_parallel": "1956年苏伊士运河危机中，未获美方支持的英法领导人处境极其尴尬。"
-      }
-    ],
-    "evt_9aa00d180508": [
-      {
-        "question": "金价在美元创阶段新高背景下仍能日内反抽的直接驱动力是什么？",
-        "answer": "直接驱动力来自霍尔木兹海峡油轮触雷引发的短期避险资金回流以及前期回撤后的逢低买盘承接，使金价在美联储会议纪要落地前出现技术性修复。",
-        "historical_parallel": "2019年6月阿曼湾油轮遇袭期间，尽管当时美联储货币政策转向预期尚在博弈，地缘风险溢价仍推动国际金价短期快速突破关键阻力位。"
-      },
-      {
-        "question": "现货黄金触及3560美元/盎司后能否延续上行趋势取决于哪些核心变量？",
-        "answer": "短期走势取决于即将公布的美联储会议纪要所释放的利率路径信号强度，以及霍尔木兹海峡航运中断风险是否演变为实质性原油供给冲击。",
-        "historical_parallel": "2022年俄乌冲突初期，避险情绪曾推动黄金大幅冲高，但随着美联储紧缩纪要与加息节奏确立，实际利率抬升最终压低了金价。"
-      }
-    ],
-    "evt_8d4d352755cb": [
-      {
-        "question": "为何成交额放量超700亿元但仍出现超3800只个股下跌的背离格局？",
-        "answer": "放量资金高度集中于宁德时代等大市值权重股、红利资产及部分科创权重，在年末机构排名考核与风险偏好收敛下，中小盘资金撤离速度高于指数承接力度。",
-        "historical_parallel": "2021年初A股机构抱团核心资产期间，沪深300等权重指数持续上行，但全市场长期呈现少数大盘股吸纳成交、多数中小盘股持续阴跌的二八分化结构。"
-      },
-      {
-        "question": "红利股创新高与双创权重走强并行反映出资金怎样的配置逻辑？",
-        "answer": "这体现出大资金采取杠铃型配置策略，一端以交通银行、中国外运等高股息资产锁定确定性收益底仓，另一端以宁德时代及半导体权重博弈景气成长弹性。",
-        "historical_parallel": "2023年下半年至2024年初的A股行情中，银行与航运等高股息标的持续创出新高，同时算力及新能源龙头在阶段性反弹中与红利板块形成资金轮动。"
-      }
-    ],
-    "evt_9a90d0e3bbac": [
-      {
-        "question": "连续四艘油轮触雷起火将如何影响全球能源贸易与航运定价？",
-        "answer": "事件将迫使国际航运公司重新评估霍尔木兹海峡通行安全性，短期内直接拉高VLCC超大型油轮运价与航运保费，并在原油市场计入更高的地缘供给中断溢价。",
-        "historical_parallel": "1987年至1988年两伊战争期间的袭船战阶段，波斯湾与霍尔木兹海峡多艘油轮触雷或遇袭，引发全球油运保费飙升并迫使美军启动护航行动。"
-      },
-      {
-        "question": "若能源运输成本持续攀升，将对全球货币政策预期产生何种反向制约？",
-        "answer": "能源价格与海运费上涨将再度抬高欧美进口端通胀黏性，压缩主要央行降息空间，进而强化市场对美联储维持高利率甚至进一步加息的担忧。",
-        "historical_parallel": "2023年底至2024年初红海航运危机爆发后，绕行好望角推升集装箱运价与供应链成本，一度延缓了欧美央行对通胀回落至目标区间的确认节奏。"
-      }
-    ],
-    "evt_ab013f08ca0b": [
-      {
-        "question": "年末港股半导体新股连续出现首日近翻倍乃至翻倍行情的资金结构原因是什么？",
-        "answer": "芯天下与曦华科技募资额均在4.5亿至5.2亿港元区间，较小的新股流通盘在年末增量资金与半导体主题买盘集中涌入时，极易因筹码供需失衡放大单日涨幅。",
-        "historical_parallel": "2020年A股科创板半导体产业链新股集中上市初期，由于募资体量相对可控且国产替代预期集中，多只芯片设计及设备新股上市首日涨幅超过100%。"
-      },
-      {
-        "question": "首日暴涨逾100%后，此类次新芯片股面临的主要后续风险是什么？",
-        "answer": "首日换手充分后，若后续季度营收增长或AI、存储芯片商业化订单增速未能匹配高企的二级市场估值，股价容易在解禁期临近或板块降温时面临剧烈回吐。",
-        "historical_parallel": "2021年港股部分生物科技与硬科技次新股在首日受打新资金追捧大涨后，随后数月因基本面兑现周期长与流动性回落而出现显著估值折价。"
-      }
-    ],
-    "evt_3efe4326fd6e": [
-      {
-        "question": "美元兑欧元创22个月新高背后的核心利差逻辑是什么？",
-        "answer": "市场对美联储维持紧缩乃至再度加息的定价升温，使美元资产收益率预期显著高于仍受困于增长放缓的欧元区，促使跨境套息资金持续买入美元。",
-        "historical_parallel": "2022年上半年美联储开启大幅加息周期前夕，联邦基金利率预期快速上修推动美元兑欧元持续走强，欧元兑美元汇率最终在当年跌破平价关口。"
-      },
-      {
-        "question": "美联储会议纪要若呈现超预期鹰派基调，将对全球风险资产带来何种冲击？",
-        "answer": "鹰派纪要将抬高全球无风险利率定价锚，直接推升美元指数并触发美债收益率上行，进而对黄金、新兴市场汇率及高估值成长股造成估值下修压力。",
-        "historical_parallel": "2022年1月美联储公布前一年12月会议纪要时，首次明确释放提前加息与缩表信号，直接引发纳斯达克科技股与黄金市场在纪要发布当日同步大幅下跌。",
-        "answer_en": "Hawkish minutes will anchor higher global risk-free rates, boosting the USD index and Treasury yields, while pressuring valuations for gold, emerging market currencies, and high-growth stocks.",
-        "historical_parallel_en": "In January 2022, the Fed's release of December meeting minutes signaled earlier rate hikes and balance sheet runoff, triggering a sharp, simultaneous sell-off in Nasdaq tech stocks and gold."
-      }
-    ],
-    "evt_7456ab43ee18": [
-      {
-        "question": "智谱与MINIMAX在午后同步出现超过10%大幅下挫的潜在市场机制是什么？",
-        "answer": "同一赛道核心标的同步急跌通常反映机构资金对大模型商业化投入产出比或高估值水平进行集中调仓减持，在年末流动性偏紧时段引发同向踩踏。",
-        "historical_parallel": "2023年下半年国内外AI大模型应用概念股在前期大幅上涨后，因商业营收兑现进度慢于市场预期，多个关联标的曾在短时间内出现集中单边回调。",
-        "question_en": "What market mechanisms drove the 10%+ intraday plunge in Zhipu and MiniMax?",
-        "answer_en": "Simultaneous drops in sector leaders often reflect institutional rebalancing away from AI models with poor ROI or high valuations, leading to panic selling amid year-end liquidity constraints.",
-        "historical_parallel_en": "In H2 2023, AI concept stocks saw sharp, unilateral corrections after commercial revenue failed to meet market expectations following an initial rally."
-      },
-      {
-        "question": "大模型标的剧烈回调是否意味着AI产业链内部资金审美正在迁移？",
-        "answer": "当日芯片新股大涨与摩尔线程等算力硬件走强形成对比，显示部分科技资金正从纯大模型估值叙事转向有明确资本开支支撑的半导体制造与国产算力硬件环节。",
-        "historical_parallel": "2024年海外AI行情演绎过程中，资金亦曾多次出现从高投入、盈利周期长的软件与应用层标的撤离，转而集中配置上游算力芯片与晶圆代工龙头的切换。",
-        "question_en": "Does the sharp correction in AI model stocks signal a shift in investor sentiment within the AI supply chain?",
-        "answer_en": "The divergence between chip stocks and hardware players like Moore Threads suggests capital is rotating from pure AI model narratives toward semiconductor manufacturing and domestic compute hardware with clear capex support.",
-        "historical_parallel_en": "Throughout 2024, overseas AI investment shifted from high-cost, long-cycle software applications to upstream compute chips and foundry leaders."
-      }
-    ],
-    "evt_737de77cc377": [
-      {
-        "question": "融创中国与万科企业在年末继续领跌港股地产板块反映出怎样的市场预期？",
-        "answer": "不同类型房企股价同步深幅下挫，表明市场对房地产行业销售端实质性企稳以及存量债务化解节奏仍持谨慎态度，估值修复缺乏基本面现金流支撑。",
-        "historical_parallel": "2022年至2024年期间，港股内房股在政策脉冲反弹后多次因月度销售数据偏弱及债务展期压力而再度进入集体下探通道。",
-        "question_en": "What market expectations are reflected in the year-end decline of Sunac China and Vanke in the Hong Kong property sector?",
-        "answer_en": "Deep sell-offs across property developers indicate market skepticism regarding a substantive recovery in sales and debt resolution, as valuations lack fundamental cash flow support.",
-        "historical_parallel_en": "Between 2022 and 2024, Hong Kong-listed mainland developers repeatedly retreated following policy-driven rallies due to weak monthly sales and debt rollover pressures."
-      },
-      {
-        "question": "港股地产股持续走低对香港市场银行及关联信用债情绪有何传导效应？",
-        "answer": "头部房企权益估值不断下修会削弱其股权再融资能力，并在一定程度上压制市场对相关地产美元债回收率及金融机构涉房资产质量的评估预期。",
-        "historical_parallel": "2021年下半年起，港股内房股股价连续大幅下跌直接同步引发离岸地产高收益债价格剧烈波动，并波及部分关联商业银行的估值定价。",
-        "question_en": "How does the persistent decline in Hong Kong property stocks affect local banks and related credit bond sentiment?",
-        "answer_en": "Declining equity valuations for major developers weaken refinancing capabilities and dampen market assessments of offshore bond recovery rates and bank asset quality.",
-        "historical_parallel_en": "Since H2 2021, the collapse of mainland developer stocks has triggered volatility in offshore high-yield property bonds and impacted the valuations of associated commercial banks."
-      }
-    ],
-    "evt_814727c154b7": [
-      {
-        "question": "港股个股出现连续三个交易日跌超40%的极端走势通常由哪些微观结构因素触发？",
-        "answer": "港股无涨跌幅限制，当股权高度集中或存在高比例质押的个股遭遇核心持仓机构抛售时，极易击穿质押平仓线并因接盘买盘缺失引发连续断崖式暴跌。",
-        "historical_parallel": "历史上多只被香港证监会警示股权高度集中的中小型港股，曾在大股东融资盘爆仓或关联方集中减持后，出现连续多日单日腰斩甚至跌超80%的走势。",
-        "question_en": "What micro-structural factors typically trigger extreme 40%+ three-day declines in Hong Kong-listed stocks?",
-        "answer_en": "With no daily price limits, Hong Kong stocks with concentrated ownership or high pledge ratios are prone to 'cliff-edge' crashes when institutional selling triggers margin calls and liquidity evaporates.",
-        "historical_parallel_en": "Historically, small-cap stocks flagged by the SFC for concentrated ownership have seen 50% to 80% single-day drops following margin calls or major shareholder liquidations."
-      },
-      {
-        "question": "此类个股单日及多日极端闪崩对港股中小盘流动性生态有何警示意义？",
-        "answer": "在缺乏做市商深度托底的港股中小市值标的中，一旦筹码结构出现裂痕，市场买盘会迅速撤离，导致普通投资者面临极高的流动性折价与无法出逃风险。",
-        "historical_parallel": "2017年6月港股部分互持系细价股集中闪崩事件中，多只中小盘股因交叉持股与质押链条断裂而在短时间内暴跌逾70%，引发市场对低流动性港股的长期折价。",
-        "question_en": "What are the implications of such extreme flash crashes for the liquidity of Hong Kong's small-cap ecosystem?",
-        "answer_en": "In small-cap stocks lacking market-maker support, fractured shareholding structures cause buyers to vanish, leaving retail investors exposed to severe liquidity discounts and exit risks.",
-        "historical_parallel_en": "The 2017 Hong Kong 'penny stock' crash, where cross-held and pledged shares plummeted over 70%, highlighted the long-term liquidity discount for low-float stocks."
-      }
-    ],
-    "evt_2ec8108350c7": [
-      {
-        "question": "美方在军事打击古巴的同时保持每小时一次的沟通，其直接战略意图是什么？",
-        "answer": "美方试图以军事行动建立威慑优势并划定谈判底线，通过高频率的即时施压缩短古巴决策窗口，迫使其在孤立状态下接受美方条件。",
-        "historical_parallel": "1962年古巴导弹危机期间，美苏在实施海上封锁与战备升级的同时同样保持高频秘密外交渠道以达成妥协。",
-        "question_en": "What is the strategic intent behind the U.S. maintaining hourly communication while conducting military strikes on Cuba?",
-        "answer_en": "The U.S. aims to establish a deterrent advantage and define negotiation baselines, using high-frequency pressure to compress Cuba's decision-making window and force compliance.",
-        "historical_parallel_en": "During the 1962 Cuban Missile Crisis, the U.S. and USSR maintained high-frequency secret diplomatic channels to reach a compromise while escalating naval blockades."
-      },
-      {
-        "question": "美国务卿拒绝透露古巴谈判代表身份对双边局势有何实际作用？",
-        "answer": "隐去古巴代表身份可以降低对方内部强硬派的政治阻力和舆论反扑风险，避免接触因提前曝光而破裂，同时也为美方保留随时调整谈判立场的空间。",
-        "historical_parallel": "1971年基辛格秘密访华前夕，中美双方同样严格保密接触人员与议程，以防内外政治势力干扰谈判进程。",
-        "question_en": "What is the practical effect of the U.S. Secretary of State refusing to disclose the identity of the Cuban negotiator?",
-        "answer_en": "Concealing the negotiator's identity mitigates political backlash from hardliners, prevents premature leaks from derailing talks, and allows the U.S. flexibility to adjust its stance.",
-        "historical_parallel_en": "Prior to Kissinger's 1971 secret visit to China, both sides maintained strict secrecy regarding personnel and agendas to prevent political interference."
-      }
-    ],
-    "evt_2fa2af47f17a": [
-      {
-        "question": "顶尖人工智能代码为何成为新一波网络攻击的核心目标？",
-        "answer": "训练高级人工智能系统需要极高昂的算力与研发投入，直接窃取核心代码能够使攻击方大幅压缩追赶周期并绕过部分研发与资金门槛。",
-        "historical_parallel": "20世纪90年代末至21世纪初互联网高速扩张期，硅谷半导体与基础软件企业曾频发针对核心源代码的商业网络窃密事件。",
-        "question_en": "Why has top-tier AI source code become a primary target for cyberattacks?",
-        "answer_en": "Training advanced AI systems requires massive compute and R&D investment; stealing core code allows attackers to bypass development hurdles and drastically shorten their catch-up cycle.",
-        "historical_parallel_en": "During the internet boom of the late 1990s and early 2000s, Silicon Valley semiconductor and software firms frequently faced corporate espionage targeting core source code."
-      },
-      {
-        "question": "此次圣诞节黑客攻击将对科技企业的研发安全管理产生怎样的直接传导？",
-        "answer": "核心资产在节假日运维窗口期失窃将促使大型云与AI厂商收紧内部代码库访问权限，并强制推行更严格的零信任架构与供应链安全审计。",
-        "historical_parallel": "2020年SolarWinds供应链攻击事件后，欧美科技企业与政府机构全面重构了软件开发管道的权限隔离与安全审计机制。",
-        "question_en": "What are the immediate implications of this Christmas cyberattack for R&D security management in tech firms?",
-        "answer_en": "The theft of core assets during holiday maintenance windows will force major cloud and AI providers to tighten code repository access and mandate stricter zero-trust architectures and supply chain audits.",
-        "historical_parallel_en": "Following the 2020 SolarWinds supply chain attack, Western tech firms and government agencies overhauled permission isolation and security auditing in software development pipelines."
-      }
-    ],
-    "evt_48e73d3fcef2": [
-      {
-        "question": "俄罗斯明确拒绝长期停火方案的直接考量是什么？",
-        "answer": "俄方判断当前战场态势与消耗节奏尚有利于推进既定目标，接受长期停火只会为乌克兰及西方提供补充武器弹药和重整防御体系的缓冲期。",
-        "historical_parallel": "1951年至1953年朝鲜战争停战谈判期间，交战各方在谈判桌僵持阶段多次拒绝不利的停火条款，并通过前线攻防来固化控制线。",
-        "question_en": "What is the primary rationale behind Russia's explicit rejection of a long-term ceasefire?",
-        "answer_en": "Moscow assesses that the current battlefield momentum and attrition rate favor its objectives, viewing a long-term ceasefire as a buffer that would allow Ukraine and the West to replenish munitions and reorganize defenses.",
-        "historical_parallel_en": "During the 1951-1953 Korean War armistice talks, belligerents repeatedly rejected unfavorable terms during stalemates, using frontline combat to solidify control lines."
-      },
-      {
-        "question": "俄乌双方互袭超重型变压器厂与导弹工厂会带来怎样的战局传导？",
-        "answer": "打击难以快速替代的超重型电力设备与导弹产线，将直接削弱双方前线武器供应与后方工业连续生产能力，使战局演变为上游工业韧性的直接对抗。",
-        "historical_parallel": "二战期间盟军对德国鲁尔工业区及滚珠轴承厂实施战略轰炸，核心目的即是从上游制造端切断前线部队的持续作战能力。",
-        "question_en": "How will mutual strikes on ultra-high-voltage transformer plants and missile factories impact the war?",
-        "answer_en": "Targeting irreplaceable power infrastructure and missile production lines will degrade frontline supply and industrial continuity, turning the conflict into a test of upstream industrial resilience.",
-        "historical_parallel_en": "During WWII, Allied strategic bombing of Germany's Ruhr industrial region and ball-bearing plants aimed to sever the frontline's operational capacity at the manufacturing source."
-      }
-    ],
-    "evt_6fc37129efd1": [
-      {
-        "question": "华为2026年销售收入预计突破1万亿元对其上下游生态有何直接影响？",
-        "answer": "万亿元级的营收规模能支撑高强度的研发投入与商业生态扶持，直接加速国产算力基础设施、鸿蒙生态及智能汽车部件产业链的规模化商用。",
-        "historical_parallel": "2015年苹果公司年营收突破2000亿美元后，其庞大的采购体量直接带动了亚太地区消费电子精密制造供应链的全面升级。",
-        "question_en": "What is the direct impact of Huawei's projected 2026 revenue exceeding 1 trillion yuan on its ecosystem?",
-        "answer_en": "A trillion-yuan revenue scale supports high-intensity R&D and ecosystem subsidies, accelerating the commercialization of domestic computing infrastructure, HarmonyOS, and smart automotive supply chains.",
-        "historical_parallel_en": "After Apple's annual revenue surpassed $200 billion in 2015, its massive procurement volume drove a comprehensive upgrade of the consumer electronics precision manufacturing supply chain in the Asia-Pacific region."
-      },
-      {
-        "question": "在外部技术限制背景下，华为营收刷新纪录的主要支撑逻辑是什么？",
-        "answer": "主要依托国内ICT基础设施的稳定基本盘、消费终端业务在实现核心部件自主突破后的份额回升，以及智能汽车解决方案的商业化放量。",
-        "historical_parallel": "20世纪70年代石油危机后，日本制造业在外部资源约束下通过本土供应链协同与高附加值技术升级实现了营收逆势扩张。",
-        "question_en": "Amid external technical restrictions, what is the core logic behind Huawei's record-breaking revenue?",
-        "answer_en": "Growth is driven by a stable domestic ICT infrastructure base, a rebound in consumer terminal market share following breakthroughs in core components, and the commercial scaling of smart automotive solutions.",
-        "historical_parallel_en": "Following the 1970s oil crisis, Japanese manufacturing achieved revenue growth under resource constraints through domestic supply chain synergy and high-value technological upgrades."
-      }
-    ],
-    "evt_4a83f7212feb": [
-      {
-        "question": "博通为何愿意向甲骨文提供高达157亿美元的融资安排？",
-        "answer": "博通通过提供贷款锁定了OpenAI自研芯片Jalapeño的生产与设计服务订单，以此确保在AI定制芯片制造领域的长期高额收益。",
-        "historical_parallel": "20世纪90年代网络基础设施建设期，电信设备供应商常通过‘供应商融资’（Vendor Financing）借款给运营商以换取硬件设备采购订单。",
-        "question_en": "Why is Broadcom providing a $15.7 billion financing arrangement to Oracle?",
-        "answer_en": "By providing the loan, Broadcom has secured production and design service orders for OpenAI's custom Jalapeño chip, ensuring long-term high returns in the AI-customized chip sector.",
-        "historical_parallel_en": "During the 1990s network infrastructure build-out, telecom equipment suppliers often used 'vendor financing' to provide loans to operators in exchange for hardware procurement orders."
-      },
-      {
-        "question": "此项交易对英伟达等传统通用GPU厂商在数据中心的统治地位有何影响？",
-        "answer": "这表明超大规模客户正在通过自研架构与定制代工绕过通用GPU的高溢价，对传统GPU厂商的价格话语权构成实质性侵蚀。",
-        "historical_parallel": "苹果公司通过长期向台积电及设备厂商预付资金并独占先进制程产能，摆脱了对第三方通用芯片供应的依赖。",
-        "question_en": "How does this deal affect the dominance of traditional general-purpose GPU vendors like Nvidia in data centers?",
-        "answer_en": "It signals that hyperscale clients are bypassing the high premiums of general-purpose GPUs through self-developed architectures and custom foundries, eroding the pricing power of traditional GPU vendors.",
-        "historical_parallel_en": "Apple eliminated its reliance on third-party general-purpose chip supplies by prepaying TSMC and equipment manufacturers to secure exclusive access to advanced process capacity."
-      }
-    ],
     "evt_a358b54e23bf": [
       {
         "question": "Qwen-Audio-4 Live模型的架构升级主要解决了语音交互中的哪些核心痛点？",
@@ -1675,6 +1380,290 @@
         "question": "OpenAI高管暗讽Anthropic反映了AI行业怎样的竞争态势？",
         "answer": "这标志着AI巨头间的竞争已从技术研发延伸至公关与品牌形象领域。OpenAI通过模仿对方致歉句式，意在嘲讽对手在产品稳定性上的失误，同时也反映出双方在人才与用户争夺上的白热化。",
         "historical_parallel": "2010年代苹果与三星曾通过广告互讽对方产品缺陷，成为科技行业公关战的经典案例。"
+      }
+    ],
+    "evt_0bd5aeaa176b": [
+      {
+        "question": "年末RRP使用规模由6亿美元骤增至222.76亿美元是否意味着美元市场流动性突然过剩？",
+        "answer": "并非流动性过剩，反而体现出资产负债表约束带来的阶段性梗阻。年底银行需满足监管资本比例考核而压降对货币基金的回购融资规模，迫使16家交易对手将闲置现金暂存美联储RRP，通常在元旦后随着考核期结束迅速回落。",
+        "historical_parallel": "此前多个年末及季末结算时段，美国银行体系出于监管指标考量收缩回购借贷，均曾触发RRP使用量在低位基数上出现单日显著冲高。",
+        "question_en": "Does the year-end surge in RRP usage from $600 million to $22.76 billion signal a sudden excess of liquidity in the dollar market?",
+        "answer_en": "It is not excess liquidity, but rather a temporary friction driven by balance sheet constraints. Banks scale down repo financing for money market funds at year-end to meet regulatory capital ratios, forcing 16 counterparties to park idle cash in the Fed's RRP, which typically reverses swiftly after New Year's Day once the assessment period ends.",
+        "historical_parallel_en": "During previous year-end and quarter-end settlement periods, U.S. banking system contraction in repo borrowing due to regulatory metrics has repeatedly triggered sharp single-day spikes in RRP usage from low baseline levels."
+      },
+      {
+        "question": "RRP余额长期处于低位缓冲区后，此类跳升对短端利率有何传导意义？",
+        "answer": "由于日常RRP基数已降至仅6亿美元，市场资金对回购利率波动的敏感度大幅提高，机构在跨年节点更易推高担保隔夜融资成本并向国债收益率曲线前端传导。",
+        "historical_parallel": "2019年9月美国银行准备金缓冲偏低时，叠加缴税与国债交割摩擦曾导致隔夜回购利率短时飙升并迫使美联储重启短期流动性投放。",
+        "question_en": "What are the transmission implications of such jumps for short-term interest rates after RRP balances linger in a low buffer zone for extended periods?",
+        "answer_en": "As the daily RRP base has dwindled to just $600 million, market capital sensitivity to repo rate fluctuations has surged significantly. Institutions are more likely to drive up secured overnight financing costs across the year-end node and transmit pressure to the front end of the Treasury yield curve.",
+        "historical_parallel_en": "In September 2019, when U.S. bank reserve buffers were low, the friction of tax payments and Treasury settlements briefly spiked overnight repo rates and forced the Fed to restart short-term liquidity injections."
+      }
+    ],
+    "evt_9f0b860d5514": [
+      {
+        "question": "超过8万亿美元的货币基金资产为何在年末仍保持净流入？",
+        "answer": "短端国债与逆回购工具维持近5%的高收益回报，配合地缘风险上升和科技股估值分化，机构与居民部门倾向将闲置流动性锁定在现金等价物中以兼顾流动性与票息。",
+        "historical_parallel": "2023年美联储高利率周期中，美国货币市场基金规模持续刷新历史纪录并长期吸收区域性银行外流的活期存款。",
+        "question_en": "Why did money market fund assets maintain net inflows at year-end despite exceeding $8 trillion?",
+        "answer_en": "Short-term Treasuries and reverse repo tools sustained nearly 5% high yields. Combined with rising geopolitical risks and tech stock valuation divergence, institutions and the household sector tended to lock idle liquidity into cash equivalents to balance liquidity and yields.",
+        "historical_parallel_en": "Amid the Fed's high-interest-rate cycle in 2023, U.S. money market fund sizes continually broke historical records while persistently absorbing demand deposits flowing out of regional banks."
+      },
+      {
+        "question": "如此庞大的货币基金体量在后续利率预期波动时会如何影响美债与股市？",
+        "answer": "若市场如高盛预期转向再加息担忧，高票息将进一步巩固资金滞留货币基金；只有当实际利率明确下行导致收益优势消失，这部分资金才会大规模轮动回久期债券或权益资产。",
+        "historical_parallel": "历次利率周期见顶前夕，货币基金余额往往在美股反弹初期继续增长，直到央行实质性启动宽松并压缩短端利差后才出现资金外流。",
+        "question_en": "How will such a massive volume of money market funds impact Treasuries and the stock market during subsequent interest rate expectation fluctuations?",
+        "answer_en": "If the market pivots toward re-hike concerns as Goldman Sachs expects, high yields will further cement capital stagnation in money market funds. Only when actual interest rates clearly decline and eliminate yield advantages will this capital rotate massively back into duration bonds or equity assets.",
+        "historical_parallel_en": "Ahead of past interest rate cycle peaks, money market fund balances often continued to grow during the early stages of U.S. stock rebounds, only seeing outflows after central banks substantially initiated easing and compressed short-end spreads."
+      }
+    ],
+    "evt_4de62b58094d": [
+      {
+        "question": "利用应用密钥入侵合作方数据对云监控软件厂商的商业模式有何冲击？",
+        "answer": "可观测性平台的核心价值在于广泛对接客户底层系统，一旦存储的应用密钥成为跳板，合作网络及下游企业会重新评估最小权限隔离和密钥托管方案，拖慢新产品签约与续约节奏。",
+        "historical_parallel": "2023年Okta客户支持系统遭入侵并导致访问令牌泄露后，不仅引发自身股价回调，还迫使一批下游企业紧急轮换凭证并加强供应商安全审计。",
+        "question_en": "What is the impact on the business model of cloud monitoring software vendors when application keys are exploited to infiltrate partner data?",
+        "answer_en": "The core value of observability platforms lies in broadly connecting to clients' underlying systems. Once stored application keys become stepping stones, partner networks and downstream enterprises will reassess least-privilege isolation and key custody solutions, dragging down the pace of new product signings and renewals.",
+        "historical_parallel_en": "After Okta's customer support system was breached in 2023 resulting in access token leaks, it not only triggered a pullback in its own stock price but also forced a batch of downstream enterprises to urgently rotate credentials and strengthen supplier security audits."
+      },
+      {
+        "question": "Datadog已封锁涉事IP并移除权限后，市场仍需跟踪哪些后续变量？",
+        "answer": "投资者需关注受波及合作企业的范围是否局限于单一转售方、是否涉及更深层系统凭证或监管处罚披露，以及公司在财报中对安全研发投入与客户留存率的指引变化。",
+        "historical_parallel": "历史上多起云服务商安全事件在初步封堵后，若未触发大面积客户流失或实质性财务索赔，股价影响通常会在一至两个季度审计结论落地后逐步消退。",
+        "question_en": "After Datadog blocked the compromised IP and removed permissions, what subsequent variables still need to be tracked by the market?",
+        "answer_en": "Investors need to watch whether the scope of impacted partner enterprises is limited to a single reseller, whether deeper system credentials or regulatory penalty disclosures are involved, and changes in the company's financial guidance regarding security R&D investment and customer retention rates.",
+        "historical_parallel_en": "Historically, when multiple cloud service provider security incidents did not trigger massive customer churn or substantive financial claims after initial containment, stock price impacts typically faded gradually after audit conclusions landed within one to two quarters."
+      }
+    ],
+    "evt_eca9d8d9d922": [
+      {
+        "question": "亚马逊为何选择直接竞争对手SpaceX承担低轨卫星组网发射？",
+        "answer": "低轨卫星项目受制于国际电信联盟频谱与轨道部署期限要求，在蓝源等替代火箭产能未能完全按期释放时，可靠性高且发射频率稳定的猎鹰9号成为保障项目进度的现实选择。",
+        "historical_parallel": "科技与制造业巨头在关键窗口期常向竞争对手采购稀缺产能，例如苹果早期曾长期向智能手机对手三星采购核心处理器与屏幕面板以保障产品如期交付。",
+        "question_en": "Why did Amazon choose its direct competitor SpaceX for low-earth orbit satellite constellation deployment and launch?",
+        "answer_en": "Low-earth orbit satellite projects are constrained by International Telecommunication Union spectrum and orbital deployment deadlines. When alternative rocket capacities from Blue Origin and others failed to be fully released on schedule, the reliable and high-frequency Falcon 9 became a pragmatic choice to safeguard project schedules.",
+        "historical_parallel_en": "Tech and manufacturing giants often purchase scarce capacity from competitors during critical windows. For example, Apple historically sourced core processors and display panels from smartphone rival Samsung for extended periods to ensure on-time product delivery."
+      },
+      {
+        "question": "这次单次24颗卫星的商业合作对双方长期竞争格局有何影响？",
+        "answer": "短期内合作缓解了亚马逊的部署瓶颈，但同时为SpaceX星链之外的发射业务注入稳定现金流并强化其规模效应，未来亚马逊仍须依赖多元化运力才能摆脱成本掣肘。",
+        "historical_parallel": "云服务与半导体行业中，后发者借道领先者基础设施完成冷启动后，若未能及时建立自有供应链，中长期毛利率与扩张节奏往往受制于上游定价。",
+        "question_en": "What is the impact of this single commercial cooperation involving 24 satellites on the long-term competitive landscape of both parties?",
+        "answer_en": "In the short term, the partnership eases Amazon's deployment bottlenecks while simultaneously injecting stable cash flow into SpaceX's launch business beyond Starlink and reinforcing its scale economies. In the future, Amazon must still rely on diversified launch vehicles to shake off cost constraints.",
+        "historical_parallel_en": "In the cloud services and semiconductor industries, once latecomers complete cold starts via the infrastructure of leaders and fail to timely establish proprietary supply chains, mid-to-long-term gross margins and expansion paces are often constrained by upstream pricing."
+      }
+    ],
+    "evt_75acbb85c1ae": [
+      {
+        "question": "为何历史上多数超大型IPO在上市一年后下跌，而Anthropic开局显著偏强？",
+        "answer": "超大型新股上市时通常伴随较高一级市场定价与充足机构覆盖，透支了短期增长空间；Anthropic当前受益于AI资本开支扩张周期带来的稀缺标的溢价与活跃流动性。",
+        "historical_parallel": "2012年Facebook上市时估值高企导致首年股价大幅回撤，直到移动广告变现能力得到财报连续验证后才重启长期上涨。",
+        "question_en": "Why do most mega-IPOs historically fall one year after listing, while Anthropic's debut has been remarkably strong?",
+        "answer_en": "Mega-new shares are usually accompanied by higher primary market pricing and sufficient institutional coverage upon listing, which overdrafts short-term growth space. Anthropic currently benefits from a scarce asset premium and active liquidity driven by the AI capital expenditure expansion cycle.",
+        "historical_parallel_en": "When Facebook went public in 2012, high valuations led to a sharp stock price pullback in its first year, until mobile ad monetization capabilities were continuously verified by financial reports before long-term rallies resumed."
+      },
+      {
+        "question": "上市六周后较首日成交价上涨约37%，后续核心验证节点是什么？",
+        "answer": "在开局情绪降温后，市场将聚焦其企业级算力成本控制、毛利率提升趋势以及限售股解禁后的筹码承接能力，这些因素决定其能否打破超大型IPO首年下跌的统计魔咒。",
+        "historical_parallel": "历次科技浪潮中的龙头上市初期均易走出脱离基本面的冲高行情，但最终只有现金流与护城河兑现的公司能够穿越解禁与高利率估值挤压。",
+        "question_en": "Up about 37% from the first-day trading price six weeks post-listing, what are the core validation nodes going forward?"
+      }
+    ],
+    "evt_a9a3f77182b2": [
+      {
+        "question": "地缘打击预期为何引发美股美债双跌而非传统的美债避险上涨？",
+        "answer": "当前2年期美债收益率已升至4.96%高位，市场对通胀反复极度敏感；油价飙升6%强化了二次通胀与利率长期维持高位的定价，使久期资产抛压压倒了国债的避险买盘。",
+        "historical_parallel": "2022年俄乌冲突爆发推升能源与大宗商品价格时，欧美主权债券并未扮演有效避险工具，而是因通胀预期恶化与股市同步大幅下跌。"
+      },
+      {
+        "question": "纽约铜盘中一度暴涨18%反映了怎样的跨市场交易机制？",
+        "answer": "在跨年低流动性时段，地缘冲突引发的关税、航运与资源供应链中断担忧叠加程序化买盘与空头挤仓，极易将宏观情绪波动放大为基本金属期货的极端价格跳升。",
+        "historical_parallel": "历史上节假日流动性薄弱期叠加突发性供给担忧时，伦敦镍与部分能源化工期货均曾因空头集中平仓触发远超基本面变化的剧烈冲高。"
+      }
+    ],
+    "evt_07832386387e": [
+      {
+        "question": "AI投资持续扩张与美联储先加息后降息的组合背后有何宏观传导逻辑？",
+        "answer": "大规模数据中心与算力建设属于实体资本开支，在短期内提振电力、设备与技术人才需求并支撑经济韧性；若通胀受此影响出现反弹，美联储需先行收紧压制需求，待增速放缓后再开启降息。",
+        "historical_parallel": "1990年代末信息技术投资浪潮推高经济增速与资产价格期间，美联储曾在1999年重启加息以防经济过热，直至投资周期见顶后才大幅转入降息。"
+      },
+      {
+        "question": "若该路径成为市场基准预期，哪类资产将面临最直接的估值重估？",
+        "answer": "依赖低折现率支撑的未盈利成长股、高杠杆地产以及无息贵金属将在先加息预期阶段承受显著压力，而高自由现金流巨头与短端收益类资产具备更强防御属性。",
+        "historical_parallel": "2022年至2023年美联储超出市场预期持续加息阶段，高估值远期现金流板块与黄金均经历了大幅估值挤压，直至政策紧缩明确尾声才出现反转。"
+      }
+    ],
+    "evt_03ec00983434": [
+      {
+        "question": "库存降幅较各类预期少约60亿至150亿立方英尺为何足以影响天然气定价？",
+        "answer": "天然气属于高季节性商品，冬季交易核心在于库存能否在春末前消耗至偏低水平；去库不及预期叠加前一周降幅收窄，直接修正了市场对取暖需求和供给偏紧的边际判断。",
+        "historical_parallel": "2023年至2024年冬季偏暖阶段，美国天然气周度去库速度持续低于市场一致预期，高库存缓冲最终引发北美气价在传统旺季逆势大幅下挫。"
+      },
+      {
+        "question": "当前3.58万亿立方英尺的总库存对后续油气板块与通胀预期有何影响？",
+        "answer": "相对充裕的北美本土天然气库存有助于缓冲国际原油受地缘风险飙升带来的局部能源通胀冲击，但需持续跟踪后续寒潮天气及液化天然气出口负荷是否扭转去库节奏。",
+        "historical_parallel": "历史上中东局势推高原油价格时，因区域供需结构相对独立，充裕的美国页岩气库存曾多次限制北美发电与取暖成本跟随油价同步暴涨。"
+      }
+    ],
+    "evt_6b3286283434": [
+      {
+        "question": "此次元旦临时停火对2027年俄乌全面和平谈判的实质推进作用有多大？",
+        "answer": "短期停火配合战俘交换虽能在战术层面缓解人道压力并维持谈判通道，但双方在领土归属与安全保障等核心议题上仍缺乏妥协基础，其直接转化为持久停火协议的约束力依然有限。",
+        "historical_parallel": "2014至2015年乌克兰东部冲突期间多次达成的节日临时停火虽促成了局部换俘，但均未能阻止后续交火在短期后重启。"
+      },
+      {
+        "question": "联合国人权高专办在此节点公开发声对冲突各方的行动有何实际制约？",
+        "answer": "联合国人权高专的表态不具备安理会层面的强制执行力，但会强化战地人权违约行为的国际记录与曝光度，从而抬高单方面破坏停火协议的外交声誉与战后追责成本。",
+        "historical_parallel": "1993至1995年波黑战争停火拉锯期间，联合国人权机构的持续记录与发声曾直接转化为后续国际刑事法庭追责的法理依据。"
+      }
+    ],
+    "evt_789c7a07a3a8": [
+      {
+        "question": "台湾获得“北约+”军售程序待遇与140亿美元军售仍无时间表之间的落差说明了什么？",
+        "answer": "程序简化仅解决了美方内部行政与国会通报的制度耗时问题，实际武器交付仍受制于美国军工供应链产能瓶颈及白宫对中美博弈节奏的动态卡控，短期内难以直接转化为即时战力。",
+        "historical_parallel": "1979年《与台湾关系法》确立对台军售框架后，美国历届政府仍长期依据本土军工排产周期及中美外交周期对具体军售交付节点进行弹性控制。",
+        "historical_parallel_en": "Following the enactment of the Taiwan Relations Act in 1979 to establish the framework for arms sales to Taiwan, successive U.S. administrations have long maintained flexible control over specific delivery schedules based on domestic defense production cycles and U.S.-China diplomatic rhythms."
+      },
+      {
+        "question": "《豪猪法案》签署生效将如何直接传导至中美军事沟通与台海风险定价？",
+        "answer": "美方以国内立法将对台军售向盟友标准靠拢并压缩战略模糊空间，将直接触发中方在外交反制与台海周边军事威慑上的对等加码，进而推升西太平洋地区的地缘风险溢价。",
+        "historical_parallel": "2018年美国《台湾旅行法》签署生效松绑对台官方交流限制后，直接伴随了中美军事高层互动受阻与台海常态化演训强度的显著上升。",
+        "question_en": "How will the signing and enactment of the Pork Act directly transmit to China-U.S. military communications and the risk pricing of the Taiwan Strait?",
+        "answer_en": "The U.S. use of domestic legislation to align Taiwan arms sales with allied standards and compress strategic ambiguity will directly trigger reciprocal escalation in China's diplomatic countermeasures and military deterrence around the Taiwan Strait, thereby driving up the geopolitical risk premium in the Western Pacific.",
+        "historical_parallel_en": "Following the enactment of the U.S. Taiwan Travel Act in 2018, which eased restrictions on official exchanges with Taiwan, it was directly accompanied by hindered high-level U.S.-China military interactions and a significant rise in the intensity of normalized military drills around the Taiwan Strait."
+      }
+    ],
+    "evt_0bc96de13ec5": [
+      {
+        "question": "2027年HBM供应提前售罄的格局会对全球AI算力产业链产生何种传导效应？",
+        "answer": "上游高带宽内存产能被头部AI芯片客户提前锁死，不仅巩固了美光等存储原厂的议价权与毛利率扩张空间，还将迫使下游服务器与算力卡厂商承担更高物料成本并面临出货节奏受制。",
+        "historical_parallel": "2020至2021年全球晶圆代工产能紧缺期间，下游厂商通过预付长约锁单，推动了台积电等上游晶圆厂利润率持续扩张而终端制造环节承压。",
+        "question_en": "What propagation effects will the premature sellout of HBM supply by 2027 exert on the global AI computing power industry chain?",
+        "answer_en": "The upstream high-bandwidth memory production capacity being locked in advance by leading AI chip customers not only consolidates the bargaining power and gross margin expansion space of memory original manufacturers like Micron, but will also force downstream server and computing card manufacturers to bear higher material costs and face constrained shipment pacing.",
+        "historical_parallel_en": "During the global wafer foundry capacity crunch from 2020 to 2021, downstream manufacturers locked in orders via prepaid long-term contracts, driving sustained profit margin expansion for upstream foundries like TSMC while putting pressure on the terminal manufacturing segment."
+      },
+      {
+        "question": "存储板块在大幅跑赢费城半导体指数后，面临哪些核心的分化与回调风险？",
+        "answer": "当前存储市场呈现出数据中心HBM高景气与传统消费电子需求疲软的结构性割裂，一旦出口限制进一步收紧或云厂商AI资本开支增速放缓，非HBM传统存储品类的价格弹性将率先面临下修压力。",
+        "historical_parallel": "2017至2018年云计算扩张周期曾推动DRAM价格暴涨，但随着数据中心采购进入消化期及智能手机需求见顶，存储板块在2018年底迅速转入下行周期。",
+        "question_en": "After significantly outperforming the Philadelphia Semiconductor Index, what core divergence and pullback risks does the memory sector face?",
+        "answer_en": "The current memory market exhibits a structural cleavage between high prosperity in data center HBM and weak demand in traditional consumer electronics; once export restrictions tighten further or cloud vendors' AI capital expenditure growth slows down, the price elasticity of non-HBM traditional memory categories will face downward adjustment pressure first.",
+        "historical_parallel_en": "The 2017–2018 cloud computing expansion cycle once drove DRAM prices to surge, but as data center procurement entered a digestion phase and smartphone demand peaked, the memory sector rapidly turned into a downward cycle by the end of 2018."
+      }
+    ],
+    "evt_417ab318e88b": [
+      {
+        "question": "Atlas 650E 在 128K 上下文下实现单卡超 5000 tokens/s 纯解码吞吐，对企业推理采购决策有何实",
+        "answer": "长上下文解码阶段通常受显存带宽与调度开销制约，单字时延压至 8.1 毫秒意味着单卡可承载更高并发实时交互，从而直接压低百万级 token 输出的摊销硬件与电力成本。对于对数据合规与成本敏感的政企及云厂商而言，软硬件协同实测数据将加快国产推理集群在客服、代码生成与长文档分析场景的替代评估。",
+        "historical_parallel": "过往移动芯片与通信基带竞争中，厂商借助指令集与专用算子库的深度协同，曾在单颗制程并非最优的情况下实现特定核心工作负载的能效与成本优势。",
+        "question_en": "What implications does the Atlas 650E's single-card pure decoding throughput exceeding 5,000 tokens/s under a 128K context hold for enterprise inference procurement decisions?",
+        "answer_en": "The long-context decoding stage is typically constrained by memory bandwidth and scheduling overhead. Pressing single-token latency down to 8.1 milliseconds means a single card can support higher concurrency in real-time interactions, thereby directly depressing the amortized hardware and electricity costs of million-token outputs. For government, enterprise, and cloud vendors sensitive to data compliance and costs, the co-designed hardware and software empirical data will accelerate the substitution evaluation of domestic inference clusters in customer service, code generation, and long-document analysis scenarios.",
+        "historical_parallel_en": "In past competition for mobile chips and communication basebands, manufacturers leveraged deep synergy between instruction sets and specialized operator libraries to achieve energy efficiency and cost advantages in specific core workloads even when individual process nodes were not optimal."
+      },
+      {
+        "question": "绑定 DeepInfer 算子库与特定 Flash 架构优化，会否带来生态碎片化风险？",
+        "answer": "针对单一热门模型进行底层算子定制确实能在短期内榨干硬件性能，但若新模型架构快速迭代而算子迁移周期过长，硬件厂商将面临持续的高昂适配人力负担。因此，华为后续能否将此次优化沉淀为跨模型的通用编译与调度标准，将决定其吞吐优势能否转化为可持续的生态护城河。",
+        "historical_parallel": "开源数据库发展过程中，底层硬件厂商往往先针对头部爆款版本完成专属调优以切入市场，随后必须反哺通用标准接口才能降低企业多版本部署的运维阻力。",
+        "question_en": "Will binding the DeepInfer operator library and specific Flash architecture optimizations introduce ecosystem fragmentation risks?",
+        "answer_en": "Customizing underlying operators for a single popular model can indeed squeeze out hardware performance in the short term, but if new model architectures iterate rapidly and operator migration cycles are too long, hardware manufacturers will face sustained, high human-resource burdens for adaptation. Therefore, whether Huawei can subsequently crystallize this optimization into cross-model universal compilation and scheduling standards will determine whether its throughput advantage can translate into a sustainable ecosystem moat.",
+        "historical_parallel_en": "During the development of open-source databases, underlying hardware manufacturers often first complete exclusive tuning for leading blockbuster versions to penetrate the market, and must subsequently feed back into universal standard interfaces to lower the operational and maintenance resistance of multi-version enterprise deployments."
+      }
+    ],
+    "evt_294f6a570f50": [
+      {
+        "question": "2 至 5 年期美债收益率日内走高，为何对纳斯达克 100 与 AI 权重股构成更直接冲击？",
+        "answer": "2 至 5 年期收益率对货币政策路径与中期融资成本高度敏感，其快速上行会立即压缩远期现金流占比较高的科技企业估值倍数。叠加年末交易时段仓位再平衡需求，前期涨幅较大的 AI 龙头与半导体标的容易遭遇获利盘与量化风控盘的联动抛压。",
+        "historical_parallel": "历次美债收益率阶段性跳升期间，市场通常会率先削减对高估值成长板块的风险敞口，促使资金向低久期防御资产轮动。",
+        "question_en": "Why do intraday rises in 2-to-5-year U.S. Treasury yields pose a more direct shock to the Nasdaq 100 and AI heavyweight stocks?",
+        "answer_en": "Yields on 2-to-5-year Treasuries are highly sensitive to monetary policy paths and medium-term financing costs; their rapid upward movement immediately compresses valuation multiples for technology companies with a high proportion of distant cash flows. Coupled with year-end trading session portfolio rebalancing demands, high-flying AI leaders and semiconductor targets from earlier periods are vulnerable to synchronized profit-taking and quantitative risk-control selling pressure.",
+        "historical_parallel_en": "During historical periodic jumps in U.S. Treasury yields, the market typically trims risk exposure to high-valuation growth sectors first, prompting capital to rotate toward low-duration defensive assets."
+      },
+      {
+        "question": "Anthropic 盘中跌幅显著深于纳斯达克 100 指数整体回撤，折射出资金对其定价的核心顾虑是什么？",
+        "answer": "在宏观利率压制提供下行背景的同时，Anthropic 面临公司级负面变量叠加，包括管理层强调安全性优先可能影响商业推进节奏的担忧以及竞品发布带来的份额挤压预期。这导致资金对其给予了比板块基准更高的风险折价，跌幅放大至指数的数倍。",
+        "historical_parallel": "成长股估值消化周期内，一旦宏观流动性趋紧与龙头企业产品路线或竞争格局争议叠加，个股回撤往往显著高于所属行业指数。",
+        "question_en": "Why was Anthropic's intraday decline significantly deeper than the overall pullback of the Nasdaq 100 index, reflecting what core concerns of investors regarding its pricing?",
+        "answer_en": "Against the backdrop of macroeconomic interest rates exerting downward pressure, Anthropic faced compounding company-level negative variables, including concerns that management's emphasis on safety-first priorities might impact commercial rollout momentum, alongside expectations of market share compression driven by competitor product releases. This prompted capital to assign it a higher risk discount than the sector benchmark, amplifying the decline to several multiples of the index.",
+        "historical_parallel_en": "During valuation digestion cycles for growth stocks, once macro liquidity tightens and controversies over leading enterprises' product roadmaps or competitive landscapes compound, individual stock pullbacks often significantly exceed their corresponding sector indices."
+      }
+    ],
+    "evt_033a87f5a227": [
+      {
+        "question": "谷歌在竞争激烈期将 Gemini Flash 系列 API 价格翻倍，会如何改变下游开发者的成本结构与选型？",
+        "answer": "Flash 系列通常定位于高频、低单价的批量处理与实时交互场景，API 单价翻倍将使未锁定长协报价的应用开发商成本瞬时跳升。无法将增量成本转嫁给终端用户的中小产品会被迫重构提示词缓存机制、切换至竞品接口，或引入多模型路由架构以分散单一供应商定价风险。",
+        "historical_parallel": "历史上 Reddit 等平台在第三方开发者形成生态依赖后大幅上调 API 收费标准，曾直接迫使大量依赖单一接口的应用停服转型或迁移至替代方案。",
+        "question_en": "How will Google doubling the API prices of the Gemini Flash series during a period of fierce competition alter the cost structure and selection criteria of downstream developers?",
+        "answer_en": "The Flash series is typically positioned for high-frequency, low-unit-price batch processing and real-time interaction scenarios. A doubled API unit price will instantly spike costs for application developers without locked-in long-term agreement quotes. Small and medium-sized products unable to pass incremental costs onto end-users will be forced to reconstruct prompt caching mechanisms, switch to competitor interfaces, or introduce multi-model routing architectures to disperse single-supplier pricing risks.",
+        "historical_parallel_en": "Historically, when platforms like Reddit substantially raised API pricing standards after third-party developers formed ecosystem dependencies, it directly forced numerous applications relying on a single interface to suspend operations, pivot, or migrate to alternative solutions."
+      },
+      {
+        "question": "此举是否意味着头部大模型厂商正在退出补贴式价格战并转向利润率修复？",
+        "answer": "当推理算力折旧与能源支出持续刚性上涨时，依靠低价轻量级接口持续失血换取调用量的策略难以长期维持。谷歌率先在核心走量产品上执行翻倍调价，相当于向行业释放了定价重锚信号，其他现金流承压的闭源模型厂商有望借机跟进提价或收紧免费额度，从而将竞争重心拉回性能溢价与企业级留存。",
+        "historical_parallel": "云计算与流媒体行业在完成早期获客与用户习惯培育后，均出现过由头部平台率先上调定价、随后带动全行业转向自由现金流优先模式的转折。",
+        "question_en": "Does this move signify that leading large model manufacturers are exiting subsidy-fueled price wars and pivoting toward margin repair?",
+        "answer_en": "When inference compute depreciation and energy expenditures continue to rise rigidly, the strategy of perpetually bleeding cash through low-cost, lightweight interfaces in exchange for call volume is difficult to sustain long-term. Google taking the lead in executing price doubles on core volume-driving products is equivalent to releasing a price re-anchoring signal to the industry; other cash-strapped closed-source model vendors are expected to seize the opportunity to follow suit with price hikes or tighten free quotas, thereby pulling the focus of competition back to performance premiums and enterprise-level retention.",
+        "historical_parallel_en": "After completing early customer acquisition and user habit cultivation, both the cloud computing and streaming media industries witnessed inflection points where leading platforms raised pricing first, subsequently driving the entire industry to shift toward a free-cash-flow-first model."
+      }
+    ],
+    "evt_0ce11d2ef2a5": [
+      {
+        "question": "通用 DRAM 毛利率高达约 92% 且价格腰斩后仍超 80%，将如何影响存储厂商的扩产纪律与下游硬件成本？",
+        "answer": "如此厚实的盈利安全边际赋予了寡头存储厂商极强的抗周期韧性，同时也大幅抬高了下游整机厂与云服务商的物料成本压力。在需求维持紧平衡阶段，厂商可以通过控制新增产能投放节奏最大化现金回收；一旦竞争者加速扩产引发价格战，高毛利空间也将延长价格下行调整的持续时间。",
+        "historical_parallel": "过往半导体行业处于寡头供给格局时，高盈利周期往往伴随极强的资本开支回报诉求，产能纪律与需求结构变化决定了利润率高位停留的时间。",
+        "question_en": "How will commodity DRAM gross margins of roughly 92%—and still exceeding 80% after prices halved—impact memory manufacturers' capacity expansion discipline and downstream hardware costs?",
+        "answer_en": "Such a robust profit cushion grants oligopolistic memory makers strong anti-cyclical resilience while significantly increasing material cost pressures for downstream device makers and cloud service providers. As demand remains in tight balance, manufacturers can maximize cash recovery by controlling the pace of new capacity deployment; should competitors accelerate expansion and trigger a price war, the high profit margin will also prolong the downward price adjustment phase.",
+        "historical_parallel_en": "When the semiconductor industry historically operated under an oligopolistic supply structure, high-profit cycles were frequently accompanied by strong capital expenditure return demands, with capacity discipline and shifting demand structures determining how long profit margins remained at peak levels."
+      },
+      {
+        "question": "CPU 与存储芯片需求同 AI 加速器周期脱钩，对科技股硬件板块的估值逻辑意味着什么？",
+        "answer": "过去市场倾向于将存储与 CPU 视作 GPU 等加速器的简单伴随品，一旦加速器增速预期放缓便同步抛售整个算力链条。若两者需求曲线真正分化，具备稳定通用服务器替换需求与独立推理内存拉动的存储及 CPU 厂商，将获得更独立于单一巨头资本开支波动的盈利预期与估值支撑。",
+        "historical_parallel": "历史上半导体产业链在单一终端红利消退后，常因工业、数据中心或多终端并行拉动而出现细分品类周期错位，打破板块同涨同跌格局。",
+        "question_en": "What does the decoupling of CPU and memory chip demand from the AI accelerator cycle imply for the valuation logic of the tech hardware sector?",
+        "answer_en": "The market has traditionally viewed memory and CPUs as mere accessories to GPUs and other accelerators, often selling off the entire computing supply chain whenever accelerator growth expectations slowed. If the demand curves of the two truly diverge, memory and CPU vendors with stable general-purpose server replacement demand and independent inference memory pull will secure earnings expectations and valuation support that are more independent of a single giant's capital expenditure fluctuations.",
+        "historical_parallel_en": "Historically, following the fading of a single terminal dividend, the semiconductor supply chain has frequently experienced cyclical misalignments in niche categories driven by industrial, data center, or multi-terminal parallels, breaking the sector's synchronized boom-and-bust pattern."
+      }
+    ],
+    "evt_df91116b6016": [
+      {
+        "question": "为何美国情报部门的评估结果与特朗普的公开说法存在显著矛盾？",
+        "answer": "情报部门基于卫星图像和信号监测等客观证据，未发现导弹发射井或相关供应链。特朗普的说法更多基于政治修辞，旨在对古巴施加外交压力或满足国内特定选民群体的安全关切。",
+        "historical_parallel": "2003年伊拉克战争前夕，美情报部门关于大规模杀伤性武器的评估曾受政治干预。"
+      }
+    ],
+    "evt_03eaabd62eb5": [
+      {
+        "question": "SpaceX使用Claude蒸馏训练Grok是否意味着马斯克的AI技术路径遭遇瓶颈？",
+        "answer": "蒸馏训练是行业常见的模型优化手段，旨在利用更强模型的输出提升小模型的逻辑能力。马斯克否认此事并放话Grok 5，意在维护xAI的自主研发形象，强调其具备超越现有顶尖模型的能力。",
+        "historical_parallel": "早期国产大模型曾被质疑使用GPT数据进行微调，引发了关于原创性的广泛讨论。"
+      }
+    ],
+    "evt_398e435332e2": [
+      {
+        "question": "2027年新年贺词中提到的“中俄美三元外交”对全球格局有何深远影响？",
+        "answer": "这标志着中国在处理大国关系时采取了更加主动的协调姿态。通过推动三方会晤，旨在建立一种超越冷战思维的新型大国互动模式，为解决地区冲突和全球治理提供更稳定的框架。",
+        "historical_parallel": "1972年尼克松访华开启了中美苏“大三角”外交时代，深刻改变了冷战格局。"
+      }
+    ],
+    "evt_d556ec12c709": [
+      {
+        "question": "多地人大常委会罢免陈吉宁等人的全国人大代表职务释放了什么信号？",
+        "answer": "这通常属于正常的人事调整流程，涉及官员职务变动或异地任职后的代表资格重新确认。罢免并终止资格是法律程序上的必要步骤，旨在确保人大代表的地域代表性与实际任职情况相符。",
+        "historical_parallel": "历届全国两会前夕，均会出现因职务调整而产生的代表资格变动公告。"
+      }
+    ],
+    "evt_f00a82b8a5f6": [
+      {
+        "question": "2027年全国两会的召开时间确定，市场应重点关注哪些政策风向标？",
+        "answer": "应重点关注“十五五”规划的预研方向、AI国家战略的落地细节以及解放军建军百年目标的阶段性总结。此外，针对人口老龄化和内需提振的财政政策力度也将是市场博弈的核心点。",
+        "historical_parallel": "2022年两会确立了稳增长目标，随后出台了一系列针对性极强的行业扶持政策。"
+      }
+    ],
+    "evt_eb1eadd9bb35": [
+      {
+        "question": "长江存储控股IPO因财报更新中止审核，是否会影响其长期的融资计划？",
+        "answer": "这属于IPO审核过程中的技术性中止，主要是因为财务资料超过有效期需补充最新审计报告。一旦资料更新完成并提交，审核程序将恢复。这并不代表监管层对其基本面或上市资格的否定。",
+        "historical_parallel": "先正达、联影医疗等巨头在IPO过程中均曾因财报更新经历过短暂的中止审核。"
       }
     ]
   }

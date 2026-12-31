@@ -1,6 +1,6 @@
 {
-  "ts": 1798715093.706662,
-  "updated_at": "2026-12-31T18:54:56+08:00",
+  "ts": 1798743303.2409062,
+  "updated_at": "2027-01-01T02:45:25+08:00",
   "items": {
     "evt_11177904b670": {
       "one_liner": "美联储政策路径预期剧烈震荡，长端美债收益率面临重估压力，利空高估值成长股。",
@@ -8035,6 +8035,598 @@
         }
       ],
       "_ts": 1798715093.706662
+    },
+    "evt_07832386387e": {
+      "one_liner": "AI资本开支维持高位，美联储先加后降路径压制长端美债估值，利好算力基建与高现金流科技龙头。",
+      "expectation_gap": "市场此前定价降息预期过早，高盛观点修正了长端利率维持高位的风险，利空高估值成长股，利好具备定价权的AI基础设施。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "AI资本开支持续扩张直接利好算力硬件与云服务商。",
+          "stocks": [
+            {
+              "name": "NVIDIA",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "AI算力核心供应商，资本开支直接转化收入",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "高利率环境压制中小盘成长股，利好现金流充沛的科技巨头。",
+          "stocks": [
+            {
+              "name": "Microsoft",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "云业务与AI应用变现能力强，抗利率波动",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "美债收益率上行预期压制黄金与长久期资产。",
+          "stocks": [
+            {
+              "name": "iShares 20+ Year T",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "利率维持高位导致长债价格承压",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-02-01",
+          "event_title": "美联储维持高利率预期",
+          "t1_reaction": "科技股短期回调",
+          "t5_reaction": "AI龙头反弹领涨",
+          "lesson": "利率敏感度随AI盈利预期修正而降低"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "<4.2%",
+          "action_implication": "加仓高估值成长股"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "核心PCE",
+          "threshold": ">3.5%",
+          "action_implication": "减仓科技股，增持现金"
+        }
+      ],
+      "_ts": 1798743303.2409062
+    },
+    "海外研选高盛展望2027年ai投资持续扩张美联储或先加息": {
+      "one_liner": "AI资本开支维持高位，美联储先加后降路径压制长端美债估值，利好算力基建与高现金流科技龙头。",
+      "expectation_gap": "市场此前定价降息预期过早，高盛观点修正了长端利率维持高位的风险，利空高估值成长股，利好具备定价权的AI基础设施。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "AI资本开支持续扩张直接利好算力硬件与云服务商。",
+          "stocks": [
+            {
+              "name": "NVIDIA",
+              "code": "NVDA",
+              "market": "美股",
+              "exposure_logic": "AI算力核心供应商，资本开支直接转化收入",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "高利率环境压制中小盘成长股，利好现金流充沛的科技巨头。",
+          "stocks": [
+            {
+              "name": "Microsoft",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "云业务与AI应用变现能力强，抗利率波动",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "美债收益率上行预期压制黄金与长久期资产。",
+          "stocks": [
+            {
+              "name": "iShares 20+ Year T",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "利率维持高位导致长债价格承压",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-02-01",
+          "event_title": "美联储维持高利率预期",
+          "t1_reaction": "科技股短期回调",
+          "t5_reaction": "AI龙头反弹领涨",
+          "lesson": "利率敏感度随AI盈利预期修正而降低"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "10年期美债收益率",
+          "threshold": "<4.2%",
+          "action_implication": "加仓高估值成长股"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "核心PCE",
+          "threshold": ">3.5%",
+          "action_implication": "减仓科技股，增持现金"
+        }
+      ],
+      "_ts": 1798743303.2409062
+    },
+    "evt_05f73c1400e0": {
+      "one_liner": "地缘政治短期缓和，利空避险资产，利好能源与大宗商品供给预期修复。",
+      "expectation_gap": "市场此前计价冲突长期化，停火协议带来风险溢价回撤，利空黄金与原油，利好欧洲工业复苏预期。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "避险情绪降温，黄金价格承压。",
+          "stocks": [
+            {
+              "name": "SPDR Gold Shares",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "地缘避险溢价回吐",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "能源供给预期改善，压制油价波动率。",
+          "stocks": [
+            {
+              "name": "United States Oil",
+              "code": "USO",
+              "market": "美股",
+              "exposure_logic": "地缘溢价消退导致油价回调",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "欧洲股市风险偏好修复。",
+          "stocks": [
+            {
+              "name": "iShares MSCI Germa",
+              "code": "EWG",
+              "market": "美股",
+              "exposure_logic": "能源成本预期下降利好德国制造业",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-03-29",
+          "event_title": "俄乌伊斯坦布尔谈判",
+          "t1_reaction": "油价大跌，股市反弹",
+          "t5_reaction": "谈判破裂后回吐涨幅",
+          "lesson": "地缘停火协议的持续性是关键"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "布伦特原油",
+          "threshold": "<70美元",
+          "action_implication": "做多欧洲制造业"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "冲突升级指数",
+          "threshold": ">80",
+          "action_implication": "买入黄金避险"
+        }
+      ],
+      "_ts": 1798743303.2409062
+    },
+    "随着新年停火协议的生效俄罗斯和乌克兰再次交换了数百名战俘": {
+      "one_liner": "地缘政治短期缓和，利空避险资产，利好能源与大宗商品供给预期修复。",
+      "expectation_gap": "市场此前计价冲突长期化，停火协议带来风险溢价回撤，利空黄金与原油，利好欧洲工业复苏预期。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "避险情绪降温，黄金价格承压。",
+          "stocks": [
+            {
+              "name": "SPDR Gold Shares",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "地缘避险溢价回吐",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "能源供给预期改善，压制油价波动率。",
+          "stocks": [
+            {
+              "name": "United States Oil",
+              "code": "USO",
+              "market": "美股",
+              "exposure_logic": "地缘溢价消退导致油价回调",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "欧洲股市风险偏好修复。",
+          "stocks": [
+            {
+              "name": "iShares MSCI Germa",
+              "code": "EWG",
+              "market": "美股",
+              "exposure_logic": "能源成本预期下降利好德国制造业",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2022-03-29",
+          "event_title": "俄乌伊斯坦布尔谈判",
+          "t1_reaction": "油价大跌，股市反弹",
+          "t5_reaction": "谈判破裂后回吐涨幅",
+          "lesson": "地缘停火协议的持续性是关键"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "布伦特原油",
+          "threshold": "<70美元",
+          "action_implication": "做多欧洲制造业"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "冲突升级指数",
+          "threshold": ">80",
+          "action_implication": "买入黄金避险"
+        }
+      ],
+      "_ts": 1798743303.2409062
+    },
+    "evt_b90438b37618": {
+      "one_liner": "Anthropic面临安全性与竞争双重压力，利好马斯克xAI生态及相关算力合作伙伴。",
+      "expectation_gap": "市场低估了Grok 5迭代速度对Anthropic市场份额的侵蚀，安全性策略可能导致产品迭代滞后，引发估值重估。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "Anthropic竞争压力增大，利好竞争对手。",
+          "stocks": [
+            {
+              "name": "Tesla",
+              "code": "TSLA",
+              "market": "美股",
+              "exposure_logic": "马斯克xAI生态核心，Grok迭代利好特斯拉AI叙事",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "AI模型竞争加剧，利好算力基础设施。",
+          "stocks": [
+            {
+              "name": "Oracle",
+              "code": "ORCL",
+              "market": "美股",
+              "exposure_logic": "xAI算力合作伙伴，受益于模型训练需求",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "AI赛道资金向头部模型厂商集中。",
+          "stocks": [
+            {
+              "name": "Microsoft",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "OpenAI生态稳固，受益于竞争对手失速",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-11-17",
+          "event_title": "OpenAI管理层动荡",
+          "t1_reaction": "竞争对手股价大涨",
+          "t5_reaction": "OpenAI回归后市场回归理性",
+          "lesson": "模型竞争格局变化对相关标的估值影响显著"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "Grok 5用户增长率",
+          "threshold": ">20% MoM",
+          "action_implication": "增持特斯拉"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "Anthropic融资估值",
+          "threshold": "维持不变",
+          "action_implication": "观望AI赛道竞争格局"
+        }
+      ],
+      "_ts": 1798743303.2409062
+    },
+    "随着首席执行官将安全性放在首位以及马斯克发布grok5测": {
+      "one_liner": "Anthropic面临安全性与竞争双重压力，利好马斯克xAI生态及相关算力合作伙伴。",
+      "expectation_gap": "市场低估了Grok 5迭代速度对Anthropic市场份额的侵蚀，安全性策略可能导致产品迭代滞后，引发估值重估。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "Anthropic竞争压力增大，利好竞争对手。",
+          "stocks": [
+            {
+              "name": "Tesla",
+              "code": "TSLA",
+              "market": "美股",
+              "exposure_logic": "马斯克xAI生态核心，Grok迭代利好特斯拉AI叙事",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "AI模型竞争加剧，利好算力基础设施。",
+          "stocks": [
+            {
+              "name": "Oracle",
+              "code": "ORCL",
+              "market": "美股",
+              "exposure_logic": "xAI算力合作伙伴，受益于模型训练需求",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "AI赛道资金向头部模型厂商集中。",
+          "stocks": [
+            {
+              "name": "Microsoft",
+              "code": "MSFT",
+              "market": "美股",
+              "exposure_logic": "OpenAI生态稳固，受益于竞争对手失速",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-11-17",
+          "event_title": "OpenAI管理层动荡",
+          "t1_reaction": "竞争对手股价大涨",
+          "t5_reaction": "OpenAI回归后市场回归理性",
+          "lesson": "模型竞争格局变化对相关标的估值影响显著"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "Grok 5用户增长率",
+          "threshold": ">20% MoM",
+          "action_implication": "增持特斯拉"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "Anthropic融资估值",
+          "threshold": "维持不变",
+          "action_implication": "观望AI赛道竞争格局"
+        }
+      ],
+      "_ts": 1798743303.2409062
+    },
+    "evt_68a05e818215": {
+      "one_liner": "阿里语音模型商业化落地，低价策略加速AI应用渗透，利好阿里生态及语音交互产业链。",
+      "expectation_gap": "市场此前对阿里AI变现能力存疑，低价全双工模型定价策略有望抢占B端市场份额，预期差在于商业化落地速度。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "阿里AI商业化加速，直接利好云业务。",
+          "stocks": [
+            {
+              "name": "Alibaba",
+              "code": "09988.HK",
+              "market": "港股",
+              "exposure_logic": "通义千问模型商业化，云业务增长驱动",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "语音交互应用普及，利好智能硬件与软件集成商。",
+          "stocks": [
+            {
+              "name": "Xiaomi",
+              "code": "01810.HK",
+              "market": "港股",
+              "exposure_logic": "AIoT生态集成语音模型，提升产品竞争力",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "AI应用落地带动软件服务板块估值修复。",
+          "stocks": [
+            {
+              "name": "Hang Seng Tech ETF",
+              "code": "03032.HK",
+              "market": "港股",
+              "exposure_logic": "权重股AI变现带动板块整体估值提升",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-05-21",
+          "event_title": "阿里通义千问降价",
+          "t1_reaction": "股价小幅上涨",
+          "t5_reaction": "云业务营收预期改善",
+          "lesson": "价格战是AI应用渗透的有效手段"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "云业务AI收入占比",
+          "threshold": ">15%",
+          "action_implication": "加仓阿里"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "模型调用量",
+          "threshold": "<预期增长",
+          "action_implication": "减仓相关应用标的"
+        }
+      ],
+      "_ts": 1798743303.2409062
+    },
+    "阿里通义千问发布qwenaudio4liveasr与tt": {
+      "one_liner": "阿里语音模型商业化落地，低价策略加速AI应用渗透，利好阿里生态及语音交互产业链。",
+      "expectation_gap": "市场此前对阿里AI变现能力存疑，低价全双工模型定价策略有望抢占B端市场份额，预期差在于商业化落地速度。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击（核心受益或受损主体）",
+          "summary": "阿里AI商业化加速，直接利好云业务。",
+          "stocks": [
+            {
+              "name": "Alibaba",
+              "code": "09988.HK",
+              "market": "港股",
+              "exposure_logic": "通义千问模型商业化，云业务增长驱动",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "语音交互应用普及，利好智能硬件与软件集成商。",
+          "stocks": [
+            {
+              "name": "Xiaomi",
+              "code": "01810.HK",
+              "market": "港股",
+              "exposure_logic": "AIoT生态集成语音模型，提升产品竞争力",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "AI应用落地带动软件服务板块估值修复。",
+          "stocks": [
+            {
+              "name": "Hang Seng Tech ETF",
+              "code": "03032.HK",
+              "market": "港股",
+              "exposure_logic": "权重股AI变现带动板块整体估值提升",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2024-05-21",
+          "event_title": "阿里通义千问降价",
+          "t1_reaction": "股价小幅上涨",
+          "t5_reaction": "云业务营收预期改善",
+          "lesson": "价格战是AI应用渗透的有效手段"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "云业务AI收入占比",
+          "threshold": ">15%",
+          "action_implication": "加仓阿里"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "模型调用量",
+          "threshold": "<预期增长",
+          "action_implication": "减仓相关应用标的"
+        }
+      ],
+      "_ts": 1798743303.2409062
     }
   }
 }
