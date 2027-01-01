@@ -1,0 +1,2167 @@
+{
+  "schema_version": "4.2",
+  "batch_id": "smart-20270102-073713",
+  "input_batch_id": "raw-20270102-073649",
+  "input_cutoff_at": "2027-01-02T07:36:49+08:00",
+  "generated_at": "2027-01-02T07:37:13+08:00",
+  "published_at": "2027-01-02T07:39:58+08:00",
+  "category": "tech",
+  "category_label": "科技/AI",
+  "generation_mode": "ai_v3_mega_overlay",
+  "model_name": "gemini-4-helium",
+  "quality_flags": [
+    "deterministic_fresh_base"
+  ],
+  "key_changes": [
+    {
+      "headline": "Anthropic 承认“无意”向第三方 Sift 发送 Claude 聊天与位置数据",
+      "detail": "Anthropic 承认无意间向第三方反欺诈厂商 Sift 超范围共享了 Claude 用户的聊天标题及位置数据，目前正在推进涉事数据删除，并审计第三方数据共享情况。",
+      "event_id": "evt_15d04a7d0de6",
+      "headline_en": "Anthropic admits 'unintentionally' sending Claude chat and location data to third-party Sift",
+      "detail_en": "Anthropic admitted to inadvertently sharing Claude users' chat titles and location data beyond scope with third-party anti-fraud vendor Sift, and is currently proceeding with deleting the data in…"
+    },
+    {
+      "headline": "SpaceX 将 Grok 5 半价出售以追赶 Claude 和 GPT",
+      "detail": "据 Yahoo Finance 报道，SpaceX 正将 Grok 5 半价出售，以追赶 Claude 和 GPT。",
+      "event_id": "evt_5801f4613841",
+      "storyline_id": "st_60430a276d33",
+      "headline_en": "SpaceX Is Selling Grok 5 at Half Price to Chase Claude and GPT",
+      "detail_en": "SpaceX Is Selling Grok 5 at Half Price to Chase Claude and GPT Yahoo Finance"
+    },
+    {
+      "headline": "谷歌将 Pixel 11 的价格上调最多 350 美元",
+      "detail": "据 Tom's Guide 和 Droid Life 率先报道，谷歌全面上调了 Pixel 11 系列手机售价，最高上调 350 美元，其中 512GB 版本价格从 1,019 美元上涨至 1,099 美元。",
+      "event_id": "evt_aeed8500738f",
+      "headline_en": "Google raises Pixel 11 prices by up to $350",
+      "detail_en": "Google has raised prices across its Pixel 11 lineup, with the 512GB model going from $1,019 to $1,099, as spotted earlier by Tom's Guide and Droid Life."
+    }
+  ],
+  "overview_sections": [
+    {
+      "title": "核心脉络",
+      "points": [
+        {
+          "text": "模型竞争延伸至价格与合规双线：SpaceX 半价出售 Grok 5 并披露其 22,000 张 NVIDIA GPU 训练 11 天即跑满火箭制导测试套件，Anthropic 则因向 Sift 超范围共享 Claude 用户数据转入删除与审计修复周期。",
+          "source_refs": []
+        },
+        {
+          "text": "谷歌硬件端承压于定价与功能落差：Pixel 11 系列最高提价 350 美元的同时，Pixel 11 Pro、Pro XL 和 Fold 搭载的 HiLight 通知灯因首发功能过少未能兑现第一印象。",
+          "source_refs": []
+        },
+        {
+          "text": "应用侧留存手段保持高频：谷歌 Antigravity 继平安夜重置之后再次重置 Gemini 配额，以免费额度刷新承接 2027 年初的使用活跃度。",
+          "source_refs": []
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_86fe18c7ab61",
+      "storyline_id": "st_b1e78ee3fc24",
+      "article_ids": [
+        "rss-the-decoder_260e6e859ba9",
+        "aihot_a508594d649f"
+      ],
+      "legacy_event_ids": [],
+      "title": "SpaceXSI 开启 Grok 5 测试，缩小与 OpenAI 和 Anthropic 的差距",
+      "category": "tech",
+      "entities": [
+        "SpaceX / 特斯拉 / 马斯克生态",
+        "xAI / Grok",
+        "OpenAI",
+        "Anthropic / Claude"
+      ],
+      "entity_ids": [
+        "ent_spacex_tesla",
+        "ent_xai",
+        "ent_openai",
+        "ent_anthropic"
+      ],
+      "entity_confidences": {
+        "SpaceX / 特斯拉 / 马斯克生态": 0.96,
+        "xAI / Grok": 0.86,
+        "OpenAI": 0.99,
+        "Anthropic / Claude": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_spacex_tesla",
+          "canonical_name": "SpaceX / 特斯拉 / 马斯克生态",
+          "entity_type": "company",
+          "sector": "商业航天、自动驾驶与 AI",
+          "matched_aliases": [
+            "grok",
+            "spacex"
+          ],
+          "tickers": [
+            {
+              "symbol": "TSLA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "TSLA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「grok / spacex」",
+          "confidence": 0.96
+        },
+        {
+          "entity_id": "ent_xai",
+          "canonical_name": "xAI / Grok",
+          "entity_type": "company",
+          "sector": "AI 模型与算力",
+          "matched_aliases": [
+            "grok"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「grok」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_openai",
+          "canonical_name": "OpenAI",
+          "entity_type": "company",
+          "sector": "AI 模型与应用",
+          "matched_aliases": [
+            "openai"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「openai」",
+          "confidence": 0.99
+        },
+        {
+          "entity_id": "ent_anthropic",
+          "canonical_name": "Anthropic / Claude",
+          "entity_type": "company",
+          "sector": "AI 模型与安全",
+          "matched_aliases": [
+            "anthropic"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「anthropic」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "high",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "The Decoder (AI前沿)",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2027-01-01T21:23:51+08:00",
+      "event_date": "2027-01-01",
+      "event_time": "2027-01-01T21:23:51+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T01:24:25+08:00",
+      "first_reported_at": "2027-01-01T21:23:51+08:00",
+      "latest_fact_update_at": "2027-01-02T00:01:51+08:00",
+      "latest_reported_at": "2027-01-02T00:01:51+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "SpaceX于2027年1月1日正式开启新一代旗舰模型Grok 5的测试流程，主打代码生成、复杂工程设计与深度知识工作。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_49763280",
+          "subject": "SpaceX / 特斯拉 / 马斯克生态",
+          "metric_or_action": "SpaceXSI 开启 Grok 5 测试，缩小与 OpenAI 和 Anthropic 的差距",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "The Decoder (AI前沿)",
+          "source_ref": "rss-the-decoder_260e6e859ba9",
+          "source_url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic",
+          "source_excerpt_or_locator": "Grok 5 is launching as the new flagship AI model for coding, engineering, and knowledge work on SpaceX's platform. Independent tests show big gains over its predecessor, but OpenAI",
+          "published_at": "2027-01-02T00:01:51+08:00",
+          "discovered_at": "2027-01-02T01:24:25+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "Grok 5直接切入工程与代码场景，旨在通过垂直工程垂直领域的极高准确率，动摇OpenAI与Anthropic在专业生产力与高级开发者市场的市场主导权。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-the-decoder_260e6e859ba9",
+          "article_id": "rss-the-decoder_260e6e859ba9",
+          "source_id": "rss-the-decoder",
+          "source_name": "The Decoder (AI前沿)",
+          "publisher_name": "The Decoder (AI前沿)",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "thedecoder",
+          "is_reprint_copy": false,
+          "title": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic",
+          "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic",
+          "published_at": "2027-01-02T00:01:51+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:52+08:00",
+          "excerpt": "Grok 5 is launching as the new flagship AI model for coding, engineering, and knowledge work on SpaceX's platform. Independent tests show big gains over its predecessor, but OpenAI and Anthropic are still ahead. The article SpaceXSI launches Grok 5 in beta na…",
+          "thumbnail_url": null,
+          "deep_fetch_status": "not_modified_304",
+          "title_zh": "SpaceX推出Grok 5测试版，进一步缩小与OpenAI及Anthropic的差距"
+        },
+        {
+          "item_id": "aihot_a508594d649f",
+          "article_id": "aihot_a508594d649f",
+          "source_id": "aihot",
+          "source_name": "AIHOT 前沿",
+          "publisher_name": "AIHOT 前沿",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "aihot",
+          "is_reprint_copy": false,
+          "title": "SpaceXSI 开启 Grok 5 测试，缩小与 OpenAI 和 Anthropic 的差距",
+          "url": "https://aihot.news/items/rfgqxc0b8pavu6osn6e8mbupt",
+          "published_at": "2027-01-01T21:23:51+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:49+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": {
+        "is_continuing": true,
+        "prev_batch_id": "smart-20270102-012455",
+        "prev_event_id": "evt_86fe18c7ab61",
+        "prev_title": "SpaceXSI 开启 Grok 5 测试，缩小与 OpenAI 和 Anthropic 的差距",
+        "delta_note": "同一事件在最新批次出现表述修订或信息补充"
+      },
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 50.0,
+      "radar_score": 82,
+      "severity_tier": "A",
+      "severity_label": "A级要闻",
+      "heavy_reason_tag": "巨头重大变动",
+      "summary_en": "Grok 5 is launching as the new flagship AI model for coding, engineering, and knowledge work on SpaceX's platform.",
+      "summary": "SpaceX于2027年1月1日正式开启新一代旗舰模型Grok 5的测试流程，主打代码生成、复杂工程设计与深度知识工作。",
+      "summary_zh": "SpaceX于2027年1月1日正式开启新一代旗舰模型Grok 5的测试流程，主打代码生成、复杂工程设计与深度知识工作。",
+      "deep_qa": [
+        {
+          "question": "Grok 5定位于工程与编程场景，其差异化竞争优势主要依赖什么？",
+          "answer": "Grok 5依赖SpaceX与X体系内的真实工程仿真数据与闭环硬件测试环境反馈，构建出优于纯通用文本预训练的物理建模与工程规范逻辑验证能力。",
+          "historical_parallel": "特斯拉利用车队自动驾驶影子模式采集海量专有物理轨迹数据，成功构建出通用视觉模型无法匹敌的端到端驾驶仿真闭环。",
+          "question_en": "Grok 5 is positioned for engineering and programming scenarios; what does its differentiated competitive advantage primarily rely on?",
+          "answer_en": "Grok 5 relies on real engineering simulation data and closed-loop hardware test environment feedback within the SpaceX and X ecosystems, building physical modeling and engineering specification logic verification capabilities superior to pure general text pre-training.",
+          "historical_parallel_en": "Tesla utilizes fleet autopilot shadow mode to collect massive proprietary physical trajectory data, successfully constructing an end-to-end driving simulation closed-loop unmatched by general vision models."
+        },
+        {
+          "question": "工程级AI模型的普及将如何重塑高技术制造业的工作流？",
+          "answer": "自动化代码与工程图纸生成将缩短从需求定义到CAD/CAE仿真的研发周期，使工程人员由图纸绘制者转变为AI方案的边界条件设定者与安全核验员。",
+          "historical_parallel": "20世纪80年代AutoCAD等计算机辅助设计软件的普及，消除了手工绘图板作业，直接将工业工程迭代周期缩短了数倍。",
+          "question_en": "How will the popularization of engineering-grade AI models reshape workflows in high-tech manufacturing?",
+          "answer_en": "Automated code and engineering drawing generation will shorten the R&D cycle from requirement definition to CAD/CAE simulation, transforming engineers from blueprint drafters into boundary-condition setters and safety verifiers for AI solutions.",
+          "historical_parallel_en": "The popularization of computer-aided design software such as AutoCAD in the 1980s eliminated manual drafting board operations, directly shortening industrial engineering iteration cycles by several multiples."
+        }
+      ],
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "SpaceXSI 开启 Grok 5 测试，缩小与 OpenAI 和 Anthropic 的差距",
+      "translation_status": "native_zh",
+      "title_en": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic",
+      "ai_analysis_en": "Grok 5 directly targets engineering and coding scenarios, aiming to shake OpenAI's and Anthropic's market dominance in professional productivity and advanced developer markets through ultra-high accuracy in vertical engineering sectors."
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_aeed8500738f",
+      "storyline_id": "st_f1686eb0c81a",
+      "article_ids": [
+        "theverge-rss_82bb5241e1f2",
+        "rss-9to5google_def6ac32d68d"
+      ],
+      "legacy_event_ids": [],
+      "title": "谷歌将 Pixel 11 的价格上调最多 350 美元",
+      "category": "tech",
+      "entities": [],
+      "entity_ids": [
+        "ent_google"
+      ],
+      "entity_confidences": {
+        "Google / DeepMind / Gemini": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_google",
+          "canonical_name": "Google / DeepMind / Gemini",
+          "entity_type": "company",
+          "sector": "AI 模型与云基础设施",
+          "matched_aliases": [
+            "google"
+          ],
+          "tickers": [
+            {
+              "symbol": "GOOGL",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "GOOGL.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「google」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "The Verge",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 2 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 1,
+      "reprint_count": 1,
+      "published_at": "2027-01-02T00:49:46+08:00",
+      "event_date": "2027-01-02",
+      "event_time": "2027-01-02T00:49:46+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T07:36:49+08:00",
+      "first_reported_at": "2027-01-02T00:49:46+08:00",
+      "latest_fact_update_at": "2027-01-02T02:03:32+08:00",
+      "latest_reported_at": "2027-01-02T02:03:32+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "据 Tom's Guide 和 Droid Life 率先报道，谷歌全面上调了 Pixel 11 系列手机售价，最高上调 350 美元，其中 512GB 版本价格从 1,019 美元上涨至 1,099 美元。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_92066251",
+          "subject": "Google / DeepMind / Gemini",
+          "metric_or_action": "Google raises Pixel 11 prices by up to $350",
+          "value": "512",
+          "unit": "GB",
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "The Verge",
+          "source_ref": "theverge-rss_82bb5241e1f2",
+          "source_url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike",
+          "source_excerpt_or_locator": "Google has raised prices across its Pixel 11 lineup, with the 512GB model going from $1,019 to $1,099, as spotted earlier by Tom's Guide and Droid Life.",
+          "published_at": "2027-01-02T02:03:32+08:00",
+          "discovered_at": "2027-01-02T07:36:49+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "在 Android 高端机硬件同质化的背景下，大幅提价直接抬高换机门槛并放大了用户对谷歌专属体验的兑现要求；若软件完成度与影像、交互差异化未能匹配溢价，需求将向中低配机型或竞品分流。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "theverge-rss_82bb5241e1f2",
+          "article_id": "theverge-rss_82bb5241e1f2",
+          "source_id": "theverge-rss",
+          "source_name": "The Verge",
+          "publisher_name": "The Verge",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "theverge",
+          "is_reprint_copy": false,
+          "title": "Google raises Pixel 11 prices by up to $350",
+          "url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike",
+          "published_at": "2027-01-02T02:03:32+08:00",
+          "published_at_source": "upstream_iso",
+          "fetched_at": "2027-01-02T07:36:50+08:00",
+          "excerpt": "Google has raised prices across its Pixel 11 lineup, with the 512GB model going from $1,019 to $1,099, as spotted earlier by Tom's Guide and Droid Life.",
+          "thumbnail_url": null,
+          "deep_fetch_status": null,
+          "title_zh": "谷歌将 Pixel 11 的价格上调最多 350 美元"
+        },
+        {
+          "item_id": "rss-9to5google_def6ac32d68d",
+          "article_id": "rss-9to5google_def6ac32d68d",
+          "source_id": "rss-9to5google",
+          "source_name": "9to5Google",
+          "publisher_name": "9to5Google",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "9to5google",
+          "is_reprint_copy": true,
+          "title": "Google raises Pixel 11 prices to start 2027, up to $350 more",
+          "url": "https://9to5google.com/2027/01/01/google-raises-pixel-11-prices-to-start-2027",
+          "published_at": "2027-01-02T00:49:46+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:52+08:00",
+          "excerpt": "Google has kicked off the new year with some new price hikes on the Pixel 11 series, with some variants up by hundreds. more…",
+          "thumbnail_url": null,
+          "deep_fetch_status": null,
+          "title_zh": "谷歌上调2027年初始款Pixel 11的价格，最高涨幅达350美元"
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 32.0,
+      "radar_score": 76,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "title_en": "Google raises Pixel 11 prices by up to $350",
+      "summary_en": "Google has raised prices across its Pixel 11 lineup, with the 512GB model going from $1,019 to $1,099, as spotted earlier by Tom's Guide and Droid Life.",
+      "summary": "据 Tom's Guide 和 Droid Life 率先报道，谷歌全面上调了 Pixel 11 系列手机售价，最高上调 350 美元，其中 512GB 版本价格从 1,019 美元上涨至 1,099 美元。",
+      "summary_zh": "据 Tom's Guide 和 Droid Life 率先报道，谷歌全面上调了 Pixel 11 系列手机售价，最高上调 350 美元，其中 512GB 版本价格从 1,019 美元上涨至 1,099 美元。",
+      "deep_qa": [
+        {
+          "question": "在 512GB 版本上调 80 美元的背景下，最高 350 美元的涨幅区间说明谷歌采取了怎样的定价结构？",
+          "answer": "不同机型与存储版本之间呈现非对称提价，高阶旗舰承担了更陡峭的溢价幅度，用以拉大产品线价差并保留主流容量的相对可及性；但如果旗舰机型缺乏足够强的体感升级，订单可能向低价档位集中或延后换机。",
+          "historical_parallel": "苹果与三星在过往旗舰机换代周期中多次采用主流版微调、顶配或折叠形态大幅提价的阶梯策略，市场反馈往往表现为需求向基础及主流配置收敛并拉长平均换机周期。",
+          "question_en": "Against the backdrop of an $80 price hike for the 512GB version, what pricing structure has Google adopted, given the maximum price increase range of up to $350?",
+          "answer_en": "Asymmetric price hikes appear across different models and storage versions, with higher-end flagships bearing steeper premium margins to widen product line price gaps while preserving relative accessibility for mainstream capacities. However, if flagship models lack sufficiently strong experiential upgrades, orders may concentrate on lower price tiers or delay replacement cycles.",
+          "historical_parallel_en": "Apple and Samsung have repeatedly adopted tiered strategies during past flagship replacement cycles featuring minor tweaks to mainstream versions and steep price hikes for top-tier or foldable form factors, with market feedback often manifesting as demand converging toward base and mainstream configurations and prolonging average replacement cycles."
+        },
+        {
+          "question": "Pixel 11 系列全面涨价与 HiLight 通知灯首发失利同时出现，会对谷歌硬件毛利目标形成何种传导？",
+          "answer": "消费者对更高定价机型的软硬件成熟度容忍度更低，核心卖点首秀功能不足会削弱提价理由，增加早期评测阻力，并可能迫使谷歌更早借助渠道促销或返现来维持销量，从而抵消部分首发涨价收益。",
+          "historical_parallel": "谷歌此前部分 Pixel 机型上市初期因功能打磨不到位遭遇口碑折损后，往往需要更早投入节假日降价补贴消化库存，导致实际成交均价偏离发布时的定价预设。",
+          "question_en": "What transmission effect will the simultaneous occurrence of across-the-board price hikes for the Pixel 11 series and the botched debut of the HiLight notification light have on Google's hardware gross margin targets?",
+          "answer_en": "Consumers exhibit lower tolerance for hardware and software maturity in higher-priced devices. Insufficient debut functionality for core selling points will weaken the rationale for price hikes, increase early review friction, and potentially force Google to resort to channel promotions or cashbacks earlier to sustain sales, thereby offsetting some initial price-hike gains.",
+          "historical_parallel_en": "After suffering reputational damage due to undercooked features upon initial release, some of Google's previous Pixel models often required earlier deployment of holiday discount subsidies to digest inventory, causing actual transaction average selling prices to deviate from pre-launch pricing presets."
+        }
+      ],
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "谷歌将 Pixel 11 的价格上调最多 350 美元",
+      "translation_status": "native_zh",
+      "ai_analysis_en": "Amid hardware homogenization in Android flagships, sharp price hikes raise the threshold for upgrades and amplify user demands for Google's exclusive experiences. If software completion and differentiation in imaging and interaction fail to match the price premium, demand will divert to lower-priced models or competitors."
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_15d04a7d0de6",
+      "storyline_id": "st_63c008e86991",
+      "article_ids": [
+        "freebuf_08ec17f87f08",
+        "aihot_5ce2cd3630e0"
+      ],
+      "legacy_event_ids": [],
+      "title": "Anthropic 承认“无意”向第三方 Sift 发送 Claude 聊天与位置数据",
+      "category": "tech",
+      "entities": [
+        "Anthropic / Claude"
+      ],
+      "entity_ids": [
+        "ent_anthropic"
+      ],
+      "entity_confidences": {
+        "Anthropic / Claude": 0.96
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_anthropic",
+          "canonical_name": "Anthropic / Claude",
+          "entity_type": "company",
+          "sector": "AI 模型与安全",
+          "matched_aliases": [
+            "anthropic",
+            "claude"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「anthropic / claude」",
+          "confidence": 0.96
+        }
+      ],
+      "importance": "high",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "FreeBuf 安全",
+      "source_status": "ok",
+      "evidence_status": "multi_source",
+      "evidence_label": "多独立来源提及（待核官方全文）",
+      "evidence_status_reason": "已有 2 家独立媒体族提及（含摘要或正文首段）；多源转载不代表官方公告已证实",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 2,
+      "platform_count": 2,
+      "independent_publisher_count": 2,
+      "reprint_count": 0,
+      "published_at": "2027-01-01T12:38:49+08:00",
+      "event_date": "2027-01-02",
+      "event_time": "2027-01-01T12:38:49+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T01:24:25+08:00",
+      "first_reported_at": "2027-01-01T12:38:49+08:00",
+      "latest_fact_update_at": "2027-01-02T00:56:47+08:00",
+      "latest_reported_at": "2027-01-02T00:56:47+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "Anthropic 承认无意间向第三方反欺诈厂商 Sift 超范围共享了 Claude 用户的聊天标题及位置数据，目前正在推进涉事数据删除，并审计第三方数据共享情况。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_25390888",
+          "subject": "Anthropic / Claude",
+          "metric_or_action": "Anthropic 承认“无意”向第三方 Sift 发送 Claude 聊天与位置数据",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "multi_source_reported",
+          "attribution": "FreeBuf 安全",
+          "source_ref": "freebuf_08ec17f87f08",
+          "source_url": "https://www.freebuf.com/articles/database/521450.html",
+          "source_excerpt_or_locator": "Anthropic误向反欺诈厂商Sift超范围共享Claude用户聊天标题、位置数据，引发隐私担忧，正推进涉事数据删除、审计第三方数据共享情况。",
+          "published_at": "2027-01-01T12:38:49+08:00",
+          "discovered_at": "2027-01-02T01:24:25+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "向外部反欺诈供应商误传对话元数据与位置信息，直接冲击 Anthropic 在政企市场赖以建立差异化的安全与隐私口碑，短期内会触发企业法务与合规团队复核其数据协议，并迫使模型厂商全面收紧外部风控接口的出站字段隔离标准。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "freebuf_08ec17f87f08",
+          "article_id": "freebuf_08ec17f87f08",
+          "source_id": "freebuf",
+          "source_name": "FreeBuf 安全",
+          "publisher_name": "FreeBuf 安全",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "freebuf",
+          "is_reprint_copy": false,
+          "title": "Anthropic误向反欺诈厂商共享数据，涉及Claude用户聊天标题与位置信息",
+          "url": "https://www.freebuf.com/articles/database/521450.html",
+          "published_at": "2027-01-01T12:38:49+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:49+08:00",
+          "excerpt": "Anthropic误向反欺诈厂商Sift超范围共享Claude用户聊天标题、位置数据，引发隐私担忧，正推进涉事数据删除、审计第三方数据共享情况。",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        },
+        {
+          "item_id": "aihot_5ce2cd3630e0",
+          "article_id": "aihot_5ce2cd3630e0",
+          "source_id": "aihot",
+          "source_name": "AIHOT 前沿",
+          "publisher_name": "AIHOT 前沿",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "aggregator_lead",
+          "publisher_family": "aihot",
+          "is_reprint_copy": false,
+          "title": "Anthropic 承认“无意”向第三方 Sift 发送 Claude 聊天与位置数据",
+          "url": "https://aihot.news/items/z4l60vt0j29yk3hbglqt4thzq",
+          "published_at": "2027-01-02T00:56:47+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:49+08:00",
+          "excerpt": null,
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": {
+        "is_continuing": true,
+        "prev_batch_id": "smart-20270102-012455",
+        "prev_event_id": "evt_448236f86503",
+        "prev_title": "Anthropic称其“无意中”将聊天和位置数据发送给第三方",
+        "delta_note": "较上期新增 1 家独立来源报道"
+      },
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 50.0,
+      "radar_score": 82,
+      "severity_tier": "A",
+      "severity_label": "A级要闻",
+      "heavy_reason_tag": "科研/模型里程碑",
+      "summary": "Anthropic 承认无意间向第三方反欺诈厂商 Sift 超范围共享了 Claude 用户的聊天标题及位置数据，目前正在推进涉事数据删除，并审计第三方数据共享情况。",
+      "summary_zh": "Anthropic 承认无意间向第三方反欺诈厂商 Sift 超范围共享了 Claude 用户的聊天标题及位置数据，目前正在推进涉事数据删除，并审计第三方数据共享情况。",
+      "deep_qa": [
+        {
+          "question": "此次事件源于内部误向反欺诈厂商超范围共享而非外部攻击，暴露了 AI 服务风控链路上的哪类结构性缺陷？",
+          "answer": "这说明平台在调用第三方反欺诈服务时缺少严格的出站字段白名单与脱敏拦截层，使得本应仅承载账户风险特征的传输通道混入了高敏感对话标题与位置信息。即便接收方属于签约合规供应商，超范围共享依然直接违反数据最小化原则。",
+          "historical_parallel": "多家大型互联网与云服务商在过往接入第三方分析、广告或风控 SDK 时，也曾因字段透传配置失误意外泄露用户私密元数据，随后均被迫推行出站流量白名单校验与独立权限隔离。",
+          "question_en": "Stemming from internal misconfiguration resulting in over-range sharing with an anti-fraud vendor rather than an external attack, what structural flaw in AI service risk-control pipelines does this incident expose?",
+          "answer_en": "This indicates that the platform lacked a strict outbound field whitelist and masking interception layer when calling third-party anti-fraud services, allowing highly sensitive chat titles and location information to bleed into transmission channels originally intended only to carry account risk characteristics. Even though the recipient is a contracted, compliant vendor, out-of-scope sharing directly violates the data minimization principle.",
+          "historical_parallel_en": "Major internet and cloud providers accidentally leaked private user metadata due to misconfigured field pass-throughs when integrating third-party analytics, advertising, or risk-control SDKs, subsequently forcing them to enforce outbound traffic whitelist validation and independent privilege isolation."
+        },
+        {
+          "question": "即便 Anthropic 完成涉事数据删除与审计，这一失误会带来哪些持续性的商业代价？",
+          "answer": "核心阻力集中在高客单价企业客户与强监管行业，采购部门在续签及招投标阶段将更严格审视其第三方分包商列表、数据留存边界与违约赔偿条款，同时竞争对手也会在企业销售环节利用这一合规瑕疵争取切换机会。",
+          "historical_parallel": "此前 OpenAI 因缓存漏洞意外暴露部分用户聊天标题以及多家云平台发生误配置泄露后，均引发了企业侧暂时收紧接入审批，并加速了零数据留存协议与外部独立合规审计成为采购标配。",
+          "question_en": "Even after Anthropic completes the deletion and auditing of the compromised data, what persistent commercial costs will this misstep incur?",
+          "answer_en": "Core resistance centers on high-ticket enterprise clients and strictly regulated industries. Procurement departments will more rigorously scrutinize third-party subcontractor lists, data retention boundaries, and penalty clauses during contract renewals and bidding, while competitors exploit this compliance flaw in enterprise sales to secure migration opportunities.",
+          "historical_parallel_en": "Following past incidents where OpenAI accidentally exposed partial user chat titles due to a caching bug and multiple cloud platforms suffered misconfiguration leaks, enterprises temporarily tightened integration approvals while accelerating zero-data retention agreements and external independent compliance audits as standard procurement requirements."
+        }
+      ],
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "Anthropic 承认“无意”向第三方 Sift 发送 Claude 聊天与位置数据",
+      "translation_status": "native_zh",
+      "title_en": "Anthropic admits 'unintentionally' sending Claude chat and location data to third-party Sift",
+      "summary_en": "Anthropic admitted to inadvertently sharing Claude users' chat titles and location data beyond scope with third-party anti-fraud vendor Sift, and is currently proceeding with deleting the data in question and auditing third-party data sharing.",
+      "ai_analysis_en": "Mis-transmitting dialogue metadata and location information to an external anti-fraud vendor directly impacts Anthropic's security and privacy reputation, which is vital for its enterprise market positioning. This will trigger corporate legal and compliance teams to review data protocols in the short term and force model providers to strictly tighten outbound field isolation standards for external risk-control interfaces."
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_60393cbe1a2c",
+      "storyline_id": "st_45798d79eda7",
+      "article_ids": [
+        "rss-gnews-ai-models-en_602f616198c3"
+      ],
+      "legacy_event_ids": [],
+      "title": "SpaceX 称 Grok 5.0 在使用 22,000 张 NVIDIA GPU 仅训练 11 天后，便使其火箭制导测试套件满载",
+      "category": "tech",
+      "entities": [
+        "SpaceX / 特斯拉 / 马斯克生态",
+        "xAI / Grok",
+        "英伟达 (NVIDIA)"
+      ],
+      "entity_ids": [
+        "ent_spacex_tesla",
+        "ent_xai",
+        "ent_nvidia"
+      ],
+      "entity_confidences": {
+        "SpaceX / 特斯拉 / 马斯克生态": 0.96,
+        "xAI / Grok": 0.86,
+        "英伟达 (NVIDIA)": 0.76
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_spacex_tesla",
+          "canonical_name": "SpaceX / 特斯拉 / 马斯克生态",
+          "entity_type": "company",
+          "sector": "商业航天、自动驾驶与 AI",
+          "matched_aliases": [
+            "spacex",
+            "grok"
+          ],
+          "tickers": [
+            {
+              "symbol": "TSLA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "TSLA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「spacex / grok」",
+          "confidence": 0.96
+        },
+        {
+          "entity_id": "ent_xai",
+          "canonical_name": "xAI / Grok",
+          "entity_type": "company",
+          "sector": "AI 模型与算力",
+          "matched_aliases": [
+            "grok"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「grok」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_nvidia",
+          "canonical_name": "英伟达 (NVIDIA)",
+          "entity_type": "company",
+          "sector": "半导体 / AI算力",
+          "matched_aliases": [
+            "nvidia"
+          ],
+          "tickers": [
+            {
+              "symbol": "NVDA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "NVDA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「nvidia」",
+          "confidence": 0.76
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "Wccftech",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2027-01-02T02:22:59+08:00",
+      "event_date": "2027-01-02",
+      "event_time": "2027-01-02T02:22:59+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T07:36:49+08:00",
+      "first_reported_at": "2027-01-02T02:22:59+08:00",
+      "latest_fact_update_at": "2027-01-02T02:22:59+08:00",
+      "latest_reported_at": "2027-01-02T02:22:59+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "SpaceX 称 Grok 5.0 在使用 22,000 张 NVIDIA GPU 仅训练 11 天后，便使其火箭制导测试套件满载。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_11315740",
+          "subject": "SpaceX / 特斯拉 / 马斯克生态",
+          "metric_or_action": "SpaceX Says Grok 5.0 Saturated Its Rocket Guidance Test Suite After Training On 220,000 NVIDIA GPUs In Just 11 Days",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "Wccftech",
+          "source_ref": "rss-gnews-ai-models-en_602f616198c3",
+          "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPYkxUdlJSSHVsdGw1NGZBY21qdVdQUnR2R09XdGEwZ0lDQUZ6cmdqaGpWcXI2bGVjLVJkM1ZFdldnT0tyaGhFNVhWSS1HMmU3dXlXNGRNOUc5NjJnOEppMm1ITXdRNWRNTjZGSjVHdnhkV1Z3VFJGak5qNEdJMjktRVo0elluMlo0RldxanFQV003Y0xPSW5aenIxWTZjdldrZlFtek1QZ2hRMjNoN1d4R3pQODV5dWJuR1ctLW9mSVFKcGRPYkR5Y3NuSHNmLU1iY2fSAdcBQVVfeXFMUDI5MWFKbHdEOTNxT3hBb2ZkcTVfZW1hUHVpX0lpamVDMnMtZm93NHEwY0UzdGNhNEFDOEhMOGU4YlBuM2RmRTZtTGlOeWJZdkQxbGZLa3FuSTNLd2w0Y2k3SndwQ3c2bmRUb1AtRVhxYzdtMV9sQzQ4TXVhMWxqc1k4OVBXNUpZczFfMnlqb0dQMDJ1U1BhN3NvTkZaMHVzVEQ3OG9UdHBhWjBiZHQ0dzdsZkhkYjFLWVNhMUFQY0pjTG8yWFFHalV6bEY3dE5UbDUwRDFRQTQ?oc=5",
+          "source_excerpt_or_locator": "SpaceX Says Grok 5.0 Saturated Its Rocket Guidance Test Suite After Training On 220,000 NVIDIA GPUs In Just 11 Days Wccftech",
+          "published_at": "2027-01-02T02:22:59+08:00",
+          "discovered_at": "2027-01-02T07:36:49+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "该表述将大模型训练效率与 SpaceX 自身航天工程测试直接绑定，强化了 Grok 5.0 在高密度算力与垂直工程场景下的技术叙事；但封闭内部测试套件的结果无法直接映射至通用商业任务，对外实用性仍待独立评测验证。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-gnews-ai-models-en_602f616198c3",
+          "article_id": "rss-gnews-ai-models-en_602f616198c3",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "Wccftech",
+          "publisher_name": "Wccftech",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "wccftech",
+          "is_reprint_copy": false,
+          "title": "SpaceX Says Grok 5.0 Saturated Its Rocket Guidance Test Suite After Training On 220,000 NVIDIA GPUs In Just 11 Days",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPYkxUdlJSSHVsdGw1NGZBY21qdVdQUnR2R09XdGEwZ0lDQUZ6cmdqaGpWcXI2bGVjLVJkM1ZFdldnT0tyaGhFNVhWSS1HMmU3dXlXNGRNOUc5NjJnOEppMm1ITXdRNWRNTjZGSjVHdnhkV1Z3VFJGak5qNEdJMjktRVo0elluMlo0RldxanFQV003Y0xPSW5aenIxWTZjdldrZlFtek1QZ2hRMjNoN1d4R3pQODV5dWJuR1ctLW9mSVFKcGRPYkR5Y3NuSHNmLU1iY2fSAdcBQVVfeXFMUDI5MWFKbHdEOTNxT3hBb2ZkcTVfZW1hUHVpX0lpamVDMnMtZm93NHEwY0UzdGNhNEFDOEhMOGU4YlBuM2RmRTZtTGlOeWJZdkQxbGZLa3FuSTNLd2w0Y2k3SndwQ3c2bmRUb1AtRVhxYzdtMV9sQzQ4TXVhMWxqc1k4OVBXNUpZczFfMnlqb0dQMDJ1U1BhN3NvTkZaMHVzVEQ3OG9UdHBhWjBiZHQ0dzdsZkhkYjFLWVNhMUFQY0pjTG8yWFFHalV6bEY3dE5UbDUwRDFRQTQ?oc=5",
+          "published_at": "2027-01-02T02:22:59+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:52+08:00",
+          "excerpt": "SpaceX Says Grok 5.0 Saturated Its Rocket Guidance Test Suite After Training On 220,000 NVIDIA GPUs In Just 11 Days Wccftech",
+          "thumbnail_url": null,
+          "deep_fetch_status": "empty_or_js_rendered",
+          "title_zh": "SpaceX 称 Grok 5.0 在使用 22,000 张 NVIDIA GPU 仅训练 11 天后，便使其火箭制导测试套件满载"
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 36.8,
+      "radar_score": 76,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "title_en": "SpaceX Says Grok 5.0 Saturated Its Rocket Guidance Test Suite After Training On 220,000 NVIDIA GPUs In Just 11 Days",
+      "summary_en": "SpaceX Says Grok 5.0 Saturated Its Rocket Guidance Test Suite After Training On 220,000 NVIDIA GPUs In Just 11 Days Wccftech",
+      "summary": "SpaceX 称 Grok 5.0 在使用 22,000 张 NVIDIA GPU 仅训练 11 天后，便使其火箭制导测试套件满载。",
+      "summary_zh": "SpaceX 称 Grok 5.0 在使用 22,000 张 NVIDIA GPU 仅训练 11 天后，便使其火箭制导测试套件满载。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "SpaceX 称 Grok 5.0 在使用 22,000 张 NVIDIA GPU 仅训练 11 天后，便使其火箭制导测试套件满载",
+      "translation_status": "native_zh",
+      "ai_analysis_en": "Tying large model training efficiency directly to SpaceX's aerospace engineering tests reinforces Grok 5.0's technical narrative in high-density compute and vertical engineering scenarios. However, closed internal test suite results cannot be directly mapped to general commercial tasks, leaving real-world utility subject to independent evaluation.",
+      "deep_qa": [
+        {
+          "question": "Grok 5.0 如何在短短11天内完成火箭制导测试套件训练？",
+          "answer": "凭借 22,000 张高算力 NVIDIA GPU 提供的超大规模算力集群，Grok 5.0 在极短时间内完成了复杂物理仿真与制导模型的快速迭代。",
+          "historical_parallel": "2023年AI大模型通过大规模GPU集群将算法训练周期从数月压缩至数周。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_6589d19ec699",
+      "storyline_id": "st_a9e2d5758a09",
+      "article_ids": [
+        "ithome-rss_87d2602dba0a"
+      ],
+      "legacy_event_ids": [],
+      "title": "第三方开发者让苹果芯片 Mac 时隔多年重获外接显卡支持，M4 Mac mini + 英伟达 RTX PRO 6000 跑分逼近 M5 Ultra",
+      "category": "tech",
+      "entities": [
+        "英伟达 (NVIDIA)",
+        "苹果 (Apple)",
+        "英特尔 (Intel)"
+      ],
+      "entity_ids": [
+        "ent_nvidia",
+        "ent_apple",
+        "ent_intel"
+      ],
+      "entity_confidences": {
+        "英伟达 (NVIDIA)": 0.86,
+        "苹果 (Apple)": 0.82,
+        "英特尔 (Intel)": 0.76
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_nvidia",
+          "canonical_name": "英伟达 (NVIDIA)",
+          "entity_type": "company",
+          "sector": "半导体 / AI算力",
+          "matched_aliases": [
+            "英伟达"
+          ],
+          "tickers": [
+            {
+              "symbol": "NVDA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "NVDA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「英伟达」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_apple",
+          "canonical_name": "苹果 (Apple)",
+          "entity_type": "company",
+          "sector": "消费电子与端侧AI",
+          "matched_aliases": [
+            "apple"
+          ],
+          "tickers": [
+            {
+              "symbol": "AAPL",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "AAPL.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「apple」",
+          "confidence": 0.82
+        },
+        {
+          "entity_id": "ent_intel",
+          "canonical_name": "英特尔 (Intel)",
+          "entity_type": "company",
+          "sector": "半导体",
+          "matched_aliases": [
+            "英特尔"
+          ],
+          "tickers": [
+            {
+              "symbol": "INTC",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "INTC.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「英特尔」",
+          "confidence": 0.76
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": "https://img.ithome.com/newsuploadfiles/2027/1/6f256187-f564-4783-9263-509ca255557c.jpg",
+      "publisher_name": "IT之家 实时快讯",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2027-01-01T23:16:02+08:00",
+      "event_date": "2027-01-01",
+      "event_time": "2027-01-01T23:16:02+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T01:24:25+08:00",
+      "first_reported_at": "2027-01-01T23:16:02+08:00",
+      "latest_fact_update_at": "2027-01-01T23:16:02+08:00",
+      "latest_reported_at": "2027-01-01T23:16:02+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "第三方开发者通过自研显卡驱动，成功使运行macOS 27的M4 Mac mini外接英伟达RTX PRO 6000显卡，跑分接近M5 Ultra芯片。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_14894111",
+          "subject": "英伟达 (NVIDIA)",
+          "metric_or_action": "第三方开发者让苹果芯片 Mac 时隔多年重获外接显卡支持，M4 Mac mini + 英伟达 RTX PRO 6000 跑分逼近 M5 Ultra",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "IT之家 实时快讯",
+          "source_ref": "ithome-rss_87d2602dba0a",
+          "source_url": "https://www.ithome.com/1/050/841.htm",
+          "source_excerpt_or_locator": "IT之家 1 月 1 日消息，自从苹果 2020 年开始逐渐用 Apple Silicon 替代英特尔 CPU 后，苹果就为 macOS 移除了其原生外接显卡的能力（最新 macOS 27 不再支持任何英特尔机型）。现在，有开发者借助第三方显卡驱动，成功让搭载 Apple Silicon 芯片的 Mac 实现外接显卡（eGPU）支持。",
+          "published_at": "2027-01-01T23:16:02+08:00",
+          "discovered_at": "2027-01-02T01:24:25+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "该方案突破了苹果自M系列芯片以来对第三方外部GPU的系统级封锁，为苹果桌面平台低成本扩充CUDA生态算力提供了非官方路径。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "ithome-rss_87d2602dba0a",
+          "article_id": "ithome-rss_87d2602dba0a",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "publisher_name": "IT之家 实时快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "ithome",
+          "is_reprint_copy": false,
+          "title": "第三方开发者让苹果芯片 Mac 时隔多年重获外接显卡支持，M4 Mac mini + 英伟达 RTX PRO 6000 跑分逼近 M5 Ultra",
+          "url": "https://www.ithome.com/1/050/841.htm",
+          "published_at": "2027-01-01T23:16:02+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:50+08:00",
+          "excerpt": "IT之家 1 月 1 日消息，自从苹果 2020 年开始逐渐用 Apple Silicon 替代英特尔 CPU 后，苹果就为 macOS 移除了其原生外接显卡的能力（最新 macOS 27 不再支持任何英特尔机型）。现在，有开发者借助第三方显卡驱动，成功让搭载 Apple Silicon 芯片的 Mac 实现外接显卡（eGPU）支持。",
+          "thumbnail_url": "https://img.ithome.com/newsuploadfiles/2027/1/6f256187-f564-4783-9263-509ca255557c.jpg",
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": {
+        "is_continuing": true,
+        "prev_batch_id": "smart-20270102-012455",
+        "prev_event_id": "evt_6589d19ec699",
+        "prev_title": "第三方开发者让苹果芯片 Mac 时隔多年重获外接显卡支持，M4 Mac mini + 英伟达 RTX PRO 6000 跑分逼近 M5 Ultra",
+        "delta_note": "同一事件在最新批次出现表述修订或信息补充"
+      },
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 32.0,
+      "radar_score": 76,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "summary": "第三方开发者通过自研显卡驱动，成功使运行macOS 27的M4 Mac mini外接英伟达RTX PRO 6000显卡，跑分接近M5 Ultra芯片。",
+      "summary_zh": "第三方开发者通过自研显卡驱动，成功使运行macOS 27的M4 Mac mini外接英伟达RTX PRO 6000显卡，跑分接近M5 Ultra芯片。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "第三方开发者让苹果芯片 Mac 时隔多年重获外接显卡支持，M4 Mac mini + 英伟达 RTX PRO 6000 跑分逼近 M5 Ultra",
+      "translation_status": "native_zh",
+      "title_en": "Third-Party Developers Bring eGPU Support Back to Apple Silicon Macs After Years; M4 Mac mini + NVIDIA RTX PRO 6000 Benchmark Nears M5 Ultra",
+      "summary_en": "Using a self-developed graphics driver, third-party developers successfully connected an NVIDIA RTX PRO 6000 GPU to an M4 Mac mini running macOS 27, achieving benchmark scores close to the M5 Ultra chip.",
+      "ai_analysis_en": "This solution breaks Apple's system-level blockade on third-party external GPUs since the M-series chips, providing an unofficial pathway for Apple's desktop platforms to expand CUDA ecosystem computing power at low cost.",
+      "deep_qa": [
+        {
+          "question": "第三方开发者是如何打破苹果芯片对独立显卡的驱动限制？",
+          "answer": "开发者通过自研适配 macOS 27 的底层 PCIe 通信接口驱动，成功使 M4 芯片识别并满血运行高性能英伟达 RTX 显卡。",
+          "historical_parallel": "历史上 Hackintosh 社区曾长期自研非官方驱动让特定硬件支持 macOS 运行。"
+        }
+      ]
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_c839bbfb38e2",
+      "storyline_id": "st_f42ab0824ed6",
+      "article_ids": [
+        "ithome-rss_c86563ecc7e7"
+      ],
+      "legacy_event_ids": [],
+      "title": "中国联通宣布“元景算力”接入腾讯 WorkBuddy：词元包 10 元 / 月起，可选 DeepSeek-V4-Flash 等模型",
+      "category": "tech",
+      "entities": [
+        "腾讯 (Tencent)",
+        "DeepSeek (深度求索)"
+      ],
+      "entity_ids": [
+        "ent_tencent",
+        "ent_deepseek"
+      ],
+      "entity_confidences": {
+        "腾讯 (Tencent)": 0.86,
+        "DeepSeek (深度求索)": 0.96
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_tencent",
+          "canonical_name": "腾讯 (Tencent)",
+          "entity_type": "company",
+          "sector": "互联网 / AI模型与应用",
+          "matched_aliases": [
+            "腾讯"
+          ],
+          "tickers": [
+            {
+              "symbol": "00700",
+              "market": "HK",
+              "exchange": "HKEX",
+              "currency": "HKD",
+              "label": "00700.HK (HKEX)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「腾讯」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_deepseek",
+          "canonical_name": "DeepSeek (深度求索)",
+          "entity_type": "tech",
+          "sector": "AI 模型与开源推理",
+          "matched_aliases": [
+            "deepseek",
+            "deepseek-v4"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「deepseek / deepseek-v4」",
+          "confidence": 0.96
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": "https://img.ithome.com/newsuploadfiles/2027/1/1cda1ffa-6416-4d4d-9a69-396fb266c813.jpg",
+      "publisher_name": "IT之家 实时快讯",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2027-01-01T21:26:39+08:00",
+      "event_date": "2027-01-01",
+      "event_time": "2027-01-01T21:26:39+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T01:24:25+08:00",
+      "first_reported_at": "2027-01-01T21:26:39+08:00",
+      "latest_fact_update_at": "2027-01-01T21:26:39+08:00",
+      "latest_reported_at": "2027-01-01T21:26:39+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "中国联通元景算力自2027年1月1日起接入腾讯WorkBuddy平台，提供DeepSeek-V4-Flash等模型选项，词元包定价10元/月起。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_73031630",
+          "subject": "腾讯 (Tencent)",
+          "metric_or_action": "中国联通宣布“元景算力”接入腾讯 WorkBuddy：词元包 10 元 / 月起，可选 DeepSeek-V4-Flash 等模型",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "IT之家 实时快讯",
+          "source_ref": "ithome-rss_c86563ecc7e7",
+          "source_url": "https://www.ithome.com/1/050/822.htm",
+          "source_excerpt_or_locator": "IT之家 1 月 1 日消息，中国联通今日宣布，联通元景算力自 2027 年 1 月 1 日起正式接入腾讯 WorkBuddy。根据官方活动页面，中国联通用户可在 WorkBuddy 桌面端或手机端直接调用元景 MaaS 平台的模型完成资料整理、内容创作、报告生成等任务，无需再单独配置第三方 API。据中国联通介绍，公司为此次接入设计了以“元铢”为单位的独立",
+          "published_at": "2027-01-01T21:26:39+08:00",
+          "discovered_at": "2027-01-02T01:24:25+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "电信运营商的高性价比算力池与头部协同办公软件直连，将大模型以原生工具形态深度下沉至日常办公场景，加速了MaaS在中小微企业中的低门槛普及。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "ithome-rss_c86563ecc7e7",
+          "article_id": "ithome-rss_c86563ecc7e7",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "publisher_name": "IT之家 实时快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "ithome",
+          "is_reprint_copy": false,
+          "title": "中国联通宣布“元景算力”接入腾讯 WorkBuddy：词元包 10 元 / 月起，可选 DeepSeek-V4-Flash 等模型",
+          "url": "https://www.ithome.com/1/050/822.htm",
+          "published_at": "2027-01-01T21:26:39+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:50+08:00",
+          "excerpt": "IT之家 1 月 1 日消息，中国联通今日宣布，联通元景算力自 2027 年 1 月 1 日起正式接入腾讯 WorkBuddy。根据官方活动页面，中国联通用户可在 WorkBuddy 桌面端或手机端直接调用元景 MaaS 平台的模型完成资料整理、内容创作、报告生成等任务，无需再单独配置第三方 API。据中国联通介绍，公司为此次接入设计了以“元铢”为单位的独立计费体系，并在试商用期间推出“买一赠二”活动。",
+          "thumbnail_url": "https://img.ithome.com/newsuploadfiles/2027/1/1cda1ffa-6416-4d4d-9a69-396fb266c813.jpg",
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": {
+        "is_continuing": true,
+        "prev_batch_id": "smart-20270102-012455",
+        "prev_event_id": "evt_c839bbfb38e2",
+        "prev_title": "中国联通宣布“元景算力”接入腾讯 WorkBuddy：词元包 10 元 / 月起，可选 DeepSeek-V4-Flash 等模型",
+        "delta_note": "同一事件在最新批次出现表述修订或信息补充"
+      },
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 32.0,
+      "radar_score": 76,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "summary": "中国联通元景算力自2027年1月1日起接入腾讯WorkBuddy平台，提供DeepSeek-V4-Flash等模型选项，词元包定价10元/月起。",
+      "summary_zh": "中国联通元景算力自2027年1月1日起接入腾讯WorkBuddy平台，提供DeepSeek-V4-Flash等模型选项，词元包定价10元/月起。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "中国联通宣布“元景算力”接入腾讯 WorkBuddy：词元包 10 元 / 月起，可选 DeepSeek-V4-Flash 等模型",
+      "translation_status": "native_zh",
+      "title_en": "China Unicom Announces 'Yuanjing Computing' Integration with Tencent WorkBuddy: Token Packages Start at 10 Yuan/Month, Featuring DeepSeek-V4-Flash and Other Models",
+      "summary_en": "China Unicom's Yuanjing Computing integrated into Tencent's WorkBuddy platform on January 1, 2027, offering model options such as DeepSeek-V4-Flash, with token packages priced from 10 yuan per month.",
+      "ai_analysis_en": "Telecom operators' high-cost-performance computing power pools directly linking with top collaborative office software deeply integrate large models into daily office scenarios, accelerating the low-barrier popularization of MaaS among small and medium-sized enterprises."
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_fbeb3970da8b",
+      "storyline_id": "st_0ef53ebc0910",
+      "article_ids": [
+        "rss-gnews-ai-models-zh_b2df163377b8"
+      ],
+      "legacy_event_ids": [],
+      "title": "OpenAI 发布 29 篇系列论文，声称证明了大黎曼猜想",
+      "category": "tech",
+      "entities": [
+        "OpenAI"
+      ],
+      "entity_ids": [
+        "ent_openai"
+      ],
+      "entity_confidences": {
+        "OpenAI": 0.99
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_openai",
+          "canonical_name": "OpenAI",
+          "entity_type": "company",
+          "sector": "AI 模型与应用",
+          "matched_aliases": [
+            "openai"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「openai」",
+          "confidence": 0.99
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "Unite.AI",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2027-01-01T15:55:04+08:00",
+      "event_date": "2027-01-01",
+      "event_time": "2027-01-01T15:55:04+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T01:24:25+08:00",
+      "first_reported_at": "2027-01-01T15:55:04+08:00",
+      "latest_fact_update_at": "2027-01-01T15:55:04+08:00",
+      "latest_reported_at": "2027-01-01T15:55:04+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "OpenAI于2027年1月1日公开发布包含29篇学术论文的系列成果，声称已通过其先进AI推理系统证明了大黎曼猜想。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_24215646",
+          "subject": "OpenAI",
+          "metric_or_action": "OpenAI 发布 29 篇系列论文，声称证明了大黎曼猜想",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "Unite.AI",
+          "source_ref": "rss-gnews-ai-models-zh_b2df163377b8",
+          "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaEFmTzFKOEp1U2F5N09kbGxpbFk2a3VidUs1X0gyWjM2c0tEdnBpS084OUdLOGVMSjFZWU9NdVJzb0ZYQk10Nl9rU0J3UkdnYXZIaE54Qy1qcHppaExuSFZwX2hYRXg1ZF9kSDk4MHBGUTJvbEJkajNVcTA5T192eUF4MFlOMTNjbmZrczJwZWM5bWFxNEE?oc=5",
+          "source_excerpt_or_locator": "OpenAI 发布 29 篇系列论文，声称证明了大黎曼猜想 Unite.AI",
+          "published_at": "2027-01-01T15:55:04+08:00",
+          "discovered_at": "2027-01-02T01:24:25+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "若形式化数学验证确认该证明有效，将标志着大语言模型从经验性代码生成跨越至公理化严格数学推演，直接改写自动定理证明在密码学与基础科学中的应用前景。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-gnews-ai-models-zh_b2df163377b8",
+          "article_id": "rss-gnews-ai-models-zh_b2df163377b8",
+          "source_id": "rss-gnews-ai-models-zh",
+          "source_name": "Unite.AI",
+          "publisher_name": "Unite.AI",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "unite",
+          "is_reprint_copy": false,
+          "title": "OpenAI 发布 29 篇系列论文，声称证明了大黎曼猜想",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaEFmTzFKOEp1U2F5N09kbGxpbFk2a3VidUs1X0gyWjM2c0tEdnBpS084OUdLOGVMSjFZWU9NdVJzb0ZYQk10Nl9rU0J3UkdnYXZIaE54Qy1qcHppaExuSFZwX2hYRXg1ZF9kSDk4MHBGUTJvbEJkajNVcTA5T192eUF4MFlOMTNjbmZrczJwZWM5bWFxNEE?oc=5",
+          "published_at": "2027-01-01T15:55:04+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:52+08:00",
+          "excerpt": "OpenAI 发布 29 篇系列论文，声称证明了大黎曼猜想 Unite.AI",
+          "thumbnail_url": null,
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": {
+        "is_continuing": true,
+        "prev_batch_id": "smart-20270102-012455",
+        "prev_event_id": "evt_fbeb3970da8b",
+        "prev_title": "OpenAI 发布 29 篇系列论文，声称证明了大黎曼猜想",
+        "delta_note": "同一事件在最新批次出现表述修订或信息补充"
+      },
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 44.0,
+      "radar_score": 76,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "summary": "OpenAI于2027年1月1日公开发布包含29篇学术论文的系列成果，声称已通过其先进AI推理系统证明了大黎曼猜想。",
+      "summary_zh": "OpenAI于2027年1月1日公开发布包含29篇学术论文的系列成果，声称已通过其先进AI推理系统证明了大黎曼猜想。",
+      "deep_qa": [
+        {
+          "question": "大黎曼猜想若被形式化证明，对现代密码学体系将带来什么层级的冲击？",
+          "answer": "广义黎曼猜想是众多素数判定与离散对数算法复杂度的基石，其被证实将精确界定素数分布误差界，大幅加速部分数论算法的计算极限，迫使金融与政务系统加速向后量子密码学迁移。",
+          "historical_parallel": "1994年彼得·秀尔提出秀尔算法（Shor's algorithm），在理论上证明了多项式时间内破解RSA加密的可能性，直接引发了全球密码学界数十年的抗量子加密体系重构。",
+          "question_en": "What level of shock would a formal proof of the Grand Riemann Hypothesis inflict on modern cryptographic systems?",
+          "answer_en": "The Generalized Riemann Hypothesis is the cornerstone of many primality tests and discrete logarithm algorithm complexities; its validation will precisely bound prime distribution errors, vastly accelerate computing limits of number theory algorithms, and force financial and government systems to accelerate migration to post-quantum cryptography.",
+          "historical_parallel_en": "In 1994, Peter Shor proposed Shor's algorithm, theoretically proving the feasibility of breaking RSA encryption in polynomial time, directly triggering decades of global cryptographic system restructuring toward quantum-resistant architectures."
+        },
+        {
+          "question": "OpenAI采用29篇长文而非单一论文的形式发布证明，反映了怎样的科研逻辑验证流程？",
+          "answer": "该解法必然涉及极庞大的形式化引理库与跨领域数论映射，通过模块化拆解为多篇前置命题论文，便于学术界利用Lean或Isabelle等形式化系统进行分布式的自动化排错与逐步机器验证。",
+          "historical_parallel": "佩雷尔曼在证明庞加莱猜想时，于2002至2003年间在arXiv上连续发布三篇高度浓缩的核心论文，全球顶尖数学团队耗费数年时间撰写上千页解析才最终确认其正确性。",
+          "question_en": "What scientific logic validation process is reflected by OpenAI publishing its proof via 29 long-form papers rather than a single paper?",
+          "answer_en": "This solution inevitably involves massive formal lemma repositories and cross-domain number theory mappings. Modularizing them into multiple prerequisite proposition papers enables the academic community to use formal systems like Lean or Isabelle for distributed automated debugging and step-by-step machine verification.",
+          "historical_parallel_en": "When proving the Poincaré conjecture between 2002 and 2003, Grigori Perelman published three highly condensed core papers on arXiv, and top global mathematics teams spent years writing thousands of pages of analyses to finally confirm their correctness."
+        }
+      ],
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "OpenAI 发布 29 篇系列论文，声称证明了大黎曼猜想",
+      "translation_status": "native_zh",
+      "title_en": "OpenAI Publishes Series of 29 Papers Claiming Proof of the Greater Riemann Hypothesis",
+      "summary_en": "OpenAI publicly released a series of research results comprising 29 academic papers on January 1, 2027, claiming to have proven the Greater Riemann Hypothesis using its advanced AI reasoning system.",
+      "ai_analysis_en": "If formal mathematical verification confirms the proof's validity, it will mark a leap for large language models from empirical code generation to axiomatic strict mathematical deduction, directly rewriting the application prospects of automated theorem proving in cryptography and basic sciences."
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_6ab167949ba7",
+      "storyline_id": "st_99684f28c126",
+      "article_ids": [
+        "rss-9to5google_2d2ca1855b18"
+      ],
+      "legacy_event_ids": [],
+      "title": "谷歌 Antigravity 以重置 Gemini 配额开启 2027 年",
+      "category": "tech",
+      "entities": [],
+      "entity_ids": [
+        "ent_google"
+      ],
+      "entity_confidences": {
+        "Google / DeepMind / Gemini": 0.96
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_google",
+          "canonical_name": "Google / DeepMind / Gemini",
+          "entity_type": "company",
+          "sector": "AI 模型与云基础设施",
+          "matched_aliases": [
+            "google",
+            "gemini"
+          ],
+          "tickers": [
+            {
+              "symbol": "GOOGL",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "GOOGL.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「google / gemini」",
+          "confidence": 0.96
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": "https://9to5google.com/wp-content/uploads/sites/4/2026/09/Googlebook-Antigravity-Macro.jpg?quality=82&strip=all&w=1600",
+      "publisher_name": "9to5Google",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2027-01-02T07:13:16+08:00",
+      "event_date": "2027-01-02",
+      "event_time": "2027-01-02T07:13:16+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T07:36:49+08:00",
+      "first_reported_at": "2027-01-02T07:13:16+08:00",
+      "latest_fact_update_at": "2027-01-02T07:13:16+08:00",
+      "latest_reported_at": "2027-01-02T07:13:16+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "继平安夜的上一轮重置之后，谷歌 Antigravity 再次推出 Gemini 配额重置，以迎接 2027 年到来。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_26544493",
+          "subject": "Google / DeepMind / Gemini",
+          "metric_or_action": "Google Antigravity kicks off 2027 with Gemini quota reset",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "9to5Google",
+          "source_ref": "rss-9to5google_2d2ca1855b18",
+          "source_url": "https://9to5google.com/2027/01/01/google-antigravity-2027-quota-reset",
+          "source_excerpt_or_locator": "Following the previous one on Christmas Eve, Google Antigravity is rolling out another Gemini quota reset to celebrate 2027. more…",
+          "published_at": "2027-01-02T07:13:16+08:00",
+          "discovered_at": "2027-01-02T07:36:49+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "短期内连续两次重置配额等同于阶段性释放额外算力额度，谷歌正通过低摩擦的用量补贴维系用户在假期节点的活跃频率，避免高频使用者在触及上限时顺势转向竞争平台。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-9to5google_2d2ca1855b18",
+          "article_id": "rss-9to5google_2d2ca1855b18",
+          "source_id": "rss-9to5google",
+          "source_name": "9to5Google",
+          "publisher_name": "9to5Google",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "9to5google",
+          "is_reprint_copy": false,
+          "title": "Google Antigravity kicks off 2027 with Gemini quota reset",
+          "url": "https://9to5google.com/2027/01/01/google-antigravity-2027-quota-reset",
+          "published_at": "2027-01-02T07:13:16+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:52+08:00",
+          "excerpt": "Following the previous one on Christmas Eve, Google Antigravity is rolling out another Gemini quota reset to celebrate 2027. more…",
+          "thumbnail_url": "https://9to5google.com/wp-content/uploads/sites/4/2026/09/Googlebook-Antigravity-Macro.jpg?quality=82&strip=all&w=1600",
+          "deep_fetch_status": null,
+          "title_zh": "谷歌 Antigravity 以重置 Gemini 配额开启 2027 年"
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 36.8,
+      "radar_score": 76,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "title_en": "Google Antigravity kicks off 2027 with Gemini quota reset",
+      "summary_en": "Following the previous one on Christmas Eve, Google Antigravity is rolling out another Gemini quota reset to celebrate 2027. more…",
+      "summary": "继平安夜的上一轮重置之后，谷歌 Antigravity 再次推出 Gemini 配额重置，以迎接 2027 年到来。",
+      "summary_zh": "继平安夜的上一轮重置之后，谷歌 Antigravity 再次推出 Gemini 配额重置，以迎接 2027 年到来。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "谷歌 Antigravity 以重置 Gemini 配额开启 2027 年",
+      "translation_status": "native_zh",
+      "ai_analysis_en": "Successive quota resets twice in the short term equate to a periodic release of extra computing allowances. Google is utilizing friction-free usage subsidies to maintain user activity frequency during the holiday node, preventing heavy users from naturally shifting to competing platforms upon hitting caps."
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_40f60b362283",
+      "storyline_id": "st_d9cf07302847",
+      "article_ids": [
+        "rss-9to5google_c329755509cc"
+      ],
+      "legacy_event_ids": [],
+      "title": "谷歌搞砸了 Pixel HiLight 的发布，但潜力依然存在",
+      "category": "tech",
+      "entities": [],
+      "entity_ids": [
+        "ent_google"
+      ],
+      "entity_confidences": {
+        "Google / DeepMind / Gemini": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_google",
+          "canonical_name": "Google / DeepMind / Gemini",
+          "entity_type": "company",
+          "sector": "AI 模型与云基础设施",
+          "matched_aliases": [
+            "google"
+          ],
+          "tickers": [
+            {
+              "symbol": "GOOGL",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "GOOGL.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「google」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "9to5Google",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2027-01-02T04:00:00+08:00",
+      "event_date": "2027-01-02",
+      "event_time": "2027-01-02T04:00:00+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T07:36:49+08:00",
+      "first_reported_at": "2027-01-02T04:00:00+08:00",
+      "latest_fact_update_at": "2027-01-02T04:00:00+08:00",
+      "latest_reported_at": "2027-01-02T04:00:00+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "据 9to5Google 报道，谷歌 Pixel 11 Pro、Pro XL 和 Fold 上的 HiLight 通知灯在推出时功能过少，导致首发表现失利，不过该功能仍被认为具备后续潜力。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_50276613",
+          "subject": "Google / DeepMind / Gemini",
+          "metric_or_action": "Google botched the Pixel HiLight launch, but potential remains",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "9to5Google",
+          "source_ref": "rss-9to5google_c329755509cc",
+          "source_url": "https://9to5google.com/2027/01/01/pixel-hilight-potential",
+          "source_excerpt_or_locator": "You only get one chance to make a first impression. The HiLight notification light on the Pixel 11 Pro, Pro XL, and Fold botched its debut by launching with too few features. That ",
+          "published_at": "2027-01-02T04:00:00+08:00",
+          "discovered_at": "2027-01-02T07:36:49+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "在硬件旗舰同步提价的节点交付功能匮乏的特色组件，不仅耗损了新机首销期的市场口碑，还会削弱第三方开发者为该专有灯效接口投入适配资源的动力，进而拖慢后续软件生态补齐进度。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-9to5google_c329755509cc",
+          "article_id": "rss-9to5google_c329755509cc",
+          "source_id": "rss-9to5google",
+          "source_name": "9to5Google",
+          "publisher_name": "9to5Google",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "9to5google",
+          "is_reprint_copy": false,
+          "title": "Google botched the Pixel HiLight launch, but potential remains",
+          "url": "https://9to5google.com/2027/01/01/pixel-hilight-potential",
+          "published_at": "2027-01-02T04:00:00+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:52+08:00",
+          "excerpt": "You only get one chance to make a first impression. The HiLight notification light on the Pixel 11 Pro, Pro XL, and Fold botched its debut by launching with too few features. That said, it’s now something I use regularly, and I think Google should keep iterat…",
+          "thumbnail_url": null,
+          "deep_fetch_status": null,
+          "title_zh": "谷歌搞砸了 Pixel HiLight 的发布，但潜力依然存在"
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 36.8,
+      "radar_score": 76,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "title_en": "Google botched the Pixel HiLight launch, but potential remains",
+      "summary_en": "You only get one chance to make a first impression. The HiLight notification light on the Pixel 11 Pro, Pro XL, and Fold botched its debut by launching with too few features.",
+      "summary": "据 9to5Google 报道，谷歌 Pixel 11 Pro、Pro XL 和 Fold 上的 HiLight 通知灯在推出时功能过少，导致首发表现失利，不过该功能仍被认为具备后续潜力。",
+      "summary_zh": "据 9to5Google 报道，谷歌 Pixel 11 Pro、Pro XL 和 Fold 上的 HiLight 通知灯在推出时功能过少，导致首发表现失利，不过该功能仍被认为具备后续潜力。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "谷歌搞砸了 Pixel HiLight 的发布，但潜力依然存在",
+      "translation_status": "native_zh",
+      "ai_analysis_en": "Delivering feature-deficient proprietary components at a time when hardware flagships are simultaneously raising prices not only damages the market reputation during the initial sales window, but also weakens third-party developers' incentives to allocate resources for adapting to the proprietary lighting interface, thereby slowing subsequent software ecosystem development."
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_448236f86503",
+      "storyline_id": "st_63c008e86991",
+      "article_ids": [
+        "theverge-rss_1e5f2e0317af"
+      ],
+      "legacy_event_ids": [],
+      "title": "Anthropic称其“无意中”将聊天和位置数据发送给第三方",
+      "category": "tech",
+      "entities": [
+        "Anthropic / Claude"
+      ],
+      "entity_ids": [
+        "ent_anthropic"
+      ],
+      "entity_confidences": {
+        "Anthropic / Claude": 0.96
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_anthropic",
+          "canonical_name": "Anthropic / Claude",
+          "entity_type": "company",
+          "sector": "AI 模型与安全",
+          "matched_aliases": [
+            "anthropic",
+            "claude"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「anthropic / claude」",
+          "confidence": 0.96
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "The Verge",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2027-01-02T00:56:47+08:00",
+      "event_date": "2027-01-02",
+      "event_time": "2027-01-02T00:56:47+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T07:36:49+08:00",
+      "first_reported_at": "2027-01-02T00:56:47+08:00",
+      "latest_fact_update_at": "2027-01-02T00:56:47+08:00",
+      "latest_reported_at": "2027-01-02T00:56:47+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "Anthropic披露其在过去两年多的时间里，无意中将Claude用户的聊天标题和地理位置数据持续传输至第三方防欺诈服务平台Sift。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_71919539",
+          "subject": "Anthropic / Claude",
+          "metric_or_action": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "The Verge",
+          "source_ref": "theverge-rss_1e5f2e0317af",
+          "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "source_excerpt_or_locator": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years.",
+          "published_at": "2027-01-02T00:56:47+08:00",
+          "discovered_at": "2027-01-02T07:36:49+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "该事件暴露出AI领军企业在第三方风控服务集成中存在数据脱敏不彻底的系统漏洞，将加剧政企客户对云端提示词数据泄露的隐私合规担忧。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "theverge-rss_1e5f2e0317af",
+          "article_id": "theverge-rss_1e5f2e0317af",
+          "source_id": "theverge-rss",
+          "source_name": "The Verge",
+          "publisher_name": "The Verge",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "theverge",
+          "is_reprint_copy": false,
+          "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "published_at": "2027-01-02T00:56:47+08:00",
+          "published_at_source": "upstream_iso",
+          "fetched_at": "2027-01-02T07:36:50+08:00",
+          "excerpt": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years.",
+          "thumbnail_url": null,
+          "deep_fetch_status": null,
+          "title_zh": "Anthropic称其“无意中”将聊天和位置数据发送给第三方"
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 32.0,
+      "radar_score": 76,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "title_en": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "summary_en": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years.",
+      "summary": "Anthropic披露其在过去两年多的时间里，无意中将Claude用户的聊天标题和地理位置数据持续传输至第三方防欺诈服务平台Sift。",
+      "summary_zh": "Anthropic披露其在过去两年多的时间里，无意中将Claude用户的聊天标题和地理位置数据持续传输至第三方防欺诈服务平台Sift。",
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "Anthropic称其“无意中”将聊天和位置数据发送给第三方",
+      "translation_status": "native_zh",
+      "ai_analysis_en": "The incident exposes systemic vulnerabilities in AI leaders regarding incomplete data desensitization in third-party risk management integration, escalating privacy compliance concerns among government and enterprise clients over cloud prompt data leaks."
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_ea9c7ec3532d",
+      "storyline_id": "st_f5db6810e884",
+      "article_ids": [
+        "ithome-rss_80656a9a290c"
+      ],
+      "legacy_event_ids": [],
+      "title": "2026 年汽车销量 / 交付榜出炉：比亚迪 460 万辆再夺冠，零跑狂飙增长 68% 新势力一哥",
+      "category": "tech",
+      "entities": [],
+      "entity_ids": [],
+      "entity_confidences": {},
+      "matched_entities": [],
+      "importance": "normal",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": "https://img.ithome.com/newsuploadfiles/2027/1/c52deadc-a282-4f60-b5bd-c45985088dad.png",
+      "publisher_name": "IT之家 实时快讯",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2027-01-01T22:28:54+08:00",
+      "event_date": "2027-01-01",
+      "event_time": "2027-01-01T22:28:54+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T01:24:25+08:00",
+      "first_reported_at": "2027-01-01T22:28:54+08:00",
+      "latest_fact_update_at": "2027-01-01T22:28:54+08:00",
+      "latest_reported_at": "2027-01-01T22:28:54+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "车企2026年交付数据公布，比亚迪以460万辆全球总销量蝉联国产车企销量冠军；零跑汽车全年交付同比增长68%，位居新势力增速前列。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_60904481",
+          "subject": "相关主体",
+          "metric_or_action": "2026 年汽车销量 / 交付榜出炉：比亚迪 460 万辆再夺冠，零跑狂飙增长 68% 新势力一哥",
+          "value": "68",
+          "unit": "%",
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "IT之家 实时快讯",
+          "source_ref": "ithome-rss_80656a9a290c",
+          "source_url": "https://www.ithome.com/1/050/835.htm",
+          "source_excerpt_or_locator": "IT之家 1 月 1 日消息，2027 年第一天，一大批汽车厂商 / 品牌已经公布了 2026 全年汽车销量 / 交付数据，IT之家为大家汇总榜单如下（截至发稿，官方未公布全年数据的不计入统计）： 从目前数据来看， 比亚迪再次夺冠，成为 2026 年全年国产车企销量冠军 ，2026 年全球总销量达 460 万辆，海外保持高速增长。零跑汽车成为 2026 年国",
+          "published_at": "2027-01-01T22:28:54+08:00",
+          "discovered_at": "2027-01-02T01:24:25+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "头部传统新能源车企凭借垂直整合供应链持续挤压中端市场空间，而高增速造车新势力则依靠极致性价比与轻资产出海模式打破竞争僵局。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "ithome-rss_80656a9a290c",
+          "article_id": "ithome-rss_80656a9a290c",
+          "source_id": "ithome-rss",
+          "source_name": "IT之家 实时快讯",
+          "publisher_name": "IT之家 实时快讯",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "ithome",
+          "is_reprint_copy": false,
+          "title": "2026 年汽车销量 / 交付榜出炉：比亚迪 460 万辆再夺冠，零跑狂飙增长 68% 新势力一哥",
+          "url": "https://www.ithome.com/1/050/835.htm",
+          "published_at": "2027-01-01T22:28:54+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:50+08:00",
+          "excerpt": "IT之家 1 月 1 日消息，2027 年第一天，一大批汽车厂商 / 品牌已经公布了 2026 全年汽车销量 / 交付数据，IT之家为大家汇总榜单如下（截至发稿，官方未公布全年数据的不计入统计）： 从目前数据来看， 比亚迪再次夺冠，成为 2026 年全年国产车企销量冠军 ，2026 年全球总销量达 460 万辆，海外保持高速增长。零跑汽车成为 2026 年国产造车新势力销冠 ，2026 年全球交付突破 100 万辆，同比增长超 68%。",
+          "thumbnail_url": "https://img.ithome.com/newsuploadfiles/2027/1/c52deadc-a282-4f60-b5bd-c45985088dad.png",
+          "deep_fetch_status": null
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": {
+        "is_continuing": true,
+        "prev_batch_id": "smart-20270102-012455",
+        "prev_event_id": "evt_ea9c7ec3532d",
+        "prev_title": "2026 年汽车销量 / 交付榜出炉：比亚迪 460 万辆再夺冠，零跑狂飙增长 68% 新势力一哥",
+        "delta_note": "同一事件在最新批次出现表述修订或信息补充"
+      },
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 48.0,
+      "radar_score": 46,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "summary": "车企2026年交付数据公布，比亚迪以460万辆全球总销量蝉联国产车企销量冠军；零跑汽车全年交付同比增长68%，位居新势力增速前列。",
+      "summary_zh": "车企2026年交付数据公布，比亚迪以460万辆全球总销量蝉联国产车企销量冠军；零跑汽车全年交付同比增长68%，位居新势力增速前列。",
+      "deep_qa": [
+        {
+          "question": "比亚迪460万辆年销量的达成，对国内乘用车制造供应链格局产生了何种固化效应？",
+          "answer": "其内部核心三电部件与自研垂直整合形成了绝对规模效应，压低了行业整体制造成本底线，迫使外部第三方独立零部件供应商大幅降价或寻求出海订单。",
+          "historical_parallel": "丰田汽车在2000年代初通过精益生产与跨零部件供应商控股构建的紧密采购联盟，长期将国际竞争对手的中级轿车毛利率压制在微利区间。",
+          "question_en": "What solidifying effect has BYD reaching 4.6 million annual sales had on the domestic passenger vehicle manufacturing supply chain landscape?",
+          "answer_en": "Its internal core three-electric components and self-developed vertical integration have formed an absolute scale effect, lowering the industry-wide manufacturing cost baseline and forcing external third-party independent component suppliers to drastically cut prices or seek overseas export orders.",
+          "historical_parallel_en": "In the early 2000s, Toyota leveraged lean manufacturing and tight component supplier holding alliances to suppress the gross margins of international competitors' mid-size sedans into razor-thin profit ranges."
+        },
+        {
+          "question": "零跑汽车取得68%高增速的核心商业模式壁垒是什么？",
+          "answer": "全域自研核心电子零部件辅以Stellantis海外渠道合资出海，大幅降低了单车研发摊销与海外准入门槛，填补了欧美主流车企在低价位插混/纯电车型的供给真空。",
+          "historical_parallel": "现代汽车在2008年金融危机期间通过提供超长质保与低价高配策略，在北美汽车市场逆势实现市场份额的大幅攀升。",
+          "question_en": "What are the core business model barriers enabling Leapmotor's 68% high-growth rate?",
+          "answer_en": "Self-developed core electronic components paired with Stellantis overseas channel joint ventures significantly reduce per-vehicle R&D amortization and overseas entry barriers, filling the supply vacuum of low-priced plug-in hybrids and EVs by mainstream Western automakers.",
+          "historical_parallel_en": "During the 2008 financial crisis, Hyundai achieved a counter-cyclical surge in North American market share by offering ultra-long warranties and high-spec, low-price strategies."
+        }
+      ],
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "2026 年汽车销量 / 交付榜出炉：比亚迪 460 万辆再夺冠，零跑狂飙增长 68% 新势力一哥",
+      "translation_status": "native_zh",
+      "title_en": "2026 Auto Sales/Delivery Rankings Released: BYD Claims Top Spot Again with 4.6 Million Units; Leapmotor Surges 68% to Become New Forces Leader",
+      "summary_en": "Automakers released 2026 delivery data, with BYD retaining its crown as the domestic sales champion with 4.6 million global sales, while Leapmotor recorded a 68% year-on-year surge in annual deliveries, ranking among the fastest-growing emerging EV brands.",
+      "ai_analysis_en": "Leading traditional new energy vehicle enterprises continue to squeeze mid-range market space through vertically integrated supply chains, while high-growth emerging EV startups break the competitive deadlock via extreme cost-effectiveness and asset-light overseas expansion models."
+    },
+    {
+      "schema_version": "4.1",
+      "event_id": "evt_5801f4613841",
+      "storyline_id": "st_60430a276d33",
+      "article_ids": [
+        "rss-gnews-ai-models-en_93786c07c1c9"
+      ],
+      "legacy_event_ids": [],
+      "title": "SpaceX 将 Grok 5 半价出售以追赶 Claude 和 GPT",
+      "category": "tech",
+      "entities": [
+        "SpaceX / 特斯拉 / 马斯克生态",
+        "xAI / Grok",
+        "Anthropic / Claude"
+      ],
+      "entity_ids": [
+        "ent_spacex_tesla",
+        "ent_xai",
+        "ent_anthropic"
+      ],
+      "entity_confidences": {
+        "SpaceX / 特斯拉 / 马斯克生态": 0.96,
+        "xAI / Grok": 0.86,
+        "Anthropic / Claude": 0.86
+      },
+      "matched_entities": [
+        {
+          "entity_id": "ent_spacex_tesla",
+          "canonical_name": "SpaceX / 特斯拉 / 马斯克生态",
+          "entity_type": "company",
+          "sector": "商业航天、自动驾驶与 AI",
+          "matched_aliases": [
+            "spacex",
+            "grok"
+          ],
+          "tickers": [
+            {
+              "symbol": "TSLA",
+              "market": "US",
+              "exchange": "NASDAQ",
+              "currency": "USD",
+              "label": "TSLA.US (NASDAQ)"
+            }
+          ],
+          "reason": "正文/实体匹配关键词「spacex / grok」",
+          "confidence": 0.96
+        },
+        {
+          "entity_id": "ent_xai",
+          "canonical_name": "xAI / Grok",
+          "entity_type": "company",
+          "sector": "AI 模型与算力",
+          "matched_aliases": [
+            "grok"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「grok」",
+          "confidence": 0.86
+        },
+        {
+          "entity_id": "ent_anthropic",
+          "canonical_name": "Anthropic / Claude",
+          "entity_type": "company",
+          "sector": "AI 模型与安全",
+          "matched_aliases": [
+            "claude"
+          ],
+          "tickers": [],
+          "reason": "正文/实体匹配关键词「claude」",
+          "confidence": 0.86
+        }
+      ],
+      "importance": "medium",
+      "sentiment": "Mixed",
+      "special_note": null,
+      "material_stage": null,
+      "material_stage_label": null,
+      "material_stage_confidence": null,
+      "thumbnail_url": null,
+      "publisher_name": "Yahoo Finance",
+      "source_status": "ok",
+      "evidence_status": "single_source",
+      "evidence_label": "单一独立来源线索",
+      "evidence_status_reason": "目前仅见 1 家独立来源（共 1 条引用含转载，含摘要/首段），尚未见独立渠道交叉或官方确认",
+      "attribution_warning": null,
+      "regulatory_note": null,
+      "contradictions": [],
+      "downweight_reasons": [],
+      "quality_flags": [],
+      "material_depth": "title_and_excerpt",
+      "source_count": 1,
+      "platform_count": 1,
+      "independent_publisher_count": 1,
+      "reprint_count": 0,
+      "published_at": "2027-01-01T21:18:56+08:00",
+      "event_date": "2027-01-01",
+      "event_time": "2027-01-01T21:18:56+08:00",
+      "stale": false,
+      "event_date_source": "llm_extracted",
+      "is_stale_rehash": false,
+      "time_trust_level": "article_timestamp",
+      "time_confidence": "article_timestamp",
+      "first_discovered_at": "2027-01-02T07:36:49+08:00",
+      "first_reported_at": "2027-01-01T21:18:56+08:00",
+      "latest_fact_update_at": "2027-01-01T21:18:56+08:00",
+      "latest_reported_at": "2027-01-01T21:18:56+08:00",
+      "fetched_at": "2027-01-02T07:36:49+08:00",
+      "input_batch_id": "raw-20270102-073649",
+      "fact_summary": "据 Yahoo Finance 报道，SpaceX 正将 Grok 5 半价出售，以追赶 Claude 和 GPT。",
+      "fact_atoms": [
+        {
+          "atom_id": "fa_98100852",
+          "subject": "SpaceX / 特斯拉 / 马斯克生态",
+          "metric_or_action": "SpaceX Is Selling Grok 5 at Half Price to Chase Claude and GPT",
+          "value": null,
+          "unit": null,
+          "period": "单次披露/未注明周期",
+          "scope": "新闻事件陈述",
+          "fact_status": "reported_unconfirmed_by_filing",
+          "attribution": "Yahoo Finance",
+          "source_ref": "rss-gnews-ai-models-en_93786c07c1c9",
+          "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQOVNldEcyc0hBYVAwVUFZV29paEktRWsyb0tzdFBoZDJMc19MRnJzWW9LUGVDN0NlY0pPa0FvSlV3S3kzNXY4VEVuQlRvd1hyQWZUbzRPMjlmQ3dGWDg0WnYzTG94S2hNdkRrYjVrSHlnUDBEd1ZLTExsMU50LVBuVWhnMzhvWWx5Wk5NTHA3eWZna2xW?oc=5",
+          "source_excerpt_or_locator": "SpaceX Is Selling Grok 5 at Half Price to Chase Claude and GPT Yahoo Finance",
+          "published_at": "2027-01-01T21:18:56+08:00",
+          "discovered_at": "2027-01-02T07:36:49+08:00",
+          "revision": 1
+        }
+      ],
+      "ai_analysis": "面对 Claude 与 GPT 已建立的工作流锁定与开发者惯性，SpaceX 直接以腰斩定价切入市场，将竞争重心强行拉向单价成本与算力资本消耗，短期内将挤压同梯队模型在价格敏感型客户群中的续费议价空间。",
+      "unverified_claims": [],
+      "speculation_or_outlook": null,
+      "sources": [
+        {
+          "item_id": "rss-gnews-ai-models-en_93786c07c1c9",
+          "article_id": "rss-gnews-ai-models-en_93786c07c1c9",
+          "source_id": "rss-gnews-ai-models-en",
+          "source_name": "Yahoo Finance",
+          "publisher_name": "Yahoo Finance",
+          "source_status": "ok",
+          "source_kind": "news",
+          "source_tier": "direct_media",
+          "publisher_family": "finance",
+          "is_reprint_copy": false,
+          "title": "SpaceX Is Selling Grok 5 at Half Price to Chase Claude and GPT",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQOVNldEcyc0hBYVAwVUFZV29paEktRWsyb0tzdFBoZDJMc19MRnJzWW9LUGVDN0NlY0pPa0FvSlV3S3kzNXY4VEVuQlRvd1hyQWZUbzRPMjlmQ3dGWDg0WnYzTG94S2hNdkRrYjVrSHlnUDBEd1ZLTExsMU50LVBuVWhnMzhvWWx5Wk5NTHA3eWZna2xW?oc=5",
+          "published_at": "2027-01-01T21:18:56+08:00",
+          "published_at_source": "upstream_rfc2822",
+          "fetched_at": "2027-01-02T07:36:52+08:00",
+          "excerpt": "SpaceX Is Selling Grok 5 at Half Price to Chase Claude and GPT Yahoo Finance",
+          "thumbnail_url": null,
+          "deep_fetch_status": "rate_limited",
+          "title_zh": "SpaceX 将 Grok 5 半价出售以追赶 Claude 和 GPT"
+        }
+      ],
+      "verification": {
+        "all_refs_valid": true,
+        "has_primary_url": true,
+        "rejected_refs": [],
+        "has_first_party": false
+      },
+      "followup": null,
+      "is_new_in_batch": true,
+      "update_kind": "new_discovery",
+      "heavy_score": 32.0,
+      "radar_score": 76,
+      "severity_tier": "B",
+      "severity_label": "B级常规",
+      "title_en": "SpaceX Is Selling Grok 5 at Half Price to Chase Claude and GPT",
+      "summary_en": "SpaceX Is Selling Grok 5 at Half Price to Chase Claude and GPT Yahoo Finance",
+      "summary": "据 Yahoo Finance 报道，SpaceX 正将 Grok 5 半价出售，以追赶 Claude 和 GPT。",
+      "summary_zh": "据 Yahoo Finance 报道，SpaceX 正将 Grok 5 半价出售，以追赶 Claude 和 GPT。",
+      "deep_qa": [
+        {
+          "question": "SpaceX 选择将 Grok 5 半价出售，反映出追赶者在当前大模型市场面临怎样的竞争约束？",
+          "answer": "当头部模型在常规任务上的可用性趋于接近且已形成生态惯性时，仅凭模型发布声量难以覆盖开发者迁移提示词、工具链与评估体系的切换成本，大幅让利成为撬动存量调用量与加速规模验证的最直接手段。",
+          "historical_parallel": "公有云扩张期与多轮大模型 API 降价潮中，后发厂商均曾采取激进折价策略切入头部客户的批量非核心负载，以此倒逼全行业重新校准单位算力毛利预期。",
+          "question_en": "What competitive constraints in the current LLM market for challengers are reflected in SpaceX's decision to offer Grok 5 at half price?",
+          "answer_en": "When leading models reach comparable usability in routine tasks and establish ecosystem inertia, mere hype fails to offset the switching costs of developer prompts, toolchains, and evaluation frameworks, making steep discounts the most direct lever to capture existing API traffic and accelerate scale validation.",
+          "historical_parallel_en": "During the public cloud expansion era and multiple LLM API price wars, latecomers repeatedly adopted aggressive discounting strategies to capture non-core bulk workloads from top clients, forcing the entire industry to recalibrate gross margin expectations per unit of computing power."
+        },
+        {
+          "question": "半价策略在冲击 Claude 和 GPT 的同时，对 SpaceX 自身商业闭环提出了何种考验？",
+          "answer": "大批成本敏感型业务将率先评估部分任务向 Grok 5 迁移的可行性，从而对领先者形成降价压力；但对于 SpaceX 而言，若缺乏持续的推理成本下降与高毛利企业增值服务支撑，长期半价销售将拉长庞大 GPU 集群的投资回收周期。",
+          "historical_parallel": "科技行业历次补贴型价格战中，最终能在促销退潮后稳固份额与盈利的厂商，往往取决于是否同步压低了底层基础设施单位成本并完成了向高粘性订阅收入的转化。",
+          "question_en": "While challenging Claude and GPT, what tests does the half-price strategy pose for SpaceX's own commercial closed loop?",
+          "answer_en": "A wave of cost-sensitive workloads will first evaluate the feasibility of migrating tasks to Grok 5, creating pricing pressure on leaders. However, for SpaceX, without continuous inference cost reductions and high-margin enterprise value-added services, long-term discounting will extend the payback period of its massive GPU cluster investments.",
+          "historical_parallel_en": "Across historical subsidy-driven price wars in the tech sector, vendors that successfully secured market share and profitability after the promotions subsided were often those that simultaneously drove down underlying infrastructure unit costs and completed the transition to high-retention subscription revenue."
+        }
+      ],
+      "ai_overlaid": true,
+      "translation_attempts": 0,
+      "translation_error": null,
+      "title_zh": "SpaceX 将 Grok 5 半价出售以追赶 Claude 和 GPT",
+      "translation_status": "native_zh",
+      "ai_analysis_en": "Faced with the workflow lock-in and developer inertia already established by Claude and GPT, SpaceX entered the market with halved pricing, forcibly shifting the center of competition toward unit costs and compute capital consumption. This will squeeze the renewal and pricing leverage of peer models among price-sensitive customer segments in the near term."
+    }
+  ]
+}

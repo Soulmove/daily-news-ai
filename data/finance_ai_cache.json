@@ -1,761 +1,7 @@
 {
-  "ts": 1798824725.6922147,
-  "updated_at": "2027-01-02T01:24:55+08:00",
+  "ts": 1798846971.6147242,
+  "updated_at": "2027-01-02T07:37:13+08:00",
   "items": {
-    "evt_f13a43fac64b": {
-      "one_liner": "霍尔木兹海峡地缘冲突升级，原油供给溢价重燃，航运运力受限，避险情绪推升能源与贵金属价格。",
-      "expectation_gap": "市场此前定价地缘风险溢价已回落，突发袭击打破平衡，油轮运费与原油期货存在短期估值修复空间。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "原油供给中断预期直接推升油价，油轮运力紧张导致运费飙升。",
-          "stocks": [
-            {
-              "name": "中远海能",
-              "code": "600026.SH",
-              "market": "A股",
-              "exposure_logic": "油轮运价上涨直接增厚业绩",
-              "direction": "positive"
-            },
-            {
-              "name": "United States Oil",
-              "code": "USO",
-              "market": "美股",
-              "exposure_logic": "直接跟踪WTI原油价格",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "油价上涨带动上游勘探开发资本开支增加，炼厂成本压力短期上升。",
-          "stocks": [
-            {
-              "name": "中国石油",
-              "code": "601857.SH",
-              "market": "A股",
-              "exposure_logic": "油价上涨提升上游板块盈利预期",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "避险资金流向黄金，压制风险资产估值。",
-          "stocks": [
-            {
-              "name": "SPDR Gold Shares",
-              "code": "GLD",
-              "market": "美股",
-              "exposure_logic": "避险资金流入黄金ETF",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2019-06-13",
-          "event_title": "阿曼湾油轮遇袭事件",
-          "t1_reaction": "油价单日上涨超4%",
-          "t5_reaction": "地缘溢价随局势缓和回落",
-          "lesson": "短期脉冲式行情，需关注冲突是否演变为长期封锁"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "布伦特原油期货",
-          "threshold": ">85美元/桶",
-          "action_implication": "加仓能源板块及油轮运输标的"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "霍尔木兹海峡通航数据",
-          "threshold": "恢复正常通航",
-          "action_implication": "获利了结能源多头头寸"
-        }
-      ],
-      "_ts": 1798567893.6308508
-    },
-    "据伊朗媒体farsnews伊朗革命卫队称约一小时前一艘违": {
-      "one_liner": "霍尔木兹海峡地缘冲突升级，原油供给溢价重燃，航运运力受限，避险情绪推升能源与贵金属价格。",
-      "expectation_gap": "市场此前定价地缘风险溢价已回落，突发袭击打破平衡，油轮运费与原油期货存在短期估值修复空间。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "原油供给中断预期直接推升油价，油轮运力紧张导致运费飙升。",
-          "stocks": [
-            {
-              "name": "中远海能",
-              "code": "600026.SH",
-              "market": "A股",
-              "exposure_logic": "油轮运价上涨直接增厚业绩",
-              "direction": "positive"
-            },
-            {
-              "name": "United States Oil",
-              "code": "USO",
-              "market": "美股",
-              "exposure_logic": "直接跟踪WTI原油价格",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "油价上涨带动上游勘探开发资本开支增加，炼厂成本压力短期上升。",
-          "stocks": [
-            {
-              "name": "中国石油",
-              "code": "601857.SH",
-              "market": "A股",
-              "exposure_logic": "油价上涨提升上游板块盈利预期",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "避险资金流向黄金，压制风险资产估值。",
-          "stocks": [
-            {
-              "name": "SPDR Gold Shares",
-              "code": "GLD",
-              "market": "美股",
-              "exposure_logic": "避险资金流入黄金ETF",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2019-06-13",
-          "event_title": "阿曼湾油轮遇袭事件",
-          "t1_reaction": "油价单日上涨超4%",
-          "t5_reaction": "地缘溢价随局势缓和回落",
-          "lesson": "短期脉冲式行情，需关注冲突是否演变为长期封锁"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "布伦特原油期货",
-          "threshold": ">85美元/桶",
-          "action_implication": "加仓能源板块及油轮运输标的"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "霍尔木兹海峡通航数据",
-          "threshold": "恢复正常通航",
-          "action_implication": "获利了结能源多头头寸"
-        }
-      ],
-      "_ts": 1798567893.6308508
-    },
-    "evt_8bbf282e5ef4": {
-      "one_liner": "国资委强化央企市值管理，增持回购常态化，为低估值央企提供托底支撑。",
-      "expectation_gap": "市场对央企回购预期已部分计价，重点在于增持规模的持续性与资金来源的确定性。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "央企控股上市公司获得明确的流动性支持与估值修复动力。",
-          "stocks": [
-            {
-              "name": "中国建筑",
-              "code": "601668.SH",
-              "market": "A股",
-              "exposure_logic": "低估值央企，回购增持潜力大",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "带动高股息红利资产整体估值中枢上移。",
-          "stocks": [
-            {
-              "name": "长江电力",
-              "code": "600900.SH",
-              "market": "A股",
-              "exposure_logic": "红利资产标杆，受益于央企估值重塑",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "资金从高波动题材股向低估值央企防御性配置切换。",
-          "stocks": [
-            {
-              "name": "红利ETF",
-              "code": "510880.SH",
-              "market": "A股",
-              "exposure_logic": "配置央企红利资产的工具",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2024-01-24",
-          "event_title": "国资委提及央企市值管理",
-          "t1_reaction": "中字头板块集体大涨",
-          "t5_reaction": "板块持续跑赢大盘",
-          "lesson": "政策驱动下，低估值央企具备长期配置价值"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "央企回购公告频率",
-          "threshold": "周均超5家",
-          "action_implication": "超配中字头红利组合"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "央企破净率",
-          "threshold": "回升至1.2倍PB",
-          "action_implication": "减持高估值央企"
-        }
-      ],
-      "_ts": 1798567893.6308508
-    },
-    "国资委持续督导中央企业及控股上市公司积极落实增持回购计划": {
-      "one_liner": "国资委强化央企市值管理，增持回购常态化，为低估值央企提供托底支撑。",
-      "expectation_gap": "市场对央企回购预期已部分计价，重点在于增持规模的持续性与资金来源的确定性。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "央企控股上市公司获得明确的流动性支持与估值修复动力。",
-          "stocks": [
-            {
-              "name": "中国建筑",
-              "code": "601668.SH",
-              "market": "A股",
-              "exposure_logic": "低估值央企，回购增持潜力大",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "带动高股息红利资产整体估值中枢上移。",
-          "stocks": [
-            {
-              "name": "长江电力",
-              "code": "600900.SH",
-              "market": "A股",
-              "exposure_logic": "红利资产标杆，受益于央企估值重塑",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "资金从高波动题材股向低估值央企防御性配置切换。",
-          "stocks": [
-            {
-              "name": "红利ETF",
-              "code": "510880.SH",
-              "market": "A股",
-              "exposure_logic": "配置央企红利资产的工具",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2024-01-24",
-          "event_title": "国资委提及央企市值管理",
-          "t1_reaction": "中字头板块集体大涨",
-          "t5_reaction": "板块持续跑赢大盘",
-          "lesson": "政策驱动下，低估值央企具备长期配置价值"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "央企回购公告频率",
-          "threshold": "周均超5家",
-          "action_implication": "超配中字头红利组合"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "央企破净率",
-          "threshold": "回升至1.2倍PB",
-          "action_implication": "减持高估值央企"
-        }
-      ],
-      "_ts": 1798567893.6308508
-    },
-    "evt_03615c83b7aa": {
-      "one_liner": "人形机器人量产规模化落地，标志着从实验室走向消费级制造，产业链进入兑现期。",
-      "expectation_gap": "市场此前质疑人形机器人量产能力，5000台交付数据将修正量产难度预期，利好核心零部件供应商。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "人形机器人核心零部件供应商直接受益于订单放量。",
-          "stocks": [
-            {
-              "name": "绿的谐波",
-              "code": "688017.SH",
-              "market": "A股",
-              "exposure_logic": "谐波减速器核心供应商",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "传感器、丝杠及电机等上游环节需求同步提升。",
-          "stocks": [
-            {
-              "name": "三花智控",
-              "code": "002050.SZ",
-              "market": "A股",
-              "exposure_logic": "机电执行器核心供应商",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "科技成长风格资金向机器人板块集中。",
-          "stocks": [
-            {
-              "name": "机器人ETF",
-              "code": "562360.SH",
-              "market": "A股",
-              "exposure_logic": "行业整体Beta配置",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-05-16",
-          "event_title": "特斯拉Optimus进展发布",
-          "t1_reaction": "机器人板块涨幅超3%",
-          "t5_reaction": "板块震荡上行",
-          "lesson": "量产节点是板块估值切换的关键催化剂"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "月度交付量",
-          "threshold": ">3000台",
-          "action_implication": "加仓核心零部件龙头"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "良品率",
-          "threshold": "<80%",
-          "action_implication": "减持相关概念股"
-        }
-      ],
-      "_ts": 1798567893.6308508
-    },
-    "元点机器人5000台人形机器人量产交付m1日产能超100": {
-      "one_liner": "人形机器人量产规模化落地，标志着从实验室走向消费级制造，产业链进入兑现期。",
-      "expectation_gap": "市场此前质疑人形机器人量产能力，5000台交付数据将修正量产难度预期，利好核心零部件供应商。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "人形机器人核心零部件供应商直接受益于订单放量。",
-          "stocks": [
-            {
-              "name": "绿的谐波",
-              "code": "688017.SH",
-              "market": "A股",
-              "exposure_logic": "谐波减速器核心供应商",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "传感器、丝杠及电机等上游环节需求同步提升。",
-          "stocks": [
-            {
-              "name": "三花智控",
-              "code": "002050.SZ",
-              "market": "A股",
-              "exposure_logic": "机电执行器核心供应商",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "科技成长风格资金向机器人板块集中。",
-          "stocks": [
-            {
-              "name": "机器人ETF",
-              "code": "562360.SH",
-              "market": "A股",
-              "exposure_logic": "行业整体Beta配置",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-05-16",
-          "event_title": "特斯拉Optimus进展发布",
-          "t1_reaction": "机器人板块涨幅超3%",
-          "t5_reaction": "板块震荡上行",
-          "lesson": "量产节点是板块估值切换的关键催化剂"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "月度交付量",
-          "threshold": ">3000台",
-          "action_implication": "加仓核心零部件龙头"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "良品率",
-          "threshold": "<80%",
-          "action_implication": "减持相关概念股"
-        }
-      ],
-      "_ts": 1798567893.6308508
-    },
-    "evt_29172f048c40": {
-      "one_liner": "DeepSeek新模型预期引发AI算力与应用端博弈，市场关注其对现有大模型格局的冲击。",
-      "expectation_gap": "市场对DeepSeek的成本控制能力已有认知，新模型若在推理效率上进一步突破，将加剧算力基础设施的竞争。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "AI算力租赁与模型训练需求预期提升。",
-          "stocks": [
-            {
-              "name": "工业富联",
-              "code": "601138.SH",
-              "market": "A股",
-              "exposure_logic": "AI服务器核心代工",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "国产大模型应用端竞争加剧，利好具备数据壁垒的厂商。",
-          "stocks": [
-            {
-              "name": "昆仑万维",
-              "code": "300418.SZ",
-              "market": "A股",
-              "exposure_logic": "AI应用布局广泛",
-              "direction": "mixed"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "资金在AI硬件与应用软件之间进行高频切换。",
-          "stocks": [
-            {
-              "name": "人工智能ETF",
-              "code": "159819.SZ",
-              "market": "A股",
-              "exposure_logic": "行业整体配置",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2024-01-20",
-          "event_title": "DeepSeek-V2发布",
-          "t1_reaction": "AI板块短期波动加剧",
-          "t5_reaction": "算力龙头震荡走强",
-          "lesson": "模型发布往往带来短期情绪波动，核心关注算力需求持续性"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "模型推理成本",
-          "threshold": "下降超30%",
-          "action_implication": "加仓AI应用端"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "模型性能评测",
-          "threshold": "低于预期",
-          "action_implication": "减持AI概念股"
-        }
-      ],
-      "_ts": 1798567893.6308508
-    },
-    "ai观察家安德鲁柯伦andrewcurran称deeps": {
-      "one_liner": "DeepSeek新模型预期引发AI算力与应用端博弈，市场关注其对现有大模型格局的冲击。",
-      "expectation_gap": "市场对DeepSeek的成本控制能力已有认知，新模型若在推理效率上进一步突破，将加剧算力基础设施的竞争。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "AI算力租赁与模型训练需求预期提升。",
-          "stocks": [
-            {
-              "name": "工业富联",
-              "code": "601138.SH",
-              "market": "A股",
-              "exposure_logic": "AI服务器核心代工",
-              "direction": "positive"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "国产大模型应用端竞争加剧，利好具备数据壁垒的厂商。",
-          "stocks": [
-            {
-              "name": "昆仑万维",
-              "code": "300418.SZ",
-              "market": "A股",
-              "exposure_logic": "AI应用布局广泛",
-              "direction": "mixed"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "资金在AI硬件与应用软件之间进行高频切换。",
-          "stocks": [
-            {
-              "name": "人工智能ETF",
-              "code": "159819.SZ",
-              "market": "A股",
-              "exposure_logic": "行业整体配置",
-              "direction": "positive"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2024-01-20",
-          "event_title": "DeepSeek-V2发布",
-          "t1_reaction": "AI板块短期波动加剧",
-          "t5_reaction": "算力龙头震荡走强",
-          "lesson": "模型发布往往带来短期情绪波动，核心关注算力需求持续性"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "模型推理成本",
-          "threshold": "下降超30%",
-          "action_implication": "加仓AI应用端"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "模型性能评测",
-          "threshold": "低于预期",
-          "action_implication": "减持AI概念股"
-        }
-      ],
-      "_ts": 1798567893.6308508
-    },
-    "evt_c146eae9f8ce": {
-      "one_liner": "全球央行购金策略转向“价格敏感型”，金价波动率或因央行买盘调节而收敛。",
-      "expectation_gap": "市场此前认为央行购金是无底线支撑，当前转向价格敏感意味着金价高位震荡概率增加，缺乏单边上涨动力。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "黄金生产商盈利预期趋于平稳，不再具备超额溢价。",
-          "stocks": [
-            {
-              "name": "紫金矿业",
-              "code": "601899.SH",
-              "market": "A股",
-              "exposure_logic": "黄金产量大，受金价波动影响直接",
-              "direction": "mixed"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "黄金饰品消费端受金价高位震荡影响，需求增长放缓。",
-          "stocks": [
-            {
-              "name": "周大福",
-              "code": "01929.HK",
-              "market": "港股",
-              "exposure_logic": "金价高位压制饰品消费",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "资金从黄金ETF流向其他高收益资产。",
-          "stocks": [
-            {
-              "name": "黄金ETF",
-              "code": "518880.SH",
-              "market": "A股",
-              "exposure_logic": "跟踪金价，受央行买盘调节影响",
-              "direction": "mixed"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-10-05",
-          "event_title": "央行购金节奏放缓",
-          "t1_reaction": "金价小幅回调",
-          "t5_reaction": "金价进入盘整期",
-          "lesson": "央行买盘是金价的压舱石，节奏变化影响趋势"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "金价回调幅度",
-          "threshold": ">10%",
-          "action_implication": "逢低布局黄金资产"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "央行购金量",
-          "threshold": "连续两季度净卖出",
-          "action_implication": "清仓黄金头寸"
-        }
-      ],
-      "_ts": 1798567893.6308508
-    },
-    "全球央行仍在买黄金但开始挑价格了": {
-      "one_liner": "全球央行购金策略转向“价格敏感型”，金价波动率或因央行买盘调节而收敛。",
-      "expectation_gap": "市场此前认为央行购金是无底线支撑，当前转向价格敏感意味着金价高位震荡概率增加，缺乏单边上涨动力。",
-      "transmission_layers": [
-        {
-          "tier": 1,
-          "tier_label": "一阶直接冲击（核心受益或受损主体）",
-          "summary": "黄金生产商盈利预期趋于平稳，不再具备超额溢价。",
-          "stocks": [
-            {
-              "name": "紫金矿业",
-              "code": "601899.SH",
-              "market": "A股",
-              "exposure_logic": "黄金产量大，受金价波动影响直接",
-              "direction": "mixed"
-            }
-          ]
-        },
-        {
-          "tier": 2,
-          "tier_label": "二阶产业链传导",
-          "summary": "黄金饰品消费端受金价高位震荡影响，需求增长放缓。",
-          "stocks": [
-            {
-              "name": "周大福",
-              "code": "01929.HK",
-              "market": "港股",
-              "exposure_logic": "金价高位压制饰品消费",
-              "direction": "negative"
-            }
-          ]
-        },
-        {
-          "tier": 3,
-          "tier_label": "三阶宏观或避险跷跷板",
-          "summary": "资金从黄金ETF流向其他高收益资产。",
-          "stocks": [
-            {
-              "name": "黄金ETF",
-              "code": "518880.SH",
-              "market": "A股",
-              "exposure_logic": "跟踪金价，受央行买盘调节影响",
-              "direction": "mixed"
-            }
-          ]
-        }
-      ],
-      "historical_precedents": [
-        {
-          "date": "2023-10-05",
-          "event_title": "央行购金节奏放缓",
-          "t1_reaction": "金价小幅回调",
-          "t5_reaction": "金价进入盘整期",
-          "lesson": "央行买盘是金价的压舱石，节奏变化影响趋势"
-        }
-      ],
-      "quant_if_then": [
-        {
-          "case": "bull",
-          "label": "正向验证阈值",
-          "trigger_metric": "金价回调幅度",
-          "threshold": ">10%",
-          "action_implication": "逢低布局黄金资产"
-        },
-        {
-          "case": "bear",
-          "label": "证伪退出阈值",
-          "trigger_metric": "央行购金量",
-          "threshold": "连续两季度净卖出",
-          "action_implication": "清仓黄金头寸"
-        }
-      ],
-      "_ts": 1798567893.6308508
-    },
     "evt_9ab073e39131": {
       "one_liner": "地缘政治冲突升级推高全球LNG海运风险与航运溢价，直接利好国际能源运输及传统油气避险板块。",
       "expectation_gap": "市场此前定价主要聚焦于欧洲天然气库存充足，忽略了地缘冲突对咽喉要道及船队安全边际的极端挤压。",
@@ -8901,6 +8147,464 @@
         }
       ],
       "_ts": 1798824725.6922147
+    },
+    "evt_3d2edbcc2809": {
+      "one_liner": "中东地缘冲突升级引发原油供给溢价，避险资金涌入黄金与能源板块。",
+      "expectation_gap": "市场此前定价为局部摩擦，伊朗直接反击及斩首传闻打破外交缓和预期，原油波动率溢价尚未完全计入，存在进一步上行空间。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "原油供给中断预期直接推升油价，利好上游油气开采商。",
+          "stocks": [
+            {
+              "name": "中国石油",
+              "code": "601857.SH",
+              "market": "A股",
+              "exposure_logic": "油价上涨直接增厚上游开采利润",
+              "direction": "positive"
+            },
+            {
+              "name": "United States Oil",
+              "code": "USO",
+              "market": "美股",
+              "exposure_logic": "直接跟踪WTI原油期货价格",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "航运成本上升，油轮运输板块运价预期走高。",
+          "stocks": [
+            {
+              "name": "中远海能",
+              "code": "600026.SH",
+              "market": "A股",
+              "exposure_logic": "地缘冲突导致绕航及运力紧张，运价上涨",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险情绪压制风险资产，资金流向贵金属。",
+          "stocks": [
+            {
+              "name": "SPDR Gold Shares",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "避险资金首选，对冲地缘政治风险",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2019-09-14",
+          "event_title": "沙特油田遇袭",
+          "t1_reaction": "布伦特原油单日涨幅超10%",
+          "t5_reaction": "随修复预期回落，但维持高位震荡",
+          "lesson": "地缘溢价短期剧烈，需警惕供给恢复后的回撤"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "布伦特原油",
+          "threshold": ">90美元/桶",
+          "action_implication": "加仓能源板块，减持航空运输股"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "霍尔木兹海峡",
+          "threshold": "航运恢复正常",
+          "action_implication": "获利了结能源多头，切换至防御性资产"
+        }
+      ],
+      "_ts": 1798846971.6147242
+    },
+    "加密货币交易平台数据显示布伦特原油合约价格日内涨超5据央": {
+      "one_liner": "中东地缘冲突升级引发原油供给溢价，避险资金涌入黄金与能源板块。",
+      "expectation_gap": "市场此前定价为局部摩擦，伊朗直接反击及斩首传闻打破外交缓和预期，原油波动率溢价尚未完全计入，存在进一步上行空间。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "原油供给中断预期直接推升油价，利好上游油气开采商。",
+          "stocks": [
+            {
+              "name": "中国石油",
+              "code": "601857.SH",
+              "market": "A股",
+              "exposure_logic": "油价上涨直接增厚上游开采利润",
+              "direction": "positive"
+            },
+            {
+              "name": "United States Oil",
+              "code": "USO",
+              "market": "美股",
+              "exposure_logic": "直接跟踪WTI原油期货价格",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "航运成本上升，油轮运输板块运价预期走高。",
+          "stocks": [
+            {
+              "name": "中远海能",
+              "code": "600026.SH",
+              "market": "A股",
+              "exposure_logic": "地缘冲突导致绕航及运力紧张，运价上涨",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "避险情绪压制风险资产，资金流向贵金属。",
+          "stocks": [
+            {
+              "name": "SPDR Gold Shares",
+              "code": "GLD",
+              "market": "美股",
+              "exposure_logic": "避险资金首选，对冲地缘政治风险",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2019-09-14",
+          "event_title": "沙特油田遇袭",
+          "t1_reaction": "布伦特原油单日涨幅超10%",
+          "t5_reaction": "随修复预期回落，但维持高位震荡",
+          "lesson": "地缘溢价短期剧烈，需警惕供给恢复后的回撤"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "布伦特原油",
+          "threshold": ">90美元/桶",
+          "action_implication": "加仓能源板块，减持航空运输股"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "霍尔木兹海峡",
+          "threshold": "航运恢复正常",
+          "action_implication": "获利了结能源多头，切换至防御性资产"
+        }
+      ],
+      "_ts": 1798846971.6147242
+    },
+    "evt_f6466295ad4e": {
+      "one_liner": "美伊直接军事冲突升级，全球能源供应链面临极端中断风险。",
+      "expectation_gap": "市场此前低估了特朗普政府的强硬程度，当前定价已从地缘摩擦转向战争风险，需重新评估全球通胀压力与避险资产配置。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "战火直接威胁伊朗能源设施，油价面临极端飙升风险。",
+          "stocks": [
+            {
+              "name": "Exxon Mobil",
+              "code": "XOM",
+              "market": "美股",
+              "exposure_logic": "全球能源巨头，直接受益于油价飙升",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "全球物流成本激增，通胀预期重燃。",
+          "stocks": [
+            {
+              "name": "中远海控",
+              "code": "601919.SH",
+              "market": "A股",
+              "exposure_logic": "运价上涨预期，但需对冲燃油成本上升",
+              "direction": "mixed"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "美债收益率因避险需求波动，股市整体承压。",
+          "stocks": [
+            {
+              "name": "iShares 20+ Year T",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "避险资金流入美债，压低收益率",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2020-01-03",
+          "event_title": "苏莱曼尼事件",
+          "t1_reaction": "原油大涨，美股避险下跌",
+          "t5_reaction": "市场情绪修复，油价回落",
+          "lesson": "短期冲击剧烈，长期取决于冲突是否扩大化"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "VIX波动率指数",
+          "threshold": ">30",
+          "action_implication": "全面减仓权益，增持现金与黄金"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "外交斡旋",
+          "threshold": "宣布停火协议",
+          "action_implication": "立即平仓能源多头，回补超跌科技股"
+        }
+      ],
+      "_ts": 1798846971.6147242
+    },
+    "报道称特朗普下令对伊朗发动新一轮大规模空袭德黑兰和伊第二": {
+      "one_liner": "美伊直接军事冲突升级，全球能源供应链面临极端中断风险。",
+      "expectation_gap": "市场此前低估了特朗普政府的强硬程度，当前定价已从地缘摩擦转向战争风险，需重新评估全球通胀压力与避险资产配置。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "战火直接威胁伊朗能源设施，油价面临极端飙升风险。",
+          "stocks": [
+            {
+              "name": "Exxon Mobil",
+              "code": "XOM",
+              "market": "美股",
+              "exposure_logic": "全球能源巨头，直接受益于油价飙升",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "全球物流成本激增，通胀预期重燃。",
+          "stocks": [
+            {
+              "name": "中远海控",
+              "code": "601919.SH",
+              "market": "A股",
+              "exposure_logic": "运价上涨预期，但需对冲燃油成本上升",
+              "direction": "mixed"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "美债收益率因避险需求波动，股市整体承压。",
+          "stocks": [
+            {
+              "name": "iShares 20+ Year T",
+              "code": "TLT",
+              "market": "美股",
+              "exposure_logic": "避险资金流入美债，压低收益率",
+              "direction": "positive"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2020-01-03",
+          "event_title": "苏莱曼尼事件",
+          "t1_reaction": "原油大涨，美股避险下跌",
+          "t5_reaction": "市场情绪修复，油价回落",
+          "lesson": "短期冲击剧烈，长期取决于冲突是否扩大化"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "VIX波动率指数",
+          "threshold": ">30",
+          "action_implication": "全面减仓权益，增持现金与黄金"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "外交斡旋",
+          "threshold": "宣布停火协议",
+          "action_implication": "立即平仓能源多头，回补超跌科技股"
+        }
+      ],
+      "_ts": 1798846971.6147242
+    },
+    "evt_ba5327671135": {
+      "one_liner": "美伊外交渠道彻底断裂，地缘政治风险溢价持续累积。",
+      "expectation_gap": "市场此前对万斯外交斡旋抱有幻想，拒绝谈判意味着冲突进入长期化、常态化，风险资产估值需下调以反映地缘不确定性。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "外交失败导致市场对中东局势悲观预期加剧。",
+          "stocks": [
+            {
+              "name": "Lockheed Martin",
+              "code": "LMT",
+              "market": "美股",
+              "exposure_logic": "军工需求预期上升，受益于地缘紧张",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "能源进口依赖国面临成本上升压力。",
+          "stocks": [
+            {
+              "name": "中国石化",
+              "code": "600028.SH",
+              "market": "A股",
+              "exposure_logic": "炼化成本上升，利润空间受挤压",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "全球资本避险情绪升温，资金流出新兴市场。",
+          "stocks": [
+            {
+              "name": "iShares MSCI Emerg",
+              "code": "EEM",
+              "market": "美股",
+              "exposure_logic": "地缘风险导致资金撤离新兴市场",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-10-07",
+          "event_title": "巴以冲突爆发",
+          "t1_reaction": "避险资产上涨，股市震荡",
+          "t5_reaction": "市场逐渐消化，回归基本面",
+          "lesson": "外交断裂是长期利空，需关注后续制裁力度"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "黄金/标普500比率",
+          "threshold": "持续上升",
+          "action_implication": "维持防御性配置，降低Beta敞口"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "美伊外交",
+          "threshold": "重启秘密谈判",
+          "action_implication": "增加风险资产配置，降低避险仓位"
+        }
+      ],
+      "_ts": 1798846971.6147242
+    },
+    "报道伊朗拒绝了美国提出的直接谈判提议": {
+      "one_liner": "美伊外交渠道彻底断裂，地缘政治风险溢价持续累积。",
+      "expectation_gap": "市场此前对万斯外交斡旋抱有幻想，拒绝谈判意味着冲突进入长期化、常态化，风险资产估值需下调以反映地缘不确定性。",
+      "transmission_layers": [
+        {
+          "tier": 1,
+          "tier_label": "一阶直接冲击",
+          "summary": "外交失败导致市场对中东局势悲观预期加剧。",
+          "stocks": [
+            {
+              "name": "Lockheed Martin",
+              "code": "LMT",
+              "market": "美股",
+              "exposure_logic": "军工需求预期上升，受益于地缘紧张",
+              "direction": "positive"
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "tier_label": "二阶产业链传导",
+          "summary": "能源进口依赖国面临成本上升压力。",
+          "stocks": [
+            {
+              "name": "中国石化",
+              "code": "600028.SH",
+              "market": "A股",
+              "exposure_logic": "炼化成本上升，利润空间受挤压",
+              "direction": "negative"
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "tier_label": "三阶宏观或避险跷跷板",
+          "summary": "全球资本避险情绪升温，资金流出新兴市场。",
+          "stocks": [
+            {
+              "name": "iShares MSCI Emerg",
+              "code": "EEM",
+              "market": "美股",
+              "exposure_logic": "地缘风险导致资金撤离新兴市场",
+              "direction": "negative"
+            }
+          ]
+        }
+      ],
+      "historical_precedents": [
+        {
+          "date": "2023-10-07",
+          "event_title": "巴以冲突爆发",
+          "t1_reaction": "避险资产上涨，股市震荡",
+          "t5_reaction": "市场逐渐消化，回归基本面",
+          "lesson": "外交断裂是长期利空，需关注后续制裁力度"
+        }
+      ],
+      "quant_if_then": [
+        {
+          "case": "bull",
+          "label": "正向验证阈值",
+          "trigger_metric": "黄金/标普500比率",
+          "threshold": "持续上升",
+          "action_implication": "维持防御性配置，降低Beta敞口"
+        },
+        {
+          "case": "bear",
+          "label": "证伪退出阈值",
+          "trigger_metric": "美伊外交",
+          "threshold": "重启秘密谈判",
+          "action_implication": "增加风险资产配置，降低避险仓位"
+        }
+      ],
+      "_ts": 1798846971.6147242
     }
   }
 }
